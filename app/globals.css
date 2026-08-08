@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon: var(--neon);
+  --color-neon-dim: var(--neon-dim);
+
+  --font-sans: 'Space Grotesk', 'Space Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: dark;
+  /* Dark galaxy black */
+  --background: oklch(0.16 0.012 265);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.21 0.014 265);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.19 0.014 265);
+  --popover-foreground: oklch(0.97 0.005 250);
+  /* Neon green primary */
+  --primary: oklch(0.87 0.24 148);
+  --primary-foreground: oklch(0.15 0.02 160);
+  --secondary: oklch(0.26 0.015 265);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.26 0.015 265);
+  --muted-foreground: oklch(0.66 0.02 260);
+  --accent: oklch(0.28 0.02 265);
+  --accent-foreground: oklch(0.97 0.005 250);
+  --destructive: oklch(0.63 0.23 25);
+  --warning: oklch(0.8 0.16 85);
+  --border: oklch(0.98 0.01 250 / 10%);
+  --input: oklch(0.98 0.01 250 / 14%);
+  --ring: oklch(0.87 0.24 148 / 60%);
+
+  --neon: oklch(0.88 0.25 148);
+  --neon-dim: oklch(0.88 0.25 148 / 35%);
+
+  --radius: 0.7rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv01', 'cv03';
+  }
+  /* Palantir/Tesla-style technical tracking: display type sits tight and
+     slightly condensed, while UI chrome (labels, meta) tracks wide & uppercase. */
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  ::selection {
+    background: var(--neon-dim);
+    color: var(--foreground);
+  }
+  /* Thin neon scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.88 0.25 148 / 20%);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.88 0.25 148 / 40%);
+  }
+}
+
+@layer utilities {
+  /* Frosted translucent glass surface */
+  .glass {
+    background: linear-gradient(
+      135deg,
+      oklch(0.98 0.01 250 / 8%),
+      oklch(0.98 0.01 250 / 3%)
+    );
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid oklch(0.98 0.01 250 / 10%);
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 8%),
+      0 20px 60px -20px oklch(0 0 0 / 70%);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      135deg,
+      oklch(0.98 0.01 250 / 12%),
+      oklch(0.98 0.01 250 / 5%)
+    );
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid oklch(0.98 0.01 250 / 14%);
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 10%),
+      0 30px 80px -30px oklch(0 0 0 / 80%);
+  }
+  /* Neon tube glow — the signature element */
+  .neon-tube {
+    box-shadow:
+      0 0 2px oklch(0.95 0.2 148 / 90%),
+      0 0 8px oklch(0.88 0.25 148 / 70%),
+      0 0 22px oklch(0.88 0.25 148 / 45%),
+      0 0 44px oklch(0.88 0.25 148 / 25%);
+  }
+  .neon-text {
+    color: var(--neon);
+    text-shadow:
+      0 0 8px oklch(0.88 0.25 148 / 55%),
+      0 0 24px oklch(0.88 0.25 148 / 30%);
+  }
+  .neon-halo {
+    box-shadow:
+      0 0 0 1px oklch(0.88 0.25 148 / 30%),
+      0 0 20px -2px oklch(0.88 0.25 148 / 50%),
+      0 0 50px -8px oklch(0.88 0.25 148 / 35%);
+  }
+  /* Wide-tracked uppercase label — the recurring "control room" typographic
+     signature used for tab labels, status chips, and section eyebrows. */
+  .console-label {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes tube-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.55; }
+  94% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+@keyframes drift {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(0,-14px,0); }
+  100% { transform: translate3d(0,0,0); }
+}
+@keyframes sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
