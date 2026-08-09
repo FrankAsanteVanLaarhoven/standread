@@ -23,7 +23,12 @@ import type {
 } from "@/lib/contracts"
 import { buildLineage } from "@/lib/contracts/invariants"
 
-export const BASE = "https://www.thesportsdb.com/api/v1/json/3"
+// Same resolution as lib/server/providers/thesportsdb.ts: a configured key when
+// one is present, the free community key otherwise. Previously the key was
+// hardcoded here, so a deployment that set THESPORTSDB_API_KEY still issued
+// every dossier lookup against the shared free tier and its rate limit.
+const API_KEY = process.env.THESPORTSDB_API_KEY?.trim() || "3" // "3" = free community key
+export const BASE = `https://www.thesportsdb.com/api/v1/json/${API_KEY}`
 
 /* ------------------------------------------------------------------ */
 /* Raw upstream shapes (TheSportsDB free tier)                         */
