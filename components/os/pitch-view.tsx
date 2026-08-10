@@ -23,7 +23,7 @@ function initialDots(): Dot[] {
 
 export function PitchView({ fixtureId }: { fixtureId: string | null }) {
   const { data } = useTactical(fixtureId)
-  const trackingAvailable = data?.data.trackingAvailable ?? false
+  const trackingAvailable = data?.data?.trackingAvailable ?? false
   const base = useMemo(initialDots, [])
   const [dots, setDots] = useState<Dot[]>(base)
   const [ball, setBall] = useState({ x: 52, y: 48 })

@@ -147,7 +147,7 @@ export function Multiview({
 
   // Seed local tile state from the server layout (entitlements live server-side).
   useEffect(() => {
-    if (!layoutEnv) return
+    if (!layoutEnv?.data) return
     setTiles(
       layoutEnv.data.tiles.map((t) => ({
         fixtureId: t.fixtureId,

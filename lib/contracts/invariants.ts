@@ -56,12 +56,29 @@ export const CONFIDENCE_RANK: Record<ConfidenceState, number> = {
   OFFICIALLY_CONFIRMED: 4,
 }
 
-/** Higher = more "real". Used only to forbid synthetic → live strengthening. */
+/**
+ * Higher = more "real". Used only to forbid synthetic → live strengthening.
+ *
+ * `STALE_REAL_DATA` sits between synthetic and live, and two properties fall
+ * out of the existing monotonicity rule without any additional code:
+ *
+ *   REAL_DATA → STALE_REAL_DATA   (4 → 3)  a weakening, and exactly what should
+ *                                          happen when a provider stops
+ *                                          answering and its last real value
+ *                                          keeps being served;
+ *   SYNTHETIC_DEMO → STALE_REAL_DATA (2 → 3) a strengthening, refused — so
+ *                                          invented data can never be relabelled
+ *                                          as aged real data.
+ *
+ * Renumbering this map is a semantic change, not tidying: `checkNonStrengthening`
+ * is entirely a function of these values.
+ */
 export const DATASTATE_RANK: Record<DataState, number> = {
   UNAVAILABLE: 0,
   PLANNED: 1,
   SYNTHETIC_DEMO: 2,
-  REAL_DATA: 3,
+  STALE_REAL_DATA: 3,
+  REAL_DATA: 4,
 }
 
 /** Confidence states that structurally REQUIRE ≥ 2 independent lineages. */
@@ -111,8 +128,15 @@ export function clampConfidence(desired: ConfidenceState, provenance: Provenance
  * estimate; anything else real is a measurement.
  */
 export function deriveMethodState(dataState: DataState, observability: Observability): MethodState {
-  if (dataState !== "REAL_DATA") return "DEMONSTRATION_ONLY"
+  // A stale value was really measured; it is simply no longer being confirmed.
+  // Calling it demonstration-only would be a different — and false — claim.
+  if (!isRealOrigin(dataState)) return "DEMONSTRATION_ONLY"
   return observability === "DERIVED" ? "DERIVED_ESTIMATE" : "MEASURED"
+}
+
+/** Whether a data state describes something a real source actually produced. */
+export function isRealOrigin(dataState: DataState): boolean {
+  return dataState === "REAL_DATA" || dataState === "STALE_REAL_DATA"
 }
 
 export interface LineageInput {
@@ -137,8 +161,11 @@ export interface LineageInput {
  * emit an internally inconsistent fact. Pure and dependency-free.
  */
 export function buildLineage(input: LineageInput): FieldLineage {
-  const synthetic = input.dataState !== "REAL_DATA"
-  const commercialUse: CommercialUse = synthetic ? "PROHIBITED" : "PERMITTED"
+  // Real-origin covers stale: the observation happened, so commercial use is not
+  // prohibited by its age. An export is blocked separately, on `dataState`, by
+  // `export-policy.ts` — a stale value must not enter a report where the badge
+  // and the observation time are both lost.
+  const commercialUse: CommercialUse = isRealOrigin(input.dataState) ? "PERMITTED" : "PROHIBITED"
   return {
     fieldId: input.fieldId,
     label: input.label,
@@ -191,9 +218,24 @@ export function checkLineage(l: FieldLineage): Violation[] {
     })
   }
 
-  // (3) A model-inferred / unavailable value must not be labelled REAL_DATA.
-  if (l.observability === "MODEL_INFERRED" && l.dataState === "REAL_DATA") {
-    v.push({ code: "MODEL_LABELLED_REAL", message: "MODEL_INFERRED value cannot be REAL_DATA." })
+  // (3) A model-inferred / unavailable value must not be labelled real. Stale
+  // counts as real here: a model guess does not become an aged observation by
+  // sitting in a cache.
+  if (l.observability === "MODEL_INFERRED" && isRealOrigin(l.dataState)) {
+    v.push({
+      code: "MODEL_LABELLED_REAL",
+      message: `MODEL_INFERRED value cannot be ${l.dataState}.`,
+    })
+  }
+
+  // (5) A stale value must point at the observation it is stale from. Without
+  // provenance there is nothing that was ever real, and "stale" becomes a way
+  // to present an invented value as a formerly-true one.
+  if (l.dataState === "STALE_REAL_DATA" && verifiableLineageCount(l.provenance) < 1) {
+    v.push({
+      code: "STALE_WITHOUT_OBSERVATION",
+      message: "STALE_REAL_DATA requires a real lineage; it cannot be built from nothing.",
+    })
   }
 
   // (4) Synthetic values must be marked demonstration-only and non-commercial.

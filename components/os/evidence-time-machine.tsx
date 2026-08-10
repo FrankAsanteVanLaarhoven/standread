@@ -26,7 +26,7 @@ import { ConfidencePill, DataStateBadge, Glass, Label, Mono } from "./ui"
 export function EvidenceTimeMachine({ fixtureId }: { fixtureId: string | null }) {
   const { play } = useSound()
   const { data } = useEvidence(fixtureId)
-  const assertions = useMemo(() => data?.data.assertions ?? [], [data])
+  const assertions = useMemo(() => data?.data?.assertions ?? [], [data])
 
   const markers = useMemo(() => timelineMarkers(assertions), [assertions])
   const { startMs, endMs } = useMemo(() => logExtent(assertions), [assertions])
@@ -86,7 +86,7 @@ export function EvidenceTimeMachine({ fixtureId }: { fixtureId: string | null })
         {data && <DataStateBadge state={data.meta.dataState} />}
         <Label className="ml-auto">Reconstructed as of scrub</Label>
       </div>
-      <p className="mb-4 text-[11px] text-muted-foreground">{data?.data.label}</p>
+      <p className="mb-4 text-[11px] text-muted-foreground">{data?.data?.label}</p>
 
       {/* Reconstructed belief at the current scrub instant */}
       <motion.div

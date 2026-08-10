@@ -105,5 +105,32 @@ export function isLive(id: ProviderId): boolean {
 
 /** Global kill-switch to force synthetic mode even if keys exist (useful for demos). */
 export function forceSynthetic(): boolean {
-  return process.env.FORCE_SYNTHETIC_DATA === "1"
+  return process.env.FORCE_SYNTHETIC_DATA === "1" && syntheticPermitted()
+}
+
+/**
+ * Whether this is a production deployment.
+ *
+ * `NEXT_PUBLIC_APP_ENV` is read first so a preview deployment can declare
+ * itself explicitly; `NODE_ENV` is the fallback, and `next build` sets it to
+ * "production" for previews too — which is exactly why an explicit variable
+ * exists. A preview that inherits production rules would lose its demo data
+ * and look broken rather than illustrative.
+ */
+export function isProduction(): boolean {
+  const declared = process.env.NEXT_PUBLIC_APP_ENV?.trim().toLowerCase()
+  if (declared) return declared === "production"
+  return process.env.NODE_ENV === "production"
+}
+
+/**
+ * Whether the synthetic repository may be served at all.
+ *
+ * False in production, unconditionally. There is no environment variable that
+ * turns it back on: a flag capable of enabling fabricated data in production is
+ * a flag somebody sets during an incident, which is the worst possible moment
+ * for the product to start inventing football.
+ */
+export function syntheticPermitted(): boolean {
+  return !isProduction()
 }

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion"
 import { Newspaper, Hash, Radio, TrendingUp, X } from "lucide-react"
 import { useEffect, useState } from "react"
-import type { InPlayStat, MatchTheatre as MatchTheatreData, WinProbability } from "@/lib/contracts"
+import type { DataState, InPlayStat, MatchTheatre as MatchTheatreData, WinProbability } from "@/lib/contracts"
 import { SCORE_FIELD_ID, WINPROB_FIELD_ID } from "@/lib/contracts/match-lineage"
 import { useMatchTheatre } from "@/lib/client/api"
 import { cn } from "@/lib/utils"
@@ -93,7 +93,9 @@ function Scoreboard({
   onOpenEntity,
   }: {
   theatre: MatchTheatreData
-  dataState: "REAL_DATA" | "SYNTHETIC_DEMO" | "UNAVAILABLE" | "PLANNED"
+  // The type itself, not a copy of its members: this union had already
+  // drifted from the enum and silently excluded a state the badge renders.
+  dataState: DataState
   onClose: () => void
   onOpenEntity: (t: { kind: "club"; id: string }) => void
   }) {

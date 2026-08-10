@@ -16,9 +16,19 @@ export interface SessionInfo {
   tier: Tier
   role: string
   onboardingComplete: boolean
+  /**
+   * True when we could not determine who this is, as distinct from having
+   * determined that nobody is signed in.
+   *
+   * "Signed out" and "we could not tell" are different answers, and collapsing
+   * them means a backend outage renders as a working signed-out interface. A
+   * surface that shows a sign-in prompt for the first is misleading for the
+   * second, and the member is left wondering why their session vanished.
+   */
+  unavailable: boolean
 }
 
-/** Anonymous/free visitor default. */
+/** Anonymous/free visitor default — nobody is signed in, and we know that. */
 const ANON: SessionInfo = {
   authed: false,
   configured: isAuthConfigured,
@@ -28,18 +38,26 @@ const ANON: SessionInfo = {
   tier: "free",
   role: "fan",
   onboardingComplete: false,
+  unavailable: false,
 }
+
+/** We could not reach the session store. Not the same as signed out. */
+const UNAVAILABLE: SessionInfo = { ...ANON, unavailable: true }
 
 /**
  * Resolve the current visitor's session + tier for server components.
- * Never throws — when auth is unconfigured or no session exists, returns a
- * free anonymous visitor so the app stays fully browseable.
+ *
+ * Never throws, but no longer answers every failure with "anonymous". Only an
+ * absent session is anonymous; an unreachable session store is `unavailable`,
+ * so a caller can tell an outage from a signed-out visitor instead of rendering
+ * the second when the first is true.
  */
 export async function getSessionInfo(): Promise<SessionInfo> {
   if (!isAuthConfigured) return ANON
 
   try {
     const session = await auth.api.getSession({ headers: await headers() })
+    // Reached the store, and it says nobody is signed in. That is an answer.
     if (!session?.user) return ANON
 
     let tier: Tier = "free"
@@ -66,8 +84,11 @@ export async function getSessionInfo(): Promise<SessionInfo> {
       tier,
       role,
       onboardingComplete,
+      unavailable: false,
     }
   } catch {
-    return ANON
+    // The store could not be reached. Previously this returned ANON, which
+    // presented an outage as a signed-out visitor with a working interface.
+    return UNAVAILABLE
   }
 }

@@ -21,7 +21,28 @@ import { z } from "zod"
 /* ------------------------------------------------------------------ */
 
 /** Whether a rendered datum is real, demo, missing, or not yet built. */
-export const DataState = z.enum(["REAL_DATA", "SYNTHETIC_DEMO", "UNAVAILABLE", "PLANNED"])
+/**
+ * How real a value is.
+ *
+ * `STALE_REAL_DATA` is a real observation the provider is no longer confirming:
+ * the last thing a live source actually said, served on after that source
+ * stopped answering. It is weaker than `REAL_DATA` and stronger than
+ * `SYNTHETIC_DEMO`, and the ordering is enforced — see `DATASTATE_RANK` in
+ * `./invariants.ts`.
+ *
+ * It may only be built from a value that was previously real, carrying that
+ * observation's own provenance and the time the provider last answered. It is
+ * never constructible from synthetic data or from an empty cache: "stale" is a
+ * claim about something that was once true, and manufacturing one from nothing
+ * is precisely the fabrication this vocabulary exists to prevent.
+ */
+export const DataState = z.enum([
+  "REAL_DATA",
+  "STALE_REAL_DATA",
+  "SYNTHETIC_DEMO",
+  "UNAVAILABLE",
+  "PLANNED",
+])
 export type DataState = z.infer<typeof DataState>
 
 /**
@@ -188,7 +209,31 @@ export function envelope<T extends z.ZodTypeAny>(data: T) {
     }),
   })
 }
-export type Envelope<T> = { data: T; meta: { dataState: DataState; asOf: string; source: string; notes?: string } }
+export type Envelope<T> = {
+  /**
+   * `null` only when `dataState` is `UNAVAILABLE`, which is a real outcome in
+   * production: a provider failed and nothing real has ever been cached for
+   * this domain. Callers must handle it — rendering absence is the honest
+   * response, and substituting a plausible empty value here would be the
+   * fabrication this envelope exists to make impossible.
+   */
+  data: T | null
+  meta: {
+    dataState: DataState
+    /** When this envelope was produced. */
+    asOf: string
+    source: string
+    notes?: string
+    /**
+     * When a live provider last actually answered for this data.
+     *
+     * Set only for `STALE_REAL_DATA`, and never rewritten to "now" because the
+     * value was served now — the whole point of a stale envelope is that the
+     * observation is older than the response.
+     */
+    lastObservedAt?: string
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Match domain                                                        */
@@ -1022,6 +1067,10 @@ export type Investigation = z.infer<typeof Investigation>
 
 export const DATA_STATE_META: Record<DataState, { label: string; tone: "real" | "demo" | "off" | "planned" }> = {
   REAL_DATA: { label: "Live", tone: "real" },
+  // Deliberately not the "real" tone: the live dot claims a provider is
+  // currently answering, and for a stale value none is. "Stale" reads as a
+  // problem rather than a state, which it is.
+  STALE_REAL_DATA: { label: "Stale", tone: "off" },
   SYNTHETIC_DEMO: { label: "Demo", tone: "demo" },
   UNAVAILABLE: { label: "Unavailable", tone: "off" },
   PLANNED: { label: "Planned", tone: "planned" },

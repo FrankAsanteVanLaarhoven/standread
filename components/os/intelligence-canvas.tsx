@@ -76,7 +76,7 @@ export function IntelligenceCanvas({ fixtureId }: { fixtureId: string | null }) 
   const [z, setZ] = useState<Record<string, number>>({})
   const [top, setTop] = useState(10)
 
-  const widgets = data?.data.widgets ?? []
+  const widgets = data?.data?.widgets ?? []
 
   return (
     <div className="relative">

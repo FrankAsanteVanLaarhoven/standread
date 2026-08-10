@@ -32,8 +32,8 @@ export function CommandBar({
   const [clock, setClock] = useState("--:--:--")
   const [showStatus, setShowStatus] = useState(false)
 
-  const mode = status?.data.mode ?? "SYNTHETIC_DEMO"
-  const liveCount = status?.data.providers.filter((p) => p.live).length ?? 0
+  const mode = status?.data?.mode ?? "SYNTHETIC_DEMO"
+  const liveCount = status?.data?.providers.filter((p) => p.live).length ?? 0
   const modeLabel = mode === "MIXED_OR_LIVE" ? `${liveCount} live source${liveCount === 1 ? "" : "s"}` : "Demo data"
   const modeTone = mode === "MIXED_OR_LIVE" ? "border-primary/50 text-primary" : "border-warning/50 text-warning"
 
@@ -153,7 +153,7 @@ export function CommandBar({
                     <Mono className="text-[9px] text-muted-foreground">{mode}</Mono>
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    {status.data.providers.map((p) => (
+                    {status.data?.providers.map((p) => (
                       <div key={p.id} className="flex items-center justify-between gap-2 rounded-md border border-border bg-input/20 px-2 py-1.5">
                         <div className="min-w-0">
                           <div className="truncate text-xs font-medium">{p.label}</div>

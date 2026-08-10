@@ -42,7 +42,7 @@ export interface SystemStatus {
 }
 
 export function useStatus() {
-  return useSWR<{ data: SystemStatus; meta: { asOf: string; source: string } }>("/api/status", fetcher, {
+  return useSWR<Envelope<SystemStatus>>("/api/status", fetcher, {
     refreshInterval: SLOW_POLL,
   })
 }

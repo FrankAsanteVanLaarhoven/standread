@@ -45,7 +45,7 @@ export function RealityEngine({
 
   // Resolve a working fixture: multiview master → tile focus → explicit → first live.
   const { data: fixturesEnv } = useFixtures()
-  const fallbackId = fixturesEnv?.data.find((f) => f.state === "live")?.fixtureId ?? fixturesEnv?.data[0]?.fixtureId ?? null
+  const fallbackId = fixturesEnv?.data?.find((f) => f.state === "live")?.fixtureId ?? fixturesEnv?.data?.[0]?.fixtureId ?? null
   const activeId = focusId ?? fixtureId ?? mv.master ?? fallbackId
   const { data: fixtureEnv } = useFixture(activeId)
   const fixture = fixtureEnv?.data
