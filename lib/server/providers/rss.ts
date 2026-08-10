@@ -1,6 +1,7 @@
 import "server-only"
 
 import type { NewsItem } from "@/lib/contracts"
+import { newsId } from "./news-identity"
 
 /**
  * RSS news provider — genuinely FREE, open football headlines.
@@ -86,7 +87,7 @@ function parseItems(xml: string, source: string): NewsItem[] {
       publishedAt = Number.isFinite(t) ? new Date(t).toISOString() : null
     }
     items.push({
-      id: `news-${source}-${Buffer.from(url || title).toString("base64").slice(0, 20)}`,
+      id: newsId(source, url, title),
       title,
       summary,
       source,
