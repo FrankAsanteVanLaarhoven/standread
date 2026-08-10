@@ -11,6 +11,17 @@ __v0_jsx-dev-runtime.ts
 .env.*
 !.env.example
 
+# Next.js agent helper files — never commit.
+#
+# `next dev` regenerates these on boot (CLAUDE.md is a one-line import of
+# AGENTS.md). Neither is source, and a vendor-branded instruction file in the
+# repository root is not something a `git add -A` should be able to introduce.
+#
+# Ignored rather than disabled in next.config: this holds regardless of whether
+# the framework setting that suppresses them stays stable across versions.
+/AGENTS.md
+/CLAUDE.md
+
 # Common ignores
 node_modules
 .next/
