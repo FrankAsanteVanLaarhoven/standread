@@ -27,13 +27,36 @@ export interface PlanOut {
   readonly price?: never
 }
 
+/**
+ * One membership the account has held. Mirrors `SubscriptionOut`
+ * (`customers.py:1665`), built by `_subscription_out` at `:1720`.
+ *
+ * `capabilities` is resolved by the backend — `_subscription_out` calls
+ * `capabilities_of(tier)` and ships the result. It is not a hint to be
+ * recomputed here: a second tier→capability map in the client would be a second
+ * opinion about what a tier means, and the two would diverge the first time one
+ * is corrected. Read this list; do not derive one.
+ *
+ * `started_at` is nullable on the wire. The previous declaration typed it
+ * non-null and added `ended_at`, which the backend has never sent — a field
+ * that would read `undefined` on every real response.
+ */
 export interface SubscriptionOut {
   readonly tier: MembershipTier
-  readonly started_at: string
-  readonly ended_at: string | null
+  /** Server-resolved. Do not reconstruct from `tier`. */
+  readonly capabilities: readonly string[]
+  readonly started_at: string | null
+  readonly expires_at: string | null
+  /** The operator who assigned it, when one did. */
+  readonly assigned_by: string | null
 }
 
-/** `CurrentMembership` — customers.py:1672. */
+/**
+ * `CurrentMembershipOut` — `customers.py:1675`.
+ *
+ * `history` is every tier the account has held, oldest first: a downgrade must
+ * not erase what was true before it.
+ */
 export interface CurrentMembership {
   readonly current: SubscriptionOut
   readonly history: readonly SubscriptionOut[]
@@ -75,9 +98,11 @@ export function requests(deps: TransportDeps): Promise<AccessRequestOut[]> {
 /**
  * Ask for a different tier. Does not grant one.
  *
- * Takes a CSRF token even though the audited contract does not currently
- * require it on this route (worksheet §1, B4). Sending it is free and correct;
- * when the backend closes the gap this call already complies.
+ * Requires a CSRF token: `customers.py:1915` calls `require_csrf(...)` before
+ * submitting the request. An earlier note here said the contract did not
+ * require one — that was stale, and the call was doing the right thing for the
+ * wrong reason. A CSRF failure must surface as a failure; it must never fall
+ * back to a local tier write.
  */
 export function submitUpgradeRequest(
   body: { requested_tier: MembershipTier; note?: string },
