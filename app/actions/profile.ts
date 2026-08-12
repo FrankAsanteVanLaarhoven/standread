@@ -3,6 +3,7 @@
 import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
 import { profile } from "@/lib/db/schema"
+import { assertProfileTierChangeAllowed, isTier } from "@/lib/tier-authority"
 import { type IntentAnswers, type Tier, TIERS } from "@/lib/tiers"
 import { eq } from "drizzle-orm"
 import { headers } from "next/headers"
@@ -21,10 +22,6 @@ export interface ProfileData {
   purpose: string | null
   useCases: string[]
   onboardingComplete: boolean
-}
-
-function isTier(v: string): v is Tier {
-  return v === "free" || v === "pro" || v === "enterprise"
 }
 
 /** Read the current user's profile, creating a default free profile if none. */
@@ -83,10 +80,21 @@ export async function completeOnboarding(input: {
   return { ok: true }
 }
 
-/** Change tier from the account portal. Affordability is the only gate. */
+/**
+ * Set the profile tier. Free only.
+ *
+ * This action used to let anyone write `pro` or `enterprise` straight onto their
+ * own profile row, which made the paid tiers self-service. The rule that forbids
+ * it — and the reasoning behind the remaining `free` exemption — lives in
+ * `lib/tier-authority.ts`, where it is provable without an HTTP request.
+ */
 export async function changeTier(tier: Tier): Promise<{ ok: true }> {
+  // Argument checks first, before the session lookup. A paid tier is refused
+  // whether or not the caller is signed in, and the refusal is then provable
+  // without standing up an authenticated session.
+  assertProfileTierChangeAllowed(tier)
+
   const userId = await getUserId()
-  if (!isTier(tier)) throw new Error("Invalid tier")
 
   const existing = await db.select().from(profile).where(eq(profile.userId, userId)).limit(1)
   if (existing.length === 0) {
