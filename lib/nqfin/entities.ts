@@ -61,10 +61,18 @@ export function entityClaims(entityId: string, deps: TransportDeps): Promise<Ent
   return call<EntityClaimsResponse>(`${CI}/entities/${encodeURIComponent(entityId)}/claims`, {}, deps)
 }
 
-export function entityAliases(entityId: string, deps: TransportDeps): Promise<{ aliases: readonly string[] }> {
-  return call<{ aliases: readonly string[] }>(
-    `${CI}/entities/${encodeURIComponent(entityId)}/aliases`,
-    {},
-    deps,
-  )
+/**
+ * Aliases for one entity.
+ *
+ * Not under `CI`, and not under `/v1` at all: the backend serves this from
+ * `/entities/{entity_id}/aliases`. The customer-intelligence path this used to
+ * call has never existed, so every call 404'd.
+ *
+ * The response is a bare array, not an object wrapping one. The previous
+ * signature promised `{ aliases }`, which would have read `undefined` off every
+ * response had the path resolved — a wrong answer rather than an error, and the
+ * reason repointing the path alone would not have been a fix.
+ */
+export function entityAliases(entityId: string, deps: TransportDeps): Promise<readonly string[]> {
+  return call<readonly string[]>(`/entities/${encodeURIComponent(entityId)}/aliases`, {}, deps)
 }
