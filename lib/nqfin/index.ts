@@ -51,5 +51,11 @@ export type { ReleaseOutcome, ReservationOutcome, ReservationRow } from "./reser
 export { hasAssertedState } from "./fixtures.ts"
 export type { WallFixtureRow, WallFixturesOut, WallParticipant } from "./fixtures.ts"
 export type { EntityClaim, EntityClaimsResponse, EntityRef, EntitySearchResponse } from "./entities.ts"
-export type { RelationshipEdge, RelationshipsResponse } from "./graph.ts"
+export type {
+  CustomerCoverage,
+  CustomerPagination,
+  CustomerRedaction,
+  CustomerRelationshipRow,
+  RelationshipsResponse,
+} from "./graph.ts"
 export type { ContradictionsResponse, CorroborationResponse, SourceRef, SupersessionResponse } from "./claims.ts"
