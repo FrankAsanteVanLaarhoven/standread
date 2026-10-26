@@ -58,3 +58,39 @@ A gamepad was not attached. A forced feed failure was not simulated.
 | Q18 Mobile | PASS | Overflow 0 at 390, 768, and 1280. Play and Remove stayed inside the width. |
 | Q19 Spacing | PASS | Glass, NeonButton, and the existing type scale. |
 | Q20 Controls | PASS | Play, place eleven, market count, Far post, ArrowDown, Strike, second Strike, Gap, Update matches. |
+
+## Brand name, later the same day
+
+The visible product name is now Standread. The rows above are the earlier pass, when the title was `NQ·FIN — Night League`. That evidence is unchanged.
+
+A registry check on 26 October 2026 returned no match for `standread.com`. The domain was not purchased and it is not configured. The trailer address bar is a picture of that name. Q01 stays N/A.
+
+Playwright Chromium against the same dev server, after the rename:
+
+- Landing title: `Standread — The match, as read`. Nav reads Standread. Footer reads `STANDREAD · THE MATCH, AS READ`. Overflow 0 at 390 and 1280.
+- Boot h1 reads Standread, subtitle `THE MATCH, AS READ`. On a 390px width the word sat inside the viewport (x 103, width 184).
+- League title after mount: `Standread — Night League`. The desk label is Standread. The public-list note says Standread is not the league. Night League stays the heading. Overflow 0 at 390, 768, and 1280. The command-bar caption stays on one line.
+- Sign-in title uses the same metadata. The back link reads Standread.
+- No page errors and no console errors on those steps.
+
+Screenshots: `standread-boot-mobile.png`, `standread-landing-mobile.png`, `standread-league-mobile.png`, `standread-league-desktop.png`.
+
+Q10 and Q17 stay BLOCKED. A down feed was not forced, and the production bundle was not measured.
+
+## Domain, later the same day
+
+The "no match" sentence above is the check from before the purchase. Frank then said standread.com had been bought. A registry check after that showed the domain registered on 26 October 2026 at 19:52:42Z through Hostinger, with expiry 26 October 2027. The local app is not served from that host. Q01 stays N/A until a release is actually on it.
+
+## Family lockup
+
+The landing lockup is now "Feel the game. Read the game." with the line Football Intelligence · Live Experiences · Immersive Reality. The family section names Live, Reality, Scout, Reel, Play, Agents, Studio, and Pro.
+
+Playwright Chromium on the same dev server:
+
+- Title: `Standread — Feel the game. Read the game.` The h1 is the two-line lockup.
+- At 390px the category is three lines: Football Intelligence, Live Experiences, Immersive Reality. Overflow 0. The footer reads `STANDREAD · FEEL THE GAME. READ THE GAME.` and stays inside the width.
+- At 1280px the category is one line. Overflow 0.
+- The family lists all eight names. Open links are God View (`/app`), Night League (`/app?context=league`), and sign-up for Reality Engine (`/sign-up`). The four Named cards have no link. A settled load of `/app?context=league` keeps the title `Standread — Night League`.
+- No page errors and no console errors on that pass.
+
+Screenshots: `standread-family-mobile.png`, `standread-family-desktop.png`, `standread-shell-desktop.png`.

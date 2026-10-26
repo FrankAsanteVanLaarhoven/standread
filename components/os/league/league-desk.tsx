@@ -45,7 +45,7 @@ export function LeagueDesk({ active = true }: { active?: boolean }) {
   useEffect(() => {
     setMounted(true)
     const apply = () => {
-      document.title = "NQ·FIN — Night League"
+      document.title = "Standread — Night League"
     }
     apply()
     const id = window.setTimeout(apply, 50)
@@ -103,12 +103,12 @@ export function LeagueDesk({ active = true }: { active?: boolean }) {
       <Glass className="flex flex-col gap-3 p-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <Label>NQ·FIN</Label>
+            <Label>Standread</Label>
             <h1 id="night-league-title" className="text-2xl font-semibold tracking-tight">
               {snap.leagueName}
             </h1>
             <p className="mt-1 max-w-xl text-xs text-muted-foreground">
-              {feed?.note ?? "Premier League prices and gameweek points are the public Fantasy feed. NQ·FIN is not the league."} The analyst stadium stays in Reality Engine.
+              {feed?.note ?? "Premier League prices and gameweek points are the public Fantasy feed. Standread is not the league."} The analyst stadium stays in Reality Engine.
             </p>
           </div>
           <div className="flex flex-wrap gap-4 text-sm">

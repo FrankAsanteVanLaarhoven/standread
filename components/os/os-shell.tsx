@@ -187,10 +187,10 @@ export function OsShell() {
 
   useEffect(() => {
     const titles: Record<Workspace, string> = {
-      god: "NQ·FIN — God View",
-      match: "NQ·FIN — Reality Engine",
-      investigation: "NQ·FIN — Investigation",
-      league: "NQ·FIN — Night League",
+      god: "Standread — God View",
+      match: "Standread — Reality Engine",
+      investigation: "Standread — Investigation",
+      league: "Standread — Night League",
     }
     const apply = () => {
       document.title = titles[workspace]
@@ -304,17 +304,19 @@ function BootSequence() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.7 }}
-          className="text-3xl font-semibold tracking-[0.3em] md:text-5xl"
+          className="text-3xl font-semibold tracking-[0.12em] md:text-5xl md:tracking-[0.16em]"
         >
-          NQ<span className="neon-text">·</span>FIN
+          Stand<span className="neon-text">read</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.7 }}
-          className="mt-3 text-[11px] uppercase tracking-[0.42em] text-muted-foreground"
+          className="mt-3 text-center text-[11px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground"
         >
-          Football Reality Engine
+          Feel the game.
+          <br />
+          Read the game.
         </motion.p>
         <motion.div
           initial={{ opacity: 0 }}

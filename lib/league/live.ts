@@ -347,7 +347,7 @@ export async function loadPremierLeague(fetchImpl: typeof fetch = fetch): Promis
     teams: mapped.teams,
     fixtures,
     programme,
-    note: 'Premier League prices and gameweek points are the public Fantasy feed. NQ·FIN is not the league.',
+    note: 'Premier League prices and gameweek points are the public Fantasy feed. Standread is not the league.',
   }
   setLiveList(mapped.players)
   persistRoster()

@@ -32,10 +32,10 @@ export function AuthShell({
           <div className="mb-2 inline-flex items-center gap-2">
             <Link
               href="/"
-              title="Back to the landing & demo page"
-              className="neon-text font-mono text-xs uppercase tracking-[0.3em] transition-opacity hover:opacity-80"
+              title="Back to the Standread landing page"
+              className="neon-text font-mono text-xs uppercase tracking-[0.22em] transition-opacity hover:opacity-80"
             >
-              NQ-FIN
+              Standread
             </Link>
           </div>
           <h1 className="text-balance text-2xl font-semibold tracking-tight">{title}</h1>

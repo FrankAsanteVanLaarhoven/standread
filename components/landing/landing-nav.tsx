@@ -6,9 +6,12 @@ export function LandingNav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
         <Link href="/" className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-          <span className="font-mono text-sm font-semibold tracking-tight text-foreground">NQ-FIN</span>
+          <span className="font-mono text-sm font-semibold tracking-tight text-foreground">Standread</span>
         </Link>
         <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-wide text-muted-foreground md:flex">
+          <a href="#family" className="transition-colors hover:text-foreground">
+            Family
+          </a>
           <a href="#features" className="transition-colors hover:text-foreground">
             Platform
           </a>

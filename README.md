@@ -1,276 +1,161 @@
-# NQ-FIN — Football Reality Engine
+# Standread
 
-An intelligence platform for football. NQ-FIN fuses live match state, tactical
-simulation (2D + 3D), entity dossiers, an investigation graph, a session
-recorder, and a role-aware Hypothesis Intelligence desk into a single
-"operating system" for anyone who thinks seriously about the game — journalists,
-pundits, analysts, clubs, governance bodies, players, coaches, gamers, and fans.
+Feel the game. Read the game.
 
-> **Provenance-first.** Every derived or hypothetical surface is explicitly
-> labelled. The platform never presents a simulation, projection, or analyst
-> hypothesis as observed fact. This is a product principle, not a disclaimer.
+Standread is a football workspace. It keeps a published score, a labelled hypothesis, and the Night League game as different kinds of information. Football intelligence, live experience, and immersive reality are the three lines of the product. Night League is the competition inside the app. The default club is Northstand, and the league name can be edited.
 
----
+Standread is not affiliated with Slam Dunk, the Premier League, TheSportsDB, or any real club. Prices and scores taken from the public Fantasy list stay labelled as that list.
 
-## Table of contents
+The domain [standread.com](https://standread.com) is registered. This repository is not deployed to it. The source lives at [github.com/FrankAsanteVanLaarhoven/standread](https://github.com/FrankAsanteVanLaarhoven/standread).
 
-1. [What it is / who it's for](#1-what-it-is--who-its-for)
-2. [Architecture at a glance](#2-architecture-at-a-glance)
-3. [Tech stack](#3-tech-stack)
-4. [Repository layout](#4-repository-layout)
-5. [The intelligent backend layer](#5-the-intelligent-backend-layer)
-6. [Frontend ⇄ backend sync model](#6-frontend--backend-sync-model)
-7. [Authentication & tiers](#7-authentication--tiers)
-8. [Environment variables](#8-environment-variables)
-9. [Recommended wiring process (zero → production)](#9-recommended-wiring-process-zero--production)
-10. [Local development](#10-local-development)
-11. [Production deployment](#11-production-deployment)
-12. [Security model](#12-security-model)
-13. [Troubleshooting](#13-troubleshooting)
+The evidence transport and the membership authority still use the NQ-FIN engineering name. That name is not the public wordmark.
 
----
+## Product family
 
-## 1. What it is / who it's for
+| Name | Line | In this build |
+| --- | --- | --- |
+| Standread Live | Live scores and match intelligence | Open. God View shows the live fixture list. Published scores sit on the Night League desk. |
+| Standread Reality | Immersive 3D, VR and AR | In part. Reality Engine has the 3D stadium and the tactical board, and it asks for an account. VR and AR are not built. |
+| Standread Scout | AI scouting and player valuation | Named only. The season gap is a count from the public list, not a valuation. |
+| Standread Reel | Player video and marketing studio | Named only. The pitch recorder stores a voice-over on the board. |
+| Standread Play | Gaming, fantasy and challenges | Open. Night League is the squad, the pitch, and the kick. No account is required. |
+| Standread Agents | AI-native agent selection | Named only. |
+| Standread Studio | Tactics and broadcast creation | In part. The tactics board is a tab inside Night League. Broadcast creation is not built. |
+| Standread Pro | Clubs, analysts and player managers | Named only. This is not the Professional access tier. |
 
-NQ-FIN presents itself as a desktop-style **OS shell** with four primary
-workspaces ("services") and a set of global overlays.
+## Workspaces
 
-| Surface | Purpose |
-| --- | --- |
-| **God View** | Command center: live fixtures, entities, watchlist, jump-off points. |
-| **Night League** | The playable league inside the same shell: the public Fantasy list, a 15-player squad, the pitch, tactics marks, the kick, and the season gap. Prices and scores stay labelled as that public list. Open without an account via `?context=league`. |
-| **Reality Engine** | Per-fixture deep dive: live state, the Tactical Board (2D/3D), recorder, intelligence. |
-| **Investigation** | A relationship/lineage graph for connecting entities and claims. |
-| **Match Theatre** (overlay) | A focused "watch" window for a single fixture, deep-linkable via `?watch=`. |
-| **Entity Dossier** (overlay) | A profile card for any player/club/official, deep-linkable via `?entity=kind:id`. |
-| **Registry** (overlay) | Command-palette search (Cmd/Ctrl+K) across all entities. |
+The shell is one desktop. God View and Night League open without an account. Reality Engine and Investigation ask for one.
 
-Audiences and how they use it are enumerated in [`MANUAL.md`](./MANUAL.md).
+| Surface | Route | What it is |
+| --- | --- | --- |
+| God View | `/app` | Live fixtures, entities, and the relationship graph. |
+| Night League | `/app?context=league` | A 15-player squad, budget of 100.0, formations, the pitch, tactics marks, the kick, and the season gap. |
+| Reality Engine | `/app?context=reality` | One fixture: live state, the 2D and 3D tactical board, the recorder, and the intelligence desk. |
+| Investigation | `/app?context=investigation` | A relationship graph for entities and claims. |
+| Match Theatre | `?watch=` | A watch window for one fixture. |
+| Entity dossier | `?entity=kind:id` | A profile for a player, club, or official. |
+| Registry | Cmd/Ctrl+K | Search across entities. |
 
-## 2. Architecture at a glance
+Audiences and the longer walkthrough are in [MANUAL.md](./MANUAL.md). The Night League check record is in [docs/quality/LEAGUE.md](./docs/quality/LEAGUE.md).
 
-```
-┌────────────────────────────────────────────────────────────────┐
-│  Browser (Next.js App Router, React 19, client components)       │
-│                                                                  │
-│  app/            → landing (/) + app shell (/app) + auth pages   │
-│  components/os/  → OS shell, workspaces, tactical board, 3D       │
-│  components/auth → tier context, portals, gating                 │
-│  lib/client/api  → SWR hooks (read model for the UI)             │
-└───────────────┬──────────────────────────────────────────────┬─┘
-                │ fetch (SWR)                     server actions │
-                ▼                                                ▼
-┌────────────────────────────┐            ┌────────────────────────┐
-│  Route handlers (app/api/*) │            │  Server actions         │
-│  fixtures, scene, status,   │            │  app/actions/profile.ts │
-│  entities, graph, …         │            │  (getUserId + Drizzle)  │
-└──────────────┬─────────────┘            └───────────┬────────────┘
-               │                                       │
-               ▼                                       ▼
-       ┌───────────────┐                   ┌────────────────────────┐
-       │  Domain/data  │                   │  Better Auth  +  Neon   │
-       │  layer (lib)  │                   │  (pg Pool, Drizzle ORM) │
-       └───────────────┘                   └────────────────────────┘
-                                                     │
-                                              ┌──────┴───────┐
-                                              │  Neon        │
-                                              │  Postgres    │
-                                              └──────────────┘
-```
+## Principle
 
-Two data planes:
+Every derived or hypothetical surface is labelled. A simulation, a projection, or an analyst hypothesis is not shown as an observed fact. The public feed does not send a shot map or a ball path. Stats rows are counts. A score is shown only when the list has published one. A hypothesis is offered only before kickoff.
 
-- **Read plane (public, cached):** the UI reads match/entity data through SWR
-  hooks in `lib/client/api` that hit `app/api/*` route handlers. This is what
-  makes the OS feel live.
-- **Identity plane (per-user, authenticated):** accounts, sessions, and the
-  tier/profile record flow through **Better Auth** and **Drizzle** over a single
-  shared **Neon** `pg` Pool. Every user-scoped query filters by `userId`.
+## Stack
 
-## 3. Tech stack
+- Next.js 16.3 App Router, React 19, TypeScript 5.7
+- Tailwind CSS v4, Space Grotesk, Geist Mono
+- SWR for the client read model
+- Neon Postgres, Drizzle, Better Auth
+- react-three-fiber, drei, and three for the analyst stadium
+- Framer Motion
+- Package manager: pnpm
 
-- **Framework:** Next.js 16 (App Router), React 19, TypeScript.
-- **Styling:** Tailwind CSS v4 (`@theme` tokens in `app/globals.css`), Geist font.
-- **Data fetching:** SWR (client read model).
-- **Database:** Neon Postgres.
-- **ORM:** Drizzle (`drizzle-orm/node-postgres`).
-- **Auth:** Better Auth (email + password), sharing the same `pg` Pool as Drizzle.
-- **3D:** react-three-fiber + drei (Tactical 3D stadium).
-- **Animation:** Framer Motion.
-- **AI (optional):** Vercel AI Gateway for generative intelligence briefs.
+`pnpm build` does not fail on TypeScript errors. `typescript.ignoreBuildErrors` is set in `next.config.mjs`. Use the check below when a type error matters.
 
-## 4. Repository layout
+## Layout
 
 ```
 app/
-  page.tsx                     # Landing page (public marketing + capability trailer)
-  app/page.tsx                 # The product: TierProvider + OsShell
-  sign-in/page.tsx             # Sign in (redirects authed users)
-  sign-up/page.tsx             # Sign up (pre-signup questionnaire + tier pick)
-  account/page.tsx             # Account & tier portal (session-gated)
-  actions/profile.ts           # Server actions: profile + tier (getUserId pattern)
-  api/
-    auth/[...all]/route.ts     # Better Auth HTTP handler
-    <domain>/route.ts          # fixtures, scene, status, entities, graph, …
+  page.tsx                         Landing
+  app/page.tsx                     Shell
+  sign-in/  sign-up/  account/     Accounts
+  api/auth/                        Better Auth
+  api/fpl/                         Public Fantasy list proxy
+  api/                             Fixtures, scene, entities, graph
 components/
-  os/                          # OS shell + workspaces + tactical board + 3D
-  auth/                        # tier-context, tier-cards, portals, gating, chip
+  landing/                         Landing, including the product family
+  os/                              Shell, workspaces, tactical board, 3D
+  os/league/                       Night League desk
+  auth/                            Tier context and gates
 lib/
-  auth.ts                      # Better Auth server config (load-bearing)
-  auth-client.ts               # Better Auth React client
-  session.ts                   # getSessionContext(): session + tier for RSC
-  tiers.ts                     # Tier capability matrix + recommendation engine
-  db/
-    index.ts                   # Drizzle client + shared pg Pool
-    schema.ts                  # Better Auth tables + profile table
-  client/api.ts                # SWR read-model hooks
-  tactical/                    # recorder, report, intel engines
-README.md                      # This file
-MANUAL.md                      # Per-section user manual
+  league/                          Night League engines and tests
+  tactical/                        Recorder, report, intelligence scaffold
+  nqfin/                           Evidence transport client
+  auth.ts  session.ts  tiers.ts    Identity and the capability matrix
+  db/                              Drizzle client and schema
 ```
 
-## 5. The intelligent backend layer
+The `backend/` directory is a separate checkout. It is not part of this application and it is not committed here.
 
-The "intelligent backend layer" is the identity + intelligence plane that
-personalizes and gates the experience. It has four parts:
-
-### 5.1 Persistence (Neon + Drizzle)
-
-- One `pg` Pool (`lib/db/index.ts`) is shared by Better Auth and Drizzle — one
-  connection, one source of truth.
-- Schema (`lib/db/schema.ts`): the four Better Auth tables (`user`, `session`,
-  `account`, `verification`) plus the app `profile` table (`tier`, `role`,
-  `orgName`, `purpose`, `useCases`, `onboardingComplete`).
-- DDL is applied through the Neon MCP (one statement per call). Drizzle Kit
-  migrations are **not** used in this project.
-
-### 5.2 Identity (Better Auth)
-
-- Email + password only. Sessions are cookie-based.
-- `lib/auth.ts` is load-bearing: it wires the `pg` Pool, a `baseURL` cascade
-  (`BETTER_AUTH_URL → VERCEL_PROJECT_PRODUCTION_URL → VERCEL_URL → V0_RUNTIME_URL`),
-  a `trustedOrigins` accumulation, and a dev-mode cookie override
-  (`sameSite:"none", secure:true`) so the session survives the preview iframe.
-- **Graceful degradation:** `lib/auth.ts` exports `isAuthConfigured`. When
-  `BETTER_AUTH_SECRET` is absent, auth-dependent UI shows a "setup required"
-  notice instead of crashing, and the app runs in Free/view-only mode. Add the
-  secret and everything activates with **no code changes**.
-
-### 5.3 Authorization (tiers)
-
-- `lib/tiers.ts` is the single capability matrix. Each capability (e.g.
-  `tactical.edit`, `recorder.record`, `intel.generate`, `export.report`) maps to
-  the set of tiers that hold it.
-- Server truth: `lib/session.ts` `getSessionContext()` returns
-  `{ user, tier, role, can(capability) }` for React Server Components.
-- Client truth: `components/auth/tier-context.tsx` mirrors the same `can()` into
-  client components via `useViewer()`.
-
-### 5.4 Intelligence (optional generative layer)
-
-- The Hypothesis Intelligence desk (`lib/tactical/intel.ts`) ships as a
-  deterministic reasoning scaffold today (claim / assumptions / evidence /
-  counter-view / falsifiability / confidence), tagged `HYPOTHESIS`.
-- To make briefs generative, wire the Vercel AI Gateway (`AI_GATEWAY_API_KEY`
-  is zero-config for supported providers) behind a server action and stream the
-  result into the desk. The UI contract already matches.
-
-## 6. Frontend ⇄ backend sync model
-
-**What syncs, why, where, when, and how.**
-
-| Data | Direction | Where | When | How |
-| --- | --- | --- | --- | --- |
-| Match/entity read model | backend → frontend | `lib/client/api` → `app/api/*` | on view + revalidation | SWR fetch + cache |
-| Session + tier (initial) | backend → frontend | `getSessionContext()` in RSC → `TierProvider` | on page load (SSR) | props into provider |
-| Capability checks | in-frontend | `useViewer().can()` | on every gated action | reads provider state |
-| Profile / tier change | frontend → backend | `app/actions/profile.ts` | on user action | server action + Drizzle |
-| Auth (sign-in/up/out) | frontend → backend | `authClient` → `/api/auth/*` | on submit | Better Auth handler |
-| Post-mutation refresh | backend → frontend | `router.refresh()` / `revalidatePath` | after a write | re-runs RSC + re-reads session |
-
-The **round trip** for a tier change: user picks a tier in the Account portal →
-`updateTier()` server action scopes by `getUserId()` and writes the `profile`
-row → `revalidatePath("/app")` + `router.refresh()` → `getSessionContext()`
-re-reads the new tier → `TierProvider` re-hydrates → every `useViewer().can()`
-re-evaluates → gated tools unlock/lock instantly. No full page reload.
-
-## 7. Authentication & tiers
-
-Three tiers, gated by the capability matrix in `lib/tiers.ts`:
-
-| Tier | For | Access |
-| --- | --- | --- |
-| **Free** | Fans, casual viewers | View-only. Browse God View, watch fixtures, open dossiers, explore the tactical board. No editing, recording, or exports. |
-| **Pro** | Pundits, journalists, analysts, coaches, gamers | Everything in Free + edit the tactical board (2D/3D), record & replay sessions, generate intelligence briefs, export/share reports. |
-| **Enterprise** | Clubs, companies, registered organizations, governance | Everything in Pro + org portal, seats, priority data, and governance/audit surfaces. |
-
-Sign-up runs a short **pre-signup questionnaire** (role, purpose, use-cases)
-and recommends the best-fit tier — but anyone may choose **any** tier they can
-afford. Billing is scaffolded now (tier is stored on the account); real payment
-is a clean follow-up via the Stripe integration.
-
-## 8. Environment variables
-
-| Variable | Required | Source | Notes |
-| --- | --- | --- | --- |
-| `DATABASE_URL` | ✅ | Neon integration (auto) | Used by both Drizzle and Better Auth. |
-| `BETTER_AUTH_SECRET` | ✅ for auth | **You add it** | ≥32 chars. `openssl rand -base64 32`. Without it, auth is disabled and the app runs view-only. |
-| `BETTER_AUTH_URL` | optional | You | Only for a fully custom domain; otherwise auto-detected. |
-| `AI_GATEWAY_API_KEY` | optional | AI Gateway | Only needed for non-zero-config providers / generative briefs. |
-
-## 9. Recommended wiring process (zero → production)
-
-1. **Connect Neon** (done) — provides `DATABASE_URL`. Verify in Project
-   Settings → Vars.
-2. **Add `BETTER_AUTH_SECRET`** — Project Settings → Vars. Generate with
-   `openssl rand -base64 32`. This flips `isAuthConfigured` to true and turns on
-   sign-in/sign-up everywhere.
-3. **Confirm the schema** — the Better Auth tables and `profile` table already
-   exist in Neon. If you reset the database, re-run the DDL in
-   [§5.1](#51-persistence-neon--drizzle) via the Neon MCP.
-4. **First account** — sign up, complete the questionnaire, choose a tier. The
-   `profile` row is created and the tier syncs into the shell immediately.
-5. **(Optional) generative intelligence** — connect the AI Gateway and wire
-   `lib/tactical/intel.ts` briefs to a server action.
-6. **(Optional) billing** — connect Stripe and require payment before Pro/
-   Enterprise tiers activate.
-7. **Deploy** — publish to Vercel; set the same env vars on the deployment.
-
-## 10. Local development
+## Run
 
 ```bash
 pnpm install
-# Set DATABASE_URL and BETTER_AUTH_SECRET in your environment / .env.local
 pnpm dev
 ```
 
-## 11. Production deployment
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Night League is [http://127.0.0.1:3000/app?context=league](http://127.0.0.1:3000/app?context=league).
 
-- Deploy to Vercel. Ensure `DATABASE_URL` and `BETTER_AUTH_SECRET` are set on the
-  Production environment.
-- Better Auth auto-detects the production URL via the `baseURL` cascade; only set
-  `BETTER_AUTH_URL` for a fully custom domain.
-- Baseline security response headers live in `next.config` (see
-  [§12](#12-security-model)).
+God View and Night League run without a database. Accounts, Reality Engine, and Investigation need the variables below.
 
-## 12. Security model
+## Environment
 
-- **No RLS on Neon** — every user-scoped query MUST filter by `userId`. The
-  `getUserId()` helper in `app/actions/*` enforces this on every read and write.
-- **Sessions** are managed and signed by Better Auth; the secret never reaches
-  the client.
-- **Tier gating is defense-in-depth on both sides:** the client hides/locks
-  tools via `useViewer().can()`, and any server action that performs a
-  privileged write must re-check the tier server-side before mutating.
-- **Baseline headers** (`X-Content-Type-Options`, `Referrer-Policy`,
-  `Strict-Transport-Security`, etc.) are set in `next.config`.
-
-## 13. Troubleshooting
-
-| Symptom | Cause | Fix |
+| Variable | Required | Purpose |
 | --- | --- | --- |
-| Auth pages show "setup required" | `BETTER_AUTH_SECRET` missing | Add it in Project Settings → Vars. |
-| Logged out immediately in preview | Cookie dropped in iframe | Ensure the dev cookie override in `lib/auth.ts` is intact. |
-| `cannot insert multiple commands into a prepared statement` | Multi-statement DDL via MCP | Send one SQL statement per Neon MCP call. |
-| Tier didn't unlock tools | Stale session | The Account portal calls `router.refresh()`; hard-reload if needed. |
-| A user sees another user's data | Missing `userId` scope | Add `eq(table.userId, userId)` to the query's `where`. |
+| `DATABASE_URL` | For accounts | Neon connection string. Shared by Drizzle and Better Auth. |
+| `BETTER_AUTH_SECRET` | For accounts | At least 32 characters. `openssl rand -base64 32`. |
+| `BETTER_AUTH_URL` | No | Set it only when the public origin cannot be inferred. |
+| `NEXT_PUBLIC_APP_ENV` | No | `production` holds the process to production rules. A preview build would otherwise look like production because `next build` sets `NODE_ENV`. |
+
+In development, a missing `BETTER_AUTH_SECRET` leaves sign-in on a setup notice and the shell in view-only mode. In production the process refuses to start without that secret.
+
+## Accounts and tiers
+
+The capability matrix is `lib/tiers.ts`.
+
+| Id | Name on screen | What it grants |
+| --- | --- | --- |
+| `free` | Supporter | View. God View is open without an account. With an account, Reality Engine and Investigation open read-only. |
+| `pro` | Professional | Supporter, plus tactical editing, the 3D stadium, the recorder, intelligence briefs, export, and saved squads. Shown at $29 a month. |
+| `enterprise` | Enterprise | Professional, plus organization seats, API access, and governance tools. Price is custom. |
+
+Those prices are labels. No payment provider is connected. A member cannot grant themselves Professional or Enterprise. Paid tiers come from the NQ-FIN membership authority. The profile row is a preference, and a self-serve write of `pro` or `enterprise` is refused.
+
+## Data
+
+| Data | Direction | Path |
+| --- | --- | --- |
+| Match and entity reads | Server to browser | `lib/client/api` through `app/api/*`, cached with SWR |
+| Public Fantasy list | Fantasy site to browser | `app/api/fpl/bootstrap-static` and `app/api/fpl/fixtures` |
+| Session and tier | Server to browser | `getSessionContext()` into the tier provider |
+| Profile writes | Browser to server | `app/actions/profile.ts`, scoped by user id |
+| Sign-in | Browser to server | Better Auth at `/api/auth/*` |
+
+Night League stores its squad in the browser under the existing `northstand.*` keys. The season programme is kept in memory and is not written there. Opposition ids are not written into the squad.
+
+## Night League
+
+The pitch is 105 by 68 metres. The league drawing uses that frame. The analyst stadium keeps its own 0–100 board and is a separate surface.
+
+The kick is the flight model in `lib/league/flight.ts`. From the central free kick, power 0.86, place 0.72, and curl 0.05 is a goal. A straight 0.7 kick meets the wall. With the kick desk active and Play off, ArrowDown lowers power by 0.06. Space strikes. A and D curl. On the pitch, WASD moves only while Play is on.
+
+The first kick of a gameweek scores. Later kicks are friendlies because the gameweek is settled. Live refresh is the Update matches control. It re-reads the fixture list and does not rebuild the squad.
+
+## Checks
+
+```bash
+pnpm test
+./node_modules/.bin/tsc --noEmit --incremental false
+```
+
+`pnpm test` runs `node --experimental-strip-types --test` on `lib/**/*.test.ts`. League imports inside that tree use a `.ts` suffix so the test runner can resolve them.
+
+## Security
+
+- User-scoped queries filter by `userId`. There is no row-level security policy on the database.
+- Better Auth signs the session. The secret stays on the server.
+- The client hides a tool the tier does not allow. A privileged server write has to check the tier again.
+- `next.config.mjs` does not currently set a security-header block.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Auth pages say setup is required | Set `BETTER_AUTH_SECRET` and restart. |
+| Production process exits at boot | The same secret is missing. Production will not run without it. |
+| Paid tier does not stick | That refusal is intentional. Membership authority grants Professional and Enterprise. |
+| Premier League list does not load | Night League still plays from the squad already on the desk. Use Update matches when the feed answers. |
+| Type errors survive `pnpm build` | Run `tsc --noEmit`. The Next build is set to ignore type errors. |

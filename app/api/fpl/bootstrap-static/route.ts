@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const upstream = await fetch("https://fantasy.premierleague.com/api/bootstrap-static/", {
       signal: controller.signal,
-      headers: { accept: "application/json", "user-agent": "NQ-FIN/1.0" },
+      headers: { accept: "application/json", "user-agent": "Standread/1.0" },
     })
     const body = await upstream.arrayBuffer()
     return new NextResponse(body, {

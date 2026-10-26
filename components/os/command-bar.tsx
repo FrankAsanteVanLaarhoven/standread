@@ -54,18 +54,19 @@ export function CommandBar({
         {/* Brand — links back to the platform's public landing / demo page */}
         <a
           href="/"
-          title="Back to the NQ·FIN landing & demo page"
-          className="flex items-center gap-2 rounded-lg pr-2 transition-opacity hover:opacity-80"
+          title="Back to the Standread landing page"
+          className="flex shrink-0 items-center gap-2 rounded-lg pr-2 transition-opacity hover:opacity-80"
         >
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 neon-halo">
             <span className="h-2.5 w-2.5 rounded-sm bg-primary neon-tube" />
           </div>
           <div className="hidden leading-none sm:block">
-            <div className="text-sm font-semibold tracking-[0.18em]">
-              NQ<span className="neon-text">·</span>FIN
+            <div className="text-sm font-semibold tracking-[0.08em]">
+              Stand<span className="neon-text">read</span>
             </div>
-            <div className="text-[9px] uppercase tracking-[0.24em] text-muted-foreground">
-              Reality Engine
+            <div className="text-[9px] uppercase leading-tight tracking-[0.12em] text-muted-foreground">
+              <span className="block">Feel the game.</span>
+              <span className="block">Read the game.</span>
             </div>
           </div>
         </a>

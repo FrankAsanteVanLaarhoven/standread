@@ -11,9 +11,9 @@ const displaySans = Space_Grotesk({ subsets: ['latin'], variable: '--font-displa
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'NQ-FIN — Football Reality Engine',
+  title: 'Standread — Feel the game. Read the game.',
   description:
-    'The Football Operating System. Live truth graphs, evidence provenance, tactical intelligence and explainable decisions in one operational workspace.',
+    'Feel the game. Read the game. Standread keeps a published score, a labelled hypothesis, and the Night League game as different kinds of information, in one operational workspace.',
   generator: 'v0.app',
 }
 

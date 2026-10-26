@@ -68,7 +68,7 @@ export function TrailerDemo() {
           </div>
           <div className="mx-auto flex items-center gap-1.5 rounded-md bg-input/40 px-3 py-1 text-[10px] text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            nq-fin.app/{scene.id}
+            standread.com/{scene.id}
           </div>
           <button
             onClick={() => setPlaying((p) => !p)}

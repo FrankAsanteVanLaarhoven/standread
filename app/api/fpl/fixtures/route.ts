@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   try {
     const upstream = await fetch(upstreamUrl, {
       signal: controller.signal,
-      headers: { accept: "application/json", "user-agent": "NQ-FIN/1.0" },
+      headers: { accept: "application/json", "user-agent": "Standread/1.0" },
     })
     const body = await upstream.arrayBuffer()
     return new NextResponse(body, {

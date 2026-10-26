@@ -7,15 +7,21 @@ export function LandingHero() {
     <section className="relative px-6 pt-28 pb-16 md:px-10 md:pt-36">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
-            NQ-FIN &middot; the football reality engine
-          </span>
-          <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.1] text-foreground md:text-6xl">
-            Watch the platform think, tactically, in 30 seconds
+          <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-primary sm:tracking-[0.16em]">
+            <span className="block sm:inline">Football Intelligence</span>
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">Live Experiences</span>
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">Immersive Reality</span>
+          </p>
+          <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.05] text-foreground md:text-6xl">
+            Feel the game.
+            <span className="block">Read the game.</span>
           </h1>
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-            An auto-playing walkthrough of every core capability — tactical editing, the 3D stadium, the pitch
-            recorder, and the intelligence desk — before you ever sign up.
+            Standread keeps a published score, a labelled hypothesis, and the Night League game as different kinds of
+            information. The walkthrough below plays the tactical board, the 3D stadium, the pitch recorder, and the
+            intelligence desk.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
