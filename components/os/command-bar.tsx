@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
-import { Globe, Layers, Search, Volume2, VolumeX, FolderSearch, Lock } from "lucide-react"
+import { Globe, Layers, Search, Volume2, VolumeX, FolderSearch, Lock, Trophy } from "lucide-react"
 import { useEffect, useState } from "react"
 import type { Workspace } from "./os-shell"
 import { useSound } from "./sound-engine"
@@ -13,6 +13,7 @@ import { useViewer } from "@/components/auth/tier-context"
 
 const TABS: { id: Workspace; label: string; icon: typeof Globe; gated?: boolean }[] = [
   { id: "god", label: "God View", icon: Globe },
+  { id: "league", label: "League", icon: Trophy },
   { id: "match", label: "Reality Engine", icon: Layers, gated: true },
   { id: "investigation", label: "Investigation", icon: FolderSearch, gated: true },
 ]
@@ -83,7 +84,8 @@ export function CommandBar({
                   onWorkspace(t.id)
                 }}
                 onMouseEnter={() => play("hover")}
-                title={locked ? "Sign up to unlock" : undefined}
+                aria-label={t.label}
+                title={locked ? "Sign up to unlock" : t.label}
                 className={cn(
                   "relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium tracking-tight transition-colors",
                   active

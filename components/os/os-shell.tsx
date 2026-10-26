@@ -11,18 +11,19 @@ import { MatchTheatre } from "./match-theatre"
 import { RealityEngine } from "./reality-engine"
 import { RegistryLauncher } from "./registry-launcher"
 import { Investigation } from "./investigation"
+import { LeagueDesk } from "./league/league-desk"
 import { useSound } from "./sound-engine"
 import { useViewer } from "@/components/auth/tier-context"
 import type { EntityKind } from "@/lib/contracts"
 import { cn } from "@/lib/utils"
 import { LiveDot } from "./ui"
 
-/** Workspaces that require an account before they can be opened. God View is
- *  the only workspace open to anonymous visitors — everything else is gated
- *  behind sign-up, then unlocked further by the tier the account holds. */
+/** Workspaces that require an account before they can be opened. God View and
+ *  Night League stay open to anonymous visitors. Reality Engine and
+ *  Investigation stay behind sign-up, then the account's tier. */
 const GATED_WORKSPACES: ReadonlySet<Workspace> = new Set(["match", "investigation"])
 
-export type Workspace = "god" | "match" | "investigation"
+export type Workspace = "god" | "match" | "investigation" | "league"
 
 export function OsShell() {
   const [booted, setBooted] = useState(false)
@@ -44,6 +45,7 @@ export function OsShell() {
     god: true,
     match: false,
     investigation: false,
+    league: false,
   })
   const { play } = useSound()
 
@@ -62,9 +64,9 @@ export function OsShell() {
     return () => clearTimeout(t)
   }, [play])
 
-  // Gate: only God View is available to anonymous visitors. Reality Engine
-  // and Investigation require an account — once signed up, what's actually
-  // usable inside them is further scoped by the chosen tier's capabilities.
+  // God View and Night League are open without an account. Reality Engine
+  // and Investigation require one — once signed up, what's actually usable
+  // inside them is further scoped by the chosen tier's capabilities.
   const requestWorkspace = (target: Workspace) => {
     if (GATED_WORKSPACES.has(target) && !authed) {
       play("toggle")
@@ -84,7 +86,8 @@ export function OsShell() {
     if (fixture) setActiveFixture(fixture)
     // Deep-links into gated workspaces only resolve for signed-in accounts;
     // anonymous visitors always land on God View regardless of the URL.
-    if (authed && ctx === "reality") setWorkspace("match")
+    if (ctx === "league") setWorkspace("league")
+    else if (authed && ctx === "reality") setWorkspace("match")
     else if (authed && ctx === "investigation") setWorkspace("investigation")
     if (watch) setWatchFixture(watch)
     const ent = p.get("entity")
@@ -165,6 +168,12 @@ export function OsShell() {
       p.delete("layout")
       p.delete("master")
       p.delete("screens")
+    } else if (workspace === "league") {
+      p.set("context", "league")
+      p.delete("mode")
+      p.delete("layout")
+      p.delete("master")
+      p.delete("screens")
     } else {
       p.delete("context")
       p.delete("mode")
@@ -175,6 +184,21 @@ export function OsShell() {
     const qs = p.toString()
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname)
   }, [workspace, booted])
+
+  useEffect(() => {
+    const titles: Record<Workspace, string> = {
+      god: "NQ·FIN — God View",
+      match: "NQ·FIN — Reality Engine",
+      investigation: "NQ·FIN — Investigation",
+      league: "NQ·FIN — Night League",
+    }
+    const apply = () => {
+      document.title = titles[workspace]
+    }
+    apply()
+    const id = window.setTimeout(apply, 0)
+    return () => window.clearTimeout(id)
+  }, [workspace])
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
@@ -232,6 +256,16 @@ export function OsShell() {
               className={cn(workspace !== "investigation" && "hidden")}
             >
               <Investigation />
+            </motion.div>
+          )}
+          {visited.league && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(workspace !== "league" && "hidden")}
+            >
+              <LeagueDesk active={workspace === "league"} />
             </motion.div>
           )}
         </main>

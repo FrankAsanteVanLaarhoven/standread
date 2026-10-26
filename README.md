@@ -32,12 +32,13 @@ pundits, analysts, clubs, governance bodies, players, coaches, gamers, and fans.
 
 ## 1. What it is / who it's for
 
-NQ-FIN presents itself as a desktop-style **OS shell** with three primary
+NQ-FIN presents itself as a desktop-style **OS shell** with four primary
 workspaces ("services") and a set of global overlays.
 
 | Surface | Purpose |
 | --- | --- |
 | **God View** | Command center: live fixtures, entities, watchlist, jump-off points. |
+| **Night League** | The playable league inside the same shell: the public Fantasy list, a 15-player squad, the pitch, tactics marks, the kick, and the season gap. Prices and scores stay labelled as that public list. Open without an account via `?context=league`. |
 | **Reality Engine** | Per-fixture deep dive: live state, the Tactical Board (2D/3D), recorder, intelligence. |
 | **Investigation** | A relationship/lineage graph for connecting entities and claims. |
 | **Match Theatre** (overlay) | A focused "watch" window for a single fixture, deep-linkable via `?watch=`. |
