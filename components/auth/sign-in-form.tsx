@@ -45,7 +45,7 @@ export function SignInForm() {
           {error}
         </p>
       )}
-      <NeonButton type="submit" disabled={loading} className="w-full">
+      <NeonButton type="submit" disabled={loading} aria-label="Sign in" aria-busy={loading} className="w-full">
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign in"}
       </NeonButton>
       <p className="text-center text-xs text-muted-foreground">

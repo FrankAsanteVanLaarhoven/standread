@@ -6,7 +6,7 @@ import next from '@next/eslint-plugin-next'
 // Parse the existing TS/TSX application and enforce a conservative baseline.
 // Apply the full recommended TypeScript rules to the new simulation boundary.
 export default [
-  { ignores: ['node_modules/**', '.next/**', 'backend/**', '.m1-mutation-*/**', 'next-env.d.ts'] },
+  { ignores: ['node_modules/**', '.next/**', 'backend/**', '.m1-mutation-*/**', '.auth-mutation-*/**', 'next-env.d.ts'] },
   { linterOptions: { reportUnusedDisableDirectives: false } },
   { ...js.configs.recommended, files: ['**/*.mjs'], languageOptions: {
     globals: { process: 'readonly', console: 'readonly', URL: 'readonly' },
@@ -21,7 +21,7 @@ export default [
     },
   },
   {
-    files: ['lib/league/simulation*.ts', 'lib/league/drive.ts', 'lib/league/possession.ts'],
+    files: ['lib/league/simulation*.ts', 'lib/league/drive.ts', 'lib/league/possession.ts', 'lib/auth-environment*.ts', 'lib/auth-factory*.ts'],
     plugins: { '@typescript-eslint': tseslint.plugin },
     rules: { ...tseslint.configs.recommended.at(-1).rules,
       'no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],

@@ -34,6 +34,8 @@ jobs:
         run: pnpm test
       - name: Adversarial mutations
         run: pnpm run test:simulation:mutations
+      - name: Authentication policy mutations
+        run: pnpm run test:auth:mutations
       - name: Install test browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Browser and Node replay parity
@@ -43,7 +45,15 @@ jobs:
       - name: Production compilation with disposable CI-only configuration
         run: pnpm build
         env:
-          BETTER_AUTH_SECRET: standread-ci-build-only-not-for-hosted-authentication
-          BETTER_AUTH_URL: http://127.0.0.1:3217
+          # Public synthetic fixtures for compilation, never deploy this build output.
+          VERCEL_ENV: preview
+          VERCEL_URL: pr-1.example.test
+          VERCEL_PROJECT_PRODUCTION_URL: production.example.test
+          PREVIEW_BETTER_AUTH_SECRET: preview-only-public-ci-fixture-never-deploy
+          PREVIEW_DATABASE_URL: postgresql://preview_fixture:fixture_password@preview-db.example.test/pr1?sslmode=verify-full
+      - name: Local synthetic authentication integration and browser tests
+        run: pnpm run test:auth:integration
+        env:
+          STANDREAD_AUTH_TEST_RESULTS_DIR: /tmp/standread-auth-ci
       - name: Whitespace check
         run: git diff --check
