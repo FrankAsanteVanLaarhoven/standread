@@ -1,0 +1,9 @@
+{
+  "scope": "Default headless Chromium backend, 1280x900, 2 seconds moving, distinct WebGL draw-submitting frame timestamps",
+  "hardwareClaim": false,
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "frames": 32,
+  "fps": 15.898251192368834,
+  "frameP95Ms": 66.70000000000073,
+  "status": "MEASURED"
+}

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { MANAGERS, REFEREES } from "@/lib/league/match"
 import { tableFromResults } from "@/lib/league/ledger"
 import { MatchList } from "../family/match-list"
@@ -224,6 +225,7 @@ export function LeagueDesk({ active = true }: { active?: boolean }) {
       </Glass>
 
       <nav className="flex flex-wrap gap-2" aria-label="Night League">
+        <Link href="/play" className="rounded-xl border border-primary bg-primary/15 px-4 py-2 text-sm text-primary focus-visible:outline-2 focus-visible:outline-primary">Enter 3D training</Link>
         {TABS.map((tab) => (
           <NeonButton key={tab.id} type="button" variant={desk === tab.id ? "solid" : "outline"} aria-pressed={desk === tab.id} onClick={() => setDesk(tab.id)}>
             {tab.label}

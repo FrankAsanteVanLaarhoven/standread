@@ -1,0 +1,165 @@
+{
+  "scope": "Local production /play; synthetic training only; software WebGL; no hardware gamepad or device latency claim",
+  "viewports": [
+    {
+      "width": 390,
+      "keyboardBefore": {
+        "tick": 0,
+        "hash": "d7b3dfa9",
+        "z": 0
+      },
+      "keyboardAfter": {
+        "tick": 13,
+        "hash": "d965fa86",
+        "z": -0.649422521
+      },
+      "pauseState": {
+        "tick": 46,
+        "hash": "1e4fa8bc",
+        "z": -1.147435095
+      },
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedResponses": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "renderPerformance": {
+        "scope": "2 seconds moving in local Chromium software WebGL, distinct draw-submitting animation frames; not a hardware GPU benchmark",
+        "frames": 46,
+        "fps": 23.47785255908592,
+        "frameP95Ms": 50.100000000000364
+      },
+      "jsEncodedBytes": 505311,
+      "jsTransferBytes": 510711,
+      "tests": [
+        "keyboard",
+        "pointer",
+        "gamepad-standard-virtual",
+        "gamepad-pause",
+        "gamepad-player-switch",
+        "camera-state-invariance",
+        "2d-3d-state-invariance",
+        "recorded-pass",
+        "recorded-shoot",
+        "replay-hash",
+        "download",
+        "reset"
+      ]
+    },
+    {
+      "width": 768,
+      "keyboardBefore": {
+        "tick": 0,
+        "hash": "d7b3dfa9",
+        "z": 0
+      },
+      "keyboardAfter": {
+        "tick": 39,
+        "hash": "43b0c5b8",
+        "z": -2.679552585
+      },
+      "pauseState": {
+        "tick": 49,
+        "hash": "e6477321",
+        "z": -2.95403123
+      },
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedResponses": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "renderPerformance": {
+        "scope": "2 seconds moving in local Chromium software WebGL, distinct draw-submitting animation frames; not a hardware GPU benchmark",
+        "frames": 37,
+        "fps": 18.783262026505266,
+        "frameP95Ms": 149.89999999999964
+      },
+      "jsEncodedBytes": 505311,
+      "jsTransferBytes": 510711,
+      "tests": [
+        "keyboard",
+        "pointer",
+        "gamepad-standard-virtual",
+        "gamepad-pause",
+        "gamepad-player-switch",
+        "camera-state-invariance",
+        "2d-3d-state-invariance",
+        "recorded-pass",
+        "recorded-shoot",
+        "replay-hash",
+        "download",
+        "reset"
+      ]
+    },
+    {
+      "width": 1280,
+      "keyboardBefore": {
+        "tick": 0,
+        "hash": "d7b3dfa9",
+        "z": 0
+      },
+      "keyboardAfter": {
+        "tick": 37,
+        "hash": "4ac98ae2",
+        "z": -2.519814948
+      },
+      "pauseState": {
+        "tick": 48,
+        "hash": "478af2d4",
+        "z": -3.016460933
+      },
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedResponses": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "renderPerformance": {
+        "scope": "2 seconds moving in local Chromium software WebGL, distinct draw-submitting animation frames; not a hardware GPU benchmark",
+        "frames": 32,
+        "fps": 16.174475633935092,
+        "frameP95Ms": 83.29999999999927
+      },
+      "jsEncodedBytes": 505311,
+      "jsTransferBytes": 510711,
+      "tests": [
+        "keyboard",
+        "pointer",
+        "gamepad-standard-virtual",
+        "gamepad-pause",
+        "gamepad-player-switch",
+        "camera-state-invariance",
+        "2d-3d-state-invariance",
+        "recorded-pass",
+        "recorded-shoot",
+        "replay-hash",
+        "download",
+        "reset"
+      ]
+    }
+  ],
+  "webglFallback": {
+    "status": "PASS",
+    "preservesState": true,
+    "twoDControlsWork": true,
+    "pageErrors": []
+  },
+  "status": "PASS"
+}

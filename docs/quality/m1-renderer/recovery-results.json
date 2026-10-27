@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Night League entry opens 3D training",
+    "Back link returns to Night League",
+    "Branded HTTP 404 recovers to training",
+    "Landscape 844x390 has no horizontal overflow",
+    "150 percent text zoom at 390px has no horizontal overflow"
+  ],
+  "status": "PASS"
+}

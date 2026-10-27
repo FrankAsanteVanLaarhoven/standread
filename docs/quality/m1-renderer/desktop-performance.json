@@ -1,0 +1,9 @@
+{
+  "scope": "Visible Chromium desktop window, 1280x900, 2 seconds moving, distinct WebGL draw-submitting animation frames",
+  "hardwareClaim": true,
+  "backend": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "frames": 241,
+  "fps": 120.05402431093997,
+  "frameP95Ms": 9.199999999999818,
+  "status": "MEASURED"
+}
