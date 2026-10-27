@@ -20,8 +20,7 @@ export function LandingHero() {
           </h1>
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
             Standread keeps a published score, a labelled hypothesis, and the Night League game as different kinds of
-            information. The walkthrough below plays the tactical board, the 3D stadium, the pitch recorder, and the
-            intelligence desk.
+            information. The frames below are pictures of the desks. God View opens with no account.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link

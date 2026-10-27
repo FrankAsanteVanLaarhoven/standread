@@ -1,6 +1,7 @@
 "use client"
 
 import { Canvas } from "@react-three/fiber"
+import type { WebGLRenderer } from "three"
 import { cn } from "@/lib/utils"
 import {
   Brain,
@@ -8,6 +9,7 @@ import {
   Check,
   Copy,
   Gamepad2,
+  Glasses,
   Maximize,
   Minimize,
   PanelRightClose,
@@ -38,6 +40,7 @@ import { FantasyPanel, type SelectedPlayer } from "./fantasy-panel"
 import { IntelligenceDesk } from "./intelligence-desk"
 import { StadiumScene, type ScenePlayer } from "./stadium-scene"
 import { TacticalControls } from "./tactical-controls"
+import { XrBridge } from "./xr-bridge"
 
 export interface BasePlayer {
   playerId: string
@@ -46,6 +49,7 @@ export interface BasePlayer {
   team: "home" | "away"
   number: number
   name: string
+  photo?: string | null
 }
 
 export interface Tactical3DViewProps {
@@ -111,6 +115,64 @@ export function Tactical3DView({
   // *attempt* native fullscreen on top for a truly immersive deployed view.
   const [maximized, setMaximized] = useState(false)
   const [inviteOpen, setInviteOpen] = useState(false)
+  const rendererRef = useRef<WebGLRenderer | null>(null)
+  const [xrSupport, setXrSupport] = useState<{ vr: boolean; ar: boolean }>({ vr: false, ar: false })
+  const [xrSession, setXrSession] = useState<"vr" | "ar" | null>(null)
+  const [xrNote, setXrNote] = useState("Checking this browser for a headset or a room session.")
+  const rememberRenderer = useCallback((gl: WebGLRenderer) => {
+    rendererRef.current = gl
+  }, [])
+
+  useEffect(() => {
+    const xr = navigator.xr
+    if (!xr) {
+      setXrNote("This browser has no headset session and no room session. The stadium on this screen is the immersive view.")
+      return
+    }
+    let alive = true
+    Promise.all([
+      xr.isSessionSupported("immersive-vr").catch(() => false),
+      xr.isSessionSupported("immersive-ar").catch(() => false),
+    ]).then(([vr, ar]) => {
+      if (!alive) return
+      setXrSupport({ vr, ar })
+      if (!vr && !ar) setXrNote("This browser has no headset session and no room session. The stadium on this screen is the immersive view.")
+      else setXrNote(vr && ar ? "A headset session and a room session are available on this stadium." : vr ? "A headset session is available on this stadium." : "A room session is available on this stadium.")
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const enterXr = useCallback(
+    async (mode: "immersive-vr" | "immersive-ar") => {
+      const xr = navigator.xr
+      const gl = rendererRef.current
+      if (!active) {
+        setXrNote("Switch the board to 3D before entering a headset or a room.")
+        return
+      }
+      if (!xr || !gl) {
+        setXrNote("The stadium renderer is not ready for a headset session.")
+        return
+      }
+      try {
+        const session = await xr.requestSession(mode, { optionalFeatures: ["local-floor"] })
+        gl.xr.enabled = true
+        await gl.xr.setSession(session)
+        setXrSession(mode === "immersive-vr" ? "vr" : "ar")
+        setXrNote(mode === "immersive-vr" ? "Headset session open on this stadium." : "Room session open on this stadium.")
+        session.addEventListener("end", () => {
+          gl.xr.enabled = false
+          setXrSession(null)
+          setXrNote("The headset session ended. The stadium is back on this screen.")
+        })
+      } catch {
+        setXrNote("The headset session did not start. Stay with the stadium on this screen.")
+      }
+    },
+    [active],
+  )
 
   // Load persisted config + squads for this fixture.
   useEffect(() => {
@@ -153,6 +215,7 @@ export function Tactical3DView({
           team: p.team,
           number: o.number ?? p.number,
           name: o.name ?? p.name,
+          photo: p.photo ?? null,
           rating: o.rating ?? defaultRating(p.playerId),
         }
       }),
@@ -272,7 +335,9 @@ export function Tactical3DView({
       if (!gl) return true
       const dbg = gl.getExtension("WEBGL_debug_renderer_info")
       const r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : ""
-      return /swiftshader|llvmpipe|software|angle \(google/i.test(r)
+      const soft = /swiftshader|llvmpipe|software|angle \(google/i.test(r)
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+      return soft
     } catch {
       return true
     }
@@ -329,6 +394,7 @@ export function Tactical3DView({
           onMovePlayer={onMovePlayer}
           onMoveBall={onMoveBall}
         />
+        <XrBridge onReady={rememberRenderer} />
         <TacticalControls
           enabled={editable}
           selectedId={selectedId}
@@ -367,10 +433,17 @@ export function Tactical3DView({
             <Mono className="mt-0.5 block text-[9px] text-amber-400/80">
               Analyst sandbox — hypothetical positions, not observed
             </Mono>
+            <p className="mt-1 max-w-xs text-[10px] leading-snug text-muted-foreground">{xrNote}</p>
           </div>
 
           {!presenting && (
             <div className="pointer-events-auto flex items-center gap-1.5">
+              {xrSupport.vr ? (
+                <HudButton icon={Glasses} label={xrSession === "vr" ? "In headset" : "Headset"} active={xrSession === "vr"} onClick={() => void enterXr("immersive-vr")} />
+              ) : null}
+              {xrSupport.ar ? (
+                <HudButton icon={Glasses} label={xrSession === "ar" ? "In room" : "Room"} active={xrSession === "ar"} onClick={() => void enterXr("immersive-ar")} />
+              ) : null}
               {gamepad.connected && (
                 <span className="flex items-center gap-1 rounded-md border border-primary/50 bg-primary/10 px-2 py-1 text-[10px] text-primary">
                   <Gamepad2 className="h-3 w-3" /> Controller
@@ -505,6 +578,7 @@ export function Tactical3DView({
                   onLoadSquad={onLoadSquad}
                   onDeleteSquad={onDeleteSquad}
                   onReset={onReset}
+                  portraitsOnPitch={scenePlayers.some((player) => Boolean(player.photo))}
                 />
               ) : (
                 <IntelligenceDesk context={boardContext} />
@@ -644,6 +718,7 @@ function HudButton({
     <button
       onClick={onClick}
       title={label}
+      aria-label={label}
       className={cn(
         "flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-medium backdrop-blur transition-colors",
         active

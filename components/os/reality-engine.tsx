@@ -9,7 +9,9 @@ import { DecisionEngine } from "./decision-engine"
 import { EvidenceTimeMachine } from "./evidence-time-machine"
 import { IntelligenceCanvas } from "./intelligence-canvas"
 import { Multiview, ScreensChooser } from "./multiview"
+import { PanelControls, PanelGrip, PanelRestore, ShowPanel, useRealityLayoutState } from "./panel-resize"
 import { PitchView } from "./pitch-view"
+import { resizeDecisionWidth } from "@/lib/reality/layout"
 import { PredictionSim } from "./prediction-sim"
 import { TacticalBrain } from "./tactical-brain"
 import { TacticalSandbox } from "./tactical-sandbox"
@@ -42,6 +44,7 @@ export function RealityEngine({
   const [focusId, setFocusId] = useState<string | null>(null)
   const [showChooser, setShowChooser] = useState(false)
   const mv = useMultiviewUrl()
+  const { layout, onLayout } = useRealityLayoutState()
 
   // Resolve a working fixture: multiview master → tile focus → explicit → first live.
   const { data: fixturesEnv } = useFixtures()
@@ -94,13 +97,14 @@ export function RealityEngine({
                 <span className="text-lg font-semibold tracking-tight">{fixture.home.name}</span>
                 <span className="rounded-lg bg-input/50 px-3 py-1 text-2xl font-bold">
                   <Mono>
-                    {fixture.scoreProjection.home}–{fixture.scoreProjection.away}
+                    {fixture.state === "pre" ? "v" : `${fixture.scoreProjection.home}–${fixture.scoreProjection.away}`}
                   </Mono>
                 </span>
                 <span className="text-lg font-semibold tracking-tight text-muted-foreground">{fixture.away.name}</span>
               </div>
               <span className="flex items-center gap-1.5 text-xs text-primary">
-                <LiveDot /> {fixture.state === "live" ? `LIVE ${fixture.clock}:00` : fixture.state.toUpperCase()}
+                {fixture.state === "live" ? <LiveDot /> : null}
+                {fixture.state === "live" ? `LIVE ${fixture.clock}:00` : fixture.state.toUpperCase()}
               </span>
               {fixtureEnv && <DataStateBadge state={fixtureEnv.meta.dataState} />}
             </>
@@ -213,8 +217,8 @@ export function RealityEngine({
           />
         </motion.div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
-          <div className="min-w-0">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-stretch xl:gap-0">
+          <div className="min-w-0 xl:min-w-[280px] xl:flex-1">
             <AnimatePresence mode="wait">
               <motion.div
                 key={layer}
@@ -225,7 +229,7 @@ export function RealityEngine({
               >
                 {layer === "reality" && (
                   <Glass strong className="p-4">
-                    <PitchView fixtureId={activeId} />
+                    <PitchView fixtureId={activeId} layout={layout} onLayout={onLayout} />
                   </Glass>
                 )}
                 {layer === "evidence" && (
@@ -236,7 +240,7 @@ export function RealityEngine({
                 )}
                 {layer === "tactical" && (
                   <div className="flex flex-col gap-4">
-                    <TacticalSandbox fixtureId={activeId} />
+                    <TacticalSandbox fixtureId={activeId} onFixture={setFocusId} />
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                       <TacticalBrain fixtureId={activeId} />
                       <PredictionSim />
@@ -253,10 +257,50 @@ export function RealityEngine({
             </AnimatePresence>
           </div>
 
-          {/* Persistent Decision rail */}
-          <div className="flex flex-col gap-4">
-            <DecisionEngine compact />
-          </div>
+          {layout.decisionMode === "hidden" ? (
+            <div className="xl:self-start">
+              <ShowPanel name="decisions" onShow={() => onLayout({ decisionMode: "open" })} />
+            </div>
+          ) : null}
+          {layout.decisionMode !== "hidden" ? (
+            <PanelGrip
+              orientation="vertical"
+              label="Resize the decision rail"
+              valueNow={layout.decisionWidth}
+              valueMin={240}
+              valueMax={560}
+              className="hidden xl:flex"
+              onDelta={(delta) => onLayout({ decisionWidth: resizeDecisionWidth(layout.decisionWidth, -delta), decisionMode: "open" })}
+              onStep={(direction) => onLayout({ decisionWidth: resizeDecisionWidth(layout.decisionWidth, -direction * 24), decisionMode: "open" })}
+              onLimit={(edge) => onLayout({ decisionWidth: edge === "min" ? 560 : 240, decisionMode: "open" })}
+            />
+          ) : null}
+          {layout.decisionMode === "collapsed" ? (
+            <>
+              <div className="xl:hidden">
+                <PanelRestore name="Decisions" along="column" edge="end" onExpand={() => onLayout({ decisionMode: "open" })} />
+              </div>
+              <div className="hidden xl:block xl:w-11 xl:shrink-0">
+                <PanelRestore name="Decisions" along="row" edge="end" onExpand={() => onLayout({ decisionMode: "open" })} />
+              </div>
+            </>
+          ) : null}
+          {layout.decisionMode === "open" ? (
+            <div id="decision-rail" className="min-w-0 w-full">
+              <style>{`@media (min-width: 1280px) { #decision-rail { width: ${Math.round(layout.decisionWidth)}px; flex-shrink: 0; } }`}</style>
+              <DecisionEngine
+                  compact
+                  actions={
+                    <PanelControls
+                      name="decisions"
+                      side="end"
+                      onCollapse={() => onLayout({ decisionMode: "collapsed" })}
+                      onHide={() => onLayout({ decisionMode: "hidden" })}
+                    />
+                  }
+                />
+            </div>
+          ) : null}
         </div>
       )}
     </div>

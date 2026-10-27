@@ -13,13 +13,13 @@ export function LandingNav() {
             Family
           </a>
           <a href="#features" className="transition-colors hover:text-foreground">
-            Platform
+            Tools
           </a>
           <a href="#tiers" className="transition-colors hover:text-foreground">
             Access tiers
           </a>
           <Link href="/app" className="transition-colors hover:text-foreground">
-            View-only demo
+            God View
           </Link>
         </nav>
         <div className="flex items-center gap-3">

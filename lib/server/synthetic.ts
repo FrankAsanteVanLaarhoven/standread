@@ -124,8 +124,8 @@ function buildFixtures(): Fixture[] {
     return {
       fixtureId: key,
       competition: COMPETITIONS[i % COMPETITIONS.length],
-      home: { id: home.id, name: home.name, short: home.short, clubId: null },
-      away: { id: away.id, name: away.name, short: away.short, clubId: null },
+      home: { id: home.id, name: home.name, short: home.short, clubId: null, badge: null },
+      away: { id: away.id, name: away.name, short: away.short, clubId: null, badge: null },
       state,
       clock,
       scoreProjection: { home: hg, away: ag, confidence: state === "ft" ? "OFFICIALLY_CONFIRMED" : coverage },

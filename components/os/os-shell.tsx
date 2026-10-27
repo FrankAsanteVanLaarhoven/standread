@@ -12,18 +12,35 @@ import { RealityEngine } from "./reality-engine"
 import { RegistryLauncher } from "./registry-launcher"
 import { Investigation } from "./investigation"
 import { LeagueDesk } from "./league/league-desk"
+import { AgentsDesk } from "./family/agents-desk"
+import { LiveDesk } from "./family/live-desk"
+import { ProDesk } from "./family/pro-desk"
+import { ReelDesk } from "./family/reel-desk"
+import { ScoutDesk } from "./family/scout-desk"
+import { StudioDesk } from "./family/studio-desk"
 import { useSound } from "./sound-engine"
 import { useViewer } from "@/components/auth/tier-context"
 import type { EntityKind } from "@/lib/contracts"
 import { cn } from "@/lib/utils"
 import { LiveDot } from "./ui"
+import { MatrixSplash } from "./matrix-splash"
 
 /** Workspaces that require an account before they can be opened. God View and
  *  Night League stay open to anonymous visitors. Reality Engine and
  *  Investigation stay behind sign-up, then the account's tier. */
 const GATED_WORKSPACES: ReadonlySet<Workspace> = new Set(["match", "investigation"])
 
-export type Workspace = "god" | "match" | "investigation" | "league"
+export type Workspace =
+  | "god"
+  | "live"
+  | "match"
+  | "scout"
+  | "reel"
+  | "league"
+  | "agents"
+  | "studio"
+  | "pro"
+  | "investigation"
 
 export function OsShell() {
   const [booted, setBooted] = useState(false)
@@ -43,9 +60,15 @@ export function OsShell() {
   // re-fetches / resets in-progress work (tactical edits, 3D scene, recorder).
   const [visited, setVisited] = useState<Record<Workspace, boolean>>({
     god: true,
+    live: false,
     match: false,
-    investigation: false,
+    scout: false,
+    reel: false,
     league: false,
+    agents: false,
+    studio: false,
+    pro: false,
+    investigation: false,
   })
   const { play } = useSound()
 
@@ -56,12 +79,21 @@ export function OsShell() {
     setVisited((v) => (v[workspace] ? v : { ...v, [workspace]: true }))
   }, [workspace])
 
+  const bootAt = useRef<number | null>(null)
   useEffect(() => {
-    const t = setTimeout(() => {
-      setBooted(true)
-      play("open")
-    }, 2100)
-    return () => clearTimeout(t)
+    if (bootAt.current == null) bootAt.current = performance.now()
+    let raf = 0
+    const tick = () => {
+      const elapsed = performance.now() - (bootAt.current ?? performance.now())
+      if (elapsed >= 10000) {
+        setBooted(true)
+        play("open")
+        return
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
   }, [play])
 
   // God View and Night League are open without an account. Reality Engine
@@ -84,11 +116,13 @@ export function OsShell() {
     const fixture = p.get("master") || p.get("fixture")
     const watch = p.get("watch")
     if (fixture) setActiveFixture(fixture)
-    // Deep-links into gated workspaces only resolve for signed-in accounts;
-    // anonymous visitors always land on God View regardless of the URL.
+    // Reality Engine and Investigation ask for an account. The other desks open without one.
     if (ctx === "league") setWorkspace("league")
-    else if (authed && ctx === "reality") setWorkspace("match")
-    else if (authed && ctx === "investigation") setWorkspace("investigation")
+    else if (ctx === "live" || ctx === "scout" || ctx === "reel" || ctx === "agents" || ctx === "studio" || ctx === "pro" || ctx === "god") setWorkspace(ctx)
+    else if (ctx === "reality" || ctx === "investigation") {
+      if (authed) setWorkspace(ctx === "reality" ? "match" : "investigation")
+      else router.push("/sign-up")
+    }
     if (watch) setWatchFixture(watch)
     const ent = p.get("entity")
     if (ent && ent.includes(":")) {
@@ -160,22 +194,10 @@ export function OsShell() {
     if (prev === null || prev === workspace) return
 
     const p = new URLSearchParams(window.location.search)
-    if (workspace === "match") {
-      p.set("context", "reality")
-    } else if (workspace === "investigation") {
-      p.set("context", "investigation")
-      p.delete("mode")
-      p.delete("layout")
-      p.delete("master")
-      p.delete("screens")
-    } else if (workspace === "league") {
-      p.set("context", "league")
-      p.delete("mode")
-      p.delete("layout")
-      p.delete("master")
-      p.delete("screens")
-    } else {
-      p.delete("context")
+    const context = workspace === "match" ? "reality" : workspace === "god" ? null : workspace
+    if (context) p.set("context", context)
+    else p.delete("context")
+    if (workspace !== "match") {
       p.delete("mode")
       p.delete("layout")
       p.delete("master")
@@ -188,16 +210,28 @@ export function OsShell() {
   useEffect(() => {
     const titles: Record<Workspace, string> = {
       god: "Standread — God View",
-      match: "Standread — Reality Engine",
+      live: "Standread Live",
+      match: "Standread Reality",
+      scout: "Standread Scout",
+      reel: "Standread Reel",
+      league: "Standread Play — Night League",
+      agents: "Standread Agents",
+      studio: "Standread Studio",
+      pro: "Standread Pro",
       investigation: "Standread — Investigation",
-      league: "Standread — Night League",
     }
     const apply = () => {
       document.title = titles[workspace]
     }
     apply()
-    const id = window.setTimeout(apply, 0)
-    return () => window.clearTimeout(id)
+    const first = window.setTimeout(apply, 0)
+    const second = window.setTimeout(apply, 50)
+    const third = window.setTimeout(apply, 400)
+    return () => {
+      window.clearTimeout(first)
+      window.clearTimeout(second)
+      window.clearTimeout(third)
+    }
   }, [workspace])
 
   return (
@@ -268,6 +302,36 @@ export function OsShell() {
               <LeagueDesk active={workspace === "league"} />
             </motion.div>
           )}
+          {visited.live && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn(workspace !== "live" && "hidden")}>
+              <LiveDesk onOpenGraph={() => requestWorkspace("god")} />
+            </motion.div>
+          )}
+          {visited.scout && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn(workspace !== "scout" && "hidden")}>
+              <ScoutDesk />
+            </motion.div>
+          )}
+          {visited.reel && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn(workspace !== "reel" && "hidden")}>
+              <ReelDesk />
+            </motion.div>
+          )}
+          {visited.agents && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn(workspace !== "agents" && "hidden")}>
+              <AgentsDesk />
+            </motion.div>
+          )}
+          {visited.studio && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn(workspace !== "studio" && "hidden")}>
+              <StudioDesk />
+            </motion.div>
+          )}
+          {visited.pro && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={cn(workspace !== "pro" && "hidden")}>
+              <ProDesk onOpenInvestigation={() => requestWorkspace("investigation")} />
+            </motion.div>
+          )}
         </main>
       </motion.div>
 
@@ -291,41 +355,28 @@ function BootSequence() {
     <motion.div
       exit={{ opacity: 0, filter: "blur(8px)" }}
       transition={{ duration: 0.7 }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center"
+      className="fixed inset-0 z-50 bg-[#0c100e]"
     >
-      <div className="relative flex flex-col items-center">
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 h-[3px] w-52 origin-center rounded-full bg-primary neon-tube"
-        />
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.7 }}
-          className="text-3xl font-semibold tracking-[0.12em] md:text-5xl md:tracking-[0.16em]"
-        >
-          Stand<span className="neon-text">read</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9, duration: 0.7 }}
-          className="mt-3 text-center text-[11px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground"
-        >
-          Feel the game.
-          <br />
-          Read the game.
-        </motion.p>
+      <MatrixSplash />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 md:p-8">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.3 }}
-          className="mt-8 flex items-center gap-2 text-[11px] tracking-widest text-muted-foreground"
+          transition={{ delay: 0.4 }}
+          className="flex items-center gap-2 text-[11px] tracking-widest text-[#9aa89a]"
         >
           <LiveDot />
           <span className="font-mono">CALIBRATING TRUTH LAYERS…</span>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-right">
+          <h1 className="text-lg font-semibold tracking-[0.14em] text-[#e7f2e8] md:text-2xl">
+            Stand<span className="text-primary">read</span>
+          </h1>
+          <p className="mt-1 text-[10px] uppercase leading-relaxed tracking-[0.16em] text-[#9aa89a]">
+            Feel the game.
+            <br />
+            Read the game.
+          </p>
         </motion.div>
       </div>
     </motion.div>

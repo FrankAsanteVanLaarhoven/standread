@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { useNews } from "@/lib/client/api"
+import { dedupeNews } from "@/lib/news/dedupe"
 import { cn } from "@/lib/utils"
 import { DataStateBadge, Label } from "./ui"
 import { useSound } from "./sound-engine"
@@ -27,7 +28,7 @@ export function NewsPanel({ query }: { query?: string }) {
   const { data, isLoading } = useNews(query)
   const { play } = useSound()
   const [open, setOpen] = useState<string | null>(null)
-  const items = data?.data ?? []
+  const items = useMemo(() => dedupeNews(data?.data ?? []), [data])
 
   return (
     <div className="flex h-full flex-col gap-2">

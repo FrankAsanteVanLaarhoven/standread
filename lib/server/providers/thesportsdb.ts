@@ -15,17 +15,17 @@ import type {
 } from "@/lib/contracts"
 import { buildMatchLineage } from "@/lib/contracts/match-lineage"
 import { providerFetch } from "../provider-http"
+import { readEventContext, readLineup, type PublishedContext, type PublishedPlayer } from "./lineup-read"
+import { readStats, readTimeline, type PublishedEvent, type PublishedStat } from "./timeline-read"
 
 /**
  * TheSportsDB provider — a genuinely FREE, open, no-signup football data source.
  * ---------------------------------------------------------------------------
  * Docs: https://www.thesportsdb.com/documentation
  *
- * The public community key "3" unlocks live scores, upcoming fixtures, badges
- * and league metadata at $0 with no account. This makes the NQ·FIN channels
- * show REAL matches immediately. A paid/patreon key can be supplied via
- * THESPORTSDB_API_KEY to raise rate limits and unlock v2 endpoints — the code
- * reads it transparently and falls back to the free key otherwise.
+ * The public test key "123" unlocks live scores, upcoming fixtures, badges
+ * and league metadata at $0 with no account. The old key "3" was retired.
+ * A paid key can be supplied via THESPORTSDB_API_KEY to raise rate limits.
  *
  * PROVENANCE / HONESTY
  * --------------------
@@ -38,7 +38,7 @@ import { providerFetch } from "../provider-http"
  *    are preserved inside the id so the mapping stays auditable and stable.
  */
 
-const API_KEY = process.env.THESPORTSDB_API_KEY?.trim() || "3" // "3" = free community key
+const API_KEY = process.env.THESPORTSDB_API_KEY?.trim() || "123" // "123" = current free test key. "3" was retired.
 const BASE = `https://www.thesportsdb.com/api/v1/json/${API_KEY}`
 
 /** Top competitions we surface fixtures for (TheSportsDB league IDs). */
@@ -66,6 +66,8 @@ interface RawEvent {
   idAwayTeam?: string
   strHomeTeam?: string
   strAwayTeam?: string
+  strHomeTeamBadge?: string | null
+  strAwayTeamBadge?: string | null
   intHomeScore?: string | null
   intAwayScore?: string | null
   strStatus?: string | null
@@ -122,6 +124,11 @@ function clamp(v: number, a = 0, b = 1) {
   return Math.max(a, Math.min(b, v))
 }
 
+/** The event already carries the emblem. Only an https URL is kept. */
+function publishedBadge(value: string | null | undefined): string | null {
+  return value && value.startsWith("https://") ? value : null
+}
+
 /** Deterministic circular layout so real nodes render across the God View. */
 function layoutFor(i: number, n: number): { x: number; y: number } {
   if (n <= 1) return { x: 0.5, y: 0.5 }
@@ -145,8 +152,20 @@ function mapFixture(raw: RawEvent, i: number, total: number): Fixture {
   return {
     fixtureId: `tsdb-${raw.idEvent}`,
     competition: raw.strLeague ?? "Football",
-    home: { id: `tsdb-t${raw.idHomeTeam ?? i}h`, name: homeName, short: shortCode(homeName), clubId: raw.idHomeTeam ?? null },
-    away: { id: `tsdb-t${raw.idAwayTeam ?? i}a`, name: awayName, short: shortCode(awayName), clubId: raw.idAwayTeam ?? null },
+    home: {
+      id: `tsdb-t${raw.idHomeTeam ?? i}h`,
+      name: homeName,
+      short: shortCode(homeName),
+      clubId: raw.idHomeTeam ?? null,
+      badge: publishedBadge(raw.strHomeTeamBadge),
+    },
+    away: {
+      id: `tsdb-t${raw.idAwayTeam ?? i}a`,
+      name: awayName,
+      short: shortCode(awayName),
+      clubId: raw.idAwayTeam ?? null,
+      badge: publishedBadge(raw.strAwayTeamBadge),
+    },
     state,
     clock,
     scoreProjection: {
@@ -551,6 +570,100 @@ function buildSocial(f: Fixture): SocialChannel[] {
     out.push(fb)
   }
   return out
+}
+
+export type PublishedBrief = {
+  events: PublishedEvent[]
+  stats: PublishedStat[]
+  note: string
+}
+
+const briefCache = new Map<string, { at: number; brief: PublishedBrief }>()
+
+/** One event's published timeline and counts. Called when a node is opened, not for the whole board. */
+export async function getPublishedBrief(eventId: string): Promise<PublishedBrief> {
+  const hit = briefCache.get(eventId)
+  if (hit && Date.now() - hit.at < 20_000) return hit.brief
+
+  const read = async <T,>(path: string): Promise<T | null> => {
+    try {
+      const response = await fetch(`${BASE}/${path}?id=${encodeURIComponent(eventId)}`, { cache: "no-store" })
+      if (!response.ok) return null
+      return (await response.json()) as T
+    } catch {
+      return null
+    }
+  }
+  const [timeline, stats] = await Promise.all([
+    read<{ timeline?: unknown }>("lookuptimeline.php"),
+    read<{ eventstats?: unknown }>("lookupeventstats.php"),
+  ])
+  const events = readTimeline(timeline?.timeline)
+  const counts = readStats(stats?.eventstats)
+  const note =
+    events.length === 0 && counts.length === 0
+      ? "The timeline has not published an event or a count for this match yet. The score on the node is the published score. This feed does not send where a player ran, or a ball path."
+      : "These rows are what the fixture list published. A minute or a name is shown only when that row included it. This feed does not send where a player ran, or a ball path."
+  const brief = { events, stats: counts, note }
+  briefCache.set(eventId, { at: Date.now(), brief })
+  return brief
+}
+
+export type RealityReading = {
+  events: PublishedEvent[]
+  stats: PublishedStat[]
+  players: PublishedPlayer[]
+  context: PublishedContext
+  note: string
+}
+
+const readingCache = new Map<string, { at: number; reading: RealityReading }>()
+
+/** Lineup, timeline, and counts for the one fixture open on Reality. Not the whole board. */
+export async function getRealityReading(eventId: string): Promise<RealityReading> {
+  const hit = readingCache.get(eventId)
+  if (hit && Date.now() - hit.at < 20_000) return hit.reading
+
+  const read = async <T,>(path: string): Promise<T | null> => {
+    try {
+      const response = await fetch(`${BASE}/${path}?id=${encodeURIComponent(eventId)}`, { cache: "no-store" })
+      if (!response.ok) return null
+      return (await response.json()) as T
+    } catch {
+      return null
+    }
+  }
+
+  const [brief, lineup, event] = await Promise.all([
+    getPublishedBrief(eventId),
+    read<{ lineup?: unknown }>("lookuplineup.php"),
+    read<unknown>("lookupevent.php"),
+  ])
+  const players = readLineup(lineup?.lineup)
+  const context = readEventContext(event)
+  if (lineup == null || event == null) {
+    const arrived = brief.events.length + brief.stats.length + players.length > 0
+    const reading: RealityReading = {
+      events: brief.events,
+      stats: brief.stats,
+      players,
+      context,
+      note: arrived
+        ? "The lineup request did not answer. Names below are from the rows that did arrive. No pitch coordinate was in those rows."
+        : "The lineup did not answer. The score on the match is unchanged. Positions stay unpublished.",
+    }
+    readingCache.set(eventId, { at: Date.now(), reading })
+    return reading
+  }
+  const published = brief.events.length + brief.stats.length + players.length > 0
+  const note = !published
+    ? "The fixture list has not published a lineup, an event, or a count. The score on the match is the published score. This feed does not send a pitch coordinate, so no player is drawn on the pitch."
+    : players.length === 0
+      ? "The lineup did not name a player. Names below are from the timeline. A pitch coordinate, a placement percentage, and a playback sample are not in this feed."
+      : "Names and roles are what the lineup published. A pitch coordinate, a placement percentage, and a playback sample are not in this feed."
+  const reading: RealityReading = { events: brief.events, stats: brief.stats, players, context, note }
+  readingCache.set(eventId, { at: Date.now(), reading })
+  return reading
 }
 
 export async function getRealMatchTheatre(id: string): Promise<MatchTheatre> {

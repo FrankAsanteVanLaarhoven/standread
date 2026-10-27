@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, Zap } from "lucide-react"
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import type { Decision } from "@/lib/contracts"
 import { useDecisions } from "@/lib/client/api"
 import { useSound } from "./sound-engine"
@@ -18,9 +18,11 @@ const P_META: Record<Decision["severity"], { color: string; label: string }> = {
 export function DecisionEngine({
   compact,
   onOperation,
+  actions,
 }: {
   compact?: boolean
   onOperation?: (op: Decision["recommendedOperation"]) => void
+  actions?: ReactNode
 }) {
   const { play } = useSound()
   const { data } = useDecisions()
@@ -36,6 +38,7 @@ export function DecisionEngine({
         <h3 className="text-sm font-semibold tracking-tight">Decision Engine</h3>
         {data && <DataStateBadge state={data.meta.dataState} />}
         <Label className="ml-auto">What requires attention</Label>
+        {actions}
       </div>
 
       <div className="flex flex-col gap-2">

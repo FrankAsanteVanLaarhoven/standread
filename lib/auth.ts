@@ -80,11 +80,12 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24, // 1 day
   },
-  ...(process.env.NODE_ENV === "development"
+  ...(process.env.NODE_ENV === "development" && (process.env.V0_RUNTIME_URL || process.env.VERCEL_URL)
     ? {
         advanced: {
-          // In dev (v0 preview iframe), force cross-site cookies so the
-          // session cookie is stored by the browser.
+          // The v0 preview iframe is a different HTTPS host from this app.
+          // A local http://127.0.0.1 session keeps the default cookie so the
+          // browser will store it.
           defaultCookieAttributes: {
             sameSite: "none" as const,
             secure: true,

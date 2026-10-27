@@ -3,6 +3,7 @@
 import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
 import { profile } from "@/lib/db/schema"
+import { readSeat } from "@/lib/seat-store"
 import { assertProfileTierChangeAllowed, isTier } from "@/lib/tier-authority"
 import { type IntentAnswers, type Tier, TIERS } from "@/lib/tiers"
 import { eq } from "drizzle-orm"
@@ -24,19 +25,22 @@ export interface ProfileData {
   onboardingComplete: boolean
 }
 
-/** Read the current user's profile, creating a default free profile if none. */
+/**
+ * Read the current user's profile, creating a default free profile if none.
+ * `tier` in the result is the seat (`standread_seat`), not `profile.tier`.
+ */
 export async function getMyProfile(): Promise<ProfileData> {
   const userId = await getUserId()
   const rows = await db.select().from(profile).where(eq(profile.userId, userId)).limit(1)
+  const tier = await readSeat(userId)
 
   if (rows.length === 0) {
     const id = crypto.randomUUID()
     await db.insert(profile).values({ id, userId, tier: "free", role: "fan" })
-    return { tier: "free", role: "fan", orgName: null, purpose: null, useCases: [], onboardingComplete: false }
+    return { tier, role: "fan", orgName: null, purpose: null, useCases: [], onboardingComplete: false }
   }
 
   const p = rows[0]
-  const tier = isTier(p.tier) ? p.tier : "free"
   return {
     tier,
     role: p.role,

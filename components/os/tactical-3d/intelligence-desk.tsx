@@ -1,5 +1,7 @@
 "use client"
 
+import { UpgradeGate } from "@/components/auth/upgrade-gate"
+import { useViewer } from "@/components/auth/tier-context"
 import { cn } from "@/lib/utils"
 import { Brain, Copy, Lightbulb, Send, Share2, Sparkles, Trash2 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
@@ -8,6 +10,7 @@ import {
   type IntelRequest,
   LENSES,
   type LensId,
+  type ModelReading,
   buildBrief,
   getLens,
   loadRequests,
@@ -22,15 +25,38 @@ import { Label, Mono } from "../ui"
  * structured, provenance-honest reasoning brief you can save, copy, or share.
  */
 export function IntelligenceDesk({ context }: { context: BoardContext }) {
+  const { can } = useViewer()
+  const canGenerate = can("intel.generate")
   const [lens, setLens] = useState<LensId>("coach")
   const [hypothesis, setHypothesis] = useState("")
   const [requests, setRequests] = useState<IntelRequest[]>([])
   const [openId, setOpenId] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
+  const [model, setModel] = useState("")
+  const [link, setLink] = useState<{ configured: boolean; model: string; models: { id: string; label: string }[]; note: string } | null>(null)
 
   useEffect(() => {
     setRequests(loadRequests())
   }, [])
+
+  useEffect(() => {
+    if (!canGenerate) return
+    let alive = true
+    fetch("/api/intelligence/link")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!alive || !data?.models) return
+        setLink(data)
+        setModel(data.model)
+      })
+      .catch(() => {
+        /* The scaffold still works when the link cannot be read. */
+      })
+    return () => {
+      alive = false
+    }
+  }, [canGenerate])
 
   const activeLens = getLens(lens)
   const brief = useMemo(() => buildBrief(lens, hypothesis, context), [lens, hypothesis, context])
@@ -40,7 +66,33 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
     saveRequests(next)
   }, [])
 
-  const submit = useCallback(() => {
+  const submit = useCallback(async () => {
+    if (!canGenerate || pending) return
+    setPending(true)
+    let modelReading: ModelReading | undefined
+    if (link?.configured) {
+      try {
+        const response = await fetch("/api/intelligence/read", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ lens, hypothesis, model, context }),
+        })
+        const body = await response.json()
+        if (typeof body?.text === "string") {
+          modelReading = {
+            state: body.state === "MODEL_READING" ? "MODEL_READING" : "UNAVAILABLE",
+            model: typeof body.model === "string" ? body.model : null,
+            text: body.text,
+          }
+        }
+      } catch {
+        modelReading = {
+          state: "UNAVAILABLE",
+          model: null,
+          text: "The model link did not answer. This brief stays the reasoning scaffold.",
+        }
+      }
+    }
     const req: IntelRequest = {
       id: `intel-${Date.now().toString(36)}`,
       createdAt: Date.now(),
@@ -49,11 +101,13 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
       context,
       brief: buildBrief(lens, hypothesis, context),
       provenance: "HYPOTHESIS",
+      modelReading,
     }
     persist([req, ...requests])
     setOpenId(req.id)
     setHypothesis("")
-  }, [lens, hypothesis, context, requests, persist])
+    setPending(false)
+  }, [canGenerate, pending, link, lens, hypothesis, model, context, requests, persist])
 
   const remove = useCallback(
     (id: string) => persist(requests.filter((r) => r.id !== id)),
@@ -90,6 +144,14 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
     }
   }, [])
 
+  if (!canGenerate) {
+    return (
+      <div className="flex w-full flex-col gap-3 overflow-y-auto p-3">
+        <UpgradeGate feature="The hypothesis desk" />
+      </div>
+    )
+  }
+
   return (
     <div className="flex w-full flex-col gap-4 overflow-y-auto p-3 text-foreground">
       {/* Intro */}
@@ -101,8 +163,27 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
         <Mono className="mt-1 block text-[9px] leading-relaxed text-muted-foreground">
           Pose a question about this board through your lens. You get a reasoning brief — a thinking tool, tagged
           HYPOTHESIS, never presented as observed data.
+          {link ? ` ${link.note}` : ""}
         </Mono>
       </div>
+
+      {link?.configured && (
+        <section>
+          <Label>Model</Label>
+          <select
+            aria-label="Model"
+            value={model}
+            onChange={(event) => setModel(event.target.value)}
+            className="mt-1.5 w-full rounded-lg border border-border bg-input px-2.5 py-2 text-xs outline-none focus:border-primary/60"
+          >
+            {link.models.map((choice) => (
+              <option key={choice.id} value={choice.id}>
+                {choice.label}
+              </option>
+            ))}
+          </select>
+        </section>
+      )}
 
       {/* Lens selector */}
       <section>
@@ -150,10 +231,11 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
           ))}
         </div>
         <button
-          onClick={submit}
-          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-primary/50 bg-primary/15 px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/25"
+          onClick={() => void submit()}
+          disabled={pending}
+          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-primary/50 bg-primary/15 px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/25 disabled:opacity-50"
         >
-          <Send className="h-3.5 w-3.5" /> Generate brief
+          <Send className="h-3.5 w-3.5" /> {pending ? "Asking the model…" : "Generate brief"}
         </button>
       </section>
 
@@ -184,7 +266,7 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
                   </div>
                   {open && (
                     <div className="border-t border-border p-2">
-                      <BriefBody brief={r.brief} />
+                      <BriefBody brief={r.brief} reading={r.modelReading} />
                       <div className="mt-2 flex items-center gap-1.5">
                         <ActionBtn onClick={() => copy(r)} label={copiedId === r.id ? "Copied" : "Copy"} icon={Copy} />
                         <ActionBtn onClick={() => share(r)} label="Share" icon={Share2} />
@@ -208,7 +290,7 @@ export function IntelligenceDesk({ context }: { context: BoardContext }) {
   )
 }
 
-function BriefBody({ brief }: { brief: ReturnType<typeof buildBrief> }) {
+function BriefBody({ brief, reading }: { brief: ReturnType<typeof buildBrief>; reading?: ModelReading }) {
   return (
     <div className="mt-1.5 space-y-2 rounded-lg border border-border bg-background/40 p-2.5">
       <div>
@@ -226,6 +308,14 @@ function BriefBody({ brief }: { brief: ReturnType<typeof buildBrief> }) {
         <Mono className="text-[9px] uppercase text-muted-foreground">Falsifiable</Mono>
         <p className="mt-0.5 text-[10px] leading-relaxed text-muted-foreground">{brief.falsifiable}</p>
       </div>
+      {reading && (
+        <div>
+          <Mono className="text-[9px] uppercase text-amber-400/90">
+            Model reading{reading.model ? ` · ${reading.model}` : ""} — not an observation
+          </Mono>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-foreground">{reading.text}</p>
+        </div>
+      )}
       <div className="flex items-center gap-1.5 pt-0.5">
         <span
           className={cn(

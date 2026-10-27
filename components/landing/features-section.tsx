@@ -3,33 +3,33 @@ import { Brain, Camera, Film, Network, ShieldCheck, Swords } from "lucide-react"
 const FEATURES = [
   {
     icon: Swords,
-    title: "Tactical sandbox",
-    body: "Full 2D + 3D pitch editing. Drag players, draw runs, spin up formations, and watch them resolve in a 3D stadium.",
+    title: "Tactical board",
+    body: "Read the 2D board. Editing and the 3D stadium are on the Professional tier. The shape is a reconstruction until an optical feed is connected.",
   },
   {
     icon: Film,
-    title: "Reality Engine",
-    body: "Live-style match theatre with synced timelines, multiview angles, and frame-accurate scrubbing.",
+    title: "Match theatre",
+    body: "An account opens the theatre, a multiview of chosen fixtures, and a scrubber over the assertion log.",
   },
   {
     icon: Brain,
-    title: "Hypothesis Intelligence Desk",
-    body: "Generate investigative intelligence briefs on matches, entities, and patterns — model-derived, clearly labeled.",
+    title: "Hypothesis desk",
+    body: "A local brief on the board, labelled HYPOTHESIS. It stays on the Professional tier.",
   },
   {
     icon: Camera,
     title: "Pitch recorder",
-    body: "Record voice-over tactical discussions synced to board state, then replay them frame by frame.",
+    body: "Records board frames, and a microphone when you allow one, then replays those frames. It is on the Professional tier.",
   },
   {
     icon: Network,
-    title: "Entity graph & dossiers",
-    body: "Every player, club, and match is a node in a connected truth graph — click through relationships and lineage.",
+    title: "Fixture graph",
+    body: "God View draws the fixtures on the public list. A node is a match. Opening one reads that fixture.",
   },
   {
     icon: ShieldCheck,
-    title: "Truth & lineage tagging",
-    body: "Every data point is honestly labeled: real, derived, model-estimated, or unavailable. No silent guessing.",
+    title: "Labels",
+    body: "A published score, a derived count, a model estimate, and a missing feed each keep their own label.",
   },
 ]
 
@@ -38,10 +38,8 @@ export function FeaturesSection() {
     <section id="features" className="relative border-t border-border/60 px-6 py-24 md:px-10">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary/80">Inside the platform</span>
-          <h2 className="mt-3 text-balance text-3xl font-semibold text-foreground md:text-4xl">
-            Every intelligence layer, one command bar
-          </h2>
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary/80">In the app</span>
+          <h2 className="mt-3 text-balance text-3xl font-semibold text-foreground md:text-4xl">Tools on the command bar</h2>
         </div>
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

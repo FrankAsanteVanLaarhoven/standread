@@ -3,10 +3,12 @@
 import { cn } from "@/lib/utils"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, Building2, Radio, TriangleAlert } from "lucide-react"
-import { useMemo, useState } from "react"
-import { RELATIONSHIP_META, type RelationshipType, CONFIDENCE_META } from "@/lib/contracts"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { RELATIONSHIP_META, type Fixture, type RelationshipType, CONFIDENCE_META } from "@/lib/contracts"
+import type { PublishedEvent, PublishedStat } from "@/lib/server/providers/timeline-read"
 import { useLiveGraph } from "./use-live"
 import { useSound } from "./sound-engine"
+import { ClubMark } from "./family/club-mark"
 import { ConfidencePill, DataStateBadge, Glass, Label, LineageChip, LiveDot, Mono, NeonButton } from "./ui"
 
 const REL_KEYS = Object.keys(RELATIONSHIP_META) as RelationshipType[]
@@ -23,7 +25,10 @@ export function GodView({
   const { nodes, edges: allEdges, dataState, isLoading } = useLiveGraph()
   const { play } = useSound()
   const [selected, setSelected] = useState<string | null>(null)
+  const [hoverId, setHoverId] = useState<string | null>(null)
   const [filter, setFilter] = useState<RelationshipType | null>(null)
+  const hoverTimer = useRef<number | null>(null)
+  const labelId = hoverId ?? selected
 
   const byId = useMemo(() => Object.fromEntries(nodes.map((m) => [m.fixtureId, m])), [nodes])
   const edges = useMemo(
@@ -41,7 +46,18 @@ export function GodView({
     return s
   }, [selected, edges])
 
-  const sel = selected ? byId[selected] : null
+  const sel = labelId ? byId[labelId] : null
+  const brief = useFixtureBrief(labelId)
+
+  function showNode(id: string) {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current)
+    setHoverId(id)
+  }
+
+  function hideNode() {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current)
+    hoverTimer.current = window.setTimeout(() => setHoverId(null), 280)
+  }
   const liveCount = nodes.filter((m) => m.state === "live").length
   // Only relationship types actually present in the current graph.
   const presentTypes = useMemo(() => {
@@ -52,7 +68,7 @@ export function GodView({
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_320px]">
       {/* Graph canvas */}
-      <Glass strong className="relative overflow-hidden p-4">
+      <Glass strong className="relative overflow-visible p-4">
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <LiveDot />
@@ -114,32 +130,49 @@ export function GodView({
           {/* Nodes */}
           {nodes.map((m, i) => {
             const isSel = selected === m.fixtureId
+            const isOpen = labelId === m.fixtureId
             const isConn = connected.has(m.fixtureId)
             const dim = selected && !isSel && !isConn
             return (
-              <motion.button
+              <div
                 key={m.fixtureId}
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: dim ? 0.28 : 1, scale: isSel ? 1.12 : 1 }}
-                transition={{ delay: i * 0.02, type: "spring", stiffness: 260, damping: 22 }}
-                onMouseEnter={() => play("hover")}
-                onClick={() => {
-                  play("soft")
-                  setSelected(isSel ? null : m.fixtureId)
-                }}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${m.layout.x * 100}%`, top: `${m.layout.y * 100}%` }}
+                onMouseEnter={() => {
+                  play("hover")
+                  showNode(m.fixtureId)
+                }}
+                onMouseLeave={hideNode}
               >
-                <MatchNode
-                  label={`${m.home.short}·${m.away.short}`}
-                  score={`${m.scoreProjection.home}-${m.scoreProjection.away}`}
-                  minute={m.clock}
-                  threat={m.signals.threat}
-                  selected={isSel}
-                  live={m.state === "live"}
-                  alert={m.alerts.length > 0}
-                />
-              </motion.button>
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: dim ? 0.28 : 1, scale: isSel || isOpen ? 1.12 : 1 }}
+                  transition={{ delay: i * 0.02, type: "spring", stiffness: 260, damping: 22 }}
+                  aria-expanded={isOpen}
+                  aria-controls={`insight-${m.fixtureId}`}
+                  aria-label={`${m.home.name} versus ${m.away.name}, ${scoreText(m)}, ${clockText(m)}`}
+                  onFocus={() => showNode(m.fixtureId)}
+                  onBlur={hideNode}
+                  onClick={() => {
+                    play("soft")
+                    setSelected(isSel ? null : m.fixtureId)
+                  }}
+                >
+                  <MatchNode
+                    home={m.home}
+                    away={m.away}
+                    score={scoreText(m)}
+                    clock={m.state === "pre" ? "NS" : m.state === "ft" ? "FT" : m.state === "ht" ? "HT" : `${m.clock}'`}
+                    selected={isSel || isOpen}
+                    live={m.state === "live"}
+                    alert={m.alerts.length > 0}
+                  />
+                </motion.button>
+                {isOpen ? (
+                  <InsightLabel id={`insight-${m.fixtureId}`} fixture={m} brief={brief} place={cardPlace(m.layout.x, m.layout.y)} />
+                ) : null}
+              </div>
             )
           })}
         </div>
@@ -155,39 +188,29 @@ export function GodView({
                   <Label>Selected object</Label>
                   <DataStateBadge state={sel.dataState} />
                 </div>
-                <div className="mt-1 flex items-baseline justify-between">
-                  <h3 className="text-lg font-semibold tracking-tight">
+                <div className="mt-2 flex items-center gap-2">
+                  <ClubMark name={sel.home.name} badge={sel.home.badge ?? null} letters={sel.home.short} size={36} plate />
+                  <h3 className="min-w-0 flex-1 text-base font-semibold leading-tight tracking-tight">
                     {sel.home.name} <span className="text-muted-foreground">v</span> {sel.away.name}
                   </h3>
+                  <ClubMark name={sel.away.name} badge={sel.away.badge ?? null} letters={sel.away.short} size={36} plate />
                 </div>
+                <MissingEmblem home={sel.home} away={sel.away} />
                 <div className="mt-1 text-xs text-muted-foreground">{sel.competition}</div>
 
                 <div className="mt-4 flex items-center gap-4">
                   <div className="text-4xl font-semibold">
-                    <Mono>
-                      {sel.scoreProjection.home}–{sel.scoreProjection.away}
-                    </Mono>
+                    <Mono>{scoreText(sel)}</Mono>
                   </div>
                   <div className="flex flex-col gap-1">
                     <span className="flex items-center gap-1.5 text-xs text-primary">
-                      <LiveDot /> {sel.state === "live" ? `LIVE ${sel.clock}'` : sel.state.toUpperCase()}
+                      <LiveDot /> {clockText(sel)}
                     </span>
                     <ConfidencePill state={sel.scoreProjection.confidence} />
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                  <MiniStat label="Momentum" value={`${sel.signals.momentum > 0 ? "+" : ""}${(sel.signals.momentum * 100).toFixed(0)}`} />
-                  <MiniStat label="Live threat" value={`${Math.round(sel.signals.threat * 100)}%`} accent={sel.signals.threat > 0.6} />
-                </div>
-
-                <div className="mt-2 flex items-center gap-2 text-[10px] text-muted-foreground">
-                  <span className="uppercase tracking-widest">{sel.signals.observability}</span>
-                  <span>·</span>
-                  <span>{sel.providerCount} providers</span>
-                  <span>·</span>
-                  <span className="uppercase">{sel.rightsState}</span>
-                </div>
+                <InsightBody fixture={sel} brief={brief} />
 
                 <div className="mt-4">
                   <Label>Why these are connected</Label>
@@ -286,19 +309,177 @@ export function GodView({
   )
 }
 
+function scoreText(fixture: Fixture): string {
+  if (fixture.state === "pre") return "v"
+  return `${fixture.scoreProjection.home}–${fixture.scoreProjection.away}`
+}
+
+function clockText(fixture: Fixture): string {
+  if (fixture.state === "pre") return "Not started"
+  if (fixture.state === "ht") return "Half time"
+  if (fixture.state === "ft") return "Full time"
+  if (fixture.state === "susp") return "Stopped"
+  return `${fixture.clock} minutes`
+}
+
+type BriefState = {
+  status: "idle" | "loading" | "ready"
+  events: PublishedEvent[]
+  stats: PublishedStat[]
+  note: string
+}
+
+function useFixtureBrief(id: string | null): BriefState {
+  const [state, setState] = useState<BriefState>({ status: "idle", events: [], stats: [], note: "" })
+  useEffect(() => {
+    if (!id) return
+    let cancel = false
+    setState({ status: "loading", events: [], stats: [], note: "" })
+    fetch(`/api/fixtures/${encodeURIComponent(id)}/brief`)
+      .then((response) => response.json())
+      .then((body: { data?: { events?: PublishedEvent[]; stats?: PublishedStat[]; note?: string } }) => {
+        if (cancel) return
+        setState({
+          status: "ready",
+          events: body.data?.events ?? [],
+          stats: body.data?.stats ?? [],
+          note: body.data?.note ?? "The timeline did not answer.",
+        })
+      })
+      .catch(() => {
+        if (cancel) return
+        setState({
+          status: "ready",
+          events: [],
+          stats: [],
+          note: "The timeline did not answer. The score on the node is unchanged.",
+        })
+      })
+    return () => {
+      cancel = true
+    }
+  }, [id])
+  return state
+}
+
+function InsightBody({ fixture, brief }: { fixture: Fixture; brief: BriefState }) {
+  return (
+    <div className="mt-3 flex flex-col gap-3">
+      <p className="text-xs leading-relaxed text-muted-foreground">{brief.status === "loading" ? "Opening the published timeline…" : brief.note}</p>
+      {brief.events.length > 0 ? (
+        <div>
+          <Label>Events</Label>
+          <ul className="mt-2 flex flex-col gap-2">
+            {brief.events.map((event) => (
+              <li key={event.id} className="flex items-start gap-2 text-xs">
+                {event.photo ? (
+                  <img src={event.photo} alt="" className="h-7 w-7 shrink-0 rounded-full object-cover" />
+                ) : null}
+                <span>
+                  <span className="font-mono text-primary">{event.minute == null ? "Minute not published" : `${event.minute}'`}</span>{" "}
+                  {event.kind}
+                  {event.player ? ` · ${event.player}` : ""}
+                  {event.other ? ` · ${event.other}` : ""}
+                  {event.team ? ` · ${event.team}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {brief.stats.length > 0 ? (
+        <div>
+          <Label>Counts</Label>
+          <table className="mt-2 w-full text-left text-xs">
+            <caption className="sr-only">
+              Published counts for {fixture.home.name} and {fixture.away.name}
+            </caption>
+            <thead>
+              <tr className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                <th className="py-1 font-medium">Count</th>
+                <th className="py-1 text-right font-medium">{fixture.home.short}</th>
+                <th className="py-1 text-right font-medium">{fixture.away.short}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brief.stats.map((stat) => (
+                <tr key={stat.label} className="border-t border-border/60">
+                  <th className="py-1 pr-2 font-normal">{stat.label}</th>
+                  <td className="py-1 text-right font-mono tabular-nums">{stat.home}</td>
+                  <td className="py-1 text-right font-mono tabular-nums">{stat.away}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function InsightLabel({
+  id,
+  fixture,
+  brief,
+  place,
+}: {
+  id: string
+  fixture: Fixture
+  brief: BriefState
+  place: string
+}) {
+  return (
+    <div id={id} role="region" aria-label={`${fixture.home.name} versus ${fixture.away.name}`} className={place}>
+      <div className="max-h-[46vh] overflow-y-auto rounded-xl border border-border bg-background p-3 text-left shadow-xl">
+        <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{fixture.competition}</p>
+        <div className="mt-1 flex items-center gap-2">
+          <ClubMark name={fixture.home.name} badge={fixture.home.badge ?? null} letters={fixture.home.short} size={28} plate />
+          <p className="min-w-0 flex-1 text-sm font-semibold leading-tight">
+            {fixture.home.name} <span className="text-muted-foreground">v</span> {fixture.away.name}
+          </p>
+          <ClubMark name={fixture.away.name} badge={fixture.away.badge ?? null} letters={fixture.away.short} size={28} plate />
+        </div>
+        <MissingEmblem home={fixture.home} away={fixture.away} />
+        <p className="mt-1 font-mono text-sm text-primary">
+          {scoreText(fixture)} · {clockText(fixture)}
+        </p>
+        <InsightBody fixture={fixture} brief={brief} />
+      </div>
+    </div>
+  )
+}
+
+function cardPlace(x: number, y: number): string {
+  const vertical = y > 0.58 ? "bottom-full mb-2" : "top-full mt-2"
+  const horizontal = x > 0.66 ? "right-0" : x < 0.34 ? "left-0" : "left-1/2 -translate-x-1/2"
+  return `absolute z-30 w-72 ${vertical} ${horizontal}`
+}
+
+function MissingEmblem({
+  home,
+  away,
+}: {
+  home: { name: string; badge?: string | null }
+  away: { name: string; badge?: string | null }
+}) {
+  const missing = [home.badge ? null : home.name, away.badge ? null : away.name].filter(Boolean)
+  if (missing.length === 0) return null
+  return <p className="mt-1 text-xs text-muted-foreground">The list did not publish an emblem for {missing.join(" or ")}.</p>
+}
+
 function MatchNode({
-  label,
+  home,
+  away,
   score,
-  minute,
-  threat,
+  clock,
   selected,
   live,
   alert,
 }: {
-  label: string
+  home: { name: string; short: string; badge?: string | null }
+  away: { name: string; short: string; badge?: string | null }
   score: string
-  minute: number
-  threat: number
+  clock: string
   selected: boolean
   live: boolean
   alert?: boolean
@@ -307,19 +488,22 @@ function MatchNode({
     <div className="relative flex flex-col items-center">
       <span
         className="absolute -inset-2 rounded-full"
-        style={{ boxShadow: `0 0 ${8 + threat * 26}px ${threat * 6}px oklch(0.88 0.25 148 / ${0.08 + threat * 0.3})` }}
+        style={{ boxShadow: live ? "0 0 18px 4px oklch(0.88 0.25 148 / 0.28)" : "0 0 10px 2px oklch(0.88 0.25 148 / 0.12)" }}
       />
       <div
         className={cn(
-          "relative flex h-[54px] w-[54px] flex-col items-center justify-center rounded-full glass-strong transition-all",
+          "relative flex h-[58px] w-[58px] flex-col items-center justify-center gap-0.5 rounded-full glass-strong transition-all",
           selected && "neon-halo",
         )}
       >
         {live && <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-primary neon-tube" />}
         {alert && <span className="absolute left-1 top-1 h-1.5 w-1.5 rounded-full bg-destructive" style={{ boxShadow: "0 0 6px var(--destructive)" }} />}
-        <span className="text-[9px] font-semibold tracking-tight">{label}</span>
-        <span className="font-mono text-xs font-bold tabular-nums">{score}</span>
-        <span className="text-[8px] text-muted-foreground">{minute}&apos;</span>
+        <span className="flex items-center gap-0.5">
+          <ClubMark name={home.name} badge={home.badge ?? null} letters={home.short} size={18} plate />
+          <ClubMark name={away.name} badge={away.badge ?? null} letters={away.short} size={18} plate />
+        </span>
+        <span className="font-mono text-[11px] font-bold leading-none tabular-nums">{score}</span>
+        <span className="text-[8px] leading-none text-muted-foreground">{clock}</span>
       </div>
     </div>
   )

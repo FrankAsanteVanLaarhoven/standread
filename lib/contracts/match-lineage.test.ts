@@ -22,8 +22,8 @@ function fixture(over: Partial<Fixture> = {}): Fixture {
   return {
     fixtureId: "f1",
     competition: "Premier League",
-    home: { id: "h", name: "Arsenal", short: "ARS", clubId: "133604" },
-    away: { id: "a", name: "Chelsea", short: "CHE", clubId: "133610" },
+    home: { id: "h", name: "Arsenal", short: "ARS", clubId: "133604", badge: null },
+    away: { id: "a", name: "Chelsea", short: "CHE", clubId: "133610", badge: null },
     state: "live",
     clock: 63,
     scoreProjection: { home: 2, away: 1, confidence: "OFFICIALLY_CONFIRMED" },

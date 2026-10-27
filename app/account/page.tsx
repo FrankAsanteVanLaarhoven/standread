@@ -3,8 +3,15 @@ import { AuthShell } from "@/components/auth/auth-shell"
 import { SetupNotice } from "@/components/auth/setup-notice"
 import { getMyProfile } from "@/app/actions/profile"
 import { auth, isAuthConfigured } from "@/lib/auth"
+import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
+
+export const metadata: Metadata = {
+  title: "Account — Standread",
+  description: "Choose the Standread plan this server uses.",
+  robots: { index: false, follow: false },
+}
 
 export default async function AccountPage() {
   if (!isAuthConfigured) {

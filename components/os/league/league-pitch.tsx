@@ -314,18 +314,26 @@ export function LeaguePitch({ active = true }: { active?: boolean }) {
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
       <Glass className="relative order-2 overflow-hidden p-3 lg:order-1">
-        <svg viewBox={PITCH_VIEW} className="mx-auto h-[70vh] w-auto max-w-full">
+        <svg viewBox={PITCH_VIEW} className="mx-auto h-[70vh] w-auto max-w-full" role="img" aria-label="Night League pitch">
           <rect x={-40} y={-60} width={80} height={120} className="fill-background/40" />
           <PitchMarkings />
-          <circle cx={ball.x} cy={ball.z} r="1.1" className="fill-foreground" />
+          <circle cx={ball.x} cy={ball.z} r="1.25" className="fill-foreground" />
+          <circle cx={ball.x} cy={ball.z} r="0.45" className="fill-background" />
           {placed.map((actor) => {
             const player = actor.side === "home" ? playerById(actor.id) : null
             const value = player && lens !== "off" ? lensNumber(player, lens) : null
             const onBall = holder?.id === actor.id
             return (
               <g key={actor.id} transform={`translate(${actor.x} ${actor.z})`} onClick={() => (actor.side === "home" ? passTo(actor.id) : setSelected(actor.id))} className="cursor-pointer">
-                <circle r="2.3" fill={actor.primary} stroke={onBall || selected === actor.id ? "var(--primary)" : "var(--foreground)"} strokeWidth={onBall || selected === actor.id ? 0.45 : 0.15} />
-                <text y="3.6" textAnchor="middle" fontSize="1.3" className="fill-foreground" style={{ fontFamily: "var(--font-geist-sans), sans-serif" }}>
+                <title>{actor.name}</title>
+                <circle r="2.35" fill="none" stroke={onBall || selected === actor.id ? "var(--primary)" : "var(--foreground)"} strokeWidth={onBall || selected === actor.id ? 0.45 : 0.18} />
+                <foreignObject x="-1.9" y="-1.9" width="3.8" height="3.8" className="pointer-events-none">
+                  <div className="pointer-events-none h-full w-full">
+                    <LeagueFace name={actor.name} photo={actor.photo} primary={actor.primary} fill />
+                  </div>
+                </foreignObject>
+                <rect x="-7" y="2.7" width="14" height={value != null ? 3.1 : 1.65} rx="0.4" fill="var(--background)" />
+                <text y="3.85" textAnchor="middle" fontSize="1.15" className="fill-foreground" style={{ fontFamily: "var(--font-geist-sans), sans-serif" }}>
                   {shortName(actor.name)}
                 </text>
                 {value != null ? (
@@ -346,7 +354,7 @@ export function LeaguePitch({ active = true }: { active?: boolean }) {
           </p>
           {cardNote ? <p className="mt-1 text-xs text-muted-foreground">{cardNote}</p> : null}
           <p className="mt-2 text-xs text-muted-foreground">
-            Arrows or WASD run the player on the ball. Space or G shoots. Up attacks the far goal. Versus the analyst, the other side takes the ball and shoots. Two players uses I J K L, and U shoots.
+            Press Play, then arrows or WASD run the player on the ball. Space or G shoots. Up attacks the far goal. Click a teammate to pass. Versus the analyst, the other side takes the ball and shoots. Two players uses I J K L, and U shoots. Training and recovery kicks are on Kick, from six angles, on the same flight model.
           </p>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Side">
@@ -368,7 +376,7 @@ export function LeaguePitch({ active = true }: { active?: boolean }) {
         </NeonButton>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Season lens">
           {LENSES.map((item) => (
-            <NeonButton key={item.id} type="button" variant={lens === item.id ? "solid" : "ghost"} aria-pressed={lens === item.id} onClick={() => setLens(item.id)}>
+            <NeonButton key={item.id} type="button" variant={lens === item.id ? "solid" : "outline"} aria-pressed={lens === item.id} onClick={() => setLens(item.id)}>
               {item.label}
             </NeonButton>
           ))}

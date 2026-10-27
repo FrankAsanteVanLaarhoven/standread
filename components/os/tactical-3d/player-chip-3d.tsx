@@ -1,7 +1,7 @@
 "use client"
 
 import { Billboard, Text } from "@react-three/drei"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import type { ThreeEvent } from "@react-three/fiber"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
@@ -15,6 +15,7 @@ export interface Chip3DProps {
   kit: Kit
   name: string
   number: number
+  photo?: string | null
   rating?: number
   showRating: boolean
   selected: boolean
@@ -28,6 +29,7 @@ export function PlayerChip3D({
   kit,
   name,
   number,
+  photo,
   rating,
   showRating,
   selected,
@@ -94,8 +96,10 @@ export function PlayerChip3D({
         {String(number)}
       </Text>
 
+      {photo ? <PortraitDisc url={photo} /> : null}
+
       {/* Billboarded nameplate above the chip */}
-      <Billboard position={[0, 4.4, 0]}>
+      <Billboard position={[0, photo ? 6.2 : 4.4, 0]}>
         <Text
           fontSize={1.7}
           color="#ffffff"
@@ -108,7 +112,7 @@ export function PlayerChip3D({
           {name}
         </Text>
         {showRating && typeof rating === "number" && (
-          <group position={[0, -1.7, 0]}>
+          <group position={photo ? [3.4, 0, 0] : [0, -1.7, 0]}>
             <mesh>
               <planeGeometry args={[2.2, 1.4]} />
               <meshBasicMaterial color={kit.primary} transparent opacity={dimmed ? 0.3 : 0.95} />
@@ -120,5 +124,60 @@ export function PlayerChip3D({
         )}
       </Billboard>
     </group>
+  )
+}
+
+/** A published portrait above the chip. The map is applied on the material, because a state update inside the canvas was not drawing the face. */
+function PortraitDisc({ url }: { url: string }) {
+  const material = useRef<THREE.MeshBasicMaterial>(null)
+
+  useEffect(() => {
+    const mat = material.current
+    if (!mat) return
+    let cancelled = false
+    const loader = new THREE.TextureLoader()
+    loader.load(
+      url,
+      (texture) => {
+        if (cancelled || !material.current) {
+          texture.dispose()
+          return
+        }
+        texture.colorSpace = THREE.SRGBColorSpace
+        texture.needsUpdate = true
+        material.current.map = texture
+        material.current.opacity = 1
+        material.current.needsUpdate = true
+      },
+      undefined,
+      () => {
+        if (material.current) material.current.opacity = 0
+      },
+    )
+    return () => {
+      cancelled = true
+      const current = material.current
+      const map = current?.map
+      if (current && map) {
+        current.map = null
+        map.dispose()
+      }
+    }
+  }, [url])
+
+  return (
+    <Billboard position={[0, 3.5, 0]}>
+      <mesh>
+        <circleGeometry args={[2.05, 48]} />
+        <meshBasicMaterial
+          ref={material}
+          transparent
+          opacity={0}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+          toneMapped={false}
+        />
+      </mesh>
+    </Billboard>
   )
 }

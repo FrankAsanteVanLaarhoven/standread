@@ -60,13 +60,14 @@ export const verification = pgTable("verification", {
 /* ------------------------------------------------------------------ */
 
 /**
- * One profile per user. Holds the subscription tier, the self-declared role,
- * and the pre-signup intent answers used to recommend a tier.
+ * One profile per user. Holds the self-declared role and the pre-signup
+ * intent answers. `tier` on this row is a preference. The plan the tools
+ * use is `standread_seat`.
  */
 export const profile = pgTable("profile", {
   id: text("id").primaryKey(),
   userId: text("userId").notNull(),
-  // "free" | "pro" | "enterprise"
+  // Preference only. Writers in app/actions/profile.ts may store "free".
   tier: text("tier").notNull().default("free"),
   // fan | journalist | pundit | coach | analyst | researcher | governance | player | gamer | club
   role: text("role").notNull().default("fan"),
@@ -76,5 +77,18 @@ export const profile = pgTable("profile", {
   useCases: text("useCases"),
   onboardingComplete: boolean("onboardingComplete").notNull().default(false),
   createdAt: timestamp("createdAt").notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+})
+
+/**
+ * The plan this server uses for capability gates. One row per user.
+ * The account page writes it. The account locks and the shell both read it.
+ * It is not `profile.tier` and it is not an NQ-FIN subscription.
+ */
+export const standreadSeat = pgTable("standread_seat", {
+  id: text("id").primaryKey(),
+  userId: text("userId").notNull().unique(),
+  // "free" | "pro" | "enterprise"
+  tier: text("tier").notNull().default("free"),
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
 })

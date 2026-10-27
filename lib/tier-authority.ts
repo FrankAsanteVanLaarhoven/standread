@@ -5,7 +5,9 @@
  * is the authority, `nqfin admin assign-tier` is its only runtime writer, and
  * `/v1/memberships/upgrade-requests` lets a member *ask* — it grants nothing.
  * The profile row is a preference record: writing `pro` onto it must never be
- * what makes someone a Pro.
+ * what makes someone a Pro. Standread's gates do not read this row. They read
+ * `standread_seat`, which the account page sets. That row is not
+ * `membership_subscriptions`, and this function does not govern it.
  *
  * The rule lives here as a pure function rather than inline in the server action
  * so it can be proven by direct invocation. A server action is an HTTP endpoint

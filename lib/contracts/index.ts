@@ -262,8 +262,21 @@ export const Fixture = z.object({
   competition: z.string(),
   // `clubId` is the upstream provider club id (TheSportsDB), used to open the
   // club dossier. Null when the source did not supply one. Additive & safe.
-  home: z.object({ id: z.string(), name: z.string(), short: z.string(), clubId: z.string().nullable().default(null) }),
-  away: z.object({ id: z.string(), name: z.string(), short: z.string(), clubId: z.string().nullable().default(null) }),
+  home: z.object({
+    id: z.string(),
+    name: z.string(),
+    short: z.string(),
+    clubId: z.string().nullable().default(null),
+    /** Published https emblem. Null when the list did not send one. */
+    badge: z.string().nullable().default(null),
+  }),
+  away: z.object({
+    id: z.string(),
+    name: z.string(),
+    short: z.string(),
+    clubId: z.string().nullable().default(null),
+    badge: z.string().nullable().default(null),
+  }),
   state: FixtureState,
   /** Match clock in whole minutes. */
   clock: z.number().int().nonnegative(),
@@ -887,8 +900,13 @@ export const PlayerToken = z.object({
   teamId: z.string(),
   team: z.enum(["home", "away"]),
   shirtNumber: z.number().int().positive(),
+  /** False when the lineup did not publish a squad number. Absent on older pieces, which still show the number. */
+  numberPublished: z.boolean().optional(),
   displayName: z.string(),
-  /** Only set when image rights are LICENSED; else the UI shows initials. */
+  /**
+   * An https portrait already published on a lineup row. It names the piece.
+   * It is not a tracking coordinate. Rights stay UNKNOWN unless a licence is recorded.
+   */
   imageRef: z.string().nullable().default(null),
   imageRights: RightsState.default("UNKNOWN"),
   role: z.enum(["GK", "DF", "MF", "FW"]),
@@ -1066,10 +1084,9 @@ export type Investigation = z.infer<typeof Investigation>
 /* ------------------------------------------------------------------ */
 
 export const DATA_STATE_META: Record<DataState, { label: string; tone: "real" | "demo" | "off" | "planned" }> = {
-  REAL_DATA: { label: "Live", tone: "real" },
-  // Deliberately not the "real" tone: the live dot claims a provider is
-  // currently answering, and for a stale value none is. "Stale" reads as a
-  // problem rather than a state, which it is.
+  REAL_DATA: { label: "Published", tone: "real" },
+  // Deliberately not the "real" tone: a stale value is not a current answer.
+  // "Stale" reads as a problem rather than a state, which it is.
   STALE_REAL_DATA: { label: "Stale", tone: "off" },
   SYNTHETIC_DEMO: { label: "Demo", tone: "demo" },
   UNAVAILABLE: { label: "Unavailable", tone: "off" },

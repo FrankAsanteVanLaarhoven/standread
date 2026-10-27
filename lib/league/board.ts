@@ -20,6 +20,10 @@ export type BoardArrow = {
   z1: number
   x2: number
   z2: number
+  /** The mark the line starts on. Older saved lines may omit this. */
+  fromId?: string
+  /** The mark the line finishes on. Older saved lines may omit this. */
+  toId?: string
 }
 
 export const SIDE_CAP = 16
@@ -80,6 +84,47 @@ export function addArrow(arrows: readonly BoardArrow[], arrow: BoardArrow): Boar
   const from = onBoard(arrow.x1, arrow.z1)
   const to = onBoard(arrow.x2, arrow.z2)
   return [...arrows, { ...arrow, x1: from.x, z1: from.z, x2: to.x, z2: to.z }]
+}
+
+/** A placed pass or run stays attached to the player who owns that end. */
+export function arrowsAfterMove(
+  arrows: readonly BoardArrow[],
+  id: string,
+  before: { x: number; z: number },
+  after: { x: number; z: number },
+): BoardArrow[] {
+  const dx = after.x - before.x
+  const dz = after.z - before.z
+  if (dx === 0 && dz === 0) return arrows.map((arrow) => ({ ...arrow }))
+  return arrows.map((arrow) => {
+    const starts = arrow.fromId === id
+    const ends = arrow.toId === id
+    if (!starts && !ends) return arrow
+    const next = { ...arrow }
+    if (starts) {
+      const point = onBoard(arrow.x1 + dx, arrow.z1 + dz)
+      next.x1 = point.x
+      next.z1 = point.z
+    }
+    if (ends) {
+      const point = onBoard(arrow.x2 + dx, arrow.z2 + dz)
+      next.x2 = point.x
+      next.z2 = point.z
+    }
+    return next
+  })
+}
+
+const END_REACH = 0.75
+
+/** Taking a player off lifts the passes and runs that name them. */
+export function arrowsAfterRemove(arrows: readonly BoardArrow[], mark: Mark): BoardArrow[] {
+  return arrows.filter((arrow) => {
+    if (arrow.fromId === mark.id || arrow.toId === mark.id) return false
+    if (arrow.fromId || arrow.toId) return true
+    const near = (x: number, z: number) => Math.hypot(x - mark.x, z - mark.z) < END_REACH
+    return !(near(arrow.x1, arrow.z1) || near(arrow.x2, arrow.z2))
+  })
 }
 
 export function removeArrow(arrows: readonly BoardArrow[], id: string): BoardArrow[] {
@@ -179,7 +224,9 @@ function sanitizeArrows(raw: unknown): BoardArrow[] {
     if (!finite(arrow.x1) || !finite(arrow.z1) || !finite(arrow.x2) || !finite(arrow.z2)) continue
     const from = onBoard(arrow.x1, arrow.z1)
     const to = onBoard(arrow.x2, arrow.z2)
-    arrows.push({ id: arrow.id, kind: arrow.kind, x1: from.x, z1: from.z, x2: to.x, z2: to.z })
+    const fromId = typeof arrow.fromId === 'string' && arrow.fromId.length > 0 ? arrow.fromId : undefined
+    const toId = typeof arrow.toId === 'string' && arrow.toId.length > 0 ? arrow.toId : undefined
+    arrows.push({ id: arrow.id, kind: arrow.kind, x1: from.x, z1: from.z, x2: to.x, z2: to.z, fromId, toId })
     if (arrows.length >= 40) break
   }
   return arrows
@@ -269,15 +316,31 @@ export const board = {
   },
   move(id: string, x: number, z: number) {
     const current = read()
-    commit({ ...current, marks: movePlayer(current.marks, id, x, z) })
+    const mark = current.marks.find((item) => item.id === id)
+    if (!mark) return
+    const point = onBoard(x, z)
+    commit({
+      ...current,
+      marks: movePlayer(current.marks, id, point.x, point.z),
+      arrows: arrowsAfterMove(current.arrows, id, mark, point),
+    })
   },
   remove(id: string) {
     const current = read()
+    const mark = current.marks.find((item) => item.id === id)
     commit({
       ...current,
       marks: removePlayer(current.marks, id),
-      arrows: removeArrow(current.arrows, id),
+      arrows: mark ? arrowsAfterRemove(current.arrows, mark) : current.arrows,
       pressed: current.pressed.filter((item) => item !== id),
+      selected: current.selected === id ? null : current.selected,
+    })
+  },
+  lift(id: string) {
+    const current = read()
+    commit({
+      ...current,
+      arrows: removeArrow(current.arrows, id),
       selected: current.selected === id ? null : current.selected,
     })
   },

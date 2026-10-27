@@ -135,3 +135,14 @@ export function squadCall(players: readonly Player[]): string | null {
   if (high.id === low.id) return `${high.name} is ${high.label} on the season gap.`
   return `${high.name} is the high mark at ${high.label}. ${low.name} is the low mark at ${low.label}.`
 }
+
+/** High and low for the lens on screen. Gap keeps the season-gap wording. */
+export function lensCall(players: readonly Player[], lens: Exclude<Lens, 'off'>): string | null {
+  if (lens === 'gap') return squadCall(players)
+  const rows = rankRead(players, lens)
+  const high = rows[0]
+  const low = rows[rows.length - 1]
+  if (!high || !low) return null
+  if (high.id === low.id) return `${high.name} is ${high.label} on ${lens}.`
+  return `${high.name} is the high mark at ${high.label}. ${low.name} is the low mark at ${low.label}.`
+}

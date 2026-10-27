@@ -22,6 +22,7 @@ export type ProviderId =
   | "evidence"
   | "predictions"
   | "news"
+  | "wire"
 
 export interface ProviderStatus {
   id: ProviderId
@@ -91,6 +92,12 @@ export const PROVIDERS: Omit<ProviderStatus, "live">[] = [
     // Live out of the box on open RSS feeds; env var appends custom feeds.
     defaultLive: true,
     note: "Real football headlines from open RSS feeds, rendered in-app.",
+  },
+  {
+    id: "wire",
+    label: "Fact file (X, Redis, Twitch)",
+    envKey: "X_BEARER_TOKEN",
+    note: "Named correspondents only. X posts are stored when the token is set. REDIS_URL holds the snapshot. Twitch is checked only for a channel on the file.",
   },
 ]
 

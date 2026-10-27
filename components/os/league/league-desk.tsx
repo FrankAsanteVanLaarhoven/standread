@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { MANAGERS, REFEREES } from "@/lib/league/match"
-import { clockLabel, scoreMark } from "@/lib/league/replay"
-import { hypothesisLine, hypothesise, tableFromResults } from "@/lib/league/ledger"
+import { tableFromResults } from "@/lib/league/ledger"
+import { MatchList } from "../family/match-list"
 import { loadPremierLeague, refreshProgramme } from "@/lib/league/live"
 import { BUDGET, SEASON_BEFORE, formatPrice, ownedCost, sidePoints } from "@/lib/league/squad"
 import { store, useStore } from "@/lib/league/store"
@@ -45,7 +45,7 @@ export function LeagueDesk({ active = true }: { active?: boolean }) {
   useEffect(() => {
     setMounted(true)
     const apply = () => {
-      document.title = "Standread — Night League"
+      document.title = "Standread Play — Night League"
     }
     apply()
     const id = window.setTimeout(apply, 50)
@@ -213,26 +213,11 @@ export function LeagueDesk({ active = true }: { active?: boolean }) {
             </NeonButton>
           </div>
         </div>
-        <ul className="mt-3 grid max-h-40 gap-1 overflow-auto sm:grid-cols-2">
-          {(shown?.fixtures ?? []).map((fixture) => {
-            const live = fixture.started
-            const call = !live && table ? hypothesise(fixture.home, fixture.away, table) : null
-            return (
-              <li key={fixture.id} className="rounded-xl border border-border px-3 py-2 text-sm">
-                <span>
-                  {fixture.home} {scoreMark(fixture.homeScore, fixture.awayScore, fixture.started, fixture.finished)} {fixture.away}
-                </span>
-                <span className="mt-0.5 block text-[11px] text-muted-foreground">{clockLabel(fixture.minutes, fixture.started, fixture.finished)}</span>
-                {call ? (
-                  <span className="mt-0.5 block text-[11px] text-muted-foreground">
-                    Hypothesis {call.homeGoals.toFixed(2)}–{call.awayGoals.toFixed(2)} · {hypothesisLine(call)}
-                  </span>
-                ) : null}
-              </li>
-            )
-          })}
-          {!shown ? <li className="text-xs text-muted-foreground">The programme appears when the public fixture list answers.</li> : null}
-        </ul>
+        {feed ? (
+          <MatchList fixtures={shown?.fixtures ?? []} teams={feed.teams} table={table} scroll />
+        ) : (
+          <p className="mt-3 text-xs text-muted-foreground">The programme appears when the public fixture list answers.</p>
+        )}
         <p className="mt-2 text-[11px] text-muted-foreground">
           A score is shown when the list has published one. Home, draw and away appear only before kickoff. They are a hypothesis from results so far, not a bookmaker’s odds. Update matches reads the fixture list again and leaves your squad as it is.
         </p>

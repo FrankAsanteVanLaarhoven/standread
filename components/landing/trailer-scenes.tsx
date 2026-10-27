@@ -7,7 +7,6 @@ import {
   Brain,
   Camera,
   Check,
-  Film,
   Network,
   ShieldCheck,
   Sparkles,
@@ -39,14 +38,14 @@ interface SceneProps {
 /* ---------------------------------------------------------------------- */
 function GodViewScene({ revealed }: SceneProps) {
   const nodes = [
-    { x: 18, y: 30, score: "2-1", live: true },
-    { x: 34, y: 18, score: "0-0", live: false },
-    { x: 52, y: 34, score: "1-1", live: true, focus: true },
-    { x: 68, y: 20, score: "1-1", live: false },
-    { x: 78, y: 44, score: "0-0", live: false },
-    { x: 60, y: 58, score: "0-2", live: false },
-    { x: 40, y: 64, score: "3-1", live: true },
-    { x: 24, y: 52, score: "0-0", live: false },
+    { x: 18, y: 30 },
+    { x: 34, y: 18 },
+    { x: 52, y: 34, focus: true },
+    { x: 68, y: 20 },
+    { x: 78, y: 44 },
+    { x: 60, y: 58 },
+    { x: 40, y: 64 },
+    { x: 24, y: 52 },
   ]
   return (
     <div className="relative h-full w-full">
@@ -69,8 +68,7 @@ function GodViewScene({ revealed }: SceneProps) {
                 : "border-border bg-card/80 text-muted-foreground",
             )}
           >
-            <span>{n.score}</span>
-            {n.live && <span className="mt-0.5 h-1 w-1 rounded-full bg-primary" />}
+            <span>v</span>
           </motion.div>
         </div>
       ))}
@@ -80,10 +78,10 @@ function GodViewScene({ revealed }: SceneProps) {
         transition={{ duration: 0.4 }}
         className="absolute right-3 top-3 w-44 rounded-lg border border-border bg-popover/95 p-3 text-[10px] shadow-xl"
       >
-        <p className="mb-1 font-semibold text-foreground">Ecosystem intelligence</p>
-        <p className="text-muted-foreground">4 live nodes · 19 tracked entities</p>
+        <p className="mb-1 font-semibold text-foreground">Fixture graph</p>
+        <p className="text-muted-foreground">Illustration. A node is a match on the public list.</p>
         <div className="mt-2">
-          <LineageTag tone="real">Partially corroborated</LineageTag>
+          <LineageTag tone="real">Published list</LineageTag>
         </div>
       </motion.div>
     </div>
@@ -95,24 +93,21 @@ function GodViewScene({ revealed }: SceneProps) {
 /* ---------------------------------------------------------------------- */
 function RealityScene({ revealed }: SceneProps) {
   const pulses = [
-    { t: "12'", label: "Kickoff", tone: "real" as const },
-    { t: "38'", label: "Goal — fact confirmed", tone: "real" as const },
-    { t: "38'", label: "Minute", tone: "unavailable" as const },
-    { t: "61'", label: "Win probability", tone: "model" as const },
+    { t: "Score", label: "Published when the list has one", tone: "real" as const },
+    { t: "Clock", label: "The match clock from that list", tone: "real" as const },
+    { t: "Hypothesis", label: "Only before kickoff", tone: "model" as const },
+    { t: "Shot map", label: "Unavailable. The feed does not send one", tone: "unavailable" as const },
   ]
   return (
     <div className="flex h-full flex-col gap-3 p-4">
       <div className="flex items-center justify-between rounded-lg border border-border bg-card/60 px-3 py-2">
         <div className="flex items-center gap-2 text-xs font-medium">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
-          Tigres UANL <span className="text-muted-foreground">0–0</span> Minnesota United
+          Home <span className="text-muted-foreground">v</span> Away
         </div>
-        <motion.button
-          animate={revealed ? { boxShadow: "0 0 24px oklch(0.88 0.25 148 / 55%)" } : {}}
-          className="flex items-center gap-1 rounded-md border border-primary/50 px-2 py-1 text-[10px] font-medium text-primary"
-        >
-          <Film className="h-3 w-3" /> Watch Live
-        </motion.button>
+        <span className="rounded-md border border-border px-2 py-1 text-[10px] font-medium text-muted-foreground">
+          Illustration
+        </span>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 overflow-hidden">
         {pulses.map((p, i) => (
@@ -244,9 +239,9 @@ function IntelligenceScene({ revealed }: SceneProps) {
         transition={{ duration: 0.4 }}
         className="flex flex-col gap-1.5 overflow-hidden rounded-lg border border-border bg-input/20 p-3 text-[10px]"
       >
-        <p className="font-semibold text-foreground">Claim: high press compresses midfield space.</p>
-        <p className="text-muted-foreground">Supports: pressing intensity, field tilt, PPDA trend.</p>
-        <p className="text-muted-foreground">Weakens: opponent&apos;s back-three overload.</p>
+        <p className="font-semibold text-foreground">Claim: this shape compresses the middle.</p>
+        <p className="text-muted-foreground">Supports: the marks placed on this board.</p>
+        <p className="text-muted-foreground">Weakens: a fact the feed did not send.</p>
         <div className="mt-1">
           <LineageTag tone="derived">HYPOTHESIS</LineageTag>
         </div>
@@ -309,7 +304,7 @@ function EvidenceScene({ revealed }: SceneProps) {
   return (
     <div className="relative flex h-full">
       <div className="flex-1 space-y-1.5 p-4">
-        {["Possession", "Field tilt", "PPDA (inv.)", "xThreat"].map((s, i) => (
+        {["Published score", "Season count", "Win probability", "Shot map"].map((s, i) => (
           <div
             key={s}
             className={cn(
@@ -318,7 +313,9 @@ function EvidenceScene({ revealed }: SceneProps) {
             )}
           >
             <span className={i === 0 && revealed ? "text-primary" : "text-muted-foreground"}>{s}</span>
-            <span className="font-mono text-[9px] text-muted-foreground">OBS</span>
+            <span className="font-mono text-[9px] text-muted-foreground">
+              {["Real", "Derived", "Model", "Unavailable"][i]}
+            </span>
           </div>
         ))}
       </div>
@@ -331,7 +328,7 @@ function EvidenceScene({ revealed }: SceneProps) {
         <div className="mb-2 flex items-center gap-1.5 font-semibold text-foreground">
           <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Why we believe this
         </div>
-        <p className="mb-2 text-muted-foreground">Possession share is provider-reported and corroborated across two independent feeds.</p>
+        <p className="mb-2 text-muted-foreground">A published score keeps its source. A shot map stays unavailable when the feed does not send one.</p>
         <LineageTag tone="real">Provider reported</LineageTag>
       </motion.div>
     </div>
@@ -343,12 +340,12 @@ function EvidenceScene({ revealed }: SceneProps) {
 /* ---------------------------------------------------------------------- */
 function AccountScene({ revealed }: SceneProps) {
   const tiers = [
-    { name: "Free", caps: ["Watch & read"] },
-    { name: "Pro", caps: ["Edit tactics", "Generate briefs", "Record sessions"] },
-    { name: "Enterprise", caps: ["Team seats", "API access"] },
+    { name: "Supporter", caps: ["God View", "Night League"] },
+    { name: "Professional", caps: ["3D stadium", "Board editing", "Recorder"] },
+    { name: "Enterprise", caps: ["Seats", "API, when granted"] },
   ]
   return (
-    <div className="flex h-full flex-col gap-3 p-4">
+    <div className="flex h-full flex-col gap-3 p-4 pb-24">
       <div className="grid grid-cols-3 gap-2">
         {tiers.map((t, i) => (
           <motion.div
@@ -375,7 +372,7 @@ function AccountScene({ revealed }: SceneProps) {
         animate={revealed ? { boxShadow: "0 0 26px oklch(0.88 0.25 148 / 55%)" } : {}}
         className="mt-auto flex items-center justify-center gap-1.5 rounded-md border border-primary/60 bg-primary/10 py-2 text-[11px] font-medium text-primary"
       >
-        <Activity className="h-3.5 w-3.5" /> Sign up — any tier, instantly
+        <Activity className="h-3.5 w-3.5" /> Sign up opens Supporter
       </motion.div>
     </div>
   )
@@ -399,8 +396,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "godview",
     service: "God View",
-    title: "One ecosystem, watched live",
-    caption: "Every fixture, entity, and signal in one graph — click any node for its live state.",
+    title: "Fixtures on one graph",
+    caption: "An illustration of the fixture graph. Open God View for the matches on the public list. A node is a match.",
     durationMs: 3800,
     cursor: { x: "52%", y: "34%" },
     Component: GodViewScene,
@@ -408,8 +405,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "reality",
     service: "Reality Engine",
-    title: "Honest, second-by-second",
-    caption: "Goal facts and minutes are tracked separately — nothing is upgraded to look more certain than it is.",
+    title: "The match, as published",
+    caption: "An illustration. Reality opens after an account. A minute stays unavailable when the feed omits it.",
     durationMs: 3800,
     cursor: { x: "82%", y: "22%" },
     Component: RealityScene,
@@ -417,8 +414,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "tactical",
     service: "Tactical Board",
-    title: "Drag, clone, and test shapes",
-    caption: "A private sandbox for formations — clone the live shape and move players freely.",
+    title: "A board you can read",
+    caption: "An illustration of the sandbox. Editing the board stays with the Professional tier. This shape is not an optical feed.",
     durationMs: 3800,
     cursor: { x: "64%", y: "38%" },
     Component: TacticalScene,
@@ -426,8 +423,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "stadium",
     service: "3D Stadium",
-    title: "Walk the pitch in 3D",
-    caption: "Switch camera presets — eagle-eye, drone, bench cam, or free orbit.",
+    title: "Camera presets in the stadium",
+    caption: "An illustration. Eagle-eye, drone, bench cam, and free orbit sit inside the 3D stadium. That stadium stays with the Professional tier.",
     durationMs: 3600,
     cursor: { x: "28%", y: "88%" },
     Component: StadiumScene,
@@ -435,8 +432,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "intelligence",
     service: "Hypothesis Desk",
-    title: "Turn an opinion into a brief",
-    caption: "State a hypothesis, get assumptions, counter-views, and a falsifiability test — always labelled HYPOTHESIS.",
+    title: "A labelled hypothesis",
+    caption: "An illustration. A brief from this desk is labelled HYPOTHESIS. It stays with the Professional tier.",
     durationMs: 3800,
     cursor: { x: "22%", y: "34%" },
     Component: IntelligenceScene,
@@ -444,8 +441,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "investigation",
     service: "Investigation",
-    title: "Trace the relationships",
-    caption: "A graph for clubs, agents, transfers, and officials — built for exposing what's worth investigating.",
+    title: "The investigation desk",
+    caption: "An illustration. Investigation opens after an account. A missing fact stays unavailable.",
     durationMs: 3600,
     cursor: { x: "45%", y: "15%" },
     Component: InvestigationScene,
@@ -454,7 +451,7 @@ export const TRAILER_SCENES: TrailerScene[] = [
     id: "evidence",
     service: "Evidence Drawer",
     title: "\u201cWhy do we believe this?\u201d",
-    caption: "Every stat opens its lineage — provider-reported, derived, model-inferred, or unavailable.",
+    caption: "An illustration of the labels. A missing feed stays unavailable. One source is not two feeds.",
     durationMs: 3600,
     cursor: { x: "22%", y: "16%" },
     Component: EvidenceScene,
@@ -462,8 +459,8 @@ export const TRAILER_SCENES: TrailerScene[] = [
   {
     id: "account",
     service: "Account & Tiers",
-    title: "Pick the plan that fits",
-    caption: "Free to explore, Professional to create, Enterprise to run a team — switch anytime.",
+    title: "Sign-up opens Supporter",
+    caption: "Sign-up opens Supporter. Professional and Enterprise are granted.",
     durationMs: 3600,
     cursor: { x: "50%", y: "20%" },
     Component: AccountScene,

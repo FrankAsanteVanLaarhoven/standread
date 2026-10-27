@@ -1,6 +1,6 @@
 "use client"
 
-import { changeTier } from "@/app/actions/profile"
+import { chooseSeat } from "@/app/actions/seat"
 import { AuthShell } from "@/components/auth/auth-shell"
 import { TierCards } from "@/components/auth/tier-cards"
 import { NeonButton } from "@/components/os/ui"
@@ -47,14 +47,27 @@ export function AccountPortal({
   const [selected, setSelected] = useState<Tier>(tier)
   const [saving, setSaving] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
+  const [note, setNote] = useState<string | null>(null)
+  function choose(next: Tier) {
+    setSelected(next)
+    setNote(null)
+  }
 
   async function applyTier() {
     if (selected === current) return
     setSaving(true)
-    await changeTier(selected)
-    setSaving(false)
-    setCurrent(selected)
-    router.refresh()
+    setNote(null)
+    try {
+      await chooseSeat(selected)
+      setCurrent(selected)
+      setNote(`${TIERS[selected].name} is the plan this server is using. No charge was taken.`)
+      router.refresh()
+    } catch (err) {
+      setSelected(current)
+      setNote(err instanceof Error ? err.message : "The plan did not change. Try again.")
+    } finally {
+      setSaving(false)
+    }
   }
 
   async function doSignOut() {
@@ -123,14 +136,33 @@ export function AccountPortal({
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
             Change your plan
           </p>
-          <TierCards selected={selected} current={current} onSelect={setSelected} />
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <p className="text-[11px] text-muted-foreground">
-              Any plan is available — you can upgrade or downgrade at any time. Billing activates once payments are
-              connected.
+          <TierCards selected={selected} current={current} onSelect={choose} />
+          {note ? (
+            <p className="mt-3 text-sm" role="status">
+              {note}
             </p>
-            <NeonButton onClick={applyTier} disabled={saving || selected === current}>
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : selected === current ? "Current plan" : `Switch to ${TIERS[selected].name}`}
+          ) : null}
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[11px] text-muted-foreground">
+              No charge is taken. The plan you choose is the plan the tools on this server use. The prices on the cards are labels.
+            </p>
+            <NeonButton
+              type="button"
+              onClick={applyTier}
+              disabled={saving || selected === current}
+              aria-busy={saving}
+              className="shrink-0 whitespace-nowrap"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving the plan
+                </>
+              ) : selected === current ? (
+                "Current plan"
+              ) : (
+                `Use ${TIERS[selected].name}`
+              )}
             </NeonButton>
           </div>
         </div>

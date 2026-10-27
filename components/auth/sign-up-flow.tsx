@@ -6,7 +6,6 @@ import { signUp } from "@/lib/auth-client"
 import {
   type IntentAnswers,
   type Role,
-  type Tier,
   recommendTier,
   ROLE_OPTIONS,
   TIERS,
@@ -40,15 +39,13 @@ export function SignUpFlow() {
     [role, useCases, purpose, orgName],
   )
   const recommendation = useMemo(() => recommendTier(answers), [answers])
-  const [tier, setTier] = useState<Tier>("free")
-  const [tierTouched, setTierTouched] = useState(false)
-  const effectiveTier = tierTouched ? tier : recommendation.tier
 
   // Account
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
+  const [planNote, setPlanNote] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
   const showOrg = role ? ORG_ROLES.includes(role) : false
@@ -67,11 +64,12 @@ export function SignUpFlow() {
       setError(signErr.message ?? "Could not create your account. Try a different email.")
       return
     }
-    // Persist questionnaire + chosen tier (any tier allowed).
     try {
-      await completeOnboarding({ answers, tier: effectiveTier })
-    } catch {
-      // Non-fatal: account exists; profile can be set later in the portal.
+      await completeOnboarding({ answers, tier: "free" })
+    } catch (err) {
+      setLoading(false)
+      setError(err instanceof Error ? err.message : "The account exists, but the profile was not saved. Sign in and try again.")
+      return
     }
     setLoading(false)
     router.push("/app")
@@ -189,17 +187,23 @@ export function SignUpFlow() {
         <div className="flex flex-col gap-4">
           <div className="rounded-xl border border-primary/30 bg-primary/5 px-3 py-2">
             <p className="text-[11px] text-muted-foreground">
-              Based on your answers we suggest{" "}
-              <span className="font-semibold text-primary">{TIERS[recommendation.tier].name}</span>. {recommendation.reason}{" "}
-              You can choose any plan.
+              Based on your answers, <span className="font-semibold text-primary">{TIERS[recommendation.tier].name}</span> is
+              the fit. {recommendation.reason} This form opens a Supporter account. After you sign in, Account is where
+              you choose Professional or Enterprise. No charge is taken on this server.
             </p>
           </div>
+          {planNote ? <p className="text-sm text-muted-foreground">{planNote}</p> : null}
           <TierCards
-            selected={effectiveTier}
+            selected="free"
             recommended={recommendation.tier}
             onSelect={(t) => {
-              setTier(t)
-              setTierTouched(true)
+              if (t === "free") {
+                setPlanNote(null)
+                return
+              }
+              setPlanNote(
+                `${TIERS[t].name} is chosen on the account page after you sign in. This form opens as Supporter. No charge is taken.`,
+              )
             }}
           />
           <div className="flex gap-2">
@@ -211,7 +215,7 @@ export function SignUpFlow() {
               <ArrowLeft className="h-4 w-4" /> Back
             </button>
             <NeonButton onClick={() => setStep("account")} className="flex-1">
-              Continue with {TIERS[effectiveTier].name} <ArrowRight className="h-4 w-4" />
+              Continue as Supporter <ArrowRight className="h-4 w-4" />
             </NeonButton>
           </div>
         </div>
@@ -231,8 +235,8 @@ export function SignUpFlow() {
             required
           />
           <p className="text-[11px] text-muted-foreground">
-            You&apos;re signing up for <span className="font-semibold text-primary">{TIERS[effectiveTier].name}</span>{" "}
-            ({TIERS[effectiveTier].price} {TIERS[effectiveTier].priceNote}).
+            You&apos;re opening a Supporter account. It is free. After you sign in, Account is where you choose
+            Professional, which opens the 3D stadium. No charge is taken.
           </p>
           {error && (
             <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">

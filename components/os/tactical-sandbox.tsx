@@ -1,13 +1,14 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { motion } from "framer-motion"
 import {
   ArrowUpRight,
   Box,
+  Circle,
   Copy,
   Eraser,
   GitCompareArrows,
+  Minus,
   MousePointer2,
   Pause,
   Pen,
@@ -17,12 +18,15 @@ import {
   Redo2,
   RotateCcw,
   Square,
+  Trash2,
   Undo2,
   Video,
 } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { FORMATION_TEMPLATES, TRACKING_STATE_META, type TacticalScene } from "@/lib/contracts"
-import { useFixture, useScene } from "@/lib/client/api"
+import { playbackSegment } from "@/lib/tactical/playback"
+import { portraitSrc } from "@/lib/tactical/portrait"
+import { useFixture, useFixtures, useScene } from "@/lib/client/api"
 import type { FrameSource, RecFrame } from "@/lib/tactical/recorder"
 import dynamic from "next/dynamic"
 import { useViewer } from "@/components/auth/tier-context"
@@ -45,17 +49,52 @@ const Tactical3DView = dynamic(() => import("./tactical-3d/tactical-3d-view").th
 type Vec = { x: number; y: number }
 type Work = { players: Record<string, Vec>; ball: Vec }
 type Drawing =
-  | { id: string; type: "arrow"; from: Vec; to: Vec }
+  | { id: string; type: "arrow" | "dashed" | "line"; from: Vec; to: Vec }
+  | { id: string; type: "zone"; at: Vec; rx: number; ry: number }
   | { id: string; type: "path"; points: Vec[] }
-type Tool = "select" | "arrow" | "freehand" | "ball" | "erase"
+type Tool = "select" | "arrow" | "dashed" | "line" | "zone" | "freehand" | "ball" | "rub" | "erase"
 
 const TOOLS: { id: Tool; label: string; icon: typeof MousePointer2 }[] = [
-  { id: "select", label: "Select / Move player", icon: MousePointer2 },
-  { id: "ball", label: "Move ball", icon: Radio },
-  { id: "arrow", label: "Arrow / pass path", icon: ArrowUpRight },
-  { id: "freehand", label: "Freehand run path", icon: Pen },
-  { id: "erase", label: "Erase drawings", icon: Eraser },
+  { id: "select", label: "Move", icon: MousePointer2 },
+  { id: "ball", label: "Ball", icon: Radio },
+  { id: "arrow", label: "Arrow", icon: ArrowUpRight },
+  { id: "dashed", label: "Dash", icon: ArrowUpRight },
+  { id: "line", label: "Line", icon: Minus },
+  { id: "zone", label: "Zone", icon: Circle },
+  { id: "freehand", label: "Draw", icon: Pen },
+  { id: "rub", label: "Erase", icon: Eraser },
+  { id: "erase", label: "Clear", icon: Trash2 },
 ]
+
+function drawingDistance(drawing: Drawing, point: Vec): number {
+  if (drawing.type === "zone") {
+    const rx = Math.max(drawing.rx, 0.4)
+    const ry = Math.max(drawing.ry, 0.4)
+    const norm = Math.hypot((point.x - drawing.at.x) / rx, (point.y - drawing.at.y) / ry)
+    if (norm <= 1) return 0
+    return (norm - 1) * Math.min(rx, ry)
+  }
+  if (drawing.type === "path") {
+    return drawing.points.reduce((best, spot) => Math.min(best, Math.hypot(spot.x - point.x, spot.y - point.y)), Number.POSITIVE_INFINITY)
+  }
+  const dx = drawing.to.x - drawing.from.x
+  const dy = drawing.to.y - drawing.from.y
+  const len = dx * dx + dy * dy
+  const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((point.x - drawing.from.x) * dx + (point.y - drawing.from.y) * dy) / len))
+  return Math.hypot(drawing.from.x + t * dx - point.x, drawing.from.y + t * dy - point.y)
+}
+
+function drawingTool(tool: Tool): boolean {
+  return tool === "arrow" || tool === "dashed" || tool === "line" || tool === "zone" || tool === "freehand"
+}
+
+/** Keep a piece on the pitch, including both boxes and both touchlines. */
+function clampPiece(point: Vec): Vec {
+  return {
+    x: Math.max(2, Math.min(98, point.x)),
+    y: Math.max(3, Math.min(97, point.y)),
+  }
+}
 
 function snapshot(scene: TacticalScene): Work {
   return {
@@ -72,16 +111,25 @@ function relCoords(e: PointerEvent | React.PointerEvent, el: HTMLElement): Vec {
   }
 }
 
-export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
+export function TacticalSandbox({
+  fixtureId,
+  onFixture,
+}: {
+  fixtureId: string | null
+  onFixture?: (fixtureId: string) => void
+}) {
   const { play } = useSound()
   const { can } = useViewer()
-  // Free tier is view-only: editing the board requires the "tactical.edit"
-  // capability (Pro & Enterprise). Everyone can still watch & explore.
+  // Supporter is view-only. Editing, the 3D stadium, and the recorder are
+  // separate Professional capabilities. A partial grant still opens the one it has.
   const canEdit = can("tactical.edit")
+  const can3d = can("tactical.3d")
+  const canRecord = can("recorder")
   const { data: sceneEnv } = useScene(fixtureId)
   const scene = sceneEnv?.data
   // Real fixture context (team names + scoreline + clock) for the 3D scoreboard.
   const { data: fixtureEnv } = useFixture(fixtureId)
+  const { data: fixturesEnv } = useFixtures()
   const fixture = fixtureEnv?.data
 
   const pitchRef = useRef<HTMLDivElement>(null)
@@ -105,8 +153,30 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
   const histRef = useRef<Work[]>([])
   const redoRef = useRef<Work[]>([])
   const dragRef = useRef<{ kind: "player"; id: string } | { kind: "ball" } | null>(null)
+  const workRef = useRef<Work | null>(null)
+  const [dragging, setDragging] = useState(false)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [presenting, setPresenting] = useState(false)
+  const [histTick, setHistTick] = useState(0)
   // Throttles history snapshots during continuous 3D drags/keyboard nudges.
   const last3dEditRef = useRef(0)
+
+  useEffect(() => {
+    workRef.current = work
+  }, [work])
+
+  const pieceKey = scene ? `${scene.fixtureId}:${scene.source}:${scene.players.map((player) => player.playerId).join("|")}` : ""
+  useEffect(() => {
+    if (!pieceKey) return
+    setWork(null)
+    workRef.current = null
+    setMode("tracking")
+    setSelectedId(null)
+    setPresenting(false)
+    histRef.current = []
+    redoRef.current = []
+    setHistTick((tick) => tick + 1)
+  }, [pieceKey])
 
   const observed = scene ? snapshot(scene) : null
   const display = mode === "sandbox" && work ? work : observed
@@ -115,6 +185,7 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
     histRef.current.push(JSON.parse(JSON.stringify(w)))
     if (histRef.current.length > 40) histRef.current.shift()
     redoRef.current = []
+    setHistTick((tick) => tick + 1)
   }, [])
 
   const enterSandbox = useCallback(() => {
@@ -160,6 +231,7 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
     redoRef.current.push(JSON.parse(JSON.stringify(work)))
     const prev = histRef.current.pop()!
     setWork(prev)
+    setHistTick((tick) => tick + 1)
   }, [work, play])
 
   const redo = useCallback(() => {
@@ -168,6 +240,7 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
     const next = redoRef.current.pop()!
     if (work) histRef.current.push(JSON.parse(JSON.stringify(work)))
     setWork(next)
+    setHistTick((tick) => tick + 1)
   }, [work, play])
 
   const reset = useCallback(() => {
@@ -180,6 +253,7 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
     setCompare(false)
     histRef.current = []
     redoRef.current = []
+    setHistTick((tick) => tick + 1)
   }, [scene, play])
 
   const captureKeyframe = useCallback(() => {
@@ -239,64 +313,173 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
     setDrawings(f.drawings as Drawing[])
   }, [])
 
-  /* -------- pointer handlers for token dragging -------- */
+  const armBoard = useCallback(() => {
+    if (!scene || !canEdit) return null
+    const current = workRef.current ?? snapshot(scene)
+    if (mode !== "sandbox" || !workRef.current) {
+      pushHistory(current)
+      workRef.current = current
+      setWork(current)
+      setMode("sandbox")
+    }
+    return workRef.current
+  }, [scene, canEdit, mode, pushHistory])
+
+  const chooseTool = useCallback(
+    (id: Tool) => {
+      if (!canEdit) return
+      play("soft")
+      if (id === "erase") {
+        armBoard()
+        setDrawings([])
+        setDraft(null)
+        setTool("select")
+        return
+      }
+      if (id === "rub") {
+        setTool("rub")
+        return
+      }
+      if (id !== "select") armBoard()
+      setTool(id)
+    },
+    [canEdit, play, armBoard],
+  )
+
+  const movePiece = useCallback(
+    (kind: "player" | "ball", id: string | null, point: Vec) => {
+      const current = workRef.current
+      if (!current) return
+      const next =
+        kind === "ball"
+          ? { ...current, ball: point }
+          : { ...current, players: { ...current.players, [id!]: point } }
+      workRef.current = next
+      setWork(next)
+    },
+    [],
+  )
+
   const onTokenDown = (e: React.PointerEvent, id: string) => {
-    if (replaying || !canEdit) return
-    if (tool !== "select" || mode !== "sandbox" || !work) return
+    if (replaying || !canEdit || drawingTool(tool)) return
+    if (tool !== "select") return
+    e.preventDefault()
     e.stopPropagation()
-    ;(e.target as HTMLElement).setPointerCapture(e.pointerId)
-    pushHistory(work)
+    setSelectedId(id)
+    const fresh = mode !== "sandbox" || !workRef.current
+    if (!armBoard()) return
+    if (!fresh) pushHistory(workRef.current!)
     dragRef.current = { kind: "player", id }
+    setDragging(true)
   }
   const onBallDown = (e: React.PointerEvent) => {
-    if (replaying || !canEdit) return
-    if (tool !== "ball" || mode !== "sandbox" || !work) return
+    if (replaying || !canEdit || drawingTool(tool)) return
+    if (tool !== "select" && tool !== "ball") return
+    e.preventDefault()
     e.stopPropagation()
-    ;(e.target as HTMLElement).setPointerCapture(e.pointerId)
-    pushHistory(work)
+    const fresh = mode !== "sandbox" || !workRef.current
+    if (!armBoard()) return
+    if (!fresh) pushHistory(workRef.current!)
     dragRef.current = { kind: "ball" }
+    setDragging(true)
   }
 
-  /* -------- pointer handlers on the pitch (drag + drawing) -------- */
+  /* -------- pointer handlers on the pitch (drawing) -------- */
   const onPitchDown = (e: React.PointerEvent) => {
-    if (replaying || !canEdit) return
-    if (!pitchRef.current) return
-    if (tool === "arrow" || tool === "freehand") {
-      const p = relCoords(e, pitchRef.current)
-      const id = `d-${Date.now()}`
-      setDraft(tool === "arrow" ? { id, type: "arrow", from: p, to: p } : { id, type: "path", points: [p] })
-    }
-  }
-  const onPitchMove = (e: React.PointerEvent) => {
-    if (!pitchRef.current) return
-    const p = relCoords(e, pitchRef.current)
-    // dragging a token
-    if (dragRef.current && work) {
-      if (dragRef.current.kind === "ball") {
-        setWork({ ...work, ball: p })
-      } else {
-        const id = dragRef.current.id
-        setWork({ ...work, players: { ...work.players, [id]: p } })
+    if (replaying || !canEdit || !pitchRef.current) return
+    if (tool === "rub") {
+      const point = relCoords(e, pitchRef.current)
+      let closest: { id: string; distance: number } | null = null
+      for (const drawing of drawings) {
+        const distance = drawingDistance(drawing, point)
+        if (distance <= 6 && (!closest || distance < closest.distance)) closest = { id: drawing.id, distance }
       }
+      if (!closest) return
+      const removeId = closest.id
+      setDrawings((items) => items.filter((item) => item.id !== removeId))
+      play("soft")
       return
     }
-    // drawing
-    if (draft) {
-      if (draft.type === "arrow") setDraft({ ...draft, to: p })
-      else setDraft({ ...draft, points: [...draft.points, p] })
-    }
+    if (!drawingTool(tool)) return
+    armBoard()
+    const p = relCoords(e, pitchRef.current)
+    const id = `d-${Date.now()}`
+    if (tool === "freehand") setDraft({ id, type: "path", points: [p] })
+    else if (tool === "zone") setDraft({ id, type: "zone", at: p, rx: 0.4, ry: 0.4 })
+    else if (tool === "arrow" || tool === "dashed" || tool === "line") setDraft({ id, type: tool, from: p, to: p })
+  }
+  const onPitchMove = (e: React.PointerEvent) => {
+    if (!pitchRef.current || !draft) return
+    const p = relCoords(e, pitchRef.current)
+    if (draft.type === "path") setDraft({ ...draft, points: [...draft.points, p] })
+    else if (draft.type === "zone") {
+      setDraft({ ...draft, rx: Math.max(0.4, Math.abs(p.x - draft.at.x)), ry: Math.max(0.4, Math.abs(p.y - draft.at.y)) })
+    } else setDraft({ ...draft, to: p })
   }
   const onPitchUp = () => {
-    if (dragRef.current) {
-      play("soft")
-      dragRef.current = null
-    }
-    if (draft) {
-      setDrawings((d) => [...d, draft])
-      setDraft(null)
-      play("soft")
-    }
+    if (!draft) return
+    setDrawings((d) => [...d, draft])
+    setDraft(null)
+    play("soft")
   }
+
+  useEffect(() => {
+    function onMove(event: PointerEvent) {
+      const drag = dragRef.current
+      if (!drag || !pitchRef.current) return
+      movePiece(drag.kind, drag.kind === "player" ? drag.id : null, clampPiece(relCoords(event, pitchRef.current)))
+    }
+    function onUp() {
+      if (!dragRef.current) return
+      dragRef.current = null
+      setDragging(false)
+      play("soft")
+    }
+    window.addEventListener("pointermove", onMove)
+    window.addEventListener("pointerup", onUp)
+    return () => {
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerup", onUp)
+    }
+  }, [movePiece, play])
+
+  const stepPlayer = useCallback(
+    (direction: number) => {
+      if (!scene) return
+      const ids = scene.players.map((player) => player.playerId)
+      if (ids.length === 0) return
+      const at = selectedId ? ids.indexOf(selectedId) : -1
+      const next = ids[(at + direction + ids.length) % ids.length]
+      setSelectedId(next)
+    },
+    [scene, selectedId],
+  )
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (!selectedId || !canEdit || replaying || !pitchRef.current) return
+      const target = event.target
+      if (target instanceof HTMLElement && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return
+      if (!(target instanceof Node) || !pitchRef.current.contains(target)) return
+      const step = event.shiftKey ? 4 : 1.5
+      let dx = 0
+      let dy = 0
+      if (event.key === "ArrowLeft") dx = -step
+      else if (event.key === "ArrowRight") dx = step
+      else if (event.key === "ArrowUp") dy = -step
+      else if (event.key === "ArrowDown") dy = step
+      else return
+      event.preventDefault()
+      const current = armBoard()
+      if (!current) return
+      const at = current.players[selectedId]
+      if (!at) return
+      pushHistory(current)
+      movePiece("player", selectedId, clampPiece({ x: at.x + dx, y: at.y + dy }))
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [selectedId, canEdit, replaying, armBoard, movePiece, pushHistory])
 
   /* -------- 3D: warm the chunk on idle so first open is instant -------- */
   useEffect(() => {
@@ -314,26 +497,34 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
 
   /* -------- keep the 3D scene alive once shown (instant re-toggle) -------- */
   useEffect(() => {
-    if (view === "3d") setMounted3D(true)
-  }, [view])
+    if (view === "3d" && can3d) setMounted3D(true)
+    if (!can3d && view === "3d") setView("2d")
+  }, [view, can3d])
+
+  useEffect(() => {
+    if (!canRecord && recorderOpen) setRecorderOpen(false)
+  }, [canRecord, recorderOpen])
 
   /* -------- scenario playback: interpolate through keyframes -------- */
   useEffect(() => {
     if (!playing || keyframes.length < 2) return
     let raf = 0
     const start = performance.now()
-    const segMs = 1400
-    const total = segMs * (keyframes.length - 1)
     const tick = (t: number) => {
-      const elapsed = (t - start) % total
-      const seg = Math.floor(elapsed / segMs)
-      const f = (elapsed - seg * segMs) / segMs
-      const a = keyframes[seg]
-      const b = keyframes[seg + 1] ?? keyframes[seg]
-      const lerp = (u: Vec, v: Vec): Vec => ({ x: u.x + (v.x - u.x) * f, y: u.y + (v.y - u.y) * f })
-      const players: Record<string, Vec> = {}
-      for (const id of Object.keys(a.players)) players[id] = lerp(a.players[id], b.players[id] ?? a.players[id])
-      setWork({ players, ball: lerp(a.ball, b.ball) })
+      const step = playbackSegment(t - start, keyframes.length)
+      const a = step ? keyframes[step.seg] : undefined
+      const b = step ? keyframes[step.seg + 1] : undefined
+      if (step && a?.players && a.ball && b?.players && b.ball) {
+        const f = step.f
+        const lerp = (u: Vec, v: Vec): Vec => ({ x: u.x + (v.x - u.x) * f, y: u.y + (v.y - u.y) * f })
+        const players: Record<string, Vec> = {}
+        for (const id of Object.keys(a.players)) {
+          const from = a.players[id]
+          if (!from) continue
+          players[id] = lerp(from, b.players[id] ?? from)
+        }
+        setWork({ players, ball: lerp(a.ball, b.ball) })
+      }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -350,17 +541,50 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
 
   const tsMeta = TRACKING_STATE_META[scene.trackingState]
   const editable = mode === "sandbox" && !!work && canEdit
+  const selectedPlayer = scene.players.find((player) => player.playerId === selectedId) ?? null
+  const lockedTools = [
+    !canEdit ? "board editing" : null,
+    !can3d ? "the 3D stadium" : null,
+    !canRecord ? "the pitch recorder" : null,
+  ].filter((item): item is string => item !== null)
 
   return (
     <Glass strong className="p-4">
-      {!canEdit && <UpgradeGate feature="Editing the tactical board" className="mb-3" />}
+      {lockedTools.length > 0 && (
+        <UpgradeGate feature={lockedFeature(lockedTools)} className="mb-3" />
+      )}
       {/* Header: mode + provenance */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Crosshair className="h-4 w-4 text-primary" />
         <h3 className="text-sm font-semibold tracking-tight">Tactical Board</h3>
+        <label className="flex min-w-0 flex-1 items-center gap-2 text-[11px] text-muted-foreground">
+          Match
+          <select
+            aria-label="Match"
+            value={fixtureId ?? ""}
+            onChange={(event) => {
+              const next = event.target.value
+              if (!next || next === fixtureId) return
+              play("toggle")
+              onFixture?.(next)
+            }}
+            className="min-w-0 flex-1 truncate rounded-lg border border-border bg-background px-2 py-1 text-foreground"
+          >
+            {fixtureId && !(fixturesEnv?.data ?? []).some((item) => item.fixtureId === fixtureId) ? (
+              <option value={fixtureId}>
+                {fixture?.home.name ?? "Home"} v {fixture?.away.name ?? "Away"}
+              </option>
+            ) : null}
+            {(fixturesEnv?.data ?? []).map((item) => (
+              <option key={item.fixtureId} value={item.fixtureId}>
+                {item.home.name} v {item.away.name}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="ml-1 flex items-center gap-1 rounded-lg bg-input/50 p-0.5">
           <ModeChip active={mode === "tracking"} onClick={() => { play("toggle"); setMode("tracking") }}>
-            Real Tracking
+            Board
           </ModeChip>
           <ModeChip active={mode === "sandbox"} onClick={editable ? () => { play("toggle"); setMode("sandbox") } : enterSandbox}>
             Sandbox
@@ -370,20 +594,37 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
           <ModeChip active={view === "2d"} onClick={() => { play("toggle"); setView("2d") }}>
             <Square className="mr-1 inline h-3 w-3" />2D
           </ModeChip>
-          <ModeChip active={view === "3d"} onClick={() => { play("toggle"); setView("3d") }}>
+          <ModeChip
+            active={view === "3d"}
+            disabled={!can3d}
+            onClick={() => {
+              if (!can3d) return
+              play("toggle")
+              setView("3d")
+            }}
+          >
             <Box className="mr-1 inline h-3 w-3" />3D Stadium
           </ModeChip>
         </div>
         <span className="ml-auto flex items-center gap-2">
           <button
-            onClick={() => { play("toggle"); setRecorderOpen((o) => !o) }}
+            type="button"
+            disabled={!canRecord}
+            aria-disabled={!canRecord}
+            onClick={() => {
+              if (!canRecord) return
+              play("toggle")
+              setRecorderOpen((o) => !o)
+            }}
+            title={canRecord ? "Record and replay this board" : "The pitch recorder stays with the Professional tier"}
             className={cn(
               "flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors",
-              recorderOpen
+              !canRecord && "cursor-not-allowed opacity-50",
+              canRecord && recorderOpen
                 ? "border-primary/50 bg-primary/10 text-primary"
-                : "border-border bg-input/40 text-muted-foreground hover:text-foreground",
+                : "border-border bg-input/40 text-muted-foreground",
+              canRecord && !recorderOpen && "hover:text-foreground",
             )}
-            title="Record & replay this tactical discussion"
           >
             <Video className="h-3.5 w-3.5" /> Recorder
           </button>
@@ -406,11 +647,32 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
               : "border-border bg-input/20 text-muted-foreground",
         )}
       >
-        {mode === "sandbox" ? (
-          <>Analyst scenario — positions are a hypothesis, not observed tracking.</>
+        {scene.source === "published-lineup-on-formation" ? (
+          <>
+            {scene.players.some((player) => portraitSrc(player.imageRef))
+              ? "Portraits and names are the published lineup."
+              : "Names are the published lineup. That lineup did not include a portrait."}{" "}
+            Each spot is a formation slot. Drag a piece anywhere on the pitch. The feed did not send a tracking
+            coordinate.
+          </>
+        ) : scene.source === "published-squad-on-formation" ? (
+          <>
+            {scene.players.some((player) => portraitSrc(player.imageRef))
+              ? "Portraits and names are the published squad list, in squad-number order."
+              : "Names are the published squad list, in squad-number order. The players on these spots have no published portrait."}{" "}
+            This fixture has not named the starters.{" "}
+            {scene.players.some((player) => player.team === "home") &&
+            scene.players.some((player) => player.team === "away")
+              ? "Each spot is a formation hypothesis."
+              : "One club's list did not place a player, so that half is empty."}{" "}
+            Drag a piece anywhere on the pitch.
+          </>
+        ) : mode === "sandbox" ? (
+          <>Analyst scenario — positions are a hypothesis, not observed tracking. Drag reaches the whole pitch.</>
         ) : (
           <>
-            {tsMeta.label}: {tsMeta.note}. No optical feed is connected, so this shape is a synthetic reconstruction.
+            {tsMeta.label}: {tsMeta.note}. Drag a piece to move it. These spots are a formation, not tracked positions.
+            The lineup did not publish a portrait.
           </>
         )}
       </div>
@@ -421,7 +683,15 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
             fixtureId={scene.fixtureId}
             players={scene.players.map((p) => {
               const pos = display.players[p.playerId] ?? { x: p.x, y: p.y }
-              return { playerId: p.playerId, x: pos.x, y: pos.y, team: p.team, number: p.shirtNumber, name: p.displayName }
+              return {
+                playerId: p.playerId,
+                x: pos.x,
+                y: pos.y,
+                team: p.team,
+                number: p.shirtNumber,
+                name: p.displayName,
+                photo: portraitSrc(p.imageRef),
+              }
             })}
             ball={display.ball}
             editable={editable && !replaying}
@@ -435,8 +705,52 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
           />
         </div>
       )}
-      <div className={cn("grid grid-cols-1 gap-3 lg:grid-cols-[1fr_180px]", view === "3d" && "hidden")}>
-        {/* PITCH */}
+      <div className={cn("grid grid-cols-1 gap-3 lg:grid-cols-[1fr_200px]", view === "3d" && "hidden")}>
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex flex-wrap gap-1" role="toolbar" aria-label="Pitch tools">
+            {TOOLS.map((item) => {
+              const Icon = item.icon
+              const on = tool === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  title={item.label}
+                  aria-label={item.label}
+                  aria-pressed={on}
+                  disabled={!canEdit && item.id !== "select"}
+                  onClick={() => chooseTool(item.id)}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium disabled:opacity-30",
+                    on ? "border-primary/60 bg-primary/15 text-primary" : "border-border text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  {item.label}
+                </button>
+              )
+            })}
+            <button
+              type="button"
+              aria-label="Undo"
+              disabled={histTick < 0 || histRef.current.length === 0}
+              onClick={undo}
+              className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-medium text-muted-foreground disabled:opacity-30"
+            >
+              <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Undo
+            </button>
+            <button
+              type="button"
+              aria-label="Redo"
+              disabled={histTick < 0 || redoRef.current.length === 0}
+              onClick={redo}
+              className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-medium text-muted-foreground disabled:opacity-30"
+            >
+              <Redo2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Redo
+            </button>
+          </div>
         <div
           ref={pitchRef}
           onPointerDown={onPitchDown}
@@ -446,7 +760,7 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
           style={{
             background:
               "radial-gradient(circle at 50% 50%, oklch(0.28 0.05 155 / 0.5), oklch(0.16 0.02 250 / 0.6)), oklch(0.14 0.02 250)",
-            cursor: tool === "arrow" || tool === "freehand" ? "crosshair" : "default",
+            cursor: drawingTool(tool) || tool === "rub" ? "crosshair" : "default",
           }}
         >
           <PitchLines />
@@ -488,20 +802,8 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
               })}
 
             {/* committed drawings */}
-            {drawings.map((d) =>
-              d.type === "arrow" ? (
-                <line
-                  key={d.id}
-                  x1={d.from.x}
-                  y1={d.from.y}
-                  x2={d.to.x}
-                  y2={d.to.y}
-                  stroke="var(--neon)"
-                  strokeWidth={0.5}
-                  markerEnd="url(#ah)"
-                  vectorEffect="non-scaling-stroke"
-                />
-              ) : (
+            {[...drawings, ...(draft ? [draft] : [])].map((d) =>
+              d.type === "path" ? (
                 <polyline
                   key={d.id}
                   points={d.points.map((p) => `${p.x},${p.y}`).join(" ")}
@@ -512,31 +814,33 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                 />
-              ),
-            )}
-            {/* draft drawing */}
-            {draft &&
-              (draft.type === "arrow" ? (
-                <line
-                  x1={draft.from.x}
-                  y1={draft.from.y}
-                  x2={draft.to.x}
-                  y2={draft.to.y}
+              ) : d.type === "zone" ? (
+                <ellipse
+                  key={d.id}
+                  cx={d.at.x}
+                  cy={d.at.y}
+                  rx={d.rx}
+                  ry={d.ry}
+                  fill="oklch(0.85 0.19 155 / 0.16)"
                   stroke="var(--neon)"
-                  strokeWidth={0.5}
-                  strokeDasharray="1 1"
-                  markerEnd="url(#ah)"
+                  strokeWidth={0.4}
                   vectorEffect="non-scaling-stroke"
                 />
               ) : (
-                <polyline
-                  points={draft.points.map((p) => `${p.x},${p.y}`).join(" ")}
-                  fill="none"
+                <line
+                  key={d.id}
+                  x1={d.from.x}
+                  y1={d.from.y}
+                  x2={d.to.x}
+                  y2={d.to.y}
                   stroke="var(--neon)"
                   strokeWidth={0.5}
+                  strokeDasharray={d.type === "dashed" ? "1.4 1" : undefined}
+                  markerEnd={d.type === "line" ? undefined : "url(#ah)"}
                   vectorEffect="non-scaling-stroke"
                 />
-              ))}
+              ),
+            )}
           </svg>
 
           {/* observed ghosts (compare mode) */}
@@ -553,51 +857,79 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
 
           {/* ball */}
           <button
+            type="button"
             aria-label="Ball"
             onPointerDown={onBallDown}
             className="absolute z-30 -translate-x-1/2 -translate-y-1/2"
             style={{
               left: `${display.ball.x}%`,
               top: `${display.ball.y}%`,
-              cursor: tool === "ball" && editable ? "grab" : "default",
-              pointerEvents: tool === "arrow" || tool === "freehand" ? "none" : "auto",
+              cursor: editable && !drawingTool(tool) ? "grab" : "default",
+              pointerEvents: drawingTool(tool) ? "none" : "auto",
             }}
           >
-            <span className="block h-2.5 w-2.5 rounded-full bg-foreground ring-2 ring-background" style={{ boxShadow: "0 0 8px var(--foreground)" }} />
+            <span className="block h-3.5 w-3.5 rounded-full bg-foreground ring-2 ring-background" style={{ boxShadow: "0 0 8px var(--foreground)" }} />
           </button>
 
           {/* player tokens */}
           {scene.players.map((p) => {
             const pos = display.players[p.playerId] ?? { x: p.x, y: p.y }
-            const home = p.team === "home"
+            const selected = selectedId === p.playerId
             return (
-              <motion.button
+              <button
+                type="button"
                 key={p.playerId}
+                aria-label={`${p.displayName}${p.numberPublished === false ? "" : `, ${p.shirtNumber}`}`}
                 onPointerDown={(e) => onTokenDown(e, p.playerId)}
-                initial={false}
-                animate={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-                transition={playing ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }}
                 className="absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
                 style={{
+                  left: `${pos.x}%`,
+                  top: `${pos.y}%`,
                   cursor: tool === "select" && editable ? "grab" : "default",
-                  pointerEvents: tool === "arrow" || tool === "freehand" ? "none" : "auto",
+                  pointerEvents: drawingTool(tool) ? "none" : "auto",
+                  opacity: presenting && !selected ? 0.35 : 1,
+                  transition: dragging || playing ? "none" : "left 180ms linear, top 180ms linear",
                 }}
               >
-                <span
-                  className={cn(
-                    "flex items-center justify-center rounded-full text-[9px] font-bold ring-2",
-                    home
-                      ? "bg-primary text-primary-foreground ring-primary/40"
-                      : "bg-card text-foreground ring-border",
-                  )}
-                  style={{ width: 22, height: 22, boxShadow: home ? "0 0 10px var(--neon)" : undefined }}
-                >
-                  {p.shirtNumber}
-                </span>
-                <span className="mt-0.5 max-w-14 truncate text-[7px] font-medium text-foreground/80">{p.displayName}</span>
-              </motion.button>
+                <PitchPiece player={p} selected={selected} />
+              </button>
             )
           })}
+
+          {selectedPlayer && (
+            <div
+              role="toolbar"
+              aria-label="Selected player"
+              className="absolute bottom-2 left-1/2 z-40 flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-background px-2 py-1 text-[11px]"
+            >
+              <button
+                type="button"
+                onClick={() => setPresenting((value) => !value)}
+                className={cn("rounded-full px-2 py-1 font-medium", presenting ? "text-primary" : "text-muted-foreground")}
+              >
+                {presenting ? "Presenting" : "Present"}
+              </button>
+              <button type="button" className="rounded-full px-2 py-1" onClick={() => stepPlayer(-1)} aria-label="Previous player">
+                Prev
+              </button>
+              <span className="max-w-28 truncate px-1 font-medium">{selectedPlayer.displayName}</span>
+              <button type="button" className="rounded-full px-2 py-1" onClick={() => stepPlayer(1)} aria-label="Next player">
+                Next
+              </button>
+              <button
+                type="button"
+                className="rounded-full px-2 py-1 text-muted-foreground"
+                onClick={() => {
+                  setPresenting(false)
+                  setSelectedId(null)
+                }}
+                aria-label="Exit presentation"
+              >
+                Exit
+              </button>
+            </div>
+          )}
+        </div>
         </div>
 
         {/* SIDE CONTROLS */}
@@ -616,29 +948,10 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
 
           {/* Toolbar */}
           <div>
-            <Label>Tools</Label>
-            <div className="mt-1.5 grid grid-cols-5 gap-1 lg:grid-cols-3">
-              {TOOLS.map((t) => {
-                const Icon = t.icon
-                const on = tool === t.id
-                return (
-                  <button
-                    key={t.id}
-                    title={t.label}
-                    aria-label={t.label}
-                    onMouseEnter={() => play("hover")}
-                    onClick={() => { play("soft"); t.id === "erase" ? (setDrawings([]), setTool("select")) : setTool(t.id) }}
-                    disabled={!editable && t.id !== "select"}
-                    className={cn(
-                      "flex aspect-square items-center justify-center rounded-lg border transition-colors disabled:opacity-30",
-                      on ? "border-primary/60 bg-primary/15 text-primary neon-halo" : "border-border text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </button>
-                )
-              })}
-            </div>
+            <Label>Marks</Label>
+            <p className="mt-1 text-[10px] leading-snug text-muted-foreground">
+              Move, arrow, dash, line, zone, and draw. Erase removes one mark. Clear removes every mark. Arrow keys nudge the selected piece.
+            </p>
           </div>
 
           {/* Formations */}
@@ -722,6 +1035,60 @@ export function TacticalSandbox({ fixtureId }: { fixtureId: string | null }) {
 /* Bits                                                               */
 /* ------------------------------------------------------------------ */
 
+function PitchPiece({
+  player,
+  selected,
+}: {
+  player: TacticalScene["players"][number]
+  selected: boolean
+}) {
+  const [failed, setFailed] = useState(false)
+  const photo = !failed ? portraitSrc(player.imageRef) : null
+  const home = player.team === "home"
+  const initials = player.displayName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0))
+    .join("")
+    .toUpperCase()
+  const showNumber = player.numberPublished !== false
+  return (
+    <>
+      <span
+        className="mb-0.5 max-w-24 truncate rounded px-1 py-px text-[10px] font-medium leading-none text-foreground"
+        style={{ backgroundColor: "var(--background)" }}
+      >
+        {player.displayName}
+      </span>
+      <span
+        className={cn(
+          "relative flex items-center justify-center overflow-hidden rounded-full ring-2",
+          selected ? "ring-primary" : home ? "ring-primary/60" : "ring-foreground/40",
+          home ? "bg-primary text-primary-foreground" : "bg-card text-foreground",
+        )}
+        style={{ width: selected ? 56 : 48, height: selected ? 56 : 48 }}
+      >
+        {photo ? (
+          <img
+            src={photo}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-top"
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <span className="text-[11px] font-semibold">{showNumber ? player.shirtNumber : initials}</span>
+        )}
+        {photo && showNumber ? (
+          <span className="absolute bottom-0 right-0 min-w-4 rounded-full bg-background px-0.5 text-center text-[8px] font-semibold leading-4 text-foreground">
+            {player.shirtNumber}
+          </span>
+        ) : null}
+      </span>
+    </>
+  )
+}
+
 function Crosshair({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -752,13 +1119,39 @@ function PitchLines() {
   )
 }
 
-function ModeChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function lockedFeature(parts: string[]): string {
+  if (parts.length === 0) return ""
+  const [first, ...rest] = parts
+  const labelled = [first.charAt(0).toUpperCase() + first.slice(1), ...rest]
+  if (labelled.length === 1) return labelled[0]
+  if (labelled.length === 2) return `${labelled[0]} and ${labelled[1]}`
+  return `${labelled.slice(0, -1).join(", ")}, and ${labelled[labelled.length - 1]}`
+}
+
+function ModeChip({
+  active,
+  onClick,
+  disabled,
+  children,
+}: {
+  active: boolean
+  onClick: () => void
+  disabled?: boolean
+  children: React.ReactNode
+}) {
   return (
     <button
-      onClick={onClick}
+      type="button"
+      disabled={disabled}
+      onClick={() => {
+        if (disabled) return
+        onClick()
+      }}
       className={cn(
         "rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors",
-        active ? "bg-primary text-primary-foreground neon-halo" : "text-muted-foreground hover:text-foreground",
+        disabled && "cursor-not-allowed opacity-50",
+        active ? "bg-primary text-primary-foreground neon-halo" : "text-muted-foreground",
+        !disabled && !active && "hover:text-foreground",
       )}
     >
       {children}

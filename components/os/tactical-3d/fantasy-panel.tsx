@@ -30,6 +30,7 @@ export function FantasyPanel({
   onLoadSquad,
   onDeleteSquad,
   onReset,
+  portraitsOnPitch = true,
 }: {
   config: FantasyConfig
   onChange: (next: FantasyConfig) => void
@@ -40,11 +41,18 @@ export function FantasyPanel({
   onLoadSquad: (squad: SavedSquad) => void
   onDeleteSquad: (id: string) => void
   onReset: () => void
+  /** False when none of the players on the pitch have a published portrait. */
+  portraitsOnPitch?: boolean
 }) {
   const [squadName, setSquadName] = useState("")
 
   return (
     <div className="flex w-full flex-col gap-4 overflow-y-auto p-3 text-foreground">
+      {portraitsOnPitch ? null : (
+        <p className="text-[11px] leading-snug text-muted-foreground">
+          The players on the pitch have no published portrait. The shirts stay numbers.
+        </p>
+      )}
       {/* Pitch theme */}
       <section>
         <Label>Pitch theme</Label>

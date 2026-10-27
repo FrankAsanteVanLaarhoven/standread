@@ -12,16 +12,16 @@ The evidence transport and the membership authority still use the NQ-FIN enginee
 
 ## Product family
 
-| Name | Line | In this build |
+| Name | Route | What it does |
 | --- | --- | --- |
-| Standread Live | Live scores and match intelligence | Open. God View shows the live fixture list. Published scores sit on the Night League desk. |
-| Standread Reality | Immersive 3D, VR and AR | In part. Reality Engine has the 3D stadium and the tactical board, and it asks for an account. VR and AR are not built. |
-| Standread Scout | AI scouting and player valuation | Named only. The season gap is a count from the public list, not a valuation. |
-| Standread Reel | Player video and marketing studio | Named only. The pitch recorder stores a voice-over on the board. |
-| Standread Play | Gaming, fantasy and challenges | Open. Night League is the squad, the pitch, and the kick. No account is required. |
-| Standread Agents | AI-native agent selection | Named only. |
-| Standread Studio | Tactics and broadcast creation | In part. The tactics board is a tab inside Night League. Broadcast creation is not built. |
-| Standread Pro | Clubs, analysts and player managers | Named only. This is not the Professional access tier. |
+| Standread Live | `?context=live` | Published scores, the match clock, and a hypothesis only before kickoff. |
+| Standread Reality | `?context=reality` | The 3D stadium. An account is required. A headset or room session uses that same stadium when the browser offers one. |
+| Standread Scout | `?context=scout` | Ranks the public Fantasy list and keeps a shortlist. The price is not a transfer fee. The gap is a season count. |
+| Standread Reel | `?context=reel` | Steps through player cards and downloads one. It is not match footage. |
+| Standread Play | `?context=league` | Night League: the squad, the pitch, and the kick. No account is required. |
+| Standread Agents | `?context=agents` | Choose the live reader, the scout, the studio, or the pro seat. Each reading is counted from the desk. |
+| Standread Studio | `?context=studio` | The tactics board, a score bug from the public list, and a lower third. |
+| Standread Pro | `?context=pro` | Club, analyst, and player-manager seats. Not the Professional access tier. |
 
 ## Workspaces
 
@@ -99,6 +99,17 @@ God View and Night League run without a database. Accounts, Reality Engine, and 
 | `BETTER_AUTH_SECRET` | For accounts | At least 32 characters. `openssl rand -base64 32`. |
 | `BETTER_AUTH_URL` | No | Set it only when the public origin cannot be inferred. |
 | `NEXT_PUBLIC_APP_ENV` | No | `production` holds the process to production rules. A preview build would otherwise look like production because `next build` sets `NODE_ENV`. |
+| `OPENROUTER_API_KEY` | No | Server key for the hypothesis desk model link. Empty leaves the reasoning scaffold and does not call a model. |
+| `OPENROUTER_MODEL` | No | Default OpenRouter slug. The desk lists `~openai/gpt-sol-latest`, `~anthropic/claude-sonnet-latest`, and `~anthropic/claude-opus-latest`, plus this value when it is a slug. |
+| `OPENROUTER_SITE_URL` | No | Sent as `HTTP-Referer` on a model call. |
+| `THESPORTSDB_API_KEY` | No | Match and squad acquisition. Empty uses the free test key. |
+| `X_BEARER_TOKEN` | No | Fact-file posts. Empty leaves that wire unavailable. |
+| `REDIS_URL` | No | Cache for the fact-file wire. |
+| `TWITCH_CLIENT_ID` | No | Live check for a correspondent channel on the fact file. |
+| `TWITCH_CLIENT_SECRET` | No | Pairs with the Twitch client id. |
+| `NEWS_RSS_EXTRA` | No | Extra https feeds, comma-separated. |
+
+The names and the empty lines live in `.env.example`. Put real values in `.env.local`. Restart the dev server after a change. A model reading uses only the board packet it is given and is labelled as a hypothesis, not an observation.
 
 In development, a missing `BETTER_AUTH_SECRET` leaves sign-in on a setup notice and the shell in view-only mode. In production the process refuses to start without that secret.
 
@@ -112,7 +123,7 @@ The capability matrix is `lib/tiers.ts`.
 | `pro` | Professional | Supporter, plus tactical editing, the 3D stadium, the recorder, intelligence briefs, export, and saved squads. Shown at $29 a month. |
 | `enterprise` | Enterprise | Professional, plus organization seats, API access, and governance tools. Price is custom. |
 
-Those prices are labels. No payment provider is connected. A member cannot grant themselves Professional or Enterprise. Paid tiers come from the NQ-FIN membership authority. The profile row is a preference, and a self-serve write of `pro` or `enterprise` is refused.
+Those prices are labels. No payment provider is connected. The account page writes the plan this server uses (`standread_seat`). The account locks and the shell read that same row. `profile.tier` stays a preference: `changeTier` and `completeOnboarding` still refuse a write of `pro` or `enterprise` onto the profile. NQ-FIN membership assignment is a separate service and is not what this page writes.
 
 ## Data
 
@@ -120,8 +131,9 @@ Those prices are labels. No payment provider is connected. A member cannot grant
 | --- | --- | --- |
 | Match and entity reads | Server to browser | `lib/client/api` through `app/api/*`, cached with SWR |
 | Public Fantasy list | Fantasy site to browser | `app/api/fpl/bootstrap-static` and `app/api/fpl/fixtures` |
-| Session and tier | Server to browser | `getSessionContext()` into the tier provider |
-| Profile writes | Browser to server | `app/actions/profile.ts`, scoped by user id |
+| Session and plan | Server to browser | `getSessionInfo()` reads `standread_seat` into the tier provider |
+| Profile writes | Browser to server | `app/actions/profile.ts`, scoped by user id. Paid tiers are not written here. |
+| Plan choice | Browser to server | `app/actions/seat.ts` writes `standread_seat` |
 | Sign-in | Browser to server | Better Auth at `/api/auth/*` |
 
 Night League stores its squad in the browser under the existing `northstand.*` keys. The season programme is kept in memory and is not written there. Opposition ids are not written into the squad.

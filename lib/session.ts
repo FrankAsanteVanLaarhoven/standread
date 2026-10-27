@@ -3,6 +3,7 @@ import "server-only"
 import { auth, isAuthConfigured } from "@/lib/auth"
 import { db } from "@/lib/db"
 import { profile } from "@/lib/db/schema"
+import { readSeat } from "@/lib/seat-store"
 import type { Tier } from "@/lib/tiers"
 import { eq } from "drizzle-orm"
 import { headers } from "next/headers"
@@ -60,20 +61,20 @@ export async function getSessionInfo(): Promise<SessionInfo> {
     // Reached the store, and it says nobody is signed in. That is an answer.
     if (!session?.user) return ANON
 
-    let tier: Tier = "free"
     let role = "fan"
     let onboardingComplete = false
     try {
       const rows = await db.select().from(profile).where(eq(profile.userId, session.user.id)).limit(1)
       if (rows.length > 0) {
         const p = rows[0]
-        tier = (p.tier as Tier) ?? "free"
         role = p.role ?? "fan"
         onboardingComplete = p.onboardingComplete
       }
     } catch {
-      // profile table not reachable — treat as free but authed
+      // profile table not reachable — role stays fan
     }
+    // Same row the account page reads. A missing seat is Supporter.
+    const tier = await readSeat(session.user.id)
 
     return {
       authed: true,

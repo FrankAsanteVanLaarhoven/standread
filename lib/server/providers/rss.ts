@@ -1,6 +1,7 @@
 import "server-only"
 
 import type { NewsItem } from "@/lib/contracts"
+import { dedupeNews } from "@/lib/news/dedupe"
 import { newsId } from "./news-identity"
 
 /**
@@ -129,17 +130,7 @@ export async function getRealNews(query?: string, limit = 24): Promise<NewsItem[
     const feeds = [...FEEDS, ...extraFeeds()]
     const batches = await Promise.all(feeds.map(fetchFeed))
     const merged = batches.flat()
-    // Dedupe by title, newest first.
-    const seen = new Set<string>()
-    const deduped: NewsItem[] = []
-    for (const n of merged) {
-      const k = n.title.toLowerCase()
-      if (seen.has(k)) continue
-      seen.add(k)
-      deduped.push(n)
-    }
-    deduped.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
-    cache = { at: Date.now(), items: deduped }
+    cache = { at: Date.now(), items: dedupeNews(merged) }
   }
 
   const all = cache.items

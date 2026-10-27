@@ -1,6 +1,7 @@
 "use client"
 
 import useSWR from "swr"
+import type { FactWire } from "@/lib/news/fact-file"
 import type {
   Decision,
   EcosystemGraph,
@@ -109,6 +110,11 @@ export function useMatchTheatre(id: string | null) {
 export function useNews(query?: string | null) {
   const key = query ? `/api/news?q=${encodeURIComponent(query)}` : "/api/news"
   return useSWR<Envelope<NewsItem[]>>(key, fetcher, { refreshInterval: SLOW_POLL })
+}
+
+/** Named correspondents. The server reads X and Redis. The desk polls the snapshot. */
+export function useFactWire() {
+  return useSWR<Envelope<FactWire>>("/api/wire", fetcher, { refreshInterval: 15000 })
 }
 
 /** A club/person dossier. `ref` is `{ kind, id }` or null when closed. */

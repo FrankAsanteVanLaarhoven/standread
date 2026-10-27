@@ -12,12 +12,11 @@ export function TierSection() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary/80">Access tiers</span>
           <h2 className="mt-3 text-balance text-3xl font-semibold text-foreground md:text-4xl">
-            One platform, three levels of access
+            Supporter, Professional, and Enterprise
           </h2>
           <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
-            Free viewers get the full picture, read-only. Professionals get the full toolkit. Organizations get the
-            whole team wired in. Choose whichever tier fits — you are never blocked by budget from picking Pro or
-            Enterprise if it's the right fit for you.
+            Sign-up opens a Supporter account. Membership authority grants Professional and Enterprise. The prices on
+            these cards are labels.
           </p>
         </div>
 
@@ -35,11 +34,7 @@ export function TierSection() {
                     : "border-border/60 bg-card",
                 )}
               >
-                {featured && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-primary-foreground">
-                    Most popular
-                  </span>
-                )}
+
                 <h3 className="text-lg font-semibold text-foreground">{tier.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{tier.tagline}</p>
                 <div className="mt-5 flex items-baseline gap-1.5">
@@ -59,25 +54,26 @@ export function TierSection() {
                   ))}
                 </ul>
 
-                <Link
-                  href={`/sign-up?tier=${id}`}
-                  className={cn(
-                    "mt-6 inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition-colors",
-                    featured
-                      ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                      : "border border-border/70 text-foreground hover:bg-accent",
-                  )}
-                >
-                  {id === "enterprise" ? "Talk to us" : `Sign up as ${tier.name}`}
-                </Link>
+                {id === "free" ? (
+                  <Link
+                    href="/sign-up"
+                    className="mt-6 inline-flex items-center justify-center rounded-lg border border-border/70 px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    Sign up free
+                  </Link>
+                ) : (
+                  <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                    Membership authority grants {tier.name}. This card does not.
+                  </p>
+                )}
               </div>
             )
           })}
         </div>
 
         <p className="mx-auto mt-8 max-w-xl text-center text-xs leading-relaxed text-muted-foreground">
-          Any user can sign up for any tier — the pre-signup questions only suggest a best fit, they never restrict
-          your choice. Upgrade or change tiers any time from your account portal.
+          The questions on sign-up suggest a fit. They open a Supporter account either way. The account page can keep
+          that plan. It cannot switch you to Professional or Enterprise.
         </p>
       </div>
     </section>

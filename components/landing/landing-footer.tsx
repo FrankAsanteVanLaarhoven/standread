@@ -9,7 +9,7 @@ export function LandingFooter() {
         </p>
         <div className="flex items-center gap-6">
           <Link href="/app" className="hover:text-foreground">
-            View-only demo
+            God View
           </Link>
           <Link href="/sign-in" className="hover:text-foreground">
             Sign in

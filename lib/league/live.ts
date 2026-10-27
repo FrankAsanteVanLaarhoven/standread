@@ -1,3 +1,4 @@
+import { premierBadge } from './badge.ts'
 import { actionsFromStats, type MatchAction } from './replay.ts'
 import {
   addEurope,
@@ -10,7 +11,7 @@ import {
   type Pos,
 } from './squad.ts'
 
-export type FeedTeam = { id: number; name: string; short: string }
+export type FeedTeam = { id: number; name: string; short: string; badge: string | null }
 export type FeedFixture = {
   id: number
   home: string
@@ -118,7 +119,7 @@ function countOf(value: unknown): number {
   return Number.isFinite(n) ? n : 0
 }
 
-type FplTeam = { id: number; name: string; short_name: string }
+type FplTeam = { id: number; name: string; short_name: string; code?: number }
 
 const POS_BY_TYPE: Record<number, Pos> = { 1: 'GK', 2: 'DEF', 3: 'MID', 4: 'FWD' }
 
@@ -128,7 +129,12 @@ export function mapFpl(body: { elements?: FplElement[]; teams?: FplTeam[]; event
   gameweek: string
   deadline: string
 } {
-  const teams = (body.teams ?? []).map((team) => ({ id: team.id, name: team.name, short: team.short_name }))
+  const teams = (body.teams ?? []).map((team) => ({
+    id: team.id,
+    name: team.name,
+    short: team.short_name,
+    badge: premierBadge(team.code),
+  }))
   const byId = new Map(teams.map((team) => [team.id, team]))
   const players: Player[] = []
   for (const element of body.elements ?? []) {

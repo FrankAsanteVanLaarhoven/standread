@@ -151,6 +151,12 @@ export interface IntelBrief {
   confidence: "low" | "moderate" | "exploratory"
 }
 
+export interface ModelReading {
+  state: "MODEL_READING" | "UNAVAILABLE"
+  model: string | null
+  text: string
+}
+
 export interface IntelRequest {
   id: string
   createdAt: number
@@ -159,6 +165,8 @@ export interface IntelRequest {
   context: BoardContext
   brief: IntelBrief
   provenance: "HYPOTHESIS"
+  /** A model reading of this packet. Absent when OpenRouter was not asked. */
+  modelReading?: ModelReading
 }
 
 /**
@@ -290,5 +298,12 @@ export function requestToText(r: IntelRequest): string {
     ``,
     `Provenance: HYPOTHESIS — analyst-authored reasoning scaffold, not observed data.`,
   ]
+  if (r.modelReading) {
+    lines.push(
+      ``,
+      `Model reading (${r.modelReading.model ?? "unlinked"}) — not an observation:`,
+      r.modelReading.text,
+    )
+  }
   return lines.join("\n")
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { simulate } from "./flight.ts"
 import { BALL, SET_PIECES } from "./laws.ts"
-import { attackGap, squadCall } from "./read.ts"
+import { attackGap, lensCall, squadCall } from "./read.ts"
 import { scoreMark } from "./replay.ts"
 import type { Player } from "./squad.ts"
 
@@ -49,4 +49,11 @@ test("the season gap is returns minus expected goals and assists", () => {
   assert.equal(attackGap(player({ minutes: 90 })), null)
   const owed = player({ id: "fpl-2", name: "Alex Smith", goals: 1, assists: 0, xg: 4.2, xa: 0.4 })
   assert.equal(squadCall([player(), owed]), "Erling Haaland is the high mark at +3.5. Alex Smith is the low mark at -3.6.")
+  assert.equal(
+    lensCall(
+      [player({ form: "8.2" }), player({ id: "fpl-2", name: "Alex Smith", form: "2.1" })],
+      "form",
+    ),
+    "Erling Haaland is the high mark at 8.2. Alex Smith is the low mark at 2.1.",
+  )
 })

@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils"
 import { Lock } from "lucide-react"
 
 /**
- * Inline banner shown when a view-only (Free) viewer reaches an editing
- * surface. Points them to sign up / upgrade without blocking the read view.
+ * Inline banner when the current plan does not include a tool.
+ * The account page is where that plan is chosen. No charge is taken.
  */
 export function UpgradeGate({ feature, className }: { feature: string; className?: string }) {
   const { authed } = useViewer()
   const href = authed ? "/account" : "/sign-up"
-  const cta = authed ? "Upgrade to Professional" : "Sign up for full access"
+  const cta = authed ? "Choose a plan" : "Sign up"
 
   return (
     <div
@@ -20,13 +20,13 @@ export function UpgradeGate({ feature, className }: { feature: string; className
         className,
       )}
     >
-      <Lock className="h-3.5 w-3.5 shrink-0" />
+      <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span className="text-foreground/80">
-        {feature} is a Professional feature. You&apos;re in view-only mode.
+        {feature} is on a higher plan. Choose that plan on your account. No charge is taken on this server.
       </span>
       <a
         href={href}
-        className="ml-auto rounded-md border border-primary/50 bg-primary/10 px-2 py-1 font-medium text-primary hover:bg-primary/20"
+        className="ml-auto rounded-md border border-primary/50 bg-primary/10 px-2 py-1 font-medium text-primary hover:bg-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {cta}
       </a>

@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
-import { Globe, Layers, Search, Volume2, VolumeX, FolderSearch, Lock, Trophy } from "lucide-react"
+import { Bot, Briefcase, Clapperboard, FolderSearch, Globe, Layers, Lock, PenLine, Radio, ScanSearch, Search, Trophy, Volume2, VolumeX } from "lucide-react"
 import { useEffect, useState } from "react"
 import type { Workspace } from "./os-shell"
 import { useSound } from "./sound-engine"
@@ -11,11 +11,17 @@ import { useStatus } from "@/lib/client/api"
 import { AccountChip } from "@/components/auth/account-chip"
 import { useViewer } from "@/components/auth/tier-context"
 
-const TABS: { id: Workspace; label: string; icon: typeof Globe; gated?: boolean }[] = [
-  { id: "god", label: "God View", icon: Globe },
-  { id: "league", label: "League", icon: Trophy },
-  { id: "match", label: "Reality Engine", icon: Layers, gated: true },
-  { id: "investigation", label: "Investigation", icon: FolderSearch, gated: true },
+const TABS: { id: Workspace; label: string; name: string; icon: typeof Globe; gated?: boolean }[] = [
+  { id: "live", label: "Live", name: "Standread Live", icon: Radio },
+  { id: "match", label: "Reality", name: "Standread Reality", icon: Layers, gated: true },
+  { id: "scout", label: "Scout", name: "Standread Scout", icon: ScanSearch },
+  { id: "reel", label: "Reel", name: "Standread Reel", icon: Clapperboard },
+  { id: "league", label: "Play", name: "Standread Play", icon: Trophy },
+  { id: "agents", label: "Agents", name: "Standread Agents", icon: Bot },
+  { id: "studio", label: "Studio", name: "Standread Studio", icon: PenLine },
+  { id: "pro", label: "Pro", name: "Standread Pro", icon: Briefcase },
+  { id: "god", label: "Graph", name: "God View", icon: Globe },
+  { id: "investigation", label: "Investigate", name: "Investigation", icon: FolderSearch, gated: true },
 ]
 
 export function CommandBar({
@@ -72,7 +78,7 @@ export function CommandBar({
         </a>
 
         {/* Workspace switcher */}
-        <nav className="flex items-center gap-1 rounded-xl bg-input/40 p-1">
+        <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-xl bg-input/40 p-1">
           {TABS.map((t) => {
             const active = workspace === t.id
             const locked = !!t.gated && !authed
@@ -85,10 +91,10 @@ export function CommandBar({
                   onWorkspace(t.id)
                 }}
                 onMouseEnter={() => play("hover")}
-                aria-label={t.label}
-                title={locked ? "Sign up to unlock" : t.label}
+                aria-label={t.name}
+                title={locked ? "Sign up to unlock" : t.name}
                 className={cn(
-                  "relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium tracking-tight transition-colors",
+                  "relative flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium tracking-tight transition-colors",
                   active
                     ? "text-primary-foreground"
                     : locked

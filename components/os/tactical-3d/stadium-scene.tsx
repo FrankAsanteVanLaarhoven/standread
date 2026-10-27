@@ -18,6 +18,7 @@ export interface ScenePlayer {
   team: "home" | "away"
   number: number
   name: string
+  photo?: string | null
   rating?: number
 }
 
@@ -173,6 +174,7 @@ export function StadiumScene(props: StadiumSceneProps) {
           kit={p.team === "home" ? homeKit : awayKit}
           name={p.name}
           number={p.number}
+          photo={p.photo}
           rating={p.rating}
           showRating={showRatings}
           selected={selectedId === p.playerId}
