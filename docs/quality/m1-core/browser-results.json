@@ -1,0 +1,89 @@
+{
+  "classification": "M1.1 core browser verification, not a 3D FPS or device-latency benchmark",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 Max",
+    "logicalCpus": 10
+  },
+  "testBundleBytes": 337686,
+  "testBundleGzipBytes": 69145,
+  "browserVersion": "156.0.8078.4",
+  "nodeVersion": "v25.5.0",
+  "seed": 334461,
+  "ticks": 600,
+  "finalHash": "90be01ac",
+  "browser": {
+    "finalHash": "90be01ac",
+    "scheduleHashes": [
+      "90be01ac",
+      "90be01ac",
+      "90be01ac"
+    ],
+    "stepMs": {
+      "p50": 0,
+      "p95": 0.09999996423721313,
+      "max": 0.5
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+  },
+  "ui": [
+    {
+      "width": 390,
+      "height": 900,
+      "before": -26,
+      "after": -27.252225196026536,
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedResponses": [
+        {
+          "url": "http://127.0.0.1:3217/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "routeJsEncodedBytes": 422079,
+      "routeJsTransferBytes": 425679
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "before": -26,
+      "after": -27.25222161907584,
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedResponses": [
+        {
+          "url": "http://127.0.0.1:3217/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "routeJsEncodedBytes": 422079,
+      "routeJsTransferBytes": 425679
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "before": -26,
+      "after": -27.25172739330222,
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedResponses": [
+        {
+          "url": "http://127.0.0.1:3217/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "routeJsEncodedBytes": 422079,
+      "routeJsTransferBytes": 425679
+    }
+  ]
+}
