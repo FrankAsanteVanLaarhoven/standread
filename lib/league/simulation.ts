@@ -31,7 +31,12 @@ const setupSchema = z.object({
   players: z.array(z.object({ id, side: z.enum(['home', 'away']), body: bodySchema }).strict()).min(1).max(22),
   controlledId: id,
   holder: holderSchema,
-  ball: z.object({ x: finite.min(-HALF_WIDTH).max(HALF_WIDTH), y: finite.min(BALL.radius), z: finite.min(-HALF_LENGTH).max(HALF_LENGTH) }).strict(),
+  ball: z.object({
+    x: finite.min(-HALF_WIDTH).max(HALF_WIDTH),
+    // V1 has no free-flight integrator: only action-created flights may be airborne.
+    y: finite.refine((height): boolean => height === BALL.radius, 'Initial ball must rest on the pitch; airborne setup is unsupported'),
+    z: finite.min(-HALF_LENGTH).max(HALF_LENGTH),
+  }).strict(),
 }).strict().superRefine((setup, ctx) => {
   const ids = new Set(setup.players.map(player => player.id))
   if (ids.size !== setup.players.length) ctx.addIssue({ code: 'custom', message: 'Player IDs must be unique' })

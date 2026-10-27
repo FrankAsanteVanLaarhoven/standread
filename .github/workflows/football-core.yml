@@ -1,0 +1,49 @@
+name: Football core quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: football-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Install pinned package manager
+        run: npm install --global pnpm@10.20.0
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm run lint
+      - name: Typecheck separately from Next build
+        run: pnpm run typecheck
+      - name: Unit and determinism tests
+        run: pnpm test
+      - name: Adversarial mutations
+        run: pnpm run test:simulation:mutations
+      - name: Install test browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser and Node replay parity
+        run: pnpm run test:simulation:browser
+        env:
+          STANDREAD_TEST_RESULTS_DIR: /tmp/standread-m1-ci
+      - name: Production compilation with disposable CI-only configuration
+        run: pnpm build
+        env:
+          BETTER_AUTH_SECRET: standread-ci-build-only-not-for-hosted-authentication
+          BETTER_AUTH_URL: http://127.0.0.1:3217
+      - name: Whitespace check
+        run: git diff --check

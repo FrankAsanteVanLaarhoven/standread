@@ -53,6 +53,16 @@ Existing UI passing is unchanged in this increment. Shots retain the existing
 bounded touch trajectory. This is not a complete football ruleset, collision
 solver, scoring system or tactical AI implementation.
 
+Independent review additionally identified an unsupported initial-state case:
+an airborne loose ball was either claimed at ground level or left suspended.
+The initializer now accepts only a grounded ball (`y = 0.11 m`), whether above a
+player or away from all players. Only explicit pass/shot actions create airborne
+trajectories. This validation fix does not add a free-flight physics integrator.
+Possession is evaluated at flight completion: **in-flight passes/shots cannot be
+intercepted in v1**. That gameplay limitation is not a determinism guarantee or a
+claim of realistic ball control; interception/height-aware collision acceptance
+remains future gameplay work.
+
 `recordReplay` stores the complete initial state, rules version, required seed,
 normalized tick inputs, initial/final state fingerprints and a trajectory checksum.
 Replay validates the initial state against the initializer, then compares the
@@ -107,13 +117,16 @@ Required mutations are applied to temporary copies, never the working source:
 | Give 3D independent player movement | 2D/3D state consistency | KILLED |
 
 The fourth mutation tests the projection boundary, not a future renderer that has
-not yet been implemented. No independent Astra review has been performed.
+not yet been implemented. An independent reviewer agent examined the exact
+17-file `0646fdc4` diff, reran 215 tests and reproduced the airborne-initialization
+problem above. Its initial recommendation was request changes. The follow-up
+review record is in `STANDREAD-M1-REVIEW.md`; this is not a GitHub approval.
 
 The legacy 199 tests are preserved. New tests cover pure/legacy transition parity,
 no body-cache writes from the core, schedules with jitter and delayed renders,
 catch-up debt, pause/reset, pass/shoot, possession, analog normalization, spatial
 alignment, shared projections, replay validation and changes erased by reset.
-Final results: **215 tests pass** (199 legacy + 16 new), TypeScript passes, lint
+Original results at `0646fdc4`: **215 tests pass** (199 legacy + 16 new), TypeScript passes, lint
 passes, all four mutations are killed, and `git diff --check` passes. Browser and
 Node match at every tick of the seeded 600-tick analog/turn/pass/shot/pause/reset
 scenario; final fingerprint is `90be01ac` for seed `334461`. The browser independently

@@ -298,3 +298,17 @@ test('seeded analog inputs normalize idempotently and remain replayable through 
   assert.equal(body.x, HALF_WIDTH - 1.2)
   assert.equal(body.z, -HALF_LENGTH + 1.2)
 })
+
+test('initializer rejects unsupported airborne loose balls both above a player and away from players', () => {
+  for (const x of [0, 20]) {
+    assert.throws(() => createSimulation({
+      ...setup, holder: null, ball: { x, y: 10, z: 0 },
+    }, SEED), /airborne setup is unsupported/)
+  }
+  const grounded = createSimulation({ ...setup, holder: null, ball: { x: 20, y: BALL.radius, z: 0 } }, SEED)
+  const next = stepSimulation(grounded, input())
+  assert.equal(next.holder, null)
+  assert.deepEqual(next.ball, grounded.ball)
+  const underPlayer = createSimulation({ ...setup, holder: null, ball: { x: 0, y: BALL.radius, z: 0 } }, SEED)
+  assert.deepEqual(stepSimulation(underPlayer, input()).holder, { side: 'home', id: 'm1-home' })
+})

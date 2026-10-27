@@ -9,7 +9,7 @@ import { chromium } from '@playwright/test'
 import { createSimulation, normalizeInput, recordReplay, replaySimulation, stateHash, stepSimulation } from '../lib/league/simulation.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const outputDirectory = path.join(root, 'docs/quality/m1-core')
+const outputDirectory = path.resolve(root, process.env.STANDREAD_TEST_RESULTS_DIR ?? 'docs/quality/m1-core')
 await mkdir(outputDirectory, { recursive: true })
 const setup = {
   players: [
