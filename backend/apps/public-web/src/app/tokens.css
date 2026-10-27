@@ -1,0 +1,121 @@
+/* Design tokens. One vocabulary, three surfaces.
+ *
+ * Shared deliberately: the live command centre (M6.11) and the journalist
+ * terminal are meant to inherit this, and page-specific styling invented now is
+ * what makes that impossible later. Anything a component needs that is not here
+ * should become a token rather than a one-off value.
+ */
+:root {
+  /* Base. Near-black through near-white; the product is read in dark rooms and
+     on stadium concourses, and the contrast ratios below are the floor. */
+  --c-void: #06070a;
+  --c-ink: #0a0c11;
+  --c-surface: #10141b;
+  --c-surface-2: #161b24;
+  --c-line: #212936;
+  --c-line-strong: #2f3a4c;
+  --c-text: #eef2f8;
+  --c-text-dim: #98a3b6;
+  --c-text-faint: #6b7688;
+  /* Typography.
+   *
+   * Open-source neo-grotesk system:
+   * - Geist Sans for display, editorial and operational text
+   * - Geist Mono for identifiers, timestamps and system state
+   *
+   * One scale shared across marketing, authentication, portal,
+   * intelligence workspace and future command-centre surfaces.
+   */
+  /* Referenced through the variables `next/font` generates, not by family name.
+     `layout.tsx` loads these with `variable: "--font-geist-sans"`, which is what
+     puts the self-hosted face on the page; a bare "Geist" would fall through to
+     Helvetica on every machine that does not happen to have it installed. */
+  --f-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --f-mono: var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
+
+  --t-display: clamp(3.75rem, 7.5vw, 8.5rem);
+  --t-h1: clamp(2.75rem, 5vw, 5.5rem);
+  --t-h2: clamp(1.9rem, 3vw, 3.25rem);
+  --t-h3: clamp(1.25rem, 1.8vw, 1.75rem);
+
+  --t-op-lead: 1.25rem;
+  --t-op: 1rem;
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-tech: 0.75rem;
+  --t-micro: 0.6875rem;
+
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-body: -0.01em;
+  --tracking-label: 0.14em;
+
+  --leading-display: 0.92;
+  --leading-heading: 1.02;
+  --leading-body: 1.55;
+  --leading-technical: 1.4;
+
+  /* One accent. A single distinctive colour, not a palette — a product that
+     signals with five colours signals with none. */
+  --c-accent: #3ddc84;
+  --c-accent-deep: #17a75a;
+  --c-accent-wash: rgba(61, 220, 132, 0.12);
+
+  /* Semantic states. Named for meaning, never for colour. */
+  --c-verified: #3ddc84;
+  --c-caution: #f0b849;
+  --c-refused: #f07171;
+  --c-live: #ff4d4f;
+  --c-planned: #7c8db5;
+
+  /* The type scale is declared once, above. Three levels, and only three:
+   *
+   * DISPLAY carries mission and major context — the marketing surface, and the
+   * one place in the app that names the active object.
+   * OPERATIONAL carries object names, states and claims: the working text.
+   * TECHNICAL carries timestamps, identifiers, lineage counts and evidence
+   * references, and is monospaced so that a reader comparing two identifiers can
+   * actually compare them.
+   *
+   * Display sizes stay out of the application shell. An oversized heading
+   * inside a workspace spends vertical space restating where you already know
+   * you are — which is why `.ws-headline h1` uses `--t-op-lead`, not `--t-h1`.
+   */
+
+  /* Space, radii, elevation. */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --e-1: 0 1px 2px rgba(0,0,0,.4);
+  --e-2: 0 8px 28px rgba(0,0,0,.45);
+
+  /* Motion, budgeted by what it communicates.
+   *
+   * Every animation in this product signals one of: origin, hierarchy, state
+   * change, relationship, temporal transition, focus, or a permission boundary.
+   * Anything that signals none of those is removed rather than shortened.
+   *
+   * FEEDBACK acknowledges an input and must land inside the ~100ms that reads as
+   * instant. STANDARD moves one element within a stable context. CONTEXT is the
+   * only tier permitted to move the whole workspace, because reorganising around
+   * a new object is the one transition where the reader genuinely needs to see
+   * where things went.
+   */
+  --motion-feedback: 90ms cubic-bezier(.2,.6,.3,1);
+  --motion-standard: 200ms cubic-bezier(.2,.6,.3,1);
+  --motion-context: 340ms cubic-bezier(.22,.61,.28,1);
+  /* Retained aliases so the marketing surface keeps its existing timing. */
+  --motion-fast: var(--motion-feedback);
+  --motion: var(--motion-standard);
+}
+
+/* Motion is an enhancement, never a requirement. A member who has asked their
+   system for less of it has asked this product too. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

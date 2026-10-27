@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+
+# Testing / coverage
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Typing / linting caches
+.mypy_cache/
+.ruff_cache/
+
+# Local databases and generated artefacts
+*.db
+*.sqlite
+*.sqlite3
+/artifacts/
+/outputs/
+/logs/
+*.log
+
+# Model weights, indexes, checkpoints - must never be committed
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.faiss
+*.index
+/checkpoints/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local assistant/tooling context files. Kept out of the tree so repository
+# history and metadata carry a single author. See docs/engineering-contract.md.
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+.aider*
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+apps/intelligence-explorer/node_modules/
+apps/intelligence-explorer/.next/
+apps/intelligence-explorer/*.tsbuildinfo

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# The whole history, before anything leaves the machine.
+#
+# The last point at which a violation is still private. CI is the authoritative
+# boundary — a local hook can be bypassed and a push can come from a clone that
+# never configured `core.hooksPath` — but by the time CI speaks, the commit is
+# public and the contributor list has already been recomputed.
+#
+# Scoped to every ref rather than the range being pushed. A commit reachable
+# from any branch attributes a contributor on the forge, whether or not this
+# push is the one carrying it.
+set -euo pipefail
+
+exec bash scripts/enforce_history_authorship.sh

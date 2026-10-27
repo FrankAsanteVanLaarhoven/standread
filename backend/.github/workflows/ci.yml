@@ -1,0 +1,260 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      # `fetch-depth: 0` because `make check-py` runs the authorship guards, and
+      # the history guard needs refs to audit. The default shallow checkout has
+      # a detached HEAD and no `refs/remotes/origin/*`, so the guard correctly
+      # refused to report a pass over an empty ref set — and the regression test
+      # that runs it live failed for an environmental reason rather than a real
+      # one.
+      #
+      # The alternative was to make that test skip when refs are absent, which
+      # is the shape this repository has been removing: a check that quietly
+      # does nothing looks identical to a check that passed. 130 commits cost
+      # nothing to fetch.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint
+        run: |
+          python -m ruff check src tests scripts
+          python -m ruff format --check src tests scripts
+
+      - name: Typecheck
+        run: python -m mypy
+
+      - name: Test
+        run: python -m pytest --cov=nqfin --cov-report=term-missing --cov-fail-under=90
+
+      - name: Verify migrations apply and reverse
+        run: |
+          NQFIN_DATABASE_URL="sqlite+pysqlite:///${{ runner.temp }}/ci.db" alembic upgrade head
+          NQFIN_DATABASE_URL="sqlite+pysqlite:///${{ runner.temp }}/ci.db" alembic downgrade base
+
+      - name: Validate the capability truth matrix
+        run: python scripts/validate_capability_matrix.py
+
+      - name: Verify the OpenAPI contract is current
+        run: |
+          python -m nqfin.api.export_openapi docs/openapi.json
+          git diff --exit-code docs/openapi.json \
+            || (echo "::error::OpenAPI contract is stale. Run 'make openapi' and commit." && exit 1)
+
+  web:
+    # Both JavaScript applications. Each was ungated once, and each stayed
+    # ungated long enough to accumulate something: `public-web` had 50-odd files
+    # of production TypeScript nothing ran, and `intelligence-explorer` sat
+    # three high-severity advisories behind with a hand-written mirror of the
+    # internal API that nothing compared against the contract.
+    #
+    # Four steps because each catches what the others cannot. eslint proves the
+    # idioms. `tsc` proves the types. vitest proves the behaviour *and* the
+    # architectural constraints — no content rails, no duplicate card anatomy,
+    # no fabricated football object, no permission computed in the browser, no
+    # undocumented animation. `next build` proves it compiles for production,
+    # which a page can fail to do while typechecking cleanly.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [apps/public-web, apps/intelligence-explorer, apps/intelligence-os]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      # `npm run lint`, so each app's own policy applies: no warnings for the
+      # two mature apps, a declared and ratcheting ceiling for the vendored
+      # OS shell.
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      # Build *before* test, not after. `intelligence-explorer` asserts that
+      # the bootstrap administrator key never reaches the browser, and it does
+      # so by reading the built client bundle rather than by trusting intent —
+      # so with the old ordering there was no bundle to read and the scan died
+      # on ENOENT instead of scanning. It failed loudly, which is the only
+      # reason this was caught; a scan written to skip when the bundle is
+      # absent would have reported green for a credential it never looked for.
+      #
+      # `public-web` is unaffected by the order and shares the step.
+      - name: Build
+        run: npm run build
+
+      - name: Assert the client bundle exists before anything scans it
+        run: |
+          if [ ! -d .next/static ]; then
+            echo "::error::.next/static is absent after a successful build."
+            echo "The credential scan in tests/security.test.ts reads that"
+            echo "directory. Without it the scan cannot run, and a green tick"
+            echo "would mean nothing was looked at."
+            exit 1
+          fi
+          echo ".next/static present: $(find .next/static -name '*.js' | wc -l) client scripts to scan"
+
+      # `npm test` rather than a literal vitest invocation: the public app
+      # gates on coverage thresholds that only apply when --coverage is passed,
+      # and a matrix step cannot carry a per-app flag without forgetting one.
+      - name: Test
+        run: npm test
+
+  e2e:
+    # Browser journeys. The only check that proves a member can actually finish
+    # a flow — the defect class this milestone exists to close was every layer
+    # working while the path did not exist.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/public-web/package-lock.json
+
+      # Into a virtualenv, explicitly, rather than into the runner's system
+      # interpreter. The browser journeys drive a real API process through
+      # `.venv/bin/python`; installing elsewhere left that path absent, and
+      # Playwright died on `spawnSync ENOENT` from inside a helper — a message
+      # naming neither the missing directory nor the variable that fixes it.
+      #
+      # Creating the venv rather than pointing `NQFIN_PY` at the system Python
+      # keeps CI and a developer's machine on the same shape. Two interpreter
+      # arrangements would mean the failure that only reproduces on one.
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -e ".[dev]"
+          npm ci --prefix apps/public-web
+
+      - name: Assert the interpreter the journeys will spawn
+        run: |
+          test -x .venv/bin/python || { echo "::error::.venv/bin/python absent after install"; exit 1; }
+          .venv/bin/python -c "import nqfin; print('nqfin importable from', nqfin.__file__)"
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/public-web
+
+      - name: Build
+        run: npm run build --prefix apps/public-web
+
+      - name: Browser journeys
+        run: npx playwright test
+        working-directory: apps/public-web
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: apps/public-web/test-results/
+          retention-days: 7
+
+  smoke:
+    # The only job that proves the two halves agree. Everything else examines
+    # one side alone — a field renamed on the server, a cookie that stops being
+    # forwarded, or a route that 403s because durability was checked before
+    # authorisation all pass both suites and break the product.
+    #
+    # Drives the production build against the durable API over HTTP with a real
+    # account, and asserts on meaning: the tier the account holds, FALLBACK on
+    # every action for a free member, a temporal rail populated from real
+    # session timestamps, no feed markup, no fabricated football, no
+    # broadcaster NQ-FIN has no agreement with.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/public-web/package-lock.json
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          npm ci --prefix apps/public-web
+
+      - name: Build the web application
+        run: npm run build --prefix apps/public-web
+
+      - name: Smoke
+        run: python scripts/smoke_web.py
+
+  artifact-safety:
+    # A repository holding evidence must never accumulate credentials, model
+    # weights, dense indexes, or local databases. Cheaper to block at the gate
+    # than to scrub from history.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject forbidden artefacts
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -Ei '\.(pt|pth|onnx|safetensors|faiss|index|db|sqlite3?|pem|key)$'; then
+            echo "::error::Forbidden artefact committed. See .gitignore."
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)\.env$'; then
+            echo "::error::.env committed."
+            exit 1
+          fi
+          echo "No forbidden artefacts."

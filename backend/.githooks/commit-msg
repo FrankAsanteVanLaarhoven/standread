@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# The proposed commit message, before the commit object exists.
+#
+# Separate from pre-commit because the message is not available there: a
+# trailer added by an editor, a template or an automated amend is invisible
+# until this hook runs.
+set -euo pipefail
+
+PY="${NQFIN_PY:-}"
+if [ -z "$PY" ]; then
+  if [ -x ".venv/bin/python" ]; then PY=".venv/bin/python"; else PY="python3"; fi
+fi
+
+exec "$PY" scripts/enforce_sole_authorship.py \
+  --commit-message-file "$1" \
+  --skip-identity

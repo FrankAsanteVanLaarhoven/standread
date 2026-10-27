@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+
+# Real secrets. Never committed.
+.env.local
+
+# Playwright artefacts
+test-results/
+playwright-report/

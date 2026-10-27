@@ -1,0 +1,37 @@
+{
+  "name": "nqfin-public-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NQ-FIN public site and member portal. Renders backend decisions; infers none.",
+  "scripts": {
+    "dev": "NQFIN_API_BASE_URL=\"${NQFIN_API_BASE_URL:-http://localhost:8000}\" NQFIN_SECURE_COOKIES=\"${NQFIN_SECURE_COOKIES:-false}\" next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.3.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "22.13.0",
+    "@types/react": "19.0.7",
+    "@types/react-dom": "19.0.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.0",
+    "jsdom": "25.0.1",
+    "typescript": "5.7.3",
+    "vitest": "3.2.7"
+  }
+}

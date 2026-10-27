@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nqfin"
+version = "0.1.0"
+description = "NavaQuant Football Intelligence Network - evidence and provenance core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "UNLICENSED" }
+authors = [{ name = "Frank Asante Van Laarhoven", email = "frankleroyvan@gmail.com" }]
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic>=2.9",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "uvicorn[standard]>=0.30",
+    "pyjwt[crypto]>=2.9",
+]
+
+[project.scripts]
+nqfin = "nqfin.admin.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.100",
+    # Starlette's TestClient prefers httpx2 and deprecates httpx; our pytest
+    # config escalates warnings to errors, so the deprecated path fails
+    # collection outright. Both are listed because older Starlette releases
+    # still require httpx.
+    "httpx>=0.27",
+    "httpx2>=2.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    # Read by the invariant that every application under `apps/` is in the CI
+    # matrix. Declared rather than relied on transitively through
+    # `uvicorn[standard]`: a test that reads the workflow must not stop working
+    # because a runtime extra dropped a dependency.
+    "pyyaml>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nqfin = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+filterwarnings = [
+    "error",
+    # Third-party noise about FastAPI's own parameter pattern, scoped to the one
+    # warning class so everything the project itself emits stays fatal.
+    #
+    # FastAPI attaches its `Query`/`Header` metadata to optional parameters —
+    # `Annotated[str | None, Query(...)]` — and pydantic 2.13 warns that an alias
+    # on a single member of a union has no effect. The alias it names is the
+    # parameter's own name, which is also the default, so nothing is lost.
+    #
+    # It is filtered rather than avoided because it only ever surfaced from a
+    # worker thread building a route schema lazily, where an escalated warning
+    # arrives as an unhandled thread exception with no connection to the
+    # behaviour under test. The pattern it complains about is the documented way
+    # to describe an optional query parameter.
+    "ignore::pydantic.warnings.UnsupportedFieldAttributeWarning",
+]
+
+[tool.coverage.run]
+source = ["nqfin"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF", "ANN", "S", "PT", "TID"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ANN"]
+# The benchmark harness is an operator tool, not application code, and three of
+# the security rules do not apply to it. `S311` flags `random` as unsuitable for
+# cryptography, and the whole point here is a *reproducible* seed; `S607` flags
+# invoking `git` by name, which is how the report records the commit it measured;
+# `S108` flags a default database path under /tmp, which is where a throwaway
+# benchmark database belongs. Scoped to this package so the rules stay live
+# everywhere they mean something.
+"src/nqfin/benchmarks/**" = ["S311", "S607", "S108"]
+# The authorship guards shell out to `git` and `bash` by name, with fixed
+# argument vectors and nothing caller-supplied. `S603`/`S607` flag exactly that
+# shape, and pinning absolute paths would break every machine whose git lives
+# somewhere else. Scoped to the two files that must do it, so the rules stay
+# live everywhere they mean something.
+"scripts/enforce_sole_authorship.py" = ["S603", "S607"]
+"tests/regression/test_authorship_enforcement.py" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+disallow_any_generics = true
+mypy_path = "src"
+packages = ["nqfin"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false

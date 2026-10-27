@@ -1,0 +1,75 @@
+name: Sole authorship
+
+# The authoritative enforcement boundary.
+#
+# The local hooks are useful and are not sufficient: `--no-verify` bypasses
+# them, a fresh clone that never ran `git config core.hooksPath` never had
+# them, and a push from another machine may never have seen them. This job runs
+# on the server, over every ref, and cannot be skipped by the person whose
+# commit is the problem.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  authorship:
+    runs-on: ubuntu-latest
+    steps:
+      # `fetch-depth: 0` is load-bearing. The default shallow checkout has one
+      # commit, so the full-history audit would examine that commit, pass, and
+      # report a clean history it never looked at.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Every commit on every ref carries the approved identity
+        run: bash scripts/enforce_history_authorship.sh
+
+      - name: No prohibited attribution in the tree
+        # `--skip-identity`: a CI checkout has no local Git identity, and
+        # checking one here would fail on every run for a reason unrelated to
+        # the policy.
+        run: python scripts/enforce_sole_authorship.py --tree . --skip-identity
+
+      # Only pytest, deliberately not the package. This job must hold even
+      # when the application does not build — that is the point of
+      # `--noconftest` below — so it installs the runner and nothing else.
+      - name: Install the test runner
+        run: python -m pip install --upgrade pip pytest
+
+      - name: The guards can still fail
+        # Without this the two steps above are absence checks that pass on a
+        # broken scanner. A guard nobody has watched fail is a guard nobody has
+        # tested.
+        #
+        # `--noconftest`: the repository's root conftest imports the
+        # application, and this job installs no dependencies on purpose — the
+        # authorship boundary must hold even when the package does not build.
+        #
+        # `--override-ini="filterwarnings="` for the same reason, one layer
+        # down. `pyproject.toml` escalates warnings to errors and then exempts
+        # one pydantic class by name; with pydantic absent, pytest cannot
+        # import the filter module, warns that it failed, and the `error` rule
+        # turns its own diagnostic fatal. The job then failed with a message
+        # about warning filters while the guards it exists to run had passed.
+        #
+        # Clearing the filters here rather than installing pydantic keeps the
+        # premise intact: this job must not need the application to build.
+        run: >-
+          python -m pytest --noconftest -q -p no:cacheprovider
+          --override-ini="filterwarnings="
+          tests/regression/test_authorship_enforcement.py
+
+      - name: Confirm the audit was not shallow
+        run: |
+          commits="$(git rev-list --all --count)"
+          echo "audited $commits commits across $(git for-each-ref --format='%(refname)' | wc -l | tr -d ' ') refs"
+          test "$commits" -gt 50 || { echo "::error::history looks truncated"; exit 1; }

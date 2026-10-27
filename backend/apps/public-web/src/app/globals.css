@@ -1,0 +1,708 @@
+@import "./tokens.css";
+
+/* Three surfaces, one vocabulary.
+ *
+ * MARKETING is cinematic and mission-led: full-bleed sections, display type,
+ * room to breathe. It has to establish that this is infrastructure, not a
+ * football blog.
+ *
+ * AUTH is a split screen: an original tactical scene on one side, a plain and
+ * deliberately boring form on the other. A sign-in page should feel secure, and
+ * decoration around a password field does not read as secure.
+ *
+ * WORKSPACE is a single connected environment, not a page of cards. One object
+ * is active; the dock, canvas, evidence rail and temporal rail are four views of
+ * that one object rather than four independent widgets. A media-discovery model
+ * was tried here first and removed: rails and thumbnail grids are optimised for
+ * choosing what to consume next, and this surface exists for understanding one
+ * thing thoroughly. The two goals want opposite layouts.
+ *
+ * A member should feel the change between them, because the third is where
+ * decisions get made.
+ */
+
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+body {
+  background: var(--c-ink);
+  color: var(--c-text);
+  font: var(--t-body)/1.6 var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: var(--r-sm); }
+code, .mono { font-family: var(--f-mono); font-size: .92em; }
+h1, h2, h3 { letter-spacing: -.025em; margin: 0; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus {
+  left: var(--s-2); top: var(--s-2); z-index: 100; background: var(--c-accent);
+  color: var(--c-void); padding: var(--s-2) var(--s-4); border-radius: var(--r-sm);
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-5); }
+
+/* ============================== MARKETING ============================== */
+
+.mk-header {
+  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center;
+  gap: var(--s-6); padding: var(--s-4) var(--s-5);
+  background: linear-gradient(rgba(6,7,10,.72), transparent);
+  backdrop-filter: blur(6px);
+}
+.mk-brand { font-weight: 700; font-size: 1.0625rem; letter-spacing: -.03em; }
+.mk-brand em { font-style: normal; color: var(--c-accent); }
+.mk-nav { display: flex; gap: var(--s-5); font-size: var(--t-small); color: var(--c-text-dim); }
+.mk-nav a:hover { color: var(--c-text); }
+@media (max-width: 860px) { .mk-nav { display: none; } }
+.mk-actions { margin-left: auto; display: flex; gap: var(--s-2); align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 9px 18px; border-radius: var(--r-sm); border: 1px solid var(--c-line-strong);
+  font-size: var(--t-small); font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--c-text); transition: var(--motion-fast);
+}
+.btn:hover { border-color: var(--c-text-dim); text-decoration: none; }
+.btn.primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-void); }
+.btn.primary:hover { background: var(--c-accent-deep); border-color: var(--c-accent-deep); color: #fff; }
+.btn.ghost { border-color: transparent; color: var(--c-text-dim); }
+.btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.btn.block { width: 100%; justify-content: center; padding: 11px 18px; }
+
+.hero {
+  min-height: 92vh; display: flex; align-items: center; position: relative;
+  overflow: hidden; padding: var(--s-9) 0 var(--s-8);
+}
+.hero-copy { position: relative; z-index: 2; max-width: 62rem; }
+.hero h1 {
+  font-size: var(--t-display); line-height: 1.0; font-weight: 700;
+  margin: 0 0 var(--s-5); max-width: 18ch;
+}
+.hero p { font-size: clamp(1.05rem, 1.8vw, 1.375rem); color: var(--c-text-dim); max-width: 58ch; margin: 0 0 var(--s-6); }
+.hero-cta { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .16em; font-size: var(--t-micro);
+  color: var(--c-accent); font-weight: 700; margin: 0 0 var(--s-4);
+}
+
+.band { padding: var(--s-9) 0; border-top: 1px solid var(--c-line); }
+.band h2 { font-size: var(--t-h2); margin: 0 0 var(--s-3); }
+.band .sub { color: var(--c-text-dim); max-width: 66ch; margin: 0 0 var(--s-6); }
+.grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); }
+.card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: var(--s-5); }
+.card h3 { font-size: var(--t-h3); margin: 0 0 var(--s-2); }
+.card p { margin: 0; color: var(--c-text-dim); font-size: var(--t-small); }
+
+.metrics { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.metric .n { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -.04em; color: var(--c-accent); }
+.metric .l { color: var(--c-text-dim); font-size: var(--t-small); }
+
+.tiers { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); align-items: start; }
+.tier { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: var(--s-5); display: grid; gap: var(--s-4); }
+.tier.featured { border-color: var(--c-accent); }
+.tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--t-small); }
+.tier li { display: flex; gap: var(--s-2); align-items: baseline; color: var(--c-text-dim); }
+
+/* --- narrative sections -------------------------------------------------
+ *
+ * The landing page is an argument in nine beats, not a catalogue of features.
+ * `.step` is a numbered beat; `.claimline` is a connected row rather than a
+ * card, because these items are stages of one story and four bordered
+ * rectangles would say they were four independent things.
+ */
+.steps { display: grid; gap: 0; margin-top: var(--s-6); }
+.step {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--s-4); padding: var(--s-5) 0;
+  border-top: 1px solid var(--c-line);
+}
+.step .n {
+  font-family: var(--f-mono); font-size: var(--t-small); color: var(--c-accent);
+  font-weight: 700; padding-top: 3px;
+}
+.step h3 { font-size: var(--t-h3); margin: 0 0 var(--s-2); }
+.step p { margin: 0; color: var(--c-text-dim); font-size: var(--t-small); max-width: 62ch; }
+
+.claimline {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-4); align-items: baseline;
+  padding: var(--s-4) 0; border-top: 1px solid var(--c-line);
+}
+.claimline h3 { font-size: var(--t-h3); margin: 0 0 4px; }
+.claimline p { margin: 0; color: var(--c-text-dim); font-size: var(--t-small); max-width: 66ch; }
+.claimlines { margin-top: var(--s-5); }
+
+.split { display: grid; gap: var(--s-7); grid-template-columns: 1.05fr 1fr; align-items: center; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+/* Hierarchy: each beat of the argument arrives as the reader reaches it. */
+.reveal { opacity: 1; transform: none; transition: opacity var(--motion-context), transform var(--motion-context); }
+.reveal:not(.in) { opacity: 0; transform: translateY(14px); }
+
+footer.site { border-top: 1px solid var(--c-line); padding: var(--s-7) 0; color: var(--c-text-faint); font-size: var(--t-small); }
+
+/* ================================ AUTH ================================= */
+
+.auth { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; }
+@media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-scene { display: none; } }
+.auth-scene {
+  position: relative; overflow: hidden; padding: var(--s-8) var(--s-7);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-4);
+  background: linear-gradient(150deg, #07130c 0%, var(--c-void) 62%);
+  border-right: 1px solid var(--c-line);
+}
+.auth-scene h2 { font-size: var(--t-h2); max-width: 20ch; }
+.auth-scene p { color: var(--c-text-dim); max-width: 44ch; margin: 0; font-size: var(--t-small); }
+.auth-form { display: flex; flex-direction: column; justify-content: center; padding: var(--s-7) var(--s-6); }
+.auth-inner { width: 100%; max-width: 23rem; margin: 0 auto; }
+.auth-inner h1 { font-size: var(--t-h1); margin: 0 0 var(--s-2); }
+.auth-inner .lede { color: var(--c-text-dim); font-size: var(--t-small); margin: 0 0 var(--s-6); }
+.field { display: grid; gap: var(--s-1); margin-bottom: var(--s-4); }
+.field label { font-size: var(--t-small); color: var(--c-text-dim); }
+input[type="email"], input[type="password"], input[type="text"], input[type="search"] {
+  background: var(--c-surface); border: 1px solid var(--c-line-strong); border-radius: var(--r-sm);
+  padding: 10px 12px; color: var(--c-text); font: inherit; width: 100%;
+}
+.hint { font-size: var(--t-small); color: var(--c-text-faint); }
+/* No motion beside a credential field. The scene animation communicates
+   origin, which is worth showing on a landing page and is merely decoration
+   next to a password input — and decoration around credential entry is exactly
+   what the design rules forbid. */
+.auth-scene .tg-node, .auth-scene .cc-tile { animation: none; opacity: 1; }
+.auth-foot { margin-top: var(--s-5); display: grid; gap: var(--s-2); font-size: var(--t-small); color: var(--c-text-dim); }
+
+/* ============================== WORKSPACE ==============================
+ *
+ * One object is active. Everything on screen is a view of it.
+ *
+ * The grid is deliberately not a dashboard: there is no region that holds
+ * "other things you might like", and no region whose content is independent of
+ * the active context. Dock, canvas, evidence and time all read the same
+ * selection, which is what makes moving between them feel like turning an object
+ * over rather than navigating away.
+ *
+ * Transient regions (evidence, temporal, command, focus) are absent from the DOM
+ * when closed rather than hidden, so a keyboard or screen-reader user never
+ * tabs into a surface that is not on screen.
+ */
+
+.ws {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100vh;
+  background: var(--c-ink);
+}
+
+/* --- persistent status bar --------------------------------------------
+ *
+ * The only permanently-visible chrome. It carries what the correction requires
+ * to survive every context transition: rights state, live/delayed state,
+ * account standing. These are never behind a hover and never transient, because
+ * each is something a member can act wrongly on if they miss it.
+ */
+.ws-status {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-void);
+  border-bottom: 1px solid var(--c-line);
+  font-size: var(--t-tech);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 40px;
+}
+.ws-status .brand { font-weight: 700; letter-spacing: -.03em; font-size: var(--t-small); }
+.ws-status .brand em { font-style: normal; color: var(--c-accent); }
+.ws-status .spacer { margin-left: auto; }
+.ws-status-items { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+
+/* --- dock --------------------------------------------------------------
+ *
+ * A compact navigator, not a menu of every system function. It shows the
+ * domains this object actually has content for; a door into an empty room is
+ * worse than no door.
+ */
+.ws-dock {
+  grid-row: 2 / 4;
+  border-right: 1px solid var(--c-line);
+  background: var(--c-void);
+  padding: var(--s-3) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+}
+.ws-dock a, .ws-dock button {
+  width: 46px; height: 46px; border-radius: var(--r-md);
+  display: grid; place-items: center; gap: 2px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--c-text-faint); cursor: pointer;
+  font-size: 9px; letter-spacing: .04em; text-transform: uppercase; font-weight: 700;
+  /* Focus: signals which domain is active. */
+  transition: color var(--motion-feedback), background var(--motion-feedback);
+}
+.ws-dock a:hover, .ws-dock button:hover { color: var(--c-text); background: var(--c-surface); text-decoration: none; }
+.ws-dock a[aria-current="page"] {
+  color: var(--c-accent); background: var(--c-accent-wash); border-color: var(--c-accent);
+}
+.ws-dock .glyph { font-size: 15px; line-height: 1; }
+.ws-dock .sep { width: 26px; height: 1px; background: var(--c-line); margin: var(--s-2) 0; }
+
+/* --- canvas ------------------------------------------------------------
+ *
+ * The centre. Scrolls independently so that scrubbing the temporal rail or
+ * opening evidence never moves the thing being read.
+ */
+.ws-canvas {
+  grid-column: 2;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+}
+@media (max-width: 720px) { .ws-canvas { padding: var(--s-4); } }
+
+/* Context transition: the whole canvas reorganising around a new object is the
+   one transition permitted to move everything, because the reader needs to see
+   that the subject changed rather than that the data refreshed. */
+.ws-canvas > * { animation: context-in var(--motion-context) both; }
+@keyframes context-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ws-headline { display: grid; gap: var(--s-2); }
+.ws-headline .kindline {
+  font-size: var(--t-tech); text-transform: uppercase; letter-spacing: .14em;
+  color: var(--c-text-faint); font-weight: 700;
+}
+.ws-headline h1 {
+  /* Operational lead, not display. Inside the shell the reader knows where they
+     are; a 3rem heading would spend the fold restating it. */
+  font-size: var(--t-op-lead); font-weight: 650; line-height: 1.25;
+}
+.ws-headline .qualifier { color: var(--c-text-dim); font-size: var(--t-small); }
+
+/* --- object anatomy ----------------------------------------------------
+ *
+ * Identity, state, time, evidence, confidence, warnings, relationships,
+ * actions. One order for every kind of object. A reader who has learned to read
+ * one has learned to read all of them.
+ *
+ * Rendered as connected bands rather than as separate cards: the parts belong to
+ * one object, and eight bordered rectangles would say they belong to eight.
+ */
+.obj {
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  overflow: hidden;
+}
+.obj-band {
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--c-line);
+  display: grid;
+  gap: var(--s-2);
+}
+.obj-band:first-child { border-top: 0; }
+.obj-band > h3 {
+  font-size: var(--t-tech); text-transform: uppercase; letter-spacing: .12em;
+  color: var(--c-text-faint); font-weight: 700; margin: 0;
+}
+.obj-ident { background: var(--c-surface-2); }
+.obj-ident .name { font-size: var(--t-op); font-weight: 620; }
+.obj-ident .sub { font-size: var(--t-small); color: var(--c-text-dim); }
+
+/* Connected rows. The default for a list of related things — they share the
+   object, so they share a surface. */
+.rows { display: grid; }
+.row-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-4);
+  align-items: baseline;
+  padding: var(--s-2) 0;
+  border-top: 1px dashed var(--c-line);
+  font-size: var(--t-small);
+}
+.rows > .row-item:first-child { border-top: 0; }
+.row-item .lead { color: var(--c-text); min-width: 0; }
+.row-item .meta { color: var(--c-text-dim); font-size: var(--t-tech); font-family: var(--f-mono); }
+
+/* Expandable node. Progressive disclosure without a modal. */
+.node > summary {
+  cursor: pointer; list-style: none; padding: var(--s-2) 0;
+  display: flex; gap: var(--s-2); align-items: baseline;
+  border-top: 1px dashed var(--c-line); font-size: var(--t-small);
+}
+.node > summary::-webkit-details-marker { display: none; }
+.node > summary::before {
+  content: "›"; color: var(--c-text-faint); font-size: 14px; line-height: 1;
+  /* Hierarchy: which way this node opens. */
+  transition: transform var(--motion-feedback);
+}
+.node[open] > summary::before { transform: rotate(90deg); }
+.node .node-body { padding: var(--s-2) 0 var(--s-3) var(--s-4); display: grid; gap: var(--s-2); }
+
+/* --- semantic state ----------------------------------------------------
+ *
+ * Colour never carries the message alone. Every state token renders a word, and
+ * the dot is a redundant cue rather than the cue.
+ */
+.state {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--t-tech); font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--c-text-dim);
+}
+.state::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; flex: none;
+}
+.state.verified { color: var(--c-verified); }
+.state.caution  { color: var(--c-caution); }
+.state.refused  { color: var(--c-refused); }
+.state.planned  { color: var(--c-planned); }
+.state.live     { color: var(--c-live); }
+.state.live::before { animation: pulse 2s ease-in-out infinite; }
+/* State change: a live feed is the one thing on screen whose value may differ
+   from the value you read a second ago. */
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.state.neutral { color: var(--c-text-faint); }
+
+/* --- permission matrix -------------------------------------------------
+ *
+ * Six permissions as one map, never as six cards. The reader's question is
+ * "what may I do here", which is a comparison across rows — and a comparison is
+ * exactly what separate cards prevent.
+ */
+.pm { display: grid; gap: 0; font-family: var(--f-mono); font-size: var(--t-tech); }
+.pm-row {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  gap: var(--s-4); align-items: center;
+  padding: 7px var(--s-2); border-top: 1px solid var(--c-line);
+  background: none; border-left: 0; border-right: 0; border-bottom: 0;
+  width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer;
+  transition: background var(--motion-feedback);
+}
+.pm-row:first-child { border-top: 0; }
+.pm-row:hover, .pm-row[aria-expanded="true"] { background: var(--c-surface-2); }
+.pm-row .action { text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-dim); }
+.pm-row[aria-expanded="true"] .action { color: var(--c-text); }
+.pm-why {
+  padding: var(--s-2) var(--s-2) var(--s-3) var(--s-4);
+  border-top: 1px dashed var(--c-line);
+  display: grid; gap: 6px; font-size: var(--t-tech);
+}
+.pm-why .factor { display: grid; grid-template-columns: 132px minmax(0,1fr); gap: var(--s-3); }
+.pm-why .factor dt { color: var(--c-text-faint); text-transform: uppercase; letter-spacing: .07em; }
+.pm-why .factor dd { margin: 0; color: var(--c-text-dim); }
+
+/* --- confidence --------------------------------------------------------
+ *
+ * A level and its basis, always together. A figure with no stated basis reads as
+ * measured when it was asserted.
+ */
+.conf { display: grid; gap: 4px; }
+.conf-bar { display: flex; gap: 3px; }
+.conf-seg { height: 3px; flex: 1; background: var(--c-line); border-radius: 2px; }
+.conf-seg.on { background: currentColor; }
+.conf.established  { color: var(--c-verified); }
+.conf.corroborated { color: var(--c-verified); }
+.conf.single_source{ color: var(--c-caution); }
+.conf.contested    { color: var(--c-refused); }
+.conf.unknown      { color: var(--c-text-faint); }
+.conf .basis { color: var(--c-text-dim); font-size: var(--t-tech); }
+
+/* --- coverage boundary -------------------------------------------------
+ *
+ * Where knowledge stops, stated. An interface that shows only what it has
+ * teaches the reader that what it shows is everything.
+ */
+.cov {
+  border-left: 2px solid var(--c-line-strong);
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-surface-2);
+  font-size: var(--t-tech);
+  color: var(--c-text-dim);
+  display: grid; gap: 4px;
+}
+.cov ul { margin: 0; padding-left: var(--s-4); display: grid; gap: 2px; }
+
+/* --- warnings ----------------------------------------------------------
+ * Persistent by contract. Never hover-revealed, never colour-only.
+ */
+.warn-list { display: grid; gap: var(--s-2); }
+.warn {
+  display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--s-2);
+  font-size: var(--t-small); padding: var(--s-2) var(--s-3);
+  border-left: 2px solid var(--c-line-strong); background: var(--c-surface-2);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.warn.blocking { border-left-color: var(--c-refused); }
+.warn.caution { border-left-color: var(--c-caution); }
+.warn .tagword {
+  font-size: var(--t-tech); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--c-text-faint);
+}
+
+/* --- relationship trace ------------------------------------------------
+ *
+ * Directional: the line shows which way the derivation runs, because "A relates
+ * to B" and "A derives from B" are different facts and only one of them is
+ * useful.
+ */
+.trace { display: grid; gap: 0; }
+.trace-item {
+  display: grid; grid-template-columns: 96px auto minmax(0,1fr);
+  gap: var(--s-3); align-items: center;
+  padding: var(--s-2) 0; border-top: 1px dashed var(--c-line);
+  font-size: var(--t-small);
+}
+.trace > .trace-item:first-child { border-top: 0; }
+.trace-item .rel {
+  font-family: var(--f-mono); font-size: var(--t-tech); color: var(--c-text-faint);
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.trace-item .arrow { color: var(--c-line-strong); }
+.trace-item.contradicts .arrow, .trace-item.contradicts .rel { color: var(--c-refused); }
+
+/* --- temporal rail -----------------------------------------------------
+ *
+ * A continuous line, not a stack of history cards. Scrubbing changes the
+ * instant being read; it never changes which object is selected.
+ */
+.ws-temporal {
+  grid-column: 2;
+  border-top: 1px solid var(--c-line);
+  background: var(--c-void);
+  padding: var(--s-3) var(--s-5) var(--s-4);
+  display: grid; gap: var(--s-2);
+}
+.ws-temporal .head {
+  display: flex; align-items: baseline; gap: var(--s-3);
+  font-size: var(--t-tech); color: var(--c-text-faint);
+  text-transform: uppercase; letter-spacing: .12em; font-weight: 700;
+}
+.tl { position: relative; height: 46px; }
+.tl-line { position: absolute; left: 0; right: 0; top: 22px; height: 1px; background: var(--c-line-strong); }
+.tl-mark {
+  position: absolute; top: 14px; transform: translateX(-50%);
+  width: 17px; height: 17px; border-radius: 50%; border: 0; padding: 0;
+  background: var(--c-ink); cursor: pointer;
+  display: grid; place-items: center;
+}
+.tl-mark::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c-line-strong);
+  /* Temporal transition: which instant is being read. */
+  transition: background var(--motion-feedback), transform var(--motion-feedback);
+}
+.tl-mark:hover::after { transform: scale(1.25); }
+.tl-mark.asserted::after   { background: var(--c-text-dim); }
+.tl-mark.confirmed::after  { background: var(--c-verified); }
+.tl-mark.corrected::after  { background: var(--c-caution); }
+.tl-mark.superseded::after { background: var(--c-refused); }
+.tl-mark.expires::after    { background: var(--c-planned); }
+.tl-mark[aria-pressed="true"]::after { transform: scale(1.5); box-shadow: 0 0 0 3px var(--c-accent-wash); }
+.tl-mark[aria-pressed="true"] { outline: 1px solid var(--c-accent); border-radius: 50%; }
+.tl-caption {
+  font-size: var(--t-tech); font-family: var(--f-mono); color: var(--c-text-dim);
+  display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: baseline;
+}
+.tl-legend { display: flex; gap: var(--s-3); flex-wrap: wrap; font-size: var(--t-tech); color: var(--c-text-faint); }
+
+/* --- evidence rail -----------------------------------------------------
+ *
+ * Appears when evidence is relevant, not permanently. An always-open rail is
+ * how a workspace becomes the "dense with permanent panels" surface this design
+ * is a correction to.
+ */
+.ws-evidence {
+  grid-row: 2 / 4; grid-column: 3;
+  width: 348px; border-left: 1px solid var(--c-line);
+  background: var(--c-void); overflow-y: auto;
+  padding: var(--s-4);
+  display: grid; gap: var(--s-3); align-content: start;
+  /* Origin: the rail comes from the edge it is anchored to. */
+  animation: rail-in var(--motion-standard) both;
+}
+@keyframes rail-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.ws.with-evidence { grid-template-columns: 68px minmax(0, 1fr) auto; }
+.ws-evidence .head {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--t-tech); text-transform: uppercase; letter-spacing: .12em;
+  color: var(--c-text-faint); font-weight: 700;
+}
+.ev-item { display: grid; gap: 4px; padding: var(--s-3) 0; border-top: 1px solid var(--c-line); }
+.ws-evidence .ev-item:first-of-type { border-top: 0; }
+.ev-item .statement { font-size: var(--t-small); line-height: 1.5; }
+.ev-item .origin { font-size: var(--t-tech); font-family: var(--f-mono); color: var(--c-text-dim); }
+.ev-item.unreachable { border-left: 2px solid var(--c-caution); padding-left: var(--s-3); }
+.ev-item.contradicts { border-left: 2px solid var(--c-refused); padding-left: var(--s-3); }
+
+@media (max-width: 1100px) {
+  .ws.with-evidence { grid-template-columns: 68px minmax(0, 1fr); }
+  .ws-evidence {
+    grid-column: 2; grid-row: auto; width: auto;
+    border-left: 0; border-top: 1px solid var(--c-line);
+  }
+}
+
+/* --- mission command ---------------------------------------------------
+ *
+ * Short-lived. Opens on Cmd/Ctrl-K or "/", takes focus, returns it on close.
+ * Absent from the DOM when shut.
+ */
+.mc-scrim {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(6,7,10,.72); backdrop-filter: blur(3px);
+  display: grid; align-items: start; justify-items: center;
+  padding-top: 14vh;
+  animation: scrim-in var(--motion-feedback) both;
+}
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+.mc {
+  width: min(620px, 92vw);
+  background: var(--c-surface); border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-lg); box-shadow: var(--e-2); overflow: hidden;
+  /* Focus: the command surface arrives at the reader rather than fading in. */
+  animation: mc-in var(--motion-standard) both;
+}
+@keyframes mc-in { from { opacity: 0; transform: translateY(-10px) scale(.985); } to { opacity: 1; transform: none; } }
+.mc input {
+  width: 100%; border: 0; border-bottom: 1px solid var(--c-line);
+  background: transparent; padding: var(--s-4); font-size: var(--t-op-lead);
+  color: var(--c-text); border-radius: 0;
+}
+.mc input:focus-visible { outline: 0; border-bottom-color: var(--c-accent); }
+.mc-list { list-style: none; margin: 0; padding: var(--s-2); max-height: 46vh; overflow-y: auto; }
+.mc-list li > button {
+  width: 100%; text-align: left; background: transparent; border: 0;
+  padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); cursor: pointer;
+  color: var(--c-text-dim); font: inherit; font-size: var(--t-small);
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--s-3); align-items: baseline;
+}
+.mc-list li > button[data-active="true"] { background: var(--c-accent-wash); color: var(--c-text); }
+.mc-list .group {
+  font-size: var(--t-tech); text-transform: uppercase; letter-spacing: .12em;
+  color: var(--c-text-faint); padding: var(--s-3) var(--s-3) var(--s-1); font-weight: 700;
+}
+.mc-list .hintkey { font-family: var(--f-mono); font-size: var(--t-tech); color: var(--c-text-faint); }
+.mc-foot {
+  border-top: 1px solid var(--c-line); padding: var(--s-2) var(--s-4);
+  font-size: var(--t-tech); color: var(--c-text-faint); display: flex; gap: var(--s-4);
+}
+.mc-empty { padding: var(--s-5) var(--s-4); font-size: var(--t-small); color: var(--c-text-faint); }
+
+/* --- ephemeral toolbar -------------------------------------------------
+ *
+ * Appears when an object is focused and leaves when the task ends. Never the
+ * only route to an action: everything here is also reachable from the command
+ * surface, so nothing depends on hover.
+ */
+.eph {
+  display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center;
+  padding: var(--s-2) var(--s-3); border: 1px solid var(--c-line);
+  border-radius: var(--r-pill); background: var(--c-surface-2);
+  width: fit-content;
+  animation: eph-in var(--motion-standard) both;
+}
+@keyframes eph-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.eph button, .eph a {
+  border: 0; background: transparent; color: var(--c-text-dim); cursor: pointer;
+  font: inherit; font-size: var(--t-tech); text-transform: uppercase; letter-spacing: .07em;
+  font-weight: 700; padding: 3px var(--s-2); border-radius: var(--r-pill);
+  transition: color var(--motion-feedback), background var(--motion-feedback);
+}
+.eph button:hover, .eph a:hover { color: var(--c-text); background: var(--c-surface); text-decoration: none; }
+.eph button[aria-disabled="true"] { opacity: .42; cursor: not-allowed; }
+.eph .div { width: 1px; height: 14px; background: var(--c-line-strong); }
+
+/* --- shared small pieces ----------------------------------------------- */
+.kv { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5); font-size: var(--t-small); align-items: baseline; }
+.kv dt { color: var(--c-text-dim); }
+.kv dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+th, td { text-align: left; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--c-line); vertical-align: top; }
+th { color: var(--c-text-faint); font-weight: 600; text-transform: uppercase; font-size: var(--t-tech); letter-spacing: .07em; }
+.note { border-left: 3px solid var(--c-line-strong); background: var(--c-surface-2); padding: var(--s-3); margin: var(--s-3) 0; font-size: var(--t-small); color: var(--c-text-dim); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.note.ok { border-left-color: var(--c-verified); }
+.note.warn { border-left-color: var(--c-caution); }
+.note.bad { border-left-color: var(--c-refused); }
+.empty { color: var(--c-text-faint); font-size: var(--t-small); font-style: italic; }
+.stack { display: grid; gap: var(--s-3); }
+.inline { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.mono { font-family: var(--f-mono); font-size: .92em; }
+
+/* Touch: every interactive target in the workspace clears 44px on a coarse
+   pointer, so a tablet is a supported analysis device rather than a degraded
+   one. */
+@media (pointer: coarse) {
+  .ws-dock a, .ws-dock button { width: 52px; height: 52px; }
+  .pm-row { padding: 12px var(--s-2); }
+  .tl-mark { width: 44px; height: 44px; top: 0; }
+  .eph button, .eph a { padding: 11px var(--s-3); }
+  .row-item, .trace-item, .node > summary { padding-top: 11px; padding-bottom: 11px; }
+}
+
+/* --- scenes ------------------------------------------------------------ */
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.scene.inline { position: relative; inset: auto; border-radius: var(--r-md); border: 1px solid var(--c-line); display: block; }
+.cc-tile { opacity: 0; animation: tile-in 700ms var(--motion) forwards; }
+@keyframes tile-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.tg-node { opacity: 0; animation: node-in 520ms var(--motion) forwards; }
+@keyframes node-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.scene-mask { position: absolute; inset: 0; background: linear-gradient(90deg, var(--c-ink) 8%, rgba(10,12,17,.72) 46%, transparent 82%); z-index: 1; }
+
+html,
+body {
+  font-family: var(--f-sans);
+  font-size: var(--t-body);
+  line-height: var(--leading-body, 1.55);
+  letter-spacing: var(--tracking-body, -0.01em);
+}
+
+.display {
+  font-size: var(--t-display);
+  line-height: var(--leading-display, 0.92);
+  letter-spacing: var(--tracking-display, -0.045em);
+  font-weight: 500;
+}
+
+h1,
+.heading-1 {
+  font-size: var(--t-h1);
+  line-height: var(--leading-heading, 1.02);
+  letter-spacing: var(--tracking-heading, -0.03em);
+  font-weight: 500;
+}
+
+h2,
+.heading-2 {
+  font-size: var(--t-h2);
+  line-height: var(--leading-heading, 1.02);
+  letter-spacing: var(--tracking-heading, -0.03em);
+  font-weight: 500;
+}
+
+.technical,
+code,
+time,
+[data-technical] {
+  font-family: var(--f-mono);
+  line-height: var(--leading-technical, 1.4);
+}
+
+.eyebrow,
+.section-label {
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-label, 0.14em);
+  text-transform: uppercase;
+}

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Staged content and the Git identity this commit would carry.
+#
+# The identity half is the one that matters here: the repository's actual
+# incident was a global `user.email` that repo-local config happened to
+# override on most machines and not on one. Checking at commit time catches it
+# before the object exists, rather than in CI after it has been pushed.
+set -euo pipefail
+
+PY="${NQFIN_PY:-}"
+if [ -z "$PY" ]; then
+  if [ -x ".venv/bin/python" ]; then PY=".venv/bin/python"; else PY="python3"; fi
+fi
+
+exec "$PY" scripts/enforce_sole_authorship.py
