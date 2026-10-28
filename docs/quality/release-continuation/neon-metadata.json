@@ -1,0 +1,15 @@
+{
+  "project": {
+    "id": "curly-tooth-53951485",
+    "name": "standread",
+    "org_id": "org-mute-salad-52656912",
+    "region_id": "aws-eu-west-2"
+  },
+  "branch": {
+    "id": "br-shy-hat-zaihwzxn",
+    "name": "preview-pr-1",
+    "project_id": "curly-tooth-53951485",
+    "parent_id": "br-morning-morning-zabd0azu",
+    "current_state": "ready"
+  }
+}

@@ -140,8 +140,11 @@ try {
         }
         const tick = async () => Number(await renderer.getAttribute('data-tick'))
         const untilTick = async target => page.waitForFunction(target => Number(globalThis.document.querySelector('[data-testid="training-renderer"]').getAttribute('data-tick')) >= target, target, { timeout: 60000 })
-        const startTick = await tick()
-        await hold(); await untilTick(startTick + 180)
+        await hold()
+        // Anchor the hold window to canonical reception, not command dispatch:
+        // a busy browser may deliver the key after the old window already elapsed.
+        await page.waitForFunction(() => globalThis.document.querySelector('[data-testid="training-renderer"]')?.getAttribute('data-controlled-id') === 'support', null, { timeout: 15000 })
+        await untilTick(await tick() + 180)
         assert.equal(await renderer.getAttribute('data-controlled-id'), 'support', `${device}: hold must not pass back`)
         await page.keyboard.press('KeyP')
         await page.getByRole('button', { name: 'Start training', exact: true }).waitFor()

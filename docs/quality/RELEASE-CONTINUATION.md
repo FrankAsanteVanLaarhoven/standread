@@ -42,9 +42,9 @@ Evidence: `docs/quality/release-continuation/` contains structured final browser
 
 The existing Preview is READY at deployment `dpl_A53EEXh7NDj8ViHunbMN3TkBmSeP`, source f7df0f2; its URL is https://nq-fin-jlp01q8zd-frank-asante-van-laarhovens-projects.vercel.app . It is not a deployment of the hardening or CI-repair source. An unauthenticated /sign-in request redirects to Vercel authentication. The deployment API omits protectionBypass; omission and ordinary protection do not establish revocation of the previous temporary grant. No new grant or bypass was created. The requested user confirmation of closure remains pending.
 
-A read-only request for approved Neon project `curly-tooth-53951485` / Preview branch `br-shy-hat-zaihwzxn` returned HTTP 401. No connection URI or database credentials were fetched; no infrastructure was changed. Neon authentication must be restored before independently reverifying live database identity/role/TLS. Gate B's historical evidence is not relabelled current.
+The initial direct Neon metadata request returned HTTP 401. The cached Neon CLI subsequently refreshed its session successfully. Current metadata verifies project `curly-tooth-53951485`, name standread, organization `org-mute-salad-52656912`, London `aws-eu-west-2`, and ready Preview branch `br-shy-hat-zaihwzxn` named preview-pr-1. No connection URI or database credentials were fetched; no infrastructure was changed. This metadata does not establish the actual hosted application's database connection, restricted-role grants or live TLS; Gate B's historical SQL evidence is not relabelled current.
 
-Consequently hosted auth initialization, actual database identity, cookies, origins, console errors and gameplay are **NOT RUN in this continuation**. Local synthetic results do not substitute. Live Production-to-Preview session isolation remains untestable without a live Production database. No Preview/Production deployment, alias or merge occurred. Restore access-grant closure and Neon authentication, then use a separately approved, scoped Preview-access/deployment procedure to recertify the approved hosted SHA.
+Consequently hosted auth initialization, actual database identity, cookies, origins, console errors and gameplay are **NOT RUN in this continuation**. Local synthetic results do not substitute. Live Production-to-Preview session isolation remains untestable without a live Production database. No Preview/Production deployment, alias or merge occurred. Confirm access-grant closure, then use a separately approved, scoped Preview-access/deployment procedure to recertify the approved hosted SHA.
 
 ## Design/release quality gate
 
@@ -72,3 +72,7 @@ Classification: local dependency/configuration hardening with responsive regress
 | Q18 mobile | PASS, sampled scope | Actual tasks at 390/768/1280 and zero overflow; physical device not tested. |
 | Q19 spacing | PASS, sampled scope | New shadcn CSS build inspected on mobile/desktop; existing layout preserved. |
 | Q20 controls | PASS, training scope | Input, pause/reset, camera/view, replay/export and virtual gamepad exercised; unrelated links not recertified. |
+
+## Remote Pass observation correction
+
+PR #2 reconciliation run 40751146935 failed `keyboard: hold must not pass back` (captain versus support); the initial hardening run 40751707300 passed. A deliberately delayed 3.5-second input command reproduces the failure with unchanged gameplay: the old hold deadline was measured before input delivery. The corrected runner waits for canonical support reception (15-second bound), then observes all 180 hold ticks. Exact three-pass replay assertions and movement timeout remain intact. Delayed input now passes across keyboard/pointer/gamepad; deliberately dropping the Pass key fails the reception wait after 15 seconds. Structured before/after/drop results are retained. No simulation, input latch or shipped UI logic changes were made.
