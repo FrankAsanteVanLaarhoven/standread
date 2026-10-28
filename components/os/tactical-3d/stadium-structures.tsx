@@ -281,7 +281,7 @@ function Official({ position, kit, lowPower }: { position: [number, number, numb
   )
 }
 
-function PitchFurniture({ lowPower }: { lowPower?: boolean }) {
+function PitchFurniture({ lowPower, showOfficials = true }: { lowPower?: boolean; showOfficials?: boolean }) {
   const REF = "#161a1f" // referee — near-black
   const AR = "#f2e400" // assistant referees — fluoro yellow
   const FOURTH = "#e85d2a" // fourth official — orange
@@ -293,6 +293,7 @@ function PitchFurniture({ lowPower }: { lowPower?: boolean }) {
       <CornerFlag position={[-HALF_X, 0, HALF_Z]} />
       <CornerFlag position={[-HALF_X, 0, -HALF_Z]} />
 
+      {showOfficials && <>
       {/* Referee — diagonal, off-centre */}
       <Official position={[9, 0, -7]} kit={REF} lowPower={lowPower} />
       {/* Assistant referees (linesmen) — opposite touchlines, near halfway */}
@@ -300,6 +301,7 @@ function PitchFurniture({ lowPower }: { lowPower?: boolean }) {
       <Official position={[-16, 0, -(HALF_Z - 1)]} kit={AR} lowPower={lowPower} />
       {/* Fourth official — technical area between the benches */}
       <Official position={[0, 0, HALF_Z + 1.6]} kit={FOURTH} lowPower={lowPower} />
+      </>}
     </group>
   )
 }
@@ -309,6 +311,7 @@ function PitchFurniture({ lowPower }: { lowPower?: boolean }) {
 /* ------------------------------------------------------------------ */
 
 export interface StadiumBackdropProps {
+  showOfficials?: boolean
   theme: PitchTheme
   homeKit: Kit
   awayKit: Kit
@@ -376,7 +379,7 @@ export function StadiumBackdrop(props: StadiumBackdropProps) {
       />
 
       {/* Corner flags + match officials so every on-pitch position reads */}
-      <PitchFurniture lowPower={lowPower} />
+      <PitchFurniture lowPower={lowPower} showOfficials={props.showOfficials} />
 
       {/* Benches on the main-stand touchline */}
       <Bench centerX={-16} kit={homeKit} label={homeShort} numbers={homeSubs} lowPower={lowPower} />

@@ -1,0 +1,33 @@
+{
+  "playHTTP": 200,
+  "title": "Standread Play — 3D Training",
+  "robots": "noindex, nofollow",
+  "userScalable": true,
+  "faviconHTTP": 200,
+  "custom404HTTP": 404,
+  "custom404Branded": true,
+  "sourceMapsInArtifact": 0,
+  "fixtureSecretInClient": false,
+  "mapChecks": [
+    {
+      "path": "/_next/static/chunks/a8f7e5b5-8206a8acf443cab5.js.map",
+      "status": 404
+    },
+    {
+      "path": "/_next/static/chunks/6146-dab7e0880c08f615.js.map",
+      "status": 404
+    },
+    {
+      "path": "/_next/static/chunks/main-app-eca39f81537eabc4.js.map",
+      "status": 404
+    }
+  ],
+  "assetJSBytes": 2775707,
+  "routeBudget": {
+    "scope": "Same local webpack browser profile; M1.2 3D initial JS overhead capped at 20 percent above the current legacy Night League route; this is a slice-specific guard, not a universal budget or a pre-change regression claim",
+    "legacyEncodedBytes": 435871,
+    "maxEncodedBytes": 523045,
+    "trainingEncodedBytes": 505311,
+    "status": "PASS"
+  }
+}

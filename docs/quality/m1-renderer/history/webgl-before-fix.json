@@ -1,0 +1,43 @@
+{
+  "errors": [
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: Error creating WebGL context."
+  ],
+  "body": "STANDREAD · PLAY\n\nDon’t just watch. Enter the game.\nBack to Night League\nEnter the training stadium\n\nSynthetic training simulation · five original players · no match tracking or verified footage.\n\nTRAINING\nStart training\nReset training\nReplay recording\nDownload replay\n3D stadium\n2D tactical\nCamera \nBroadcast\nTactical overhead\nPlayer follow\n\nWASD / arrows: move · Shift: sprint · E: pass · Space: shoot · P: pause · C: camera. Click the pitch to focus keyboard controls. Gamepad: left stick, RT sprint, A pass, X shoot, LB switch player, Start pause.\n\nTraining paused · 0.0 s\nCaptain\nWinger\nSupport\nMove left\nMove up\nMove down\nMove right\nSprint\nPass\nShoot\n\nReady. Start training, then move toward the far goal.\n\nNo gamepad connected. Opponents are stationary training obstacles. Full match AI and tackling are not part of this training slice.\n\nReplay verification",
+  "alerts": [
+    {
+      "text": "WebGL is unavailable. Switch to 2D to play.",
+      "rect": {
+        "width": 0,
+        "height": 0
+      }
+    }
+  ]
+}

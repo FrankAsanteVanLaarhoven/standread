@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Historical auth compatibility reads a reviewed pre-remediation commit.
+          # The auth compatibility gate reads the reviewed historical auth.ts.
           fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -37,6 +37,10 @@ jobs:
         run: pnpm test
       - name: Adversarial mutations
         run: pnpm run test:simulation:mutations
+      - name: Renderer and Pass action mutations
+        run: |
+          pnpm run test:renderer:mutations
+          pnpm run test:pass:mutations
       - name: Authentication policy mutations
         run: pnpm run test:auth:mutations
       - name: Install test browser
@@ -54,6 +58,10 @@ jobs:
           VERCEL_PROJECT_PRODUCTION_URL: production.example.test
           PREVIEW_BETTER_AUTH_SECRET: preview-only-public-ci-fixture-never-deploy
           PREVIEW_DATABASE_URL: postgresql://preview_fixture:fixture_password@preview-db.example.test/pr1?sslmode=verify-full
+      - name: Responsive training and Pass browser regressions
+        run: pnpm run test:renderer:browser
+        env:
+          STANDREAD_TEST_RESULTS_DIR: /tmp/standread-renderer-ci
       - name: Local synthetic authentication integration and browser tests
         run: pnpm run test:auth:integration
         env:
