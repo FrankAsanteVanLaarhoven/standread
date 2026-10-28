@@ -35,6 +35,8 @@ jobs:
         run: pnpm run typecheck
       - name: Unit and determinism tests
         run: pnpm test
+      - name: Browser runtime attribution policy
+        run: pnpm run test:browser:guard
       - name: Adversarial mutations
         run: pnpm run test:simulation:mutations
       - name: Renderer and Pass action mutations
@@ -62,6 +64,10 @@ jobs:
         run: pnpm run test:renderer:browser
         env:
           STANDREAD_TEST_RESULTS_DIR: /tmp/standread-renderer-ci
+      - name: Browser console negative controls
+        run: pnpm run test:browser:mutations
+        env:
+          STANDREAD_TEST_RESULTS_DIR: /tmp/standread-console-ci
       - name: Local synthetic authentication integration and browser tests
         run: pnpm run test:auth:integration
         env:
