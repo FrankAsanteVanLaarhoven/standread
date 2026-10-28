@@ -34,3 +34,11 @@ The workflow additionally runs existing renderer/Pass mutations and the responsi
 Final local checks: 247 tests; TypeScript; ESLint; 3 renderer, 4 Pass and 4 core mutations; whitespace. Production build/browser/independent review evidence for unchanged gameplay remains in the M1.2 and Pass-remediation records. Remote CI must be checked on the final pushed SHA; local legacy test success alone is insufficient.
 
 The feed/crawler implementation is isolated on a different local branch and is excluded from this PR.
+
+## Shared-runner browser correction
+
+The first published CI run (`40701859141`, HEAD b211a89) passed checkout/history, lint, TypeScript, unit tests, mutations, replay parity and compilation, then failed the pointer-movement assertion after a fixed400ms hold on the software renderer. The runner now waits for observed canonical movement/tick advancement with explicit timeouts, preserving the movement, pass, shot and replay assertions. Pass-hold scenarios still require their full canonical tick counts. WebGL profiling requires at least two seconds and three distinct draw submissions and records the actual measurement duration. No minimum FPS or hardware claim is inferred from the shared runner.
+
+The corrected suite passed locally at all three widths against the reviewed compiled gameplay. Only the browser runner and this record changed; gameplay remains byte-identical to69a3abc. Final remote CI must still be checked on the new HEAD.
+
+A separate baseline dependency audit found7critical,38high,36moderate and10low advisories, with no new advisory IDs from the separate feed changes. These existing issues remain public-release blockers; CI success is not a security-clean or Production-ready claim.
