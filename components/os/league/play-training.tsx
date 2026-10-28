@@ -39,11 +39,18 @@ export function PlayTraining({ active = true }: { active?: boolean }) {
       if (!event.repeat && event.code === 'KeyP' && !session.finished) { session.running = !session.running; refresh(n => n + 1) }
       if (!event.repeat && event.code === 'KeyC') setCamera(current => cameras[(cameras.indexOf(current) + 1) % cameras.length])
     }
-    const up = (event: KeyboardEvent) => { keys.current.delete(event.code) }
+    const up = (event: KeyboardEvent) => {
+      keys.current.delete(event.code)
+      if (event.code === 'KeyE') {
+        const pad = [...(navigator.getGamepads?.() ?? [])].find(p => p?.connected && p.mapping === 'standard') ?? null
+        deviceInput(new Set([...keys.current, ...touch.current]), pad, session.state, session.passAction, {}, false)
+      }
+    }
     const loop = (time: number) => {
       const elapsed = previous ? (time - previous) / 1000 : 0; previous = time
       const pad = [...(navigator.getGamepads?.() ?? [])].find(p => p?.connected && p.mapping === 'standard') ?? null
       const start = pad?.buttons[9]?.pressed ?? false
+      deviceInput(new Set([...keys.current, ...touch.current]), pad, session.state, session.passAction, {}, false)
       if (active && !document.hidden) {
         if (start && !padStart && !session.finished) session.running = !session.running
         const switchPlayer = pad?.buttons[4]?.pressed ?? false
@@ -53,8 +60,12 @@ export function PlayTraining({ active = true }: { active?: boolean }) {
         }
         padSelect = switchPlayer
         session.advance(elapsed, state => {
-          const input = deviceInput(new Set([...keys.current, ...touch.current, ...pulses.current]), pad, state, selection.current ? { selectId: selection.current } : {})
+          const input = deviceInput(new Set([...keys.current, ...touch.current, ...pulses.current]), pad, state, session.passAction, selection.current ? { selectId: selection.current } : {})
+          // A released/repressed Pass may need one recorded neutral tick first.
+          // Keep a quick tap queued until its activation can actually be consumed.
+          const deferredPass = pulses.current.has('KeyE') && session.passAction.target !== null && input.passTargetId === null
           pulses.current.clear()
+          if (deferredPass) pulses.current.add('KeyE')
           selection.current = null
           return input
         })
@@ -83,11 +94,18 @@ export function PlayTraining({ active = true }: { active?: boolean }) {
       setMessage('Replay downloaded with its seed, rules version and state checksums.')
     } catch { setMessage('Replay could not be exported. Reset training and try again.') }
   }
+  function releaseTouch(code: string) {
+    touch.current.delete(code)
+    if (code === 'KeyE') {
+      const pad = [...(navigator.getGamepads?.() ?? [])].find(p => p?.connected && p.mapping === 'standard') ?? null
+      deviceInput(new Set([...keys.current, ...touch.current]), pad, session.state, session.passAction, {}, false)
+    }
+  }
   const button = (label: string, code: string) => <button key={label} type="button" aria-label={label} className="min-h-11 rounded-xl border border-border bg-input/50 px-4 text-sm focus-visible:outline-2 focus-visible:outline-primary" style={{ touchAction: 'none' }}
     onPointerDown={e => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); touch.current.add(code); if (session.running && ['Space', 'KeyE'].includes(code)) pulses.current.add(code) }}
-    onPointerUp={() => touch.current.delete(code)} onPointerCancel={() => touch.current.delete(code)} onLostPointerCapture={() => touch.current.delete(code)}
+    onPointerUp={() => releaseTouch(code)} onPointerCancel={() => releaseTouch(code)} onLostPointerCapture={() => releaseTouch(code)}
     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); touch.current.add(code); if (session.running && ['Space', 'KeyE'].includes(code)) pulses.current.add(code) } }}
-    onKeyUp={() => touch.current.delete(code)} onBlur={() => touch.current.delete(code)}>{label}</button>
+    onKeyUp={() => releaseTouch(code)} onBlur={() => releaseTouch(code)}>{label}</button>
 
   return <div ref={surface} tabIndex={0} aria-label="Training controls" className="flex min-w-0 flex-col gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-primary" onPointerDown={e => { if ((e.target as HTMLElement).tagName === 'CANVAS') surface.current?.focus() }}>
     <Glass className="space-y-3 p-4">

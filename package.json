@@ -18,7 +18,8 @@
     "build:auth:fixture": "node scripts/build-auth-fixture.mjs --webpack",
     "test:renderer": "node --experimental-strip-types --test lib/league/play-session.test.ts",
     "test:renderer:mutations": "node scripts/test-renderer-mutations.mjs",
-    "test:renderer:browser": "node scripts/test-training-browser.mjs"
+    "test:renderer:browser": "node --experimental-strip-types scripts/test-training-browser.mjs",
+    "test:pass:mutations": "node scripts/test-pass-mutations.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

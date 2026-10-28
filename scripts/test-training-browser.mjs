@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { spawn } from 'node:child_process'
 import { freePort, localProcessEnv } from './auth-test-fixture.mjs'
+import { replaySimulation } from '../lib/league/simulation.ts'
 
 let origin = process.env.STANDREAD_TEST_ORIGIN
 let server
@@ -109,6 +110,73 @@ try {
     const shot = await shotDownload, shotChunks = []
     for await (const chunk of await shot.createReadStream()) shotChunks.push(chunk)
     assert.ok(JSON.parse(Buffer.concat(shotChunks).toString()).inputs.some(i => i.shoot), 'keyboard shoot must enter recorded inputs')
+    if (width === 1280) {
+      // Exercise physical input ownership through the actual UI. Use 2D while
+      // waiting for canonical ticks so software-GPU speed cannot mask the bug.
+      report.passHolds = []
+      for (const device of ['keyboard', 'touch', 'gamepad']) {
+        await page.getByRole('button', { name: 'Reset training', exact: true }).click()
+        await page.getByRole('button', { name: '2D tactical', exact: true }).click()
+        await page.evaluate(() => {
+          globalThis.testPad = { connected: true, mapping: 'standard', axes: [0, 0], buttons: Array.from({ length: 10 }, () => ({ pressed: false })) }
+          Object.defineProperty(globalThis.navigator, 'getGamepads', { configurable: true, value: () => [globalThis.testPad] })
+        })
+        await page.getByRole('button', { name: 'Start training', exact: true }).click()
+        await surface.focus()
+        const hold = async () => {
+          if (device === 'keyboard') await page.keyboard.down('KeyE')
+          else if (device === 'gamepad') await page.evaluate(() => { globalThis.testPad.buttons[0].pressed = true })
+          else { await page.getByRole('button', { name: 'Pass', exact: true }).hover(); await page.mouse.down() }
+        }
+        const release = async () => {
+          if (device === 'keyboard') await page.keyboard.up('KeyE')
+          else if (device === 'gamepad') await page.evaluate(() => { globalThis.testPad.buttons[0].pressed = false })
+          else await page.mouse.up()
+        }
+        const tick = async () => Number(await renderer.getAttribute('data-tick'))
+        const untilTick = async target => page.waitForFunction(target => Number(globalThis.document.querySelector('[data-testid="training-renderer"]').getAttribute('data-tick')) >= target, target, { timeout: 15000 })
+        const startTick = await tick()
+        await hold(); await untilTick(startTick + 180)
+        assert.equal(await renderer.getAttribute('data-controlled-id'), 'support', `${device}: hold must not pass back`)
+        await page.keyboard.press('KeyP')
+        await page.getByRole('button', { name: 'Start training', exact: true }).waitFor()
+        await page.waitForTimeout(150)
+        const holdPaused = await state()
+        await page.keyboard.press('KeyC')
+        await page.waitForTimeout(150)
+        assert.deepEqual(await state(), holdPaused, 'camera changes while Pass is held must preserve paused state')
+        await page.keyboard.press('KeyP')
+        await page.getByRole('button', { name: 'Pause training', exact: true }).waitFor()
+        await untilTick(holdPaused.tick + 60)
+        assert.equal(await renderer.getAttribute('data-controlled-id'), 'support', 'resume must not generate a phantom pass')
+        await release()
+        await untilTick(await tick() + 2)
+        await hold()
+        await untilTick(await tick() + 60)
+        await page.keyboard.press('KeyP')
+        await page.getByRole('button', { name: 'Start training', exact: true }).waitFor()
+        await release(); await page.waitForTimeout(50)
+        await hold(); await page.waitForTimeout(50)
+        const rearmTick = await tick()
+        await page.keyboard.press('KeyP')
+        await page.getByRole('button', { name: 'Pause training', exact: true }).waitFor()
+        await untilTick(rearmTick + 60)
+        await release()
+        await page.getByRole('button', { name: 'Pause training', exact: true }).click()
+        const passDownload = page.waitForEvent('download')
+        await page.getByRole('button', { name: 'Download replay', exact: true }).click()
+        const passFile = await passDownload, passChunks = []
+        for await (const chunk of await passFile.createReadStream()) passChunks.push(chunk)
+        const heldRecording = JSON.parse(Buffer.concat(passChunks).toString())
+        const verified = replaySimulation(heldRecording)
+        const passes = verified.events.filter(e => e.kind === 'pass')
+        assert.equal(passes.length, 3, `${device}: one pass per press, including release/repress while paused`)
+        assert.equal(heldRecording.finalStateHash, (await state()).hash)
+        report.passHolds.push({ device, passTicks: passes.map(e => e.tick), trajectoryHash: heldRecording.trajectoryHash, status: 'PASS' })
+      }
+      await page.getByRole('button', { name: '3D stadium', exact: true }).click()
+      await page.locator('canvas').waitFor()
+    }
     // Virtual standard browser gamepad. No physical hardware claim.
     await page.getByRole('button', { name: 'Reset training', exact: true }).click()
     await page.evaluate(() => {

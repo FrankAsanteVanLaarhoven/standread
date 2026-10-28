@@ -1,5 +1,7 @@
 # STANDREAD M1.2 — shared simulation training renderer
 
+Follow-up: the independently identified held-Pass defect is corrected and locally reviewed in [Pass input remediation](STANDREAD-M1.2-PASS-REMEDIATION.md). That record supersedes input acceptance results below; original renderer evidence remains historical.
+
 Status: **implemented and verified locally**. Not deployed, not merged, not a full 22-player match game or public release certification.
 
 Branch: `codex/standread-m1-renderer`. Parent/source baseline: `f7df0f256ab316b1bf00aa0a6725c0fa09cb00d8`. This branch deliberately depends on the reviewed, still-unmerged M1.1 foundation; no merge into main occurred.

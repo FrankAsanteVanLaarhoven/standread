@@ -13,6 +13,7 @@ export const TRAINING_SETUP = {
 
 /** A single controller shared by both views. No renderer is allowed to step rules. */
 export class PlaySession {
+  passAction = new PassAction()
   clock = createClock(createSimulation(TRAINING_SETUP, 334461))
   inputs: SimulationInput[] = []
   playback: SimulationReplay | null = null
@@ -39,16 +40,42 @@ export class PlaySession {
     const recording = this.record()
     replaySimulation(recording) // Verify before playback, never accept unchecked state.
     this.clock = createClock(createSimulation(TRAINING_SETUP, recording.seed))
+    this.passAction = new PassAction()
     this.cues = {}; this.playback = recording; this.finished = false; this.running = true
   }
   reset() {
+    this.passAction = new PassAction()
     this.clock = createClock(createSimulation(TRAINING_SETUP, 334461))
     this.inputs = []; this.playback = null; this.cues = {}; this.finished = false; this.running = false
   }
 }
 
+/** Device-session state, never football state. Poll even while paused so releases
+ * remain observable; a pending neutral tick rearms the recorded canonical input. */
+export class PassAction {
+  held = false
+  target: string | null = null
+  released = false
+  observe(target: string | null) {
+    if (target === null) {
+      if (this.held) this.released = true
+      this.held = false; this.target = null
+    } else if (!this.held) {
+      this.held = true; this.target = target
+    }
+  }
+  consume(previous: Readonly<SimulationInput>): string | null {
+    if (this.released && previous.passTargetId !== null) {
+      this.released = false
+      return null
+    }
+    this.released = false
+    return this.target
+  }
+}
+
 export type Pad = { mapping: string; axes: readonly number[]; buttons: readonly { pressed: boolean }[] }
-export function deviceInput(keys: ReadonlySet<string>, pad: Pad | null, state: Readonly<SimulationState>, touch: Partial<SimulationInput> = {}): SimulationInput {
+export function deviceInput(keys: ReadonlySet<string>, pad: Pad | null, state: Readonly<SimulationState>, pass: PassAction, touch: Partial<SimulationInput> = {}, consume = true): SimulationInput {
   const standard = pad?.mapping === 'standard' ? pad : null
   const axis = (index: number) => {
     const value = standard?.axes[index] ?? 0
@@ -60,7 +87,7 @@ export function deviceInput(keys: ReadonlySet<string>, pad: Pad | null, state: R
     const current = state.bodies[state.controlledId]
     return Math.hypot(state.bodies[a.id].x - current.x, state.bodies[a.id].z - current.z) - Math.hypot(state.bodies[b.id].x - current.x, state.bodies[b.id].z - current.z)
   })[0]?.id ?? null
-  return normalizeInput({
+  const raw = normalizeInput({
     x: Number(keys.has('ArrowRight') || keys.has('KeyD')) - Number(keys.has('ArrowLeft') || keys.has('KeyA')) + axis(0),
     z: Number(keys.has('ArrowDown') || keys.has('KeyS')) - Number(keys.has('ArrowUp') || keys.has('KeyW')) + axis(1),
     sprint: keys.has('ShiftLeft') || keys.has('ShiftRight') || pressed(7),
@@ -69,4 +96,6 @@ export function deviceInput(keys: ReadonlySet<string>, pad: Pad | null, state: R
     selectId: null,
     ...touch,
   })
+  pass.observe(raw.passTargetId)
+  return { ...raw, passTargetId: consume ? pass.consume(state.previousInput) : pass.target }
 }
