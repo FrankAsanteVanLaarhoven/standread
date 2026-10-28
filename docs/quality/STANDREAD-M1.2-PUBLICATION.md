@@ -42,3 +42,7 @@ The first published CI run (`40701859141`, HEAD b211a89) passed checkout/history
 The corrected suite passed locally at all three widths against the reviewed compiled gameplay. Only the browser runner and this record changed; gameplay remains byte-identical to69a3abc. Final remote CI must still be checked on the new HEAD.
 
 A separate baseline dependency audit found7critical,38high,36moderate and10low advisories, with no new advisory IDs from the separate feed changes. These existing issues remain public-release blockers; CI success is not a security-clean or Production-ready claim.
+
+## Canonical Pass reception window
+
+The configuration-reconciliation CI run 40751146935 failed the keyboard held-Pass receiver assertion. The hold window was anchored before the input command; deliberately delaying delivery by 3.5 seconds reproduces the same captain/support failure without changing gameplay. The test now awaits canonical reception with a 15-second bound, then holds for the full 180 canonical ticks. Exact three-pass replay/event-count checks remain intact. The delayed-delivery run passes, while dropping the Pass key causes the bounded reception wait to fail. This is a test-observation correction, not a gameplay-rule or latch change. The existing movement wait and its timeout remain unchanged.
