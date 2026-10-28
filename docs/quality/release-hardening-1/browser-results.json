@@ -1,0 +1,413 @@
+{
+  "scope": "Local production /play; synthetic training only; software WebGL; no hardware gamepad or device latency claim",
+  "viewports": [
+    {
+      "width": 390,
+      "keyboardBefore": {
+        "tick": 0,
+        "hash": "d7b3dfa9",
+        "z": 0
+      },
+      "keyboardAfter": {
+        "tick": 1,
+        "hash": "6f7aeec9",
+        "z": -0.012281462
+      },
+      "pauseState": {
+        "tick": 7,
+        "hash": "4ed3f597",
+        "z": -0.047490018
+      },
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "pageUrl": "http://127.0.0.1:51286/play",
+          "location": {
+            "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "argumentCount": 0
+        }
+      ],
+      "failedResponses": [
+        {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "status": 404,
+          "resourceType": "script",
+          "pageUrl": "http://127.0.0.1:51286/play"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "script",
+          "headers": {},
+          "pageUrl": "http://127.0.0.1:51286/play"
+        },
+        {
+          "url": "http://127.0.0.1:51286/app?context=league&_rsc=Wo5TOlOgpSQutS66",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "fetch",
+          "headers": {
+            "prefetch": "1",
+            "rsc": "1"
+          },
+          "pageUrl": "http://127.0.0.1:51286/play"
+        }
+      ],
+      "renderPerformance": {
+        "scope": "At least 2 seconds and 3 draw frames in Chromium software WebGL; not a hardware GPU benchmark",
+        "measurementSeconds": 2.004700000047684,
+        "frames": 54,
+        "fps": 27.653135761243867,
+        "frameP95Ms": 50
+      },
+      "jsEncodedBytes": 514913,
+      "jsTransferBytes": 520313,
+      "tests": [
+        "keyboard",
+        "pointer",
+        "gamepad-standard-virtual",
+        "gamepad-pause",
+        "gamepad-player-switch",
+        "camera-state-invariance",
+        "2d-3d-state-invariance",
+        "recorded-pass",
+        "recorded-shoot",
+        "replay-hash",
+        "download",
+        "reset"
+      ]
+    },
+    {
+      "width": 768,
+      "keyboardBefore": {
+        "tick": 0,
+        "hash": "d7b3dfa9",
+        "z": 0
+      },
+      "keyboardAfter": {
+        "tick": 3,
+        "hash": "0c9392c7",
+        "z": -0.066436504
+      },
+      "pauseState": {
+        "tick": 12,
+        "hash": "31993641",
+        "z": -0.346138225
+      },
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "pageUrl": "http://127.0.0.1:51286/play",
+          "location": {
+            "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "argumentCount": 0
+        }
+      ],
+      "failedResponses": [
+        {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "status": 404,
+          "resourceType": "script",
+          "pageUrl": "http://127.0.0.1:51286/play"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "script",
+          "headers": {},
+          "pageUrl": "http://127.0.0.1:51286/play"
+        },
+        {
+          "url": "http://127.0.0.1:51286/app?context=league&_rsc=eq_Odx1JGby41sXl",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "fetch",
+          "headers": {
+            "prefetch": "1",
+            "rsc": "1"
+          },
+          "pageUrl": "http://127.0.0.1:51286/play"
+        },
+        {
+          "url": "http://127.0.0.1:51286/app?_rsc=Wo5TOlOgpSQutS66",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "fetch",
+          "headers": {
+            "prefetch": "1",
+            "rsc": "1"
+          },
+          "pageUrl": "http://127.0.0.1:51286/play"
+        }
+      ],
+      "renderPerformance": {
+        "scope": "At least 2 seconds and 3 draw frames in Chromium software WebGL; not a hardware GPU benchmark",
+        "measurementSeconds": 2.004100000023842,
+        "frames": 37,
+        "fps": 18.30570527814502,
+        "frameP95Ms": 83.39999999999964
+      },
+      "jsEncodedBytes": 514913,
+      "jsTransferBytes": 520313,
+      "tests": [
+        "keyboard",
+        "pointer",
+        "gamepad-standard-virtual",
+        "gamepad-pause",
+        "gamepad-player-switch",
+        "camera-state-invariance",
+        "2d-3d-state-invariance",
+        "recorded-pass",
+        "recorded-shoot",
+        "replay-hash",
+        "download",
+        "reset"
+      ]
+    },
+    {
+      "width": 1280,
+      "keyboardBefore": {
+        "tick": 0,
+        "hash": "d7b3dfa9",
+        "z": 0
+      },
+      "keyboardAfter": {
+        "tick": 4,
+        "hash": "574df129",
+        "z": -0.105363134
+      },
+      "pauseState": {
+        "tick": 16,
+        "hash": "ccf3ea4d",
+        "z": -0.504669078
+      },
+      "overflow": 0,
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "pageUrl": "http://127.0.0.1:51286/play",
+          "location": {
+            "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "argumentCount": 0
+        }
+      ],
+      "failedResponses": [
+        {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "status": 404,
+          "resourceType": "script",
+          "pageUrl": "http://127.0.0.1:51286/play"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "script",
+          "headers": {},
+          "pageUrl": "http://127.0.0.1:51286/play"
+        },
+        {
+          "url": "http://127.0.0.1:51286/app?context=league&_rsc=Wo5TOlOgpSQutS66",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "fetch",
+          "headers": {
+            "prefetch": "1",
+            "rsc": "1"
+          },
+          "pageUrl": "http://127.0.0.1:51286/play"
+        },
+        {
+          "url": "http://127.0.0.1:51286/app?context=league&_rsc=eq_Odx1JGby41sXl",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "fetch",
+          "headers": {
+            "prefetch": "1",
+            "rsc": "1"
+          },
+          "pageUrl": "http://127.0.0.1:51286/play"
+        },
+        {
+          "url": "http://127.0.0.1:51286/app?_rsc=Wo5TOlOgpSQutS66",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          },
+          "resourceType": "fetch",
+          "headers": {
+            "prefetch": "1",
+            "rsc": "1"
+          },
+          "pageUrl": "http://127.0.0.1:51286/play"
+        }
+      ],
+      "renderPerformance": {
+        "scope": "At least 2 seconds and 3 draw frames in Chromium software WebGL; not a hardware GPU benchmark",
+        "measurementSeconds": 2.004300000011921,
+        "frames": 24,
+        "fps": 12.545682648775411,
+        "frameP95Ms": 116.69999999999709
+      },
+      "jsEncodedBytes": 514913,
+      "jsTransferBytes": 520313,
+      "tests": [
+        "keyboard",
+        "pointer",
+        "gamepad-standard-virtual",
+        "gamepad-pause",
+        "gamepad-player-switch",
+        "camera-state-invariance",
+        "2d-3d-state-invariance",
+        "recorded-pass",
+        "recorded-shoot",
+        "replay-hash",
+        "download",
+        "reset"
+      ]
+    }
+  ],
+  "passHolds": [
+    {
+      "device": "keyboard",
+      "passTicks": [
+        1,
+        253,
+        315
+      ],
+      "trajectoryHash": "54cd6fe5",
+      "status": "PASS"
+    },
+    {
+      "device": "touch",
+      "passTicks": [
+        4,
+        257,
+        317
+      ],
+      "trajectoryHash": "a72d5cd0",
+      "status": "PASS"
+    },
+    {
+      "device": "gamepad",
+      "passTicks": [
+        1,
+        251,
+        313
+      ],
+      "trajectoryHash": "a1032518",
+      "status": "PASS"
+    }
+  ],
+  "webglFallback": {
+    "status": "PASS",
+    "preservesState": true,
+    "twoDControlsWork": true,
+    "pageErrors": [],
+    "consoleErrors": [
+      {
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "pageUrl": "http://127.0.0.1:51286/play",
+        "location": {
+          "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        },
+        "argumentCount": 0
+      }
+    ],
+    "failedResponses": [
+      {
+        "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+        "status": 404,
+        "resourceType": "script",
+        "pageUrl": "http://127.0.0.1:51286/play"
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "http://127.0.0.1:51286/_vercel/insights/script.js",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "script",
+        "headers": {},
+        "pageUrl": "http://127.0.0.1:51286/play"
+      },
+      {
+        "url": "http://127.0.0.1:51286/app?context=league&_rsc=Wo5TOlOgpSQutS66",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:51286/play"
+      },
+      {
+        "url": "http://127.0.0.1:51286/app?context=league&_rsc=eq_Odx1JGby41sXl",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:51286/play"
+      },
+      {
+        "url": "http://127.0.0.1:51286/app?_rsc=Wo5TOlOgpSQutS66",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:51286/play"
+      }
+    ]
+  },
+  "status": "PASS"
+}

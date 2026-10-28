@@ -1,0 +1,12 @@
+[
+  {
+    "mutation": "application",
+    "detected": true,
+    "failure": "Unexpected application console errors\n+ actual - expected\n\n+ [\n+   {\n+     argumentCount: 1,\n+     location: {\n+       column: 21,\n+       columnNumber: 21,\n+       line: 1,\n+       lineNumber: 1,\n+       url: ''\n+     },\n+     message: 'STANDREAD_UNEXPECTED_APPLICATION_ERROR',\n+     pageUrl: 'http://127.0.0.1:51331/play'\n+   }\n+ ]\n- []\n"
+  },
+  {
+    "mutation": "analytics-lookalike",
+    "detected": true,
+    "failure": "Unexpected application console errors\n+ actual - expected\n\n+ [\n+   {\n+     argumentCount: 1,\n+     location: {\n+       column: 21,\n+       columnNumber: 21,\n+       line: 1,\n+       lineNumber: 1,\n+       url: ''\n+     },\n+     message: 'Failed to load resource: the server responded with a status of 404 (Not Found)',\n+     pageUrl: 'http://127.0.0.1:51364/play'\n+   }\n+ ]\n- []\n"
+  }
+]
