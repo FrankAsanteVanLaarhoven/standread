@@ -1,0 +1,41 @@
+{
+  "baseCommit": "7dab0f524c8515a38930f62ce3950b15ed229531",
+  "branch": "codex/standread-m13-movement",
+  "recordedAtUTC": "2026-10-29T00:49:47.036233+00:00",
+  "sourceSHA256": {
+    ".github/workflows/football-core.yml": "4ab53a7b0500d9a17e5392597d04b64fd86535c007e6d49ca9a2a0e974507d6d",
+    "components/os/league/play-profile.tsx": "32cf5037ed98d8e65378ebaaba0dce8ede99b2860959b9417952684525cb59d4",
+    "components/os/league/play-stadium.tsx": "99b156828aa8c7d1c51581cab3c34be54a3f402cf8e90cb8007c519446f7947d",
+    "lib/league/drive.ts": "105263919400a246d1bef969d8ceedb2cc40688ab6f01f103e792d97ce9f95de",
+    "lib/league/fixtures/m11-v1-replay.json": "9b9ff1a1d81ba0974fa0837d91c0fec5c128d19a35a90211af1dda3679ddaccf",
+    "lib/league/football-interaction.ts": "76bd4a60ae981663b845305309e83c3d2a2d622c5be5efe8d4705a0420810002",
+    "lib/league/m13.test.ts": "5cfd035b48d4af5f36279eb74b747a0b769baf605bd98559f019ab0685211175",
+    "lib/league/motor.ts": "139df6e7ffc5426fa8a6916b3fd4876a7756b09f6fd7b5706d723444b807c0e7",
+    "lib/league/play-session.test.ts": "ada653669f2a521ae4d95e878f57b046fc39facd708f6cd1c266410511521015",
+    "lib/league/play-session.ts": "fc8c80c553eefad7ed6c3838469628a2ebef2fa560766e81d7aed7a16b7cda4b",
+    "lib/league/player-pose.ts": "23d08ef94e97325bb0c6d963ab8317d0a1cfa537d980c585f7ce1b363de0bdbd",
+    "lib/league/possession.ts": "58d05b0d2cd13d3c66978a889ca9aecf45b3c4d7c0a78a694f419d0e19c9dde8",
+    "lib/league/renderer-authority.test.ts": "381bfdecb18d93b79e146d19b550b31fa7f5eacc185dab7f77119e68e8cd350e",
+    "lib/league/simulation.ts": "32a4b80898206dd7afd1d25a92a782fa9ee696ec4f20af61ed616c56b8c3e7e2",
+    "package.json": "66d541e5dfccfc9c1aa2cba6ab682cee0f5914e0cf025e04b13f10cad09984be",
+    "scripts/test-m13-browser.mjs": "260895ef57d77dd410a7be558c9a209a8d7da335adef3097c2acc11c49c16f1a",
+    "scripts/test-m13-mutations.mjs": "c8b220e045feaceb92e7188ae2a04a19758428193e79b979072bb27f290facfc",
+    "scripts/test-m13-quality.mjs": "1c73e73034092d07fce5a486b13742f72ab27af2da40c84a78255e1c36bec06a",
+    "scripts/test-simulation-browser.mjs": "2e209198894d090f9bdfb51d058ade9ae4c60fa067ab7ae264e12315e78165c9",
+    "vercel.json": "9abb516df893a1d9ead93332fcda753c31fcd994949016c5fc426521516854d0"
+  },
+  "scope": "Local M1.3, no push/deploy/merge",
+  "quality": {
+    "unitTests": 264,
+    "runtimePolicyTests": 9,
+    "m13MutationsDetected": 6,
+    "existingGameplayMutationsDetected": 11,
+    "authMutationsDetected": 17,
+    "consoleBrowserMutationsDetected": 2,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "coldBuild": "PASS",
+    "responsiveBrowser": "PASS",
+    "independentReview": "PASS in checked cases"
+  }
+}

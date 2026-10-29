@@ -1,0 +1,61 @@
+{
+  "scope": "Affected local /play flows; public/hosted release not certified",
+  "checks": [
+    {
+      "check": "Q09",
+      "status": "PASS",
+      "evidence": "Stadium chunk held: contextual named status visible; scene container retains height"
+    },
+    {
+      "check": "Q02",
+      "status": "PASS",
+      "evidence": "Standread Play — 3D Training"
+    },
+    {
+      "check": "Q03",
+      "status": "PASS",
+      "evidence": "Control original footballers in a synthetic training stadium with shared 2D and 3D views and verified replay."
+    },
+    {
+      "check": "Q13",
+      "status": "PASS",
+      "evidence": "Actual noindex,nofollow markup; local fixture"
+    },
+    {
+      "check": "Q11",
+      "status": "PASS",
+      "evidence": "One H1 and training H2"
+    },
+    {
+      "check": "Q12",
+      "status": "PASS",
+      "evidence": "Named camera, Pass and other controls verified through browser locators"
+    },
+    {
+      "check": "Q04",
+      "status": "PASS",
+      "evidence": "Original green football SVG icon URL and asset verified"
+    },
+    {
+      "check": "Q16",
+      "status": "PASS",
+      "evidence": "No static .map files; three JS map URLs return 404"
+    },
+    {
+      "check": "Q14",
+      "status": "PASS",
+      "evidence": "Normal /play load: strict runtime guard passes with local Analytics exception retained"
+    },
+    {
+      "check": "Q08",
+      "status": "PASS",
+      "evidence": "Real document 404, branded recovery, keyboard Open training returns to 3D"
+    },
+    {
+      "check": "Q20",
+      "status": "PASS",
+      "evidence": "Training -> legacy Night League -> training navigation, plus keyboard 404 recovery"
+    }
+  ],
+  "status": "PASS"
+}

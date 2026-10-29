@@ -3,9 +3,10 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Group, Vector3 } from 'three'
-import { stadiumSnapshot } from '@/lib/league/simulation-view'
+import { toStadiumWorld } from '@/lib/league/simulation-space'
+import { FrameProfile } from './play-profile'
 import { PlaySession } from '@/lib/league/play-session'
-import { playerPose } from '@/lib/league/player-pose'
+import { playerPose, RIG } from '@/lib/league/player-pose'
 import { PITCH_THEMES, DEFAULT_HOME_KIT, DEFAULT_AWAY_KIT } from '@/lib/tactical/fantasy'
 import { PitchMesh } from '../tactical-3d/pitch-mesh'
 import { StadiumBackdrop } from '../tactical-3d/stadium-structures'
@@ -24,6 +25,8 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
 /** Original articulated model: animation poses are derived from simulation ticks. */
 function Footballer({ session, id, home }: { session: PlaySession; id: string; home: boolean }) {
   const root = useRef<Group>(null), leftLeg = useRef<Group>(null), rightLeg = useRef<Group>(null)
+  const leftKnee = useRef<Group>(null), rightKnee = useRef<Group>(null)
+  const leftBoot = useRef<Group>(null), rightBoot = useRef<Group>(null), torso = useRef<Group>(null)
   const leftArm = useRef<Group>(null), rightArm = useRef<Group>(null), indicator = useRef<Group>(null)
   useFrame(() => {
     const state = session.state
@@ -31,22 +34,30 @@ function Footballer({ session, id, home }: { session: PlaySession; id: string; h
     if (!root.current) return
     root.current.position.set(player.x, player.y, player.z)
     root.current.rotation.y = player.yaw
-    const { stride, kick } = player
-    if (leftLeg.current) leftLeg.current.rotation.x = stride
-    if (rightLeg.current) rightLeg.current.rotation.x = -stride - kick
-    if (leftArm.current) leftArm.current.rotation.x = -stride * 0.7
-    if (rightArm.current) rightArm.current.rotation.x = stride * 0.7
+    for (const [hip, knee, boot, pose] of [[leftLeg, leftKnee, leftBoot, player.left], [rightLeg, rightKnee, rightBoot, player.right]] as const) {
+      if (hip.current) { hip.current.rotation.x = pose.hip; hip.current.position.y = RIG.hipY + player.bob }
+      if (knee.current) knee.current.rotation.x = pose.knee
+      if (boot.current) boot.current.rotation.x = pose.ankle
+    }
+    if (torso.current) { torso.current.rotation.x = player.lean; torso.current.rotation.z = player.twist; torso.current.position.y = player.bob }
+    if (leftArm.current) leftArm.current.rotation.x = player.leftArm
+    if (rightArm.current) rightArm.current.rotation.x = player.rightArm
     if (indicator.current) indicator.current.visible = state.controlledId === id
   })
   const kit = home ? '#6cff72' : '#5296ff'
-  return <group ref={root}>
-    <mesh position={[0, 1.17, 0]} castShadow><capsuleGeometry args={[0.23, 0.35, 4, 8]} /><meshStandardMaterial color={kit} /></mesh>
+  return <group ref={root} name={`player-${id}`}>
+    <group ref={torso}><mesh position={[0, 1.17, 0]} castShadow><capsuleGeometry args={[0.23, 0.35, 4, 8]} /><meshStandardMaterial color={kit} /></mesh>
     <mesh position={[0, 1.7, 0]} castShadow><sphereGeometry args={[0.16, 12, 10]} /><meshStandardMaterial color={home ? '#a86e4b' : '#d9ac83'} /></mesh>
     <mesh position={[0, 1.8, 0.02]}><sphereGeometry args={[0.145, 10, 8]} /><meshStandardMaterial color="#201c19" /></mesh>
-    {[-1, 1].map(side => <group key={`leg-${side}`} ref={side < 0 ? leftLeg : rightLeg} position={[side * 0.13, 0.89, 0]}>
-      <mesh position={[0, -0.19, 0]} castShadow><boxGeometry args={[0.19, 0.38, 0.23]} /><meshStandardMaterial color="#13242b" /></mesh>
-      <mesh position={[0, -0.56, 0]} castShadow><capsuleGeometry args={[0.075, 0.3, 3, 6]} /><meshStandardMaterial color={kit} /></mesh>
-      <mesh position={[0, -0.79, -0.06]} castShadow><boxGeometry args={[0.14, 0.1, 0.29]} /><meshStandardMaterial color="#f5f6ed" /></mesh>
+    </group>
+    {[-1, 1].map(side => <group key={`leg-${side}`} ref={side < 0 ? leftLeg : rightLeg} position={[side * 0.13, RIG.hipY, 0]}>
+      <mesh position={[0, -RIG.upper / 2, 0]} castShadow><capsuleGeometry args={[0.09, RIG.upper - 0.18, 3, 6]} /><meshStandardMaterial color="#13242b" /></mesh>
+      <group ref={side < 0 ? leftKnee : rightKnee} position={[0, -RIG.upper, 0]}>
+        <mesh position={[0, -RIG.lower / 2, 0]} castShadow><capsuleGeometry args={[0.07, RIG.lower - 0.14, 3, 6]} /><meshStandardMaterial color={kit} /></mesh>
+        <group ref={side < 0 ? leftBoot : rightBoot} name={`boot-${id}-${side}`} position={[0, -RIG.lower, 0]}>
+          <mesh position={[0, 0, -0.05]} castShadow><boxGeometry args={[0.14, 0.10, 0.28]} /><meshStandardMaterial color="#f5f6ed" /></mesh>
+        </group>
+      </group>
     </group>)}
     {[-1, 1].map(side => <group key={`arm-${side}`} ref={side < 0 ? leftArm : rightArm} position={[side * 0.3, 1.4, 0]}>
       <mesh position={[side * 0.035, -0.24, 0]} castShadow><capsuleGeometry args={[0.065, 0.37, 3, 6]} /><meshStandardMaterial color={home ? '#a86e4b' : '#d9ac83'} /></mesh>
@@ -60,9 +71,11 @@ function Scene({ session, mode }: { session: PlaySession; mode: PlayCamera }) {
   const { camera } = useThree()
   const desired = useRef(new Vector3()), look = useRef(new Vector3())
   useFrame((_, delta) => {
-    const snapshot = stadiumSnapshot(session.state)
-    if (ball.current) ball.current.position.set(snapshot.ball.x, snapshot.ball.y, snapshot.ball.z)
-    const player = snapshot.players.find(p => p.id === session.state.controlledId)!
+    const state = session.state
+    const ballPosition = toStadiumWorld(state.ball)
+    if (ball.current) { ball.current.position.set(ballPosition.x, ballPosition.y, ballPosition.z); ball.current.rotation.z = -(state.interaction?.roll ?? 0) }
+    const body = state.bodies[state.controlledId]
+    const player = { ...toStadiumWorld(body), yaw: body.yaw - Math.PI / 2 }
     if (mode === 'tactical') { desired.current.set(0, 96, 0.01); look.current.set(0, 0, 0) }
     else if (mode === 'player') {
       desired.current.set(player.x + Math.sin(player.yaw) * 9, 5.5, player.z + Math.cos(player.yaw) * 9)
@@ -82,7 +95,8 @@ function Scene({ session, mode }: { session: PlaySession; mode: PlayCamera }) {
       <mesh position={[0, 2.44, 0]}><boxGeometry args={[0.12, 0.12, 7.32]} /><meshStandardMaterial color="white" /></mesh>
     </group>)}
     {session.state.setup.players.map(player => <Footballer key={player.id} id={player.id} home={player.side === 'home'} session={session} />)}
-    <group ref={ball}><mesh castShadow><sphereGeometry args={[0.11, 16, 12]} /><meshStandardMaterial color="#fafafa" roughness={0.65} /></mesh><mesh><icosahedronGeometry args={[0.111, 0]} /><meshStandardMaterial color="#172126" wireframe /></mesh></group>
+    <group ref={ball} name="training-ball"><mesh castShadow><sphereGeometry args={[0.11, 16, 12]} /><meshStandardMaterial color="#fafafa" roughness={0.65} /></mesh><mesh><icosahedronGeometry args={[0.111, 0]} /><meshStandardMaterial color="#172126" wireframe /></mesh></group>
+    <FrameProfile session={session} />
   </>
 }
 

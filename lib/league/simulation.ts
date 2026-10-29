@@ -1,3 +1,4 @@
+import { footContact, initialInteraction, stepInteraction, type Interaction } from './football-interaction.ts'
 import { z } from 'zod'
 import { queueMove, stepSquad } from './drive.ts'
 import { bodyForward } from './motor.ts'
@@ -8,6 +9,8 @@ import { takeBall } from './possession.ts'
 
 /** Metres, seconds, radians; +x right, +y up, home attacks −z. No ambient RNG. */
 export const SIMULATION_RULES = 'standread-football-m1.1-v1' as const
+export const M13_RULES = 'standread-football-m1.3-v2' as const
+export type RulesVersion = typeof SIMULATION_RULES | typeof M13_RULES
 export const TICK_HZ = 60
 export const TICK_SECONDS = 1 / TICK_HZ
 /** Versioned tick-boundary precision: nanometres / nanoseconds / nanoradians. */
@@ -74,7 +77,7 @@ export function normalizeInput(raw: Partial<SimulationInput>): SimulationInput {
 }
 
 export type SimulationEvent = {
-  tick: number; kind: 'pass' | 'shoot' | 'possession' | 'pause' | 'resume' | 'reset'
+  tick: number; kind: 'pass' | 'shoot' | 'possession' | 'pause' | 'resume' | 'reset' | 'kick-start' | 'contact' | 'collision'
   playerId: string | null; targetId?: string
 }
 type Flight = {
@@ -83,7 +86,8 @@ type Flight = {
   ageTicks: number; targetId: string | null
 }
 export type SimulationState = {
-  rulesVersion: typeof SIMULATION_RULES
+  rulesVersion: RulesVersion
+  interaction?: Interaction
   provenance: 'synthetic-simulation'
   seed: number
   setup: SimulationSetup
@@ -103,29 +107,30 @@ export type SimulationState = {
 }
 
 /** Seed is required even though v1 has no stochastic rules; it binds replay identity. */
-export function createSimulation(setup: SimulationSetup, seed: number): SimulationState {
+export function createSimulation(setup: SimulationSetup, seed: number, rulesVersion: RulesVersion = SIMULATION_RULES): SimulationState {
   const parsed = setupSchema.parse(setup)
   const holderBody = parsed.players.find(player => player.id === parsed.holder?.id)?.body
   return {
-    rulesVersion: SIMULATION_RULES, provenance: 'synthetic-simulation', seed: seedSchema.parse(seed),
+    rulesVersion, provenance: 'synthetic-simulation', seed: seedSchema.parse(seed),
     setup: parsed, tick: 0, playTicks: 0, paused: false, controlledId: parsed.controlledId,
     bodies: Object.fromEntries(parsed.players.map(player => [player.id, quantize(player.body)])),
     holder: parsed.holder ? { ...parsed.holder } : null,
     ball: quantize(holderBody ? { x: holderBody.x, y: BALL.radius, z: holderBody.z } : parsed.ball),
     action: { move: 'idle', age: 0 }, movedId: null, possessionLock: 0,
+    ...(rulesVersion === M13_RULES ? { interaction: initialInteraction(parsed), ball: quantize(holderBody ? footContact(holderBody) : parsed.ball) } : {}),
     flight: null, previousInput: { ...NEUTRAL_INPUT }, events: [],
   }
 }
 
 /** Exactly one tick. No renderer delta, browser API, clock, storage or global body cache. */
 export function stepSimulation(state: SimulationState, raw: SimulationInput): SimulationState {
-  if (state.rulesVersion !== SIMULATION_RULES) throw new Error('Unsupported simulation rules')
+  if (state.rulesVersion !== SIMULATION_RULES && state.rulesVersion !== M13_RULES) throw new Error('Unsupported simulation rules')
   const input = normalizeInput(raw)
   const tick = state.tick + 1
   const emit = (kind: SimulationEvent['kind'], playerId: string | null, targetId?: string): SimulationEvent =>
     ({ tick, kind, playerId, ...(targetId ? { targetId } : {}) })
   if (input.reset && !state.previousInput.reset) {
-    return { ...createSimulation(state.setup, state.seed), tick, previousInput: input, events: [emit('reset', null)] }
+    return { ...createSimulation(state.setup, state.seed, state.rulesVersion), tick, previousInput: input, events: [emit('reset', null)] }
   }
   const paused = input.pause && !state.previousInput.pause ? !state.paused : state.paused
   const events: SimulationEvent[] = paused === state.paused ? [] : [emit(paused ? 'pause' : 'resume', null)]
@@ -135,13 +140,23 @@ export function stepSimulation(state: SimulationState, raw: SimulationInput): Si
     ? input.selectId : state.controlledId
   const canTouch = state.holder?.id === controlledId && !state.flight
   const shooting = canTouch && input.shoot && !state.previousInput.shoot
-  const action = shooting ? queueMove(state.action, 'shoot') ?? state.action : state.action
+  const realistic = state.rulesVersion === M13_RULES
+  const action = !realistic && shooting ? queueMove(state.action, 'shoot') ?? state.action : state.action
   const stepped = stepSquad(
     state.setup.players.map(player => ({ id: player.id, x: state.bodies[player.id].x, z: state.bodies[player.id].z })),
     state.bodies, { x: input.x, z: input.z, sprint: input.sprint, id: controlledId },
-    action, TICK_SECONDS, state.movedId,
+    action, TICK_SECONDS, state.movedId, [], realistic,
   )
   for (const id of Object.keys(stepped.bodies)) stepped.bodies[id] = quantize(stepped.bodies[id])
+  if (realistic) {
+    if (!state.interaction) throw new Error('M1.3 interaction state missing')
+    const next = stepInteraction({ previous: state.interaction, setup: state.setup, bodies: stepped.bodies,
+      before: state.bodies, holder: state.holder, ball: state.ball, controlledId,
+      input, previousInput: state.previousInput, tick, playTick: state.playTicks + 1 })
+    return { ...state, ...next, tick, playTicks: state.playTicks + 1, paused,
+      action: quantize(stepped.act), movedId: stepped.movedId, previousInput: input,
+      events: [...events, ...next.events] }
+  }
   let holder = state.holder
   let flight = state.flight ? { ...state.flight } : null
   let ball = { ...state.ball }
@@ -240,7 +255,7 @@ export function advanceClock(
 }
 
 const replaySchema = z.object({
-  rulesVersion: z.literal(SIMULATION_RULES), provenance: z.literal('synthetic-simulation'),
+  rulesVersion: z.enum([SIMULATION_RULES, M13_RULES]), provenance: z.literal('synthetic-simulation'),
   seed: seedSchema, initialState: z.object({ setup: setupSchema }).passthrough(),
   initialStateHash: z.string().regex(/^[0-9a-f]{8}$/),
   inputs: z.array(inputSchema).max(216000), finalStateHash: z.string().regex(/^[0-9a-f]{8}$/),
@@ -249,9 +264,9 @@ const replaySchema = z.object({
 export type SimulationReplay = Omit<z.infer<typeof replaySchema>, 'initialState'> & { initialState: SimulationState }
 
 /** Store the complete tick-zero state; verify it against the versioned initializer. */
-export function recordReplay(setup: SimulationSetup, seed: number, rawInputs: readonly SimulationInput[]): SimulationReplay {
+export function recordReplay(setup: SimulationSetup, seed: number, rawInputs: readonly SimulationInput[], rulesVersion: RulesVersion = SIMULATION_RULES): SimulationReplay {
   if (rawInputs.length > 216000) throw new Error('Replay exceeds one hour')
-  let state = createSimulation(setup, seed)
+  let state = createSimulation(setup, seed, rulesVersion)
   const initialState = state
   const initialStateHash = stateHash(state)
   let trajectoryHash = initialStateHash
@@ -260,13 +275,13 @@ export function recordReplay(setup: SimulationSetup, seed: number, rawInputs: re
     state = stepSimulation(state, input)
     trajectoryHash = stateHash([trajectoryHash, stateHash(state)])
   }
-  return { rulesVersion: SIMULATION_RULES, provenance: 'synthetic-simulation', seed,
+  return { rulesVersion, provenance: 'synthetic-simulation', seed,
     initialState, initialStateHash, inputs, finalStateHash: stateHash(state), trajectoryHash }
 }
 
 export function replaySimulation(raw: unknown): { state: SimulationState; events: SimulationEvent[] } {
   const replay = replaySchema.parse(raw)
-  let state = createSimulation(replay.initialState.setup, replay.seed)
+  let state = createSimulation(replay.initialState.setup, replay.seed, replay.rulesVersion)
   if (stateHash(state) !== replay.initialStateHash || stateHash(replay.initialState) !== replay.initialStateHash) {
     throw new Error('Replay initial state mismatch')
   }

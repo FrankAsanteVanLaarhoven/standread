@@ -6,7 +6,7 @@ import os from 'node:os'
 import { gzipSync } from 'node:zlib'
 import { build } from 'esbuild'
 import { chromium } from '@playwright/test'
-import { createSimulation, normalizeInput, recordReplay, replaySimulation, stateHash, stepSimulation } from '../lib/league/simulation.ts'
+import { createSimulation, normalizeInput, recordReplay, replaySimulation, stateHash, stepSimulation, M13_RULES, SIMULATION_RULES } from '../lib/league/simulation.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputDirectory = path.resolve(root, process.env.STANDREAD_TEST_RESULTS_DIR ?? 'docs/quality/m1-core')
@@ -18,6 +18,8 @@ const setup = {
   ],
   controlledId: 'home', holder: { id: 'home', side: 'home' }, ball: { x: 0, y: 0.11, z: 0 },
 }
+const rules = process.env.STANDREAD_SIMULATION_RULES ?? SIMULATION_RULES
+assert.ok([SIMULATION_RULES, M13_RULES].includes(rules), 'Unsupported benchmark rules')
 const seed = 334461
 let randomState = seed
 function randomAxis() {
@@ -30,9 +32,9 @@ const commands = Array.from({ length: 600 }, (_, tick) => normalizeInput({
   passTargetId: tick === 70 ? 'target' : null, shoot: tick === 160,
   pause: tick === 180 || tick === 220, reset: tick === 280,
 }))
-const replay = recordReplay(setup, seed, commands)
+const replay = recordReplay(setup, seed, commands, rules)
 const expected = replaySimulation(replay)
-let state = createSimulation(setup, seed)
+let state = createSimulation(setup, seed, rules)
 const tickHashes = commands.map(input => { state = stepSimulation(state, input); return stateHash(state) })
 const bundle = await build({
   absWorkingDir: root, bundle: true, platform: 'browser', format: 'iife', minify: true, write: false,
@@ -45,9 +47,9 @@ try {
   corePage.on('pageerror', error => coreErrors.push(error.message))
   await corePage.goto('about:blank')
   await corePage.addScriptTag({ content: bundle.outputFiles[0].text })
-  const browserResult = await corePage.evaluate(({ setup, seed, commands, replay }) => {
+  const browserResult = await corePage.evaluate(({ setup, seed, commands, replay, rules }) => {
     const core = globalThis.standreadM1
-    let state = core.createSimulation(setup, seed)
+    let state = core.createSimulation(setup, seed, rules)
     const durations = [], hashes = []
     let firstState
     const events = []
@@ -61,7 +63,7 @@ try {
     const result = core.replaySimulation(replay)
     const scheduleHashes = []
     for (const hz of [30, 60, 144]) {
-      let clock = core.createClock(core.createSimulation(setup, seed))
+      let clock = core.createClock(core.createSimulation(setup, seed, rules))
       for (let frame = 0; frame < hz * 10; frame += 1) {
         clock = core.advanceClock(clock, 1 / hz, tick => commands[tick])
       }
@@ -73,8 +75,8 @@ try {
       stepMs: { p50: durations[300], p95: durations[570], max: durations[599] },
       userAgent: globalThis.navigator.userAgent,
     }
-  }, { setup, seed, commands, replay: JSON.parse(JSON.stringify(replay)) })
-  assert.deepEqual(browserResult.firstState, stepSimulation(createSimulation(setup, seed), commands[0]))
+  }, { setup, seed, commands, replay: JSON.parse(JSON.stringify(replay)), rules })
+  assert.deepEqual(browserResult.firstState, stepSimulation(createSimulation(setup, seed, rules), commands[0]))
   assert.deepEqual(browserResult.hashes, tickHashes)
   assert.deepEqual(browserResult.events, expected.events)
   assert.equal(browserResult.finalHash, replay.finalStateHash)
@@ -82,7 +84,7 @@ try {
   assert.deepEqual(coreErrors, [])
 
   const report = {
-    classification: 'M1.1 core browser verification, not a 3D FPS or device-latency benchmark',
+    classification: 'Versioned core Node/Chromium verification, not a 3D FPS or device-latency benchmark', rulesVersion: rules,
     hardware: { platform: os.platform(), arch: os.arch(), cpu: os.cpus()[0]?.model, logicalCpus: os.cpus().length },
     testBundleBytes: bundle.outputFiles[0].contents.length,
     testBundleGzipBytes: gzipSync(bundle.outputFiles[0].contents).length,

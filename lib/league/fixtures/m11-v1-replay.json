@@ -1,0 +1,1355 @@
+{
+  "sourceCommit": "7dab0f524c8515a38930f62ce3950b15ed229531",
+  "replay": {
+    "rulesVersion": "standread-football-m1.1-v1",
+    "provenance": "synthetic-simulation",
+    "seed": 334461,
+    "initialState": {
+      "rulesVersion": "standread-football-m1.1-v1",
+      "provenance": "synthetic-simulation",
+      "seed": 334461,
+      "setup": {
+        "players": [
+          {
+            "id": "captain",
+            "side": "home",
+            "body": {
+              "x": 0,
+              "z": 0,
+              "vx": 0,
+              "vz": 0,
+              "yaw": 0
+            }
+          },
+          {
+            "id": "wing",
+            "side": "home",
+            "body": {
+              "x": 10,
+              "z": -9,
+              "vx": 0,
+              "vz": 0,
+              "yaw": 0
+            }
+          },
+          {
+            "id": "support",
+            "side": "home",
+            "body": {
+              "x": -10,
+              "z": -6,
+              "vx": 0,
+              "vz": 0,
+              "yaw": 0
+            }
+          },
+          {
+            "id": "defender",
+            "side": "away",
+            "body": {
+              "x": 5,
+              "z": -22,
+              "vx": 0,
+              "vz": 0,
+              "yaw": 3.141592653589793
+            }
+          },
+          {
+            "id": "keeper",
+            "side": "away",
+            "body": {
+              "x": 0,
+              "z": -49,
+              "vx": 0,
+              "vz": 0,
+              "yaw": 3.141592653589793
+            }
+          }
+        ],
+        "controlledId": "captain",
+        "holder": {
+          "side": "home",
+          "id": "captain"
+        },
+        "ball": {
+          "x": 0,
+          "y": 0.11,
+          "z": 0
+        }
+      },
+      "tick": 0,
+      "playTicks": 0,
+      "paused": false,
+      "controlledId": "captain",
+      "bodies": {
+        "captain": {
+          "x": 0,
+          "z": 0,
+          "vx": 0,
+          "vz": 0,
+          "yaw": 0
+        },
+        "wing": {
+          "x": 10,
+          "z": -9,
+          "vx": 0,
+          "vz": 0,
+          "yaw": 0
+        },
+        "support": {
+          "x": -10,
+          "z": -6,
+          "vx": 0,
+          "vz": 0,
+          "yaw": 0
+        },
+        "defender": {
+          "x": 5,
+          "z": -22,
+          "vx": 0,
+          "vz": 0,
+          "yaw": 3.141592654
+        },
+        "keeper": {
+          "x": 0,
+          "z": -49,
+          "vx": 0,
+          "vz": 0,
+          "yaw": 3.141592654
+        }
+      },
+      "holder": {
+        "side": "home",
+        "id": "captain"
+      },
+      "ball": {
+        "x": 0,
+        "y": 0.11,
+        "z": 0
+      },
+      "action": {
+        "move": "idle",
+        "age": 0
+      },
+      "movedId": null,
+      "possessionLock": 0,
+      "flight": null,
+      "previousInput": {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      "events": []
+    },
+    "initialStateHash": "d7b3dfa9",
+    "inputs": [
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": -1,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": "support",
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": true,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": true,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": true,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": true
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      }
+    ],
+    "finalStateHash": "8bbb5ee6",
+    "trajectoryHash": "21979f2f"
+  }
+}

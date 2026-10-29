@@ -32,9 +32,9 @@ test('one session has equivalent 2D/3D positions, authority and replay across fr
 
 test('rendered articulated pose is stable while paused and cannot advance player position', () => {
   const session = new PlaySession(); session.running = true
-  session.advance(0.4, () => ({ ...NEUTRAL_INPUT, z: -1 }))
+  session.advance(1 / 60, () => ({ ...NEUTRAL_INPUT, shoot: true }))
   const hash = stateHash(session.state), pose = playerPose(session.state, 'captain', { tick: session.state.tick - 4, kind: 'shoot' })
-  assert.ok(pose.kick > 0)
+  assert.equal(pose.animation, 'shoot')
   session.running = false
   session.advance(3, () => NEUTRAL_INPUT)
   assert.deepEqual(playerPose(session.state, 'captain', { tick: session.state.tick - 4, kind: 'shoot' }), pose)
@@ -47,7 +47,7 @@ test('pause, reset and device boundaries do not add a second simulation authorit
   assert.equal(stateHash(session.state), before)
   session.running = true
   session.advance(1 / 60, s => deviceInput(new Set(['KeyW', 'KeyE']), null, s, session.passAction))
-  assert.ok(session.state.events.some(e => e.kind === 'pass'))
+  assert.ok(session.state.events.some(e => e.kind === 'kick-start'))
   const pad = { mapping: 'standard', axes: [0.05, -0.8], buttons: Array.from({ length: 8 }, (_, i) => ({ pressed: i === 2 })) }
   const input = deviceInput(new Set(), pad, session.state, session.passAction)
   assert.equal(input.x, 0); assert.equal(input.z, -0.8); assert.equal(input.shoot, true)
@@ -70,10 +70,10 @@ for (const device of heldPassDevices) {
       session.advance(1 / 60, state => passInput(session, state, true, device))
       passes.push(...session.state.events.filter(e => e.kind === 'pass').map(e => e.tick))
       if (session.state.holder) holders.add(session.state.holder.id)
-      if (i === 0) assert.deepEqual(passes, [1], 'single press must pass once')
+      if (i === 0) { assert.deepEqual(passes, [], 'no release before contact'); assert.equal(session.state.interaction?.kick?.kind, 'pass') }
     }
     assert.ok(holders.has('support'), 'receiver must gain possession during the hold')
-    assert.deepEqual(passes, [1], 'possession changes must not rearm held Pass')
+    assert.deepEqual(passes, [11], 'possession changes must not rearm held Pass')
     assert.equal(session.state.controlledId, 'support')
   })
 
@@ -83,7 +83,8 @@ for (const device of heldPassDevices) {
     session.advance(1 / 60, state => passInput(session, state, false, device))
     assert.equal(session.state.previousInput.passTargetId, null)
     session.advance(1 / 60, state => passInput(session, state, true, device))
-    assert.deepEqual(session.state.events.filter(e => e.kind === 'pass').map(e => e.tick), [182], 'release/repress must rearm')
+    for (let i = 0; i < 10; i++) session.advance(1 / 60, state => passInput(session, state, true, device))
+    assert.deepEqual(session.state.events.filter(e => e.kind === 'pass').map(e => e.tick), [192], 'release/repress must rearm')
     assert.equal(replaySimulation(session.record()).events.filter(e => e.kind === 'pass').length, 2)
   })
 
@@ -105,7 +106,7 @@ for (const device of heldPassDevices) {
     assert.equal(replaySimulation(session.record()).events.filter(e => e.kind === 'pass').length, 1, 'resume/camera must not cause a phantom pass')
     session.reset(); session.running = true
     session.advance(1 / 60, state => passInput(session, state, true, device))
-    assert.equal(session.state.events.filter(e => e.kind === 'pass').length, 1, 'explicit input-session reset starts a new activation')
+    assert.equal(session.state.events.filter(e => e.kind === 'kick-start').length, 1, 'explicit input-session reset starts a new activation')
   })
 
   test(`${device}: release/repress while paused rearms on recorded ticks only`, () => {
@@ -119,7 +120,7 @@ for (const device of heldPassDevices) {
     session.running = true
     for (let i = 0; i < 60; i++) session.advance(1 / 60, state => passInput(session, state, true, device))
     const recording = session.record(), replay = replaySimulation(JSON.parse(JSON.stringify(recording)))
-    assert.deepEqual(replay.events.filter(e => e.kind === 'pass').map(e => e.tick), [1, 182])
+    assert.deepEqual(replay.events.filter(e => e.kind === 'pass').map(e => e.tick), [11, 192])
     assert.equal(stateHash(replay.state), stateHash(session.state))
   })
 }

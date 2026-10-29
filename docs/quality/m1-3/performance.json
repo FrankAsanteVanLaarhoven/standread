@@ -1,0 +1,259 @@
+{
+  "scope": "Local five-player original rig; opt-in read-only profiling. Input event -> WebGL draw submission, not physical-device-to-photon latency.",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 Max",
+    "logicalCpus": 10
+  },
+  "status": "PASS",
+  "browser": {
+    "version": "156.0.8078.4",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "dpr": 1,
+    "canvas": {
+      "width": 1230,
+      "height": 558,
+      "cssWidth": 1230,
+      "cssHeight": 558
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  },
+  "instrumentation": "Video recording, draw-call wrappers and local performance marks enabled; timing includes their overhead.",
+  "render": {
+    "durationSeconds": 30.003400000035764,
+    "drawFrames": 3589,
+    "fps": 119.60358810778581,
+    "frameMs": {
+      "p50": 8.300000011920929,
+      "p95": 9.399999976158142,
+      "p99": 9.5
+    },
+    "fractionAtOrBelow16_7ms": 0.9991638795986622,
+    "minimumCompleteSecondFrames": 116
+  },
+  "input": {
+    "scope": "Browser key event -> first WebGL draw after acknowledged canonical state; no physical/gamepad latency claim",
+    "samples": [
+      {
+        "code": "KeyW",
+        "eventMs": 5423,
+        "acknowledged": true,
+        "eventToDrawMs": 1.9000000357627869,
+        "eventToContactDrawMs": null
+      },
+      {
+        "code": "KeyE",
+        "eventMs": 8331.600000023842,
+        "acknowledged": true,
+        "eventToDrawMs": 1.100000023841858,
+        "eventToContactDrawMs": 160.39999997615814
+      },
+      {
+        "code": "Space",
+        "eventMs": 10334.600000023842,
+        "acknowledged": true,
+        "eventToDrawMs": 6.100000023841858,
+        "eventToContactDrawMs": 239.60000002384186
+      },
+      {
+        "code": "KeyW",
+        "eventMs": 13320.800000011921,
+        "acknowledged": true,
+        "eventToDrawMs": 11.600000023841858,
+        "eventToContactDrawMs": null
+      },
+      {
+        "code": "KeyE",
+        "eventMs": 16228.5,
+        "acknowledged": true,
+        "eventToDrawMs": 20.5,
+        "eventToContactDrawMs": 178.9000000357628
+      },
+      {
+        "code": "Space",
+        "eventMs": 18230.400000035763,
+        "acknowledged": true,
+        "eventToDrawMs": 1.800000011920929,
+        "eventToContactDrawMs": 226.80000001192093
+      },
+      {
+        "code": "KeyW",
+        "eventMs": 21998.5,
+        "acknowledged": true,
+        "eventToDrawMs": 0.800000011920929,
+        "eventToContactDrawMs": null
+      },
+      {
+        "code": "KeyE",
+        "eventMs": 24904.400000035763,
+        "acknowledged": true,
+        "eventToDrawMs": 2.899999976158142,
+        "eventToContactDrawMs": 168.80000001192093
+      },
+      {
+        "code": "Space",
+        "eventMs": 26918.5,
+        "acknowledged": true,
+        "eventToDrawMs": 4.5,
+        "eventToContactDrawMs": 238
+      }
+    ],
+    "p50Ms": 2.899999976158142,
+    "p95Ms": 20.5,
+    "contactReleaseMs": [
+      {
+        "code": "KeyE",
+        "ms": 160.39999997615814
+      },
+      {
+        "code": "Space",
+        "ms": 239.60000002384186
+      },
+      {
+        "code": "KeyE",
+        "ms": 178.9000000357628
+      },
+      {
+        "code": "Space",
+        "ms": 226.80000001192093
+      },
+      {
+        "code": "KeyE",
+        "ms": 168.80000001192093
+      },
+      {
+        "code": "Space",
+        "ms": 238
+      }
+    ]
+  },
+  "animation": {
+    "observedStates": [
+      "walk",
+      "run",
+      "sprint",
+      "turn",
+      "idle",
+      "pass",
+      "recover",
+      "shoot"
+    ],
+    "contacts": [
+      {
+        "tick": 186,
+        "visible": true,
+        "errorM": 3.555254701748112e-10
+      },
+      {
+        "tick": 311,
+        "visible": true,
+        "errorM": 5.689893001203927e-16
+      },
+      {
+        "tick": 186,
+        "visible": true,
+        "errorM": 2.24289864458882e-10
+      },
+      {
+        "tick": 309,
+        "visible": true,
+        "errorM": 5.689893001203927e-16
+      },
+      {
+        "tick": 185,
+        "visible": true,
+        "errorM": 1.3836268242251037e-10
+      },
+      {
+        "tick": 310,
+        "visible": true,
+        "errorM": 5.689893001203927e-16
+      }
+    ],
+    "visibleContactMaxErrorM": 3.555254701748112e-10,
+    "missedContactFrames": 0
+  },
+  "frameSamples": 3589,
+  "runtime": {
+    "pageErrors": [],
+    "consoleErrors": [
+      {
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "pageUrl": "http://127.0.0.1:51074/play?profile=1",
+        "location": {
+          "url": "http://127.0.0.1:51074/_vercel/insights/script.js",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        },
+        "argumentCount": 0
+      }
+    ],
+    "failedResponses": [
+      {
+        "url": "http://127.0.0.1:51074/_vercel/insights/script.js",
+        "status": 404,
+        "resourceType": "script",
+        "pageUrl": "http://127.0.0.1:51074/play?profile=1"
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "http://127.0.0.1:51074/_vercel/insights/script.js",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "script",
+        "headers": {},
+        "pageUrl": "http://127.0.0.1:51074/play?profile=1"
+      },
+      {
+        "url": "http://127.0.0.1:51074/app?context=league&_rsc=Wo5TOlOgpSQutS66",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:51074/play?profile=1"
+      },
+      {
+        "url": "http://127.0.0.1:51074/app?context=league&_rsc=eq_Odx1JGby41sXl",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:51074/play?profile=1"
+      }
+    ]
+  },
+  "video": "gameplay.webm",
+  "simulation": {
+    "ticks": 1800,
+    "finalHash": "5bc24a00",
+    "trajectoryHash": "3f2521a4",
+    "stepMs": {
+      "p50": 0,
+      "p95": 0.10000002384185791,
+      "p99": 0.19999998807907104
+    },
+    "schedules": [
+      30,
+      60,
+      144
+    ]
+  }
+}

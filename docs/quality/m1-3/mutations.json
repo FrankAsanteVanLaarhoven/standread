@@ -1,0 +1,26 @@
+[
+  {
+    "name": "render-dependent v2 movement",
+    "detected": true
+  },
+  {
+    "name": "early physical ball release",
+    "detected": true
+  },
+  {
+    "name": "incorrect rig contact timing",
+    "detected": true
+  },
+  {
+    "name": "held Pass rearmed",
+    "detected": true
+  },
+  {
+    "name": "broken sprint animation transition",
+    "detected": true
+  },
+  {
+    "name": "replay trajectory verification removed",
+    "detected": true
+  }
+]

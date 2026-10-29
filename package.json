@@ -21,7 +21,10 @@
     "test:renderer:browser": "node --experimental-strip-types scripts/test-training-browser.mjs",
     "test:pass:mutations": "node scripts/test-pass-mutations.mjs",
     "test:browser:guard": "node --test scripts/browser-runtime-guard.test.mjs",
-    "test:browser:mutations": "node scripts/test-browser-console-mutations.mjs"
+    "test:browser:mutations": "node scripts/test-browser-console-mutations.mjs",
+    "test:m13:mutations": "node scripts/test-m13-mutations.mjs",
+    "test:m13:browser": "node --experimental-strip-types scripts/test-m13-browser.mjs",
+    "test:m13:quality": "node scripts/test-m13-quality.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

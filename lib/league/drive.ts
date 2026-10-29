@@ -37,6 +37,7 @@ export function stepSquad(
   dt: number,
   movedId: string | null,
   extras: readonly ExtraWish[] = [],
+  realistic = false,
 ): { bodies: Record<string, Body>; act: LiveAct; movedId: string | null; commit: { id: string; x: number; z: number } | null } {
   const bodies = { ...previousBodies }
   let moved = movedId
@@ -45,7 +46,7 @@ export function stepSquad(
     const parked = bodies[moved]
     if (parked) {
       commit = { id: moved, x: parked.x, z: parked.z }
-      bodies[moved] = { x: parked.x, z: parked.z, vx: 0, vz: 0, yaw: parked.yaw }
+      if (!realistic) bodies[moved] = { x: parked.x, z: parked.z, vx: 0, vz: 0, yaw: parked.yaw }
     }
     moved = null
   }
@@ -56,7 +57,7 @@ export function stepSquad(
     const driving = wish.id === anchor.id
     let body = previous
     if (!driving && extra) {
-      body = stepBody(previous, extra.x, extra.z, extra.sprint, dt)
+      body = stepBody(previous, extra.x, extra.z, extra.sprint, dt, realistic)
     } else if (driving) {
       let wishX = wish.x
       let wishZ = wish.z
@@ -67,14 +68,14 @@ export function stepSquad(
         wishZ = fwd.z
         sprint = act.move === 'tackle'
       }
-      body = stepBody(previous, wishX, wishZ, sprint, dt)
+      body = stepBody(previous, wishX, wishZ, sprint, dt, realistic)
       if (Math.hypot(body.vx, body.vz) > 0.2) moved = anchor.id
       else if (moved === anchor.id) {
         commit = { id: anchor.id, x: body.x, z: body.z }
         moved = null
       }
     } else if (Math.hypot(previous.vx, previous.vz) > 0.08) {
-      body = stepBody(previous, 0, 0, false, dt)
+      body = stepBody(previous, 0, 0, false, dt, realistic)
     } else {
       body = { x: anchor.x, z: anchor.z, vx: 0, vz: 0, yaw: previous.yaw }
     }
