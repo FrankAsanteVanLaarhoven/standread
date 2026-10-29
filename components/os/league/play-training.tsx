@@ -13,8 +13,8 @@ const Stadium = dynamic(() => import('./play-stadium'), { ssr: false, loading: (
 const cameras: PlayCamera[] = ['broadcast', 'tactical', 'player']
 const controls = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyP', 'KeyC'])
 
-export function PlayTraining({ active = true }: { active?: boolean }) {
-  const [session] = useState(() => new PlaySession())
+export function PlayTraining({ active = true, fullTeam = false }: { active?: boolean; fullTeam?:boolean }) {
+  const [session] = useState(() => new PlaySession({fullTeam}))
   const [view, setView] = useState<'3d' | '2d'>('3d')
   const [camera, setCamera] = useState<PlayCamera>('broadcast')
   const [, refresh] = useState(0)
@@ -109,7 +109,7 @@ export function PlayTraining({ active = true }: { active?: boolean }) {
 
   return <div ref={surface} tabIndex={0} aria-label="Training controls" className="flex min-w-0 flex-col gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-primary" onPointerDown={e => { if ((e.target as HTMLElement).tagName === 'CANVAS') surface.current?.focus() }}>
     <Glass className="space-y-3 p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-semibold">Enter the training stadium</h2><p className="mt-1 text-xs text-muted-foreground">Synthetic training simulation · five original players · no match tracking or verified footage.</p></div><span className="rounded-full border border-primary/40 px-3 py-1 text-xs text-primary">{session.playback ? 'REPLAY' : 'TRAINING'}</span></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-semibold">{fullTeam?'22-player practice':'Enter the training stadium'}</h2><p className="mt-1 text-xs text-muted-foreground">{fullTeam?'Synthetic practice · 22 original players · no match tracking or verified footage.':'Synthetic training simulation · five original players · no match tracking or verified footage.'}</p></div><span className="rounded-full border border-primary/40 px-3 py-1 text-xs text-primary">{session.playback ? 'REPLAY' : 'TRAINING'}</span></div>
       <div className="flex flex-wrap gap-2">
         <NeonButton type="button" onClick={toggle} disabled={session.finished}>{session.running ? 'Pause training' : 'Start training'}</NeonButton>
         <NeonButton type="button" variant="outline" onClick={() => { keys.current.clear(); touch.current.clear(); pulses.current.clear(); selection.current = null; session.reset(); setMessage('Training reset. Start a new recording.'); refresh(n => n + 1) }}>Reset training</NeonButton>
@@ -124,10 +124,10 @@ export function PlayTraining({ active = true }: { active?: boolean }) {
       <div className="pointer-events-none absolute left-3 top-3 rounded-lg bg-black/75 px-3 py-2 text-xs text-white">{session.playback ? session.finished ? 'Replay complete' : 'Verified replay' : session.running ? 'Training live' : 'Training paused'} · {(session.state.playTicks / 60).toFixed(1)} s</div>
       <svg viewBox={PITCH_VIEW} className="pointer-events-none absolute bottom-3 right-3 h-28 w-20 rounded-lg border border-white/20 bg-black/80" role="img" aria-label="Tactical minimap"><PitchMarkings />{snapshot.players.map(p => <circle key={p.id} cx={p.x} cy={p.z} r="2" fill={p.side === 'home' ? '#6cff72' : '#5296ff'} />)}<circle cx={snapshot.ball.x} cy={snapshot.ball.z} r="1.2" fill="white" /></svg>
     </div>
-    <Glass className="space-y-3 p-4"><div className="flex flex-wrap gap-2" aria-label="Select training player">{session.state.setup.players.filter(p => p.side === 'home').map(p => <NeonButton key={p.id} type="button" aria-pressed={session.state.controlledId === p.id} variant={session.state.controlledId === p.id ? 'solid' : 'outline'} disabled={Boolean(session.playback)} onClick={() => { selection.current = p.id }}>{p.id === 'captain' ? 'Captain' : p.id === 'wing' ? 'Winger' : 'Support'}</NeonButton>)}</div>
+    <Glass className="space-y-3 p-4"><div className="flex flex-wrap gap-2" aria-label="Select training player">{session.state.setup.players.filter(p => p.side === 'home').map(p => <NeonButton key={p.id} type="button" aria-pressed={session.state.controlledId === p.id} variant={session.state.controlledId === p.id ? 'solid' : 'outline'} disabled={Boolean(session.playback)} onClick={() => { selection.current = p.id }}>{fullTeam?`Player ${session.state.setup.players.filter(a=>a.side==='home').findIndex(a=>a.id===p.id)+1} · ${session.state.team!.roles[p.id]}`:p.id === 'captain' ? 'Captain' : p.id === 'wing' ? 'Winger' : 'Support'}</NeonButton>)}</div>
       <div className="flex flex-wrap gap-2" aria-label="Touch controls">{button('Move left', 'ArrowLeft')}{button('Move up', 'ArrowUp')}{button('Move down', 'ArrowDown')}{button('Move right', 'ArrowRight')}{button('Sprint', 'ShiftLeft')}{button('Pass', 'KeyE')}{button('Shoot', 'Space')}</div>
-      <p className="text-xs text-muted-foreground" role="status">{message} {session.finished ? session.playback ? 'Playback finished. Reset to play again.' : 'Recording limit reached. Download the replay and reset to continue.' : ''}</p><p className="text-xs text-muted-foreground">{padName}. Opponents are stationary training obstacles. Full match AI and tackling are not part of this training slice.</p>
-      <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">Replay verification</summary><p className="mt-2 break-all">Rules: {session.state.rulesVersion} · tick {session.state.tick} · state {stateHash(session.state)}. Both views consume this same state. Recording limit: one hour.</p></details>
+      <p className="text-xs text-muted-foreground" role="status">{message} {session.finished ? session.playback ? 'Playback finished. Reset to play again.' : 'Recording limit reached. Download the replay and reset to continue.' : ''}</p><p className="text-xs text-muted-foreground">{padName}. {fullTeam?'Both teams use synthetic positioning and passing. Full match laws and goalkeeper saves are outside this practice.':'Opponents are stationary training obstacles. Full match AI and tackling are not part of this training slice.'}</p>
+      <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">Replay verification</summary><p className="mt-2 break-all">Rules: {session.state.rulesVersion} · tick {session.state.tick} · state {stateHash(session.state)}. Both views consume this same state. Recording limit: {fullTeam?'10 minutes':'one hour'}.</p></details>
     </Glass>
   </div>
 }

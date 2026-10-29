@@ -1,0 +1,224 @@
+{
+  "classification": "Local diagnostic only; tactical design acceptance remains HOLD",
+  "generatedAt": "2026-10-29T20:55:21.985Z",
+  "sources": {
+    "experiments/m21/team.ts": "a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94",
+    "experiments/m21/behavior-remediation.ts": "111585709f924d8f19f998ae74d45a99aff33c7ad34af16ba3217df7a00480e1",
+    "experiments/m21/tactics.ts": "d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201",
+    "experiments/m21/interaction.ts": "73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da",
+    "experiments/m21/motor.ts": "9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da",
+    "lib/league/football-interaction.ts": "76bd4a60ae981663b845305309e83c3d2a2d622c5be5efe8d4705a0420810002",
+    "lib/league/possession.ts": "58d05b0d2cd13d3c66978a889ca9aecf45b3c4d7c0a78a694f419d0e19c9dde8"
+  },
+  "runs": [
+    {
+      "seed": 4,
+      "ticks": 1800,
+      "seconds": 30,
+      "minSeparation": 0.6400001989759626,
+      "overlapTicks": 0,
+      "sideChanges": 1,
+      "claims": 9,
+      "maxLooseEpisode": 406,
+      "heldTicks": {
+        "home": 10,
+        "away": 718,
+        "loose": 1072
+      },
+      "events": {
+        "kick-start": 10,
+        "contact": 10,
+        "pass": 10,
+        "collision": 3,
+        "possession": 9
+      },
+      "travel": {
+        "home-0": 11.387244282999996,
+        "home-1": 22.130000751812002,
+        "home-2": 22.086350589708243,
+        "home-3": 22.139993261800377,
+        "home-4": 22.098162914674933,
+        "home-5": 22.12846671274938,
+        "home-6": 35.87743195725835,
+        "home-7": 22.139460422783337,
+        "home-8": 39.85374321602309,
+        "home-9": 105.05615402198116,
+        "home-10": 29.89041984183856,
+        "away-0": 11.387244282999996,
+        "away-1": 54.92189428172288,
+        "away-2": 54.887827854592835,
+        "away-3": 54.929859179028334,
+        "away-4": 72.86349715113019,
+        "away-5": 55.280094542730325,
+        "away-6": 55.290136690547044,
+        "away-7": 70.16244884216135,
+        "away-8": 59.1643964089014,
+        "away-9": 83.32783747459085,
+        "away-10": 68.78040071040913
+      },
+      "maxAnchorError": 33.53143342574592,
+      "maxKeeperLateral": 2.772426829,
+      "maxKeeperDepthError": 0,
+      "finalHash": "0372bf1f"
+    },
+    {
+      "seed": 42,
+      "ticks": 1800,
+      "seconds": 30,
+      "minSeparation": 0.6400001991610672,
+      "overlapTicks": 0,
+      "sideChanges": 3,
+      "claims": 7,
+      "maxLooseEpisode": 454,
+      "heldTicks": {
+        "home": 209,
+        "away": 167,
+        "loose": 1424
+      },
+      "events": {
+        "kick-start": 8,
+        "contact": 8,
+        "pass": 8,
+        "collision": 4,
+        "possession": 7
+      },
+      "travel": {
+        "home-0": 22.504324869000005,
+        "home-1": 38.08918552237499,
+        "home-2": 82.42702423979485,
+        "home-3": 34.30305996877462,
+        "home-4": 34.35099283209587,
+        "home-5": 41.05683951634302,
+        "home-6": 35.7469463822669,
+        "home-7": 37.07710674785102,
+        "home-8": 68.99560125024419,
+        "home-9": 34.06087607982682,
+        "home-10": 66.29276748539799,
+        "away-0": 22.504324869000005,
+        "away-1": 35.09597957425305,
+        "away-2": 35.05845865169562,
+        "away-3": 35.02694731539159,
+        "away-4": 35.06611659233262,
+        "away-5": 43.88005023670999,
+        "away-6": 39.79686136627289,
+        "away-7": 35.039570887288065,
+        "away-8": 35.08188322763201,
+        "away-9": 133.0458400138385,
+        "away-10": 36.48144589550598
+      },
+      "maxAnchorError": 41.15477767695369,
+      "maxKeeperLateral": 2.778087488,
+      "maxKeeperDepthError": 0,
+      "finalHash": "ac2e37ab"
+    },
+    {
+      "seed": 43,
+      "ticks": 1800,
+      "seconds": 30,
+      "minSeparation": 0.6400001989763311,
+      "overlapTicks": 0,
+      "sideChanges": 4,
+      "claims": 9,
+      "maxLooseEpisode": 454,
+      "heldTicks": {
+        "home": 379,
+        "away": 167,
+        "loose": 1254
+      },
+      "events": {
+        "kick-start": 9,
+        "contact": 9,
+        "pass": 9,
+        "collision": 3,
+        "possession": 9
+      },
+      "travel": {
+        "home-0": 22.50581680500001,
+        "home-1": 43.7440622448969,
+        "home-2": 76.27918974076363,
+        "home-3": 39.95552071636987,
+        "home-4": 40.00433647114427,
+        "home-5": 46.707329588647674,
+        "home-6": 44.023478204703096,
+        "home-7": 42.75251478710642,
+        "home-8": 74.64939824576581,
+        "home-9": 38.91240155852953,
+        "home-10": 66.33212210358091,
+        "away-0": 22.50581680500001,
+        "away-1": 34.829730857215196,
+        "away-2": 34.7917956412619,
+        "away-3": 34.75975321260614,
+        "away-4": 34.799511076941585,
+        "away-5": 43.58804688355255,
+        "away-6": 39.50102407323649,
+        "away-7": 34.77261159546648,
+        "away-8": 34.8154371870925,
+        "away-9": 131.5171976076781,
+        "away-10": 36.66828051096858
+      },
+      "maxAnchorError": 41.153660852678584,
+      "maxKeeperLateral": 2.778449495,
+      "maxKeeperDepthError": 0,
+      "finalHash": "0cb5bf11"
+    }
+  ],
+  "passing": [
+    {
+      "side": "home",
+      "actor": "home-9",
+      "originalMarkedReceiver": "home-7",
+      "originalMarkedChoice": "home-10",
+      "clearTarget": "home-10",
+      "markedTarget": "home-6",
+      "markingDistance": 0.7,
+      "pressureChangesChoice": true
+    },
+    {
+      "side": "away",
+      "actor": "away-9",
+      "originalMarkedReceiver": "away-7",
+      "originalMarkedChoice": "away-10",
+      "clearTarget": "away-10",
+      "markedTarget": "away-6",
+      "markingDistance": 0.7,
+      "pressureChangesChoice": true
+    }
+  ],
+  "crowded": {
+    "players": 22,
+    "steps": 1,
+    "minSeparation": 0.6400002,
+    "requiredDiskDiameter": 0.64
+  },
+  "replay": [
+    {
+      "seed": 4,
+      "ticks": 600,
+      "schedules": 4,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "971d2085"
+    },
+    {
+      "seed": 42,
+      "ticks": 600,
+      "schedules": 4,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "a21dcb57"
+    },
+    {
+      "seed": 43,
+      "ticks": 600,
+      "schedules": 4,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "9cd0a53c"
+    }
+  ],
+  "limitations": [
+    "No new browser execution or GPU measurements",
+    "No independent reviewer used for this audit",
+    "No production integration or rules changes",
+    "Keeper tracking is measured; saves/catching and shot threat decisions are unimplemented",
+    "Maximum anchor error includes designated chasers and carriers; it is not by itself formation failure",
+    "No tactical pass-rate, match-law or real-football acceptance claim"
+  ]
+}

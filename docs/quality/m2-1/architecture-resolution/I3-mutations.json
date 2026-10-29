@@ -1,0 +1,9 @@
+[
+  {
+    "name": "receiver braking removed",
+    "test": "I3 original moving",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "moving receiver missed registered window"
+  }
+]

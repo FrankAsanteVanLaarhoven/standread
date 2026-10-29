@@ -1,0 +1,14 @@
+{
+  "classification": "Additional local boundary checks, no game timing",
+  "delayedClientLoadingVisible": true,
+  "icon": {
+    "path": "/standread-play.svg",
+    "status": 200,
+    "brandedSvg": true
+  },
+  "unknownRouteStatus": 404,
+  "brandedRecoveryText": true,
+  "keyboardModeLinkFocusAndEnter": true,
+  "publicClientSourceMaps": [],
+  "guessedMapStatus": 404
+}

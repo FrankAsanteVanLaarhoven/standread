@@ -1,0 +1,9 @@
+[
+  {
+    "name": "foreign state guard",
+    "test": "I1 refuses",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "Missing expected exception"
+  }
+]

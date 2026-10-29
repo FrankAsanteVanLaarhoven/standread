@@ -1,0 +1,9 @@
+[
+  {
+    "name": "role validation removed",
+    "test": "I2 explicit",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "Missing expected exception"
+  }
+]

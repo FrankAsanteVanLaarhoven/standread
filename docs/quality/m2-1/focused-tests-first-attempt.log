@@ -1,0 +1,297 @@
+(node:39724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (20.893458ms)
+✔ axis orientation approaches shifted anchors for both sides (19.160792ms)
+✔ keeper lateral tracking bounds and no teleport (48.902625ms)
+✔ both sides held pass one contact matches interaction authority (22.036083ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (231.941875ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (55.983583ms)
+✔ contacts rules authority once all22 no postmovement (0.937416ms)
+✔ closest outfielders contest free ball and carrier advances goalward (15.298667ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (1.110417ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.837917ms)
+✖ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (3.614375ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 641.175583
+
+✖ failing tests:
+
+test at experiments/m21/team.test.ts:139:1
+✖ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (3.614375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      kick: null,
+      lastContact: null,
+      motions: {
+        'away-0': {
+  +       phase: 0.033159947,
+  +       speed: 0.736887721,
+  -       phase: 0.033159948,
+  -       speed: 0.73688772,
+          state: 'turn',
+  +       turn: -8,
+  -       turn: -8.000000015,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'away-1': {
+  +       phase: 0.00525,
+  -       phase: 0.005249999,
+          speed: 0.116666667,
+          state: 'turn',
+  +       turn: 5.583823699,
+  -       turn: 5.583823691,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: 4.789799118,
+  -       turn: 4.789799111,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'away-2': {
+  +       phase: 0.00525,
+  -       phase: 0.005249999,
+          speed: 0.116666667,
+          state: 'walk',
+  +       turn: -2.5e-8,
+  -       turn: 0,
+          weights: [
+            0.78,
+            0.22,
+            0,
+            0,
+  ...
+        'away-3': {
+  +       phase: 0.00525,
+  -       phase: 0.005249999,
+          speed: 0.116666667,
+          state: 'turn',
+  +       turn: -5.583823748,
+  -       turn: -5.58382374,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'away-4': {
+  +       phase: 0.00525,
+  +       speed: 0.116666667,
+  -       phase: 0.005250001,
+  -       speed: 0.116666666,
+          state: 'walk',
+  +       turn: 1.199840014,
+  -       turn: 1.199839991,
+          weights: [
+            0.78,
+            0.22,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: -4.39213797,
+  -       turn: -4.39213794,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'away-6': {
+  +       phase: 0.00525,
+  +       speed: 0.116666667,
+  -       phase: 0.005250001,
+  -       speed: 0.116666666,
+          state: 'turn',
+  +       turn: 2.398721203,
+  -       turn: 2.398721231,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: -3.196971118,
+  -       turn: -3.19697112,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: 3.595689283,
+  -       turn: 3.595689311,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'away-9': {
+  +       phase: 0.0135,
+  -       phase: 0.013499999,
+          speed: 0.3,
+          state: 'turn',
+          turn: -7.5,
+          weights: [
+            0.78,
+  ...
+        'home-0': {
+  +       phase: 0.033159947,
+  +       speed: 0.736887721,
+  -       phase: 0.033159948,
+  -       speed: 0.73688772,
+          state: 'turn',
+  +       turn: -8,
+  -       turn: -7.99999998,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          phase: 0.00525,
+  +       speed: 0.116666667,
+  -       speed: 0.116666666,
+          state: 'turn',
+  +       turn: -5.187039101,
+  -       turn: -5.18703912,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: -4.392137945,
+  -       turn: -4.39213794,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'home-2': {
+  +       phase: 0.00525,
+  -       phase: 0.005249999,
+          speed: 0.116666667,
+          state: 'walk',
+  +       turn: 0.399994074,
+  -       turn: 0.39999408,
+          weights: [
+            0.78,
+            0.22,
+            0,
+            0,
+  ...
+        'home-3': {
+  +       phase: 0.00525,
+  +       speed: 0.116666667,
+  -       phase: 0.005250001,
+  -       speed: 0.116666666,
+          state: 'turn',
+  +       turn: 5.980119149,
+  -       turn: 5.98011912,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'home-4': {
+  +       phase: 0.00525,
+  -       phase: 0.005250001,
+          speed: 0.116666667,
+          state: 'walk',
+  +       turn: -0.799952598,
+  -       turn: -0.79995258,
+          weights: [
+            0.78,
+            0.22,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: 4.789799143,
+  -       turn: 4.78979916,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: -1.999259753,
+  -       turn: -1.99925976,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: 3.595689307,
+  -       turn: 3.5956893,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+          state: 'turn',
+  +       turn: -3.196971094,
+  -       turn: -3.19697112,
+          weights: [
+            0.78,
+            0,
+            0,
+            0,
+  ...
+        'home-9': {
+  +       phase: 0.0135,
+  -       phase: 0.013499999,
+          speed: 0.3,
+          state: 'turn',
+          turn: -7.5,
+          weights: [
+            0.78,
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts:158:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:786:18)
+      at Test.postRun (node:internal/test_runner/test:1238:19)
+      at Test.run (node:internal/test_runner/test:1166:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:786:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kick: null, recoveries: {}, releaseOwner: null, releaseUntil: 0, velocity: { x: 0, y: 0, z: 0 }, roll: 0, lastContact: null, motions: { 'home-0': [Object], 'home-1': [Object], 'home-2': [Object], 'home-3': [Object], 'home-4': [Object], 'home-5': [Object], 'home-6': [Object], 'home-7': [Object], 'home-8': [Object], 'home-9': [Object], 'home-10': [Object], 'away-0': [Object], 'away-1': [Object], 'away-2': [Object], 'away-3': [Object], 'away-4': [Object], 'away-5': [Object], 'away-6': [Object], 'away-7': [Object], 'away-8': [Object], 'away-9': [Object], 'away-10': [Object] } },
+    expected: { kick: null, recoveries: {}, releaseOwner: null, releaseUntil: 0, velocity: { x: 0, y: 0, z: 0 }, roll: 0, lastContact: null, motions: { 'home-0': [Object], 'home-1': [Object], 'home-2': [Object], 'home-3': [Object], 'home-4': [Object], 'home-5': [Object], 'home-6': [Object], 'home-7': [Object], 'home-8': [Object], 'home-9': [Object], 'home-10': [Object], 'away-0': [Object], 'away-1': [Object], 'away-2': [Object], 'away-3': [Object], 'away-4': [Object], 'away-5': [Object], 'away-6': [Object], 'away-7': [Object], 'away-8': [Object], 'away-9': [Object], 'away-10': [Object] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

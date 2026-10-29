@@ -1,0 +1,876 @@
+BASELINE render delta
+(node:42950) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (231.622041ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 412.400167
+
+MUTANT render delta
+(node:42952) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ 30 60 144 jitter frame schedules retain every tick trajectory (110.1055ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.321834
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:59:1
+✖ 30 60 144 jitter frame schedules retain every tick trajectory (110.1055ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '39290946',
+  +   'dc700a65',
+  +   '5a59841d',
+  +   '36c73ce8',
+  +   '5fd9597f',
+  +   '86efd897',
+  +   '062c675d',
+  +   '8e9630e0',
+  +   '25635d16',
+  +   'f27bf336',
+  +   '3908242b',
+  +   'ae04576f',
+  +   '91795433',
+  +   'f7dbce8b',
+  +   'cb2ad574',
+  +   'abdc9ddc',
+  +   'b9da4ed8',
+  +   '03b24c16',
+  +   '4328ac55',
+  +   '927a38c9',
+  +   'aef67207',
+  +   '313190c4',
+  +   '8884132e',
+  +   '7c3ea1d6',
+  +   '217f6785',
+  +   '9a79941d',
+  +   'b0fab9b3',
+  +   '40d4be35',
+  +   '3a796cee',
+  +   '57e58500',
+  +   'e64e5cbe',
+  +   '9cae540e',
+  +   'd3d0b4cd',
+  +   '58234a0b',
+  +   '931fa545',
+  +   'f14b8ffa',
+  +   '7732dc5b',
+  +   '16980fca',
+  +   'b190b80b',
+  +   '8f6b81db',
+  +   '481a7912',
+  +   '82e03528',
+  +   'fa106d9e',
+  +   '8b387681',
+  +   'febaf412',
+  +   '8be1cc33',
+  +   'df81b17a',
+  +   '9e68fccf',
+  +   '992321f4',
+  +   '5598c25a',
+  +   'a3b3ca0a',
+  +   '2b9b55e4',
+  +   '74409c31',
+  +   'e06c1de6',
+  +   'aa1afc91',
+  +   'fe92f9c6',
+  +   '17dd7a39',
+  +   'c2ca4d70',
+  +   '78832ad9',
+  +   '3a92fa52',
+  +   '8a71817b',
+  +   'a65b71bf',
+  +   '251b86fe',
+  +   'b059fcb2',
+  +   '0f8fcf92',
+  +   '72a9be62',
+  +   '97f22d77',
+  +   '577d37b8',
+  +   '1582960d',
+  +   '641b44b0',
+  +   '5547f95b',
+  +   '3e1f2723',
+  +   '5b09f15c',
+  +   'ebcb64cc',
+  +   'aee824aa',
+  +   '30f319fe',
+  +   'e00ea355',
+  +   '40ee0696',
+  +   '24eb8a86',
+  +   '4a05f075',
+  +   '499a5c25',
+  +   '9bf83d8c',
+  +   '0e3c0475',
+  +   'b41bd4a1',
+  +   'e87f4a25',
+  +   'ce9b5dd6',
+  +   '5079277b',
+  +   '2157e047',
+  +   'b13fa772',
+  +   '367a777b',
+  +   'f94a9e22',
+  +   '700ce9d3',
+  +   '44509e95',
+  +   '2a21c770',
+  +   '6260a03f',
+  +   'bcdaf078',
+  +   'ceaa3dd7',
+  +   '81f446b7',
+  +   '354e9c8e',
+  +   '683c2e84',
+  +   'd9cd83de',
+  +   '68049c71',
+  +   '1e8fd6b6',
+  +   '3c690350',
+  +   'c83f4cf2',
+  +   '7b19f327',
+  +   '7db91ca3',
+  +   '55c2650c',
+  +   'b30f76bf',
+  +   '49f361f0',
+  +   'd4e132b0',
+  +   'b935afb5',
+  +   'b82ff03a',
+  +   '9ddcc701',
+  +   '52e83d0c',
+  +   '23d4a11c',
+  +   'f75a5e79',
+  +   '574d79da',
+  +   'a69b7cd7',
+  +   '24b8973c',
+  +   'e9e6cb45',
+  +   '7c7e3710',
+  +   'eec62e23',
+  +   '2a5f0ffc',
+  +   '0ab66ab0',
+  +   '598a4d97',
+  +   '60d0fbab',
+  +   '8959a041',
+  +   '8a1568b4',
+  +   '2240d4b4',
+  +   'f5c69b8d',
+  +   '2c6ab55e',
+  +   'c449588f',
+  +   '5fdfd690',
+  +   'e4beea48',
+  +   'e886ca73',
+  +   '6b467a2e',
+  +   'ee10dac2',
+  +   'e93b111a',
+  +   'e807b0f1',
+  +   'd168f5c3',
+  +   '03058cea',
+  +   'dbfd67e2',
+  +   '956e5b89',
+  +   '77b76473',
+  +   'a33c1a05',
+  +   'cc2abbb6',
+  +   '8225e867',
+  +   '926bf423',
+  +   'fd4c71a2',
+  +   '8009422f',
+  +   '31b99b7e',
+  +   '263f9192',
+  +   '05efa55a',
+  +   'ac335205',
+  +   'a2f7d674',
+  +   'd23c982d',
+  +   'e03e0b17',
+  +   '88b2366e',
+  +   '107034c1',
+  +   '726150ec',
+  +   'c9f3437b',
+  +   'ebee590f',
+  +   'bb38125a',
+  +   'a0fb7a0e',
+  +   '631d8b03',
+  +   '7c5f9cb0',
+  +   '176ebc1d',
+  +   'fcbdd6fe',
+  +   '45ff3ee3',
+  +   'af062cca',
+  +   '981ff0ef',
+  +   'ef857120',
+  +   'f57368ed',
+  +   '704447b8',
+  +   'b557d609',
+  +   'e7173786',
+  +   '2068c2ae',
+  +   '0d621290',
+  +   '9d9c1265'
+  -   '17319422',
+  -   '720cc9f5',
+  -   '97ef1ccb',
+  -   '981d6503',
+  -   '2c667486',
+  -   'd321c371',
+  -   '6dc28764',
+  -   'e782c230',
+  -   'd5fa3ba2',
+  -   '8647225b',
+  -   '61f29dc8',
+  -   '928c02cc',
+  -   'f950d1d3',
+  -   '529308c3',
+  -   '7b775bbd',
+  -   '2279d48e',
+  -   '6efc476b',
+  -   'c6df0bef',
+  -   'ac7797bf',
+  -   '3ae61eb8',
+  -   '1b0e0580',
+  -   '43ede583',
+  -   '1af0f647',
+  -   '0be064da',
+  -   '413c26fa',
+  -   'e38df651',
+  -   '244ba9d2',
+  -   '132322fe',
+  -   '1d11e564',
+  -   '1af94bc3',
+  -   '6fbeaf10',
+  -   'f0cd4c0d',
+  -   '864f4379',
+  -   'a0575b48',
+  -   'c5f8ecef',
+  -   'd5c26741',
+  -   '8e6ac5c5',
+  -   'b0f42710',
+  -   '2509158f',
+  -   '7182f815',
+  -   'd866df29',
+  -   '0db46cc1',
+  -   '387ec54c',
+  -   'c23a3cb3',
+  -   '6639bf9d',
+  -   'd24f5fc8',
+  -   '5b1c75fa',
+  -   'a162317c',
+  -   '1a8efce9',
+  -   '24591a9e',
+  -   '780b0327',
+  -   'cfd3b67d',
+  -   'a52d388a',
+  -   '14613f0b',
+  -   'b8835992',
+  -   '0fcef6f4',
+  -   '13cc3794',
+  -   '0ffe0e34',
+  -   'efef14aa',
+  -   '05112087',
+  -   '134ae11c',
+  -   '2ab6639f',
+  -   '3e600ea9',
+  -   '728d3537',
+  -   'dd4eed7c',
+  -   'd6dddff0',
+  -   'e1f69769',
+  -   '9ab503fb',
+  -   'e92318f8',
+  -   '8591f3ec',
+  -   '06ddf7f7',
+  -   'ea68a048',
+  -   '87190114',
+  -   '696c0a44',
+  -   'a79e4c7e',
+  -   '43ad576a',
+  -   '636f24d8',
+  -   'cf9d10fc',
+  -   'e0f35144',
+  -   '0526412c',
+  -   'd34acb37',
+  -   '3f72a944',
+  -   '7423fb56',
+  -   '1d07928f',
+  -   '92ec2f25',
+  -   '121d9a1d',
+  -   '760f4dd6',
+  -   'fd094b1b',
+  -   '57384168',
+  -   '1d491967',
+  -   'f153812a',
+  -   'd2d52053',
+  -   '63e9ee28',
+  -   '1c537358',
+  -   'fe4ccf9f',
+  -   'f5de37a5',
+  -   '587058d3',
+  -   '26a7c48a',
+  -   'a2c44557',
+  -   '896ebe45',
+  -   '8018ad80',
+  -   'f4a9c843',
+  -   '7e23e148',
+  -   '27aa7e32',
+  -   '4679f653',
+  -   'ee30c13c',
+  -   '19547678',
+  -   '17ec9b42',
+  -   'fc6566e5',
+  -   'a7f44410',
+  -   '93b1f06c',
+  -   '6f23a14c',
+  -   'aa80d187',
+  -   '7cc42be8',
+  -   '97adc7b8',
+  -   '29415c70',
+  -   '657e0aa7',
+  -   '853a519d',
+  -   'e0d5244c',
+  -   '3eb04509',
+  -   'df622a00',
+  -   '61031712',
+  -   '8b3892fa',
+  -   '8f2391e1',
+  -   '410d6e65',
+  -   '6a7df56d',
+  -   'f9c62091',
+  -   '78abe5b8',
+  -   'a1d01bb0',
+  -   '005977d8',
+  -   '424063de',
+  -   '5306cf19',
+  -   'bedf653c',
+  -   'a8e6c073',
+  -   'b8877753',
+  -   'd3bd4bfc',
+  -   '8941425f',
+  -   '449101d2',
+  -   'b1e62399',
+  -   'a144c738',
+  -   'bc74f0d3',
+  -   '3e3024a3',
+  -   '65c0e82f',
+  -   '06b5c0a5',
+  -   'b3427403',
+  -   'fc59cb2b',
+  -   'c7bd0efd',
+  -   '2176fc83',
+  -   '611b1eef',
+  -   '6169f251',
+  -   '8d2c3518',
+  -   '43139b5f',
+  -   '6ccd31ed',
+  -   '9cbe0c91',
+  -   '8371dce9',
+  -   'f44a308e',
+  -   '8ce42e6f',
+  -   'f5943691',
+  -   'fb437a19',
+  -   'fcb3c71a',
+  -   '0a9785d7',
+  -   '948f3143',
+  -   'be2fa460',
+  -   '1b0f7816',
+  -   '128cb52a',
+  -   '6101c316',
+  -   '91278f90',
+  -   'eeb97e76',
+  -   '85959e46',
+  -   '877929a9',
+  -   'ce03a408',
+  -   '7ebe065d',
+  -   '4a07b2f7',
+  -   '26bb4fa5',
+  -   '829188f7',
+  -   '5c649251',
+  -   'b10154d6',
+  -   'cd759273',
+  -   'a6d601a5',
+  -   'b695c3a6'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:68:11)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      '39290946', 'dc700a65', '5a59841d', '36c73ce8', '5fd9597f',
+      '86efd897', '062c675d', '8e9630e0', '25635d16', 'f27bf336',
+      '3908242b', 'ae04576f', '91795433', 'f7dbce8b', 'cb2ad574',
+      'abdc9ddc', 'b9da4ed8', '03b24c16', '4328ac55', '927a38c9',
+      'aef67207', '313190c4', '8884132e', '7c3ea1d6', '217f6785',
+      '9a79941d', 'b0fab9b3', '40d4be35', '3a796cee', '57e58500',
+      'e64e5cbe', '9cae540e', 'd3d0b4cd', '58234a0b', '931fa545',
+      'f14b8ffa', '7732dc5b', '16980fca', 'b190b80b', '8f6b81db',
+      '481a7912', '82e03528', 'fa106d9e', '8b387681', 'febaf412',
+      '8be1cc33', 'df81b17a', '9e68fccf', '992321f4', '5598c25a',
+      'a3b3ca0a', '2b9b55e4', '74409c31', 'e06c1de6', 'aa1afc91',
+      'fe92f9c6', '17dd7a39', 'c2ca4d70', '78832ad9', '3a92fa52',
+      '8a71817b', 'a65b71bf', '251b86fe', 'b059fcb2', '0f8fcf92',
+      '72a9be62', '97f22d77', '577d37b8', '1582960d', '641b44b0',
+      '5547f95b', '3e1f2723', '5b09f15c', 'ebcb64cc', 'aee824aa',
+      '30f319fe', 'e00ea355', '40ee0696', '24eb8a86', '4a05f075',
+      '499a5c25', '9bf83d8c', '0e3c0475', 'b41bd4a1', 'e87f4a25',
+      'ce9b5dd6', '5079277b', '2157e047', 'b13fa772', '367a777b',
+      'f94a9e22', '700ce9d3', '44509e95', '2a21c770', '6260a03f',
+      'bcdaf078', 'ceaa3dd7', '81f446b7', '354e9c8e', '683c2e84',
+      ... 80 more items
+    ],
+    expected: [
+      '17319422', '720cc9f5', '97ef1ccb', '981d6503', '2c667486',
+      'd321c371', '6dc28764', 'e782c230', 'd5fa3ba2', '8647225b',
+      '61f29dc8', '928c02cc', 'f950d1d3', '529308c3', '7b775bbd',
+      '2279d48e', '6efc476b', 'c6df0bef', 'ac7797bf', '3ae61eb8',
+      '1b0e0580', '43ede583', '1af0f647', '0be064da', '413c26fa',
+      'e38df651', '244ba9d2', '132322fe', '1d11e564', '1af94bc3',
+      '6fbeaf10', 'f0cd4c0d', '864f4379', 'a0575b48', 'c5f8ecef',
+      'd5c26741', '8e6ac5c5', 'b0f42710', '2509158f', '7182f815',
+      'd866df29', '0db46cc1', '387ec54c', 'c23a3cb3', '6639bf9d',
+      'd24f5fc8', '5b1c75fa', 'a162317c', '1a8efce9', '24591a9e',
+      '780b0327', 'cfd3b67d', 'a52d388a', '14613f0b', 'b8835992',
+      '0fcef6f4', '13cc3794', '0ffe0e34', 'efef14aa', '05112087',
+      '134ae11c', '2ab6639f', '3e600ea9', '728d3537', 'dd4eed7c',
+      'd6dddff0', 'e1f69769', '9ab503fb', 'e92318f8', '8591f3ec',
+      '06ddf7f7', 'ea68a048', '87190114', '696c0a44', 'a79e4c7e',
+      '43ad576a', '636f24d8', 'cf9d10fc', 'e0f35144', '0526412c',
+      'd34acb37', '3f72a944', '7423fb56', '1d07928f', '92ec2f25',
+      '121d9a1d', '760f4dd6', 'fd094b1b', '57384168', '1d491967',
+      'f153812a', 'd2d52053', '63e9ee28', '1c537358', 'fe4ccf9f',
+      'f5de37a5', '587058d3', '26a7c48a', 'a2c44557', '896ebe45',
+      ... 80 more items
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+KILLED render delta (baseline independently passed)
+BASELINE frozen away
+(node:42954) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (19.049875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.997
+
+MUTANT frozen away
+(node:42974) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ clone immutability and 22 active canonical formation roles (43.152208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.252375
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:10:1
+✖ clone immutability and 22 active canonical formation roles (43.152208ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+  
+  {
+    vx: 0,
+    vz: 0,
+    x: -0,
+    yaw: 3.141592654,
+    z: -49
+  }
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:15:77)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { x: -0, z: -49, vx: 0, vz: 0, yaw: 3.141592654 },
+    expected: { x: -0, z: -49, vx: 0, vz: 0, yaw: 3.141592654 },
+    operator: 'notDeepStrictEqual',
+    diff: 'simple'
+  }
+
+KILLED frozen away (baseline independently passed)
+BASELINE seed removal
+(node:42994) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seed identity replay rejects malformed and tampered inputs rules config (166.590167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.579709
+
+MUTANT seed removal
+(node:43009) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ seed identity replay rejects malformed and tampered inputs rules config (21.501ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 306.249083
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:71:1
+✖ seed identity replay rejects malformed and tampered inputs rules config (21.501ms)
+  ZodError: [
+    {
+      "expected": "number",
+      "code": "invalid_type",
+      "path": [
+        "seed"
+      ],
+      "message": "Invalid input: expected number, received undefined"
+    }
+  ]
+      at replayTeamSimulation (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.ts:80:24)
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:73:25)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+KILLED seed removal (baseline independently passed)
+BASELINE axis reversal
+(node:43016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ axis orientation approaches shifted anchors for both sides (27.010083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.603458
+
+MUTANT axis reversal
+(node:43018) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ axis orientation approaches shifted anchors for both sides (32.681291ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.757083
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:21:1
+✖ axis orientation approaches shifted anchors for both sides (32.681291ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(next.simulation.bodies['home-2'].x>s.simulation.bodies['home-2'].x)
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:24:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+KILLED axis reversal (baseline independently passed)
+BASELINE away pass relabel removed
+(node:43020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ both sides held pass one contact matches interaction authority (33.955ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.373084
+
+MUTANT away pass relabel removed
+(node:43022) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ both sides held pass one contact matches interaction authority (22.652167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.919709
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:40:1
+✖ both sides held pass one contact matches interaction authority (22.652167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:49:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED away pass relabel removed (baseline independently passed)
+BASELINE loose ball side priority
+(node:43024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (11.137958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.906792
+
+MUTANT loose ball side priority
+(node:43026) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (10.788792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.833916
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:139:1
+✖ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (10.788792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   id: 'away-0',
+  +   side: 'away'
+  -   id: 'home-0',
+  -   side: 'home'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:154:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'away-0', side: 'away' },
+    expected: { side: 'home', id: 'home-0' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+KILLED loose ball side priority (baseline independently passed)
+BASELINE double interaction
+(node:43028) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ contacts rules authority once all22 no postmovement (8.077667ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.442084
+
+MUTANT double interaction
+(node:43030) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ contacts rules authority once all22 no postmovement (9.642125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.187458
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:78:1
+✖ contacts rules authority once all22 no postmovement (9.642125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      'away-0': {
+        vx: -0.736887721,
+        vz: 0,
+        x: -0.012281462,
+  ...
+        vz: -0.2976593,
+  +     x: -8.040328813004505,
+  -     x: -8.040328813,
+        yaw: 0.125,
+  +     z: 31.679051615964152
+  -     z: 31.679051616
+      },
+      'home-10': {
+        vx: -0.013130735,
+        vz: -0.115925385,
+        x: 8.999781154,
+  ...
+        vz: -0.115756395,
+  +     x: -7.960536983995496,
+  -     x: -7.960536984,
+        yaw: 0.125,
+  +     z: 32.31405812303585
+  -     z: 32.314058123
+      },
+      'home-3': {
+        vx: -0.014545386,
+        vz: -0.115756395,
+        x: 7.999757577,
+  ...
+        x: -9,
+  +     yaw: -0.3,
+  -     yaw: -0.15,
+        z: 2.998055556
+      }
+    }
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:98:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'home-0': { x: -0.012281462, z: 49, vx: -0.736887721, vz: 0, yaw: 0.133333333 }, 'home-1': { x: -8.040328813004505, z: 31.679051615964152, vx: -0.03740242, vz: -0.2976593, yaw: 0.125 }, 'home-2': { x: -7.960536983995496, z: 32.31405812303585, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-3': { x: 7.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-4': { x: 22.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-5': { x: -23.000242423, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-6': { x: -8.000240425, z: 14.998070477, vx: -0.014425497, vz: -0.115771396, yaw: 0.123964373 }, 'home-7': { x: 7.999757577, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-8': { x: 22.999770354, z: 14.998069164, vx: -0.013778762, vz: -0.115850148, yaw: 0.118379971 }, 'home-9': { x: -9, z: 2.998055556, vx: 0, vz: -0.116666667, yaw: -0.3 }, 'home-10': { x: 8.999781154, z: 2.99806791, vx: -0.013130735, vz: -0.115925385, yaw: 0.112788141 }, 'away-0': { x: -0.012281462, z: -49, vx: -0.736887721, vz: 0, yaw: 3.008259321 }, 'away-1': { x: 22.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-2': { x: 7.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-3': { x: -8.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-4': { x: -23.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-5': { x: 22.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-6': { x: 7.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-7': { x: -8.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-8': { x: -23.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-9': { x: 8.999757577, z: -2.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-10': { x: -8.999954712, z: -2.998056083, vx: 0.002717303, vz: 0.116635018, yaw: -3.118299376 } },
+    expected: { 'home-0': { x: -0.012281462, z: 49, vx: -0.736887721, vz: 0, yaw: 0.133333333 }, 'home-1': { x: -8.040328813, z: 31.679051616, vx: -0.03740242, vz: -0.2976593, yaw: 0.125 }, 'home-2': { x: -7.960536984, z: 32.314058123, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-3': { x: 7.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-4': { x: 22.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-5': { x: -23.000242423, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-6': { x: -8.000240425, z: 14.998070477, vx: -0.014425497, vz: -0.115771396, yaw: 0.123964373 }, 'home-7': { x: 7.999757577, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-8': { x: 22.999770354, z: 14.998069164, vx: -0.013778762, vz: -0.115850148, yaw: 0.118379971 }, 'home-9': { x: -9, z: 2.998055556, vx: 0, vz: -0.116666667, yaw: -0.15 }, 'home-10': { x: 8.999781154, z: 2.99806791, vx: -0.013130735, vz: -0.115925385, yaw: 0.112788141 }, 'away-0': { x: -0.012281462, z: -49, vx: -0.736887721, vz: 0, yaw: 3.008259321 }, 'away-1': { x: 22.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-2': { x: 7.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-3': { x: -8.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-4': { x: -23.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-5': { x: 22.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-6': { x: 7.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-7': { x: -8.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-8': { x: -23.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-9': { x: 8.999757577, z: -2.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-10': { x: -8.999954712, z: -2.998056083, vx: 0.002717303, vz: 0.116635018, yaw: -3.118299376 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+KILLED double interaction (baseline independently passed)
+BASELINE trajectory verification removed
+(node:43034) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seed identity replay rejects malformed and tampered inputs rules config (70.737958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.869375
+
+MUTANT trajectory verification removed
+(node:43036) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ seed identity replay rejects malformed and tampered inputs rules config (67.25425ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 250.105083
+
+✖ failing tests:
+
+test at experiments/m21/mutant-42942.test.ts:71:1
+✖ seed identity replay rejects malformed and tampered inputs rules config (67.25425ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/mutant-42942.test.ts:75:297)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+KILLED trajectory verification removed (baseline independently passed)

@@ -1,0 +1,65 @@
+(node:51665) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/team-contract.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unexpected failed requests
++ actual - expected
+
++ [
++   {
++     failure: {
++       errorText: 'net::ERR_ABORTED'
++     },
++     headers: {
++       prefetch: '1',
++       rsc: '1'
++     },
++     pageUrl: 'http://127.0.0.1:58978/play?mode=team&profile=1',
++     resourceType: 'fetch',
++     url: 'http://127.0.0.1:58978/play?_rsc=eq_Odx1JGby41sXl'
++   },
++   {
++     failure: {
++       errorText: 'net::ERR_ABORTED'
++     },
++     headers: {
++       prefetch: '1',
++       rsc: '1'
++     },
++     pageUrl: 'http://127.0.0.1:58978/play?mode=team&profile=1',
++     resourceType: 'fetch',
++     url: 'http://127.0.0.1:58978/play?mode=team&_rsc=eq_Odx1JGby41sXl'
++   }
++ ]
+- []
+
+    at Object.assertClean (file:///Users/favl/workspace/standread-m21-benchmark/scripts/browser-runtime-guard.mjs:44:14)
+    at file:///Users/favl/workspace/standread-m21-benchmark/scripts/test-m21-integrated-browser.mjs:80:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      url: 'http://127.0.0.1:58978/play?_rsc=eq_Odx1JGby41sXl',
+      failure: { errorText: 'net::ERR_ABORTED' },
+      resourceType: 'fetch',
+      headers: { prefetch: '1', rsc: '1' },
+      pageUrl: 'http://127.0.0.1:58978/play?mode=team&profile=1'
+    },
+    {
+      url: 'http://127.0.0.1:58978/play?mode=team&_rsc=eq_Odx1JGby41sXl',
+      failure: { errorText: 'net::ERR_ABORTED' },
+      resourceType: 'fetch',
+      headers: { prefetch: '1', rsc: '1' },
+      pageUrl: 'http://127.0.0.1:58978/play?mode=team&profile=1'
+    }
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.5.0

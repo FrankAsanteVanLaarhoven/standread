@@ -1,0 +1,1920 @@
+OpenAI Codex v0.164.0
+--------
+workdir: /Users/favl/workspace/standread-m21-benchmark
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a18979-0da1-7eb1-b94c-4f1577a879db
+--------
+user
+Perform an independent correctness review of the local Standread M2.1 remediation. Work read-only: no source/report edits, no Git mutations, no external services, no browser harness or mutation runner because they overwrite artifacts. Your final answer will be captured by the caller. Base worktree /Users/favl/workspace/standread-m21-benchmark. Read /Users/favl/DEVELOPMENT_QUALITY.md and docs/quality/m2-1/remediation/PREREGISTRATION.md. Main implementation: experiments/m21/team.ts, tactics.ts, interaction.ts, motor.ts. team.baseline.ts preserves old implementation. Tests: behavior.test.ts, team.test.ts (eleven retained invariant cases with local interaction/motor oracle), team.baseline.test.ts (old eleven unchanged except import path). You may run read-only node --experimental-strip-types --test for those files, and independent inline probes without writing files. Assess geometric possession eligibility under turnover, release, exit/reentry, two or more contestants; reachable-ball targets and keeper handling; passing safety scoring and lane eligibility; separation convergence/bounds; deterministic replay serialization including newly added interaction.blockedClaims; version isolation and untouched production lib. Look for hidden false passing tests and regressions. Verify substantive claims yourself and state exactly what ran. Flag reproducible correctness blockers with file/line and reproduction. Do not claim all20 UI checks passed; no new UI implementation. Need explicit PASS/HOLD for bounded four-defect remediation; realistic match AI, keeper saves, release readiness and GPU FPS outside scope. No commit/push/deploy/merge authorized. Sources may be under active verification; record SHA256 of reviewed implementation files in your final answer and note any change during review. Provide concise but concrete independent findings and limitations.
+
+CLOSURE REVIEW: Your prior independent review is preserved in INDEPENDENT-REVIEW-INITIAL.md. Both reproduced gaps were corrected after that review. tactics.ts now scores the entire clamped line segment (including the first/last5%) and initializes singular full-squad pile-ups as a compact canonical lattice within the pitch before projection. behavior.test.ts adds isolated near-origin lane fixtures, all four corner coincidence fixtures and a body-integration avoidance assertion. Suite count is now33 (11 behavior+11 corrected invariants+11 old baseline). Review these changes and independently rerun the specific reproductions; seek additional blockers. Read current performance-after.json (five paired10000-step batches with all helper hashes), mutations.json (15 designated failures) and after.json/traces-after.json. Do not execute writers/browser harness/mutations. You may independently verify hashes, run33 tests, replay comparisons and inline probes. Your final answer replaces INDEPENDENT-REVIEW.md through caller output capture. Explicitly distinguish initial HOLD findings from current closure, state PASS or HOLD for registered four-defect acceptance only, and record final reviewed SHA256 of all four implementation files. No production or realistic-football acceptance claim.
+
+codex
+I’ll review the preregistered scope and closure changes, rerun the permitted tests and independent probes, and check the recorded evidence and file hashes without modifying artifacts.
+exec
+/bin/zsh -lc 'cat /Users/favl/DEVELOPMENT_QUALITY.md docs/quality/m2-1/remediation/PREREGISTRATION.md INDEPENDENT-REVIEW-INITIAL.md' in /Users/favl/workspace/standread-m21-benchmark
+ exited 1 in 0ms:
+# Development design and release quality gate
+
+Owner: Frank / Leroy. Established 27 September 2026 from the supplied
+buildwithfrancis screenshot. Applies to all development workspaces and future
+implementations. This is a required acceptance policy, not a claim that existing
+projects already pass. Use alongside project-specific engineering instructions.
+
+## Required workflow
+
+- Classify the delivery as public production, public preview, private authenticated,
+  local development, native app or non-UI software. Apply all relevant checks below.
+- Design and implement with these requirements from the start. Before calling a UI
+  implementation complete, run its affected checks and inspect actual browser or
+  native screenshots. Before a public release, assess all 20 checks on the release
+  build and authorized target environment.
+- Record PASS, FAIL, BLOCKED/NOT RUN, or N/A for each check. PASS needs observed
+  evidence. N/A needs a concrete applicability reason; missing work is not N/A.
+  A blocked check is not a pass. Report unresolved failures without claiming release
+  readiness. Fix failures within the authorized scope; continue independent work
+  when a check depends on missing access or user information.
+- Preserve evidence in the repository's existing review/results convention (or
+  docs/quality/): commands/results, tested route/build or commit, viewport sizes,
+  screenshots, and remaining gaps. Do not include credentials or personal data.
+- Add repeatable automated checks to existing tests/CI where practical. Use visual
+  inspection for layout and content quality; a build or unit test alone is insufficient.
+  Do not install large tooling stacks merely to claim compliance.
+- Scale verification to the change. A backend-only or documentation-only change
+  need not rerun unrelated visual checks. No release-wide pass without a release-wide
+  review. Do not treat this checklist as permission to deploy, buy a domain, publish
+  private routes, send messages, or change accounts.
+
+## The 20 mandatory checks
+
+Screenshot order, kept as the acceptance list below:
+
+1. vercel.app / preview domain
+2. generic page titles
+3. missing meta descriptions
+4. default favicon
+5. no open graph image
+6. missing canonical URLs
+7. broken social previews
+8. no custom 404
+9. generic loading states
+10. generic error messages
+11. broken H1 structure
+12. missing alt text
+13. no sitemap.xml
+14. console errors
+15. leftover console.logs
+16. exposed source maps
+17. massive JS bundles
+18. broken mobile layouts
+19. inconsistent UI spacing
+20. dead buttons and links
+
+| ID | Check | Required acceptance evidence |
+|---|---|---|
+| Q01 | Production domain | A public production release uses the agreed branded domain, working HTTPS and intended redirects. A vercel.app/other preview host stays explicitly a preview. Never invent, purchase or configure an unapproved domain. |
+| Q02 | Page titles | Every page/meaningful app view has a descriptive, product-specific title; public indexable pages have distinct titles. Remove scaffolding names and generic framework titles. |
+| Q03 | Meta descriptions | Public indexable pages have accurate, specific descriptions. Private/local pages receive appropriate non-sensitive metadata; do not expose tenant or user content to crawlers. |
+| Q04 | Favicon and icons | Use the project's own recognizable favicon and appropriate touch/app icons. Confirm assets load and look legible at small sizes; no framework/default favicon or broken icon request. |
+| Q05 | Open Graph image | Public shareable pages have an intentional branded image with correct dimensions/type, absolute production URL and useful image alternative text. Verify the image actually loads. |
+| Q06 | Canonical URLs | Public indexable pages use correct absolute canonical URLs for the approved production origin and intentional query/trailing-slash behavior. Never hardcode a preview origin or fabricate a production domain. |
+| Q07 | Social previews | Check rendered/source Open Graph and relevant social-card tags together: title, description, URL and image are consistent and crawler-accessible. Verify a preview where accessible; record when a platform preview was not tested. Never make private content public to satisfy this check. |
+| Q08 | Custom 404 | Unknown document routes have a branded, accessible recovery page and the correct 404 status. API errors keep their structured contracts. Check recovery links; do not turn every missing page into a soft 200. |
+| Q09 | Loading states | Real pending operations show contextual progress, disable/prevent duplicate actions where needed, preserve layout and expose accessible busy/status feedback. Verify slow responses, interruption and recovery; no endless spinner. |
+| Q10 | Error messages | Errors say what failed and the useful next step without exposing internals or secrets. Test validation, authorization, network and server failures. Preserve recoverable input and distinguish rejected actions from uncertain outcomes; do not mislabel stale results as current. |
+| Q11 | Heading structure | Each document/view has a clear primary heading and logical section hierarchy. Use headings semantically rather than for styling. Verify landmarks and accessible names alongside heading order. |
+| Q12 | Alternative text | Informative images have useful alt text; decorative images use empty alt or an equivalent accessible treatment. Icon-only actions have accessible names. Missing images do not remove essential information. |
+| Q13 | Sitemap and indexing | Public sites intended for discovery have a valid sitemap.xml containing canonical, indexable production URLs only, with intentional robots/indexing policy. Private/local apps and previews generally should not expose a public sitemap; set noindex/access controls as appropriate. robots.txt is not access control. |
+| Q14 | Console errors | Exercised flows have no unexplained app-owned console errors, uncaught exceptions, hydration warnings or failed first-party resource requests. Investigate and classify third-party/environment noise instead of hiding it. |
+| Q15 | Debug output | Remove leftover console.log/debug prints and test instrumentation from shipped client code. Retain deliberate, redacted operational/error logging when appropriate; never log secrets, credentials or private payloads. |
+| Q16 | Source maps | Inspect the release artifact and public map URLs. Do not accidentally publish source maps or embedded private source. Keep maps private for error monitoring, or document an intentional public-source policy. Map removal is not a substitute for keeping secrets server-side. |
+| Q17 | JavaScript and performance | Measure actual initial/route JS transfer and expensive dependencies against a recorded project budget; compare changes to the baseline. Remove unused dependencies, defer heavy optional features, optimize assets and investigate regressions. No arbitrary universal bundle limit or unmeasured performance claim. |
+| Q18 | Mobile layout | Inspect representative small mobile (about 360–390 px), tablet and desktop widths plus relevant orientation/zoom. No unintended horizontal overflow, clipped text, inaccessible controls or keyboard obstruction. Check touch targets, responsive navigation and real task completion, not screenshots alone. |
+| Q19 | Consistent spacing | Use the established spacing/type/color/radius system. Inspect alignment, rhythm, content density, typography and states across viewports; avoid accidental one-off values and mismatched components. Respect existing design systems. |
+| Q20 | Working controls and links | Exercise every primary action and navigation/recovery link in the changed flow. No dead buttons, placeholder hrefs, misleading affordances or silent failures. Pending, disabled, empty, success and error states must be intentional and understandable. Verify keyboard operation and visible focus. |
+
+## Applicability and evidence rules
+
+Public-discovery items Q01, Q03, Q05–Q07 and Q13 are release requirements for public
+sites where relevant. For authenticated/local apps, explicitly record which are N/A
+and why; protect private data, use noindex where appropriate, and retain useful page
+identity, icons and accessibility. Native apps apply equivalent navigation, lifecycle,
+error, accessibility and performance checks; web SEO is N/A when there is no website.
+Do not fake a canonical domain, social image, sitemap, success state or measurement.
+
+For affected UI flows, exercise empty/loading/success/error states, keyboard focus,
+labels and contrast, and mobile/desktop layouts. Exercise revoked/expired sessions
+and stale or duplicate submissions where the flow uses them. Repeat checks only when
+changes or failures justify it. This gate does not replace repository security,
+authorization, data-integrity, scientific-reproducibility or release requirements.
+
+## Review record template
+
+Delivery/build or commit:
+Environment and URL (no secrets):
+Scope and classification:
+Viewports and browser/device:
+Commands and evidence paths:
+
+| Check | PASS / FAIL / BLOCKED / N/A | Evidence or concrete reason |
+|---|---|---|
+| Q01–Q20, one row per check for release review | | |
+
+Known gaps and next action:
+Release-ready claim: only when every applicable gate passes or the user explicitly
+accepts a documented exception. Describe exceptions honestly; never convert them to PASS.
+cat: INDEPENDENT-REVIEW-INITIAL.md: No such file or directory
+# M2.1 remediation preregistration
+
+Registered 2026-10-29 after reproduction and before corrective implementation. Local experimental rules only. Existing production M1 rules remain frozen. Sources and event-level observations: traces-before.json; original metrics independently reproduced in before.json. team.baseline.ts and team.baseline.test.ts preserve the original experiment and its eleven tests. No fix has been applied at registration.
+
+## Triggering conditions established before fixes
+
+- Seed4 final ball (-14.8433,50.6562), at rest, is 2.6562m beyond the old chase target z=48. Closest outfielder is 2.52985m from it, outside the 0.6m body claim radius. Motor pitch limits (1.2m inset) differ again. A target permanently outside claim range creates an absorbing loose-ball state. Trace samples every 60 ticks plus all event/holder transitions are saved.
+- Seed42 ticks583–587 and seed43 ticks443–447 alternate home/away holders every tick. Rival proximity to the incumbent's new foot candidate triggers unconditional transfer. Both players stay in the same small contest area; no explicit exit/re-entry/release event is required. Stored possession lock from the separate legacy simulation is not used by this interaction path. Candidate/body geometry and exact events are saved; no generic timing fix is justified.
+- Both marked fixtures use `(floor(tick/120)+seed)%teammates.length`, yielding receiver7. The opponent's 0.7m marking displacement never enters that calculation.
+- Dense 22-body coincidence has 65 residual penetrating pairs after one tick (min0.0027644m), then still nine >1µm penetrating pairs at tick10. Three sequential relaxation sweeps create/reopen later pair overlaps; coincidence ties all push along x. This is an infeasible initial state requiring recovery, separate from maintaining a valid initial state.
+
+## Pre-registered acceptance and rationale
+
+These are synthetic fixture contracts, not professional-match statistics. All distances in metres. A failure remains HOLD; do not adjust bounds after seeing results.
+
+| Fixture | Required observation | Rationale |
+|---|---|---|
+| Reachable recovery | For both mirrored sides, stationary ball at (±31,±50), pursuer starting 4m inward with all others distant: acquire within240 ticks. Central rolling ball starting4m away with horizontal speed2m/s: acquire within240 ticks. | Four seconds allows realistic turning/acceleration and braking at existing4.8m/s walk speed, plus finite rolling travel; no clock changes or teleport to ball. |
+| Seed4 regression | No continuous loose-ball episode >600 ticks in 1800ticks; at least one reacquisition. | Original failure lasts1790ticks. Ten seconds is a generous reachability bound across ordinary fixture travel, not match realism. |
+| Possession | All transfers in seeds4/42/43 and an explicit two-player contest require an eligible acquisition or geometrically rearmed tackle. A dispossessed actor cannot regain ownership while continuously inside1.2m contest area. Exit beyond1.2m then valid entry within0.6m permits an immediate tackle, including on next tick. | Larger exit than entry gives geometric hysteresis; diameter0.64m and foot offset0.44m create simultaneous entry conditions, so eligibility must survive ownership changes. No arbitrary possession delay. |
+| Receiver safety | Mirrored fixtures with one marked receiver (opponent0.7m away), blocked lane (<0.8m obstruction), and another receiver ≥3m from rivals with unobstructed lane must choose safer viable receiver or retain if none viable. Score pressure, lane, available space and attack progress; stable tie break. | Explicit dominance makes expected choice objectively testable; no global pass percentage. |
+| Separation | Non-overlapping head-on/boundary fixtures maintain min0.64m minus1µm for240ticks. Coincident22-player fault recovers to same min separation within one authoritative step; all positions finite and within body-radius pitch inset, no body moves more than4m in this fault recovery. | Existing collision diameter defines acceptance. Large illegal overlap may require positional correction;4m bounds gross relocation. For ordinary starts, maximum single-step displacement ≤0.2m. |
+| Avoidance | Nearby approaching actors receive deterministic lateral/repulsive wishes before motor integration; isolated actors retain wishes. Mutation must fail a path-level avoidance assertion separately from solver. | Solver corrections alone do not demonstrate local avoidance. |
+| Replay | Preserve all11 original baseline tests; maintain equivalent corrected invariants with any required authority-oracle updates explicitly recorded. Preserve12 comparisons: seeds4/42/43×30/60/144Hz/jitter,600 intermediate tick hashes each. New experimental version required. | Old hashes are tied to old rules; never silently change V1/V2 or experimental v2 trajectories. |
+| Step performance | Five paired, alternating-order warmed10000-step batches; compare median p95 to baseline, ratio≤1.25, and absolute p95≤0.25ms. | Local prior p95≈0.149ms.25% bounds added decision/geometry cost plus run noise;0.25ms retains ≥66× headroom against16.67ms clock. This is a no-material-regression gate for this machine, not proof of equal cost. Report exact ratio even when passing. |
+| Mutations | Disable pursuit, contest eligibility, pressure selection, iterative separation and avoidance independently; designated scenario assertion must fail with baseline passing. Preserve existing8 mutant checks with adaptations to new authority locations documented. | Compile/import/source-count-only failures do not count as behavioral mutant detection. |
+
+Browser evidence: corrected code is used by the existing isolated benchmark, so rerun loopback harness, Node/Chromium replay probe, freeze/lag controls and inspect desktop/mobile screenshots. No new public SEO or release certification. No input latency, keeper saves, match laws or realistic football acceptance. Independent review is required for PASS; if unavailable, record HOLD with completed local evidence.
+
+exec
+/bin/zsh -lc 'git status --short; rg --files experiments/m21 docs/quality/m2-1/remediation' in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 0ms:
+?? docs/quality/m2-1/
+?? experiments/
+?? scripts/benchmark-m21-browser.mjs
+?? scripts/benchmark-m21-remediation-browser.mjs
+?? scripts/test-m21-behavior-mutations.mjs
+?? scripts/test-m21-mutations.mjs
+docs/quality/m2-1/remediation/desktop-1080p.png
+docs/quality/m2-1/remediation/typecheck.log
+docs/quality/m2-1/remediation/tests-third.log
+docs/quality/m2-1/remediation/traces-before.json
+docs/quality/m2-1/remediation/prototype-first.log
+docs/quality/m2-1/remediation/lint-first.log
+docs/quality/m2-1/remediation/mutations-first.log
+docs/quality/m2-1/remediation/lint.log
+docs/quality/m2-1/remediation/mutations.log
+docs/quality/m2-1/remediation/INDEPENDENT-REVIEW.md
+docs/quality/m2-1/remediation/prototype-second.log
+docs/quality/m2-1/remediation/PREREGISTRATION.md
+docs/quality/m2-1/remediation/browser.log
+docs/quality/m2-1/remediation/performance-after.json
+docs/quality/m2-1/remediation/reviewer.log
+docs/quality/m2-1/remediation/before.json
+docs/quality/m2-1/remediation/INDEPENDENT-REVIEW-INITIAL.md
+docs/quality/m2-1/remediation/browser-benchmark.json
+docs/quality/m2-1/remediation/mobile.png
+docs/quality/m2-1/remediation/performance-before.log
+docs/quality/m2-1/remediation/performance-before.json
+docs/quality/m2-1/remediation/mutations.json
+docs/quality/m2-1/remediation/traces-after.json
+docs/quality/m2-1/remediation/after.json
+docs/quality/m2-1/remediation/typecheck-first.log
+docs/quality/m2-1/remediation/performance-after.log
+docs/quality/m2-1/remediation/tests-second.log
+docs/quality/m2-1/remediation/before.log
+docs/quality/m2-1/remediation/behavior-first.log
+docs/quality/m2-1/remediation/reviewer-prompt.txt
+docs/quality/m2-1/remediation/after.log
+docs/quality/m2-1/remediation/trace-summary.log
+experiments/m21/team.baseline.ts
+experiments/m21/results.local.json
+experiments/m21/team.ts
+experiments/m21/behavior-audit.baseline.ts
+experiments/m21/trace-behavior.ts
+experiments/m21/behavior-audit.ts
+experiments/m21/team.baseline.test.ts
+experiments/m21/behavior.test.ts
+experiments/m21/team.test.ts
+experiments/m21/motor.ts
+experiments/m21/interaction.ts
+experiments/m21/performance-remediation.ts
+experiments/m21/browser.tsx
+experiments/m21/benchmark.ts
+experiments/m21/behavior-remediation.ts
+experiments/m21/tactics.ts
+
+exec
+/bin/zsh -lc 'cat docs/quality/m2-1/remediation/INDEPENDENT-REVIEW-INITIAL.md; shasum -a 256 experiments/m21/{team,tactics,interaction,motor}.ts; cat experiments/m21/tactics.ts experiments/m21/interaction.ts experiments/m21/motor.ts' in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 0ms:
+**HOLD for the bounded four-defect remediation.** All 30 permitted tests passed, but independent probes reproduced two correctness gaps.
+
+- **Blocked passing lanes can remain eligible** — [tactics.ts:51](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/tactics.ts:51). Put the passer at `(0,0)`, receiver at `(0,-30)`, and opponent at `(0.7,-1)`, with other players distant. The opponent obstructs the lane within 0.8 m, but its projection falls inside the excluded first 5%. The scorer returns `lane: Infinity`, `viable: true`, and selects that receiver. Mirroring sides reproduces it. The existing fixture combines receiver pressure and lane obstruction on the same rejected target, so it does not independently establish lane rejection.
+
+- **Dense recovery exceeds the 4 m displacement bound at a corner** — [tactics.ts:24](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/tactics.ts:24). Set all 22 bodies to `(LIMIT_X,LIMIT_Z)`, clear possession, then call `stepTeamSimulation` once. Maximum displacement is **5.120001247 m**. Separation converges, but relocation exceeds the stated bound. The registered central coincidence fixture passes; its test does not cover this boundary variant.
+
+Verification performed:
+
+- Ran exactly `node --experimental-strip-types --test experiments/m21/behavior.test.ts experiments/m21/team.test.ts experiments/m21/team.baseline.test.ts`: **30/30 passed**, including both eleven-case suites.
+- Ran independent inline Node probes: lane eligibility for both sides; central/corner dense separation; authoritative corner recovery; three-contestant turnover, release, exit/reentry; and `blockedClaims` hash sensitivity.
+- Independently compared **12 replay schedules × 600 intermediate hashes**: seeds 4/42/43 with 30/60/144 Hz and jitter. All matched. **1,800 JSON round-trip and next-step comparisons** also matched.
+- Read the required quality checklist and preregistration. Inspected implementation, test differences, hash serialization, version identity and existing performance evidence.
+- `git diff HEAD -- lib` was empty; no untracked production `lib` files were reported. Experimental v3 uses local motor/interaction code; baseline v2 retains production imports.
+
+Reachable recovery, tested keeper tracking, central separation, and tested possession hysteresis passed. The composition oracle still contains old pursuit clamps and omits avoidance, so its passing fixture provides limited independent coverage. Avoidance’s direct helper assertion alone does not prove path-level integration.
+
+No browser harness, mutation runner, external service, write, or Git mutation was performed. A here-document probe was rejected before execution because the shell required a temporary file; it was rerun successfully with inline `-e`. Performance was **not rerun**; the existing report records median-p95 ratio **1.175984834127137** and current p95 **0.155083 ms**.
+
+SHA256 values were identical at the initial and final checks:
+
+```text
+team.ts         a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94
+tactics.ts      b009b559bbe51b58383cc3c2c13e710fc4ac1055c79198301dc687c7390d8ece
+interaction.ts  73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da
+motor.ts        9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da
+```
+
+No reviewed implementation change was detected. Repository activity was visible: an additional untracked behavior-mutation script appeared during review.
+
+This is a local simulation correctness review with no new UI implementation; it does **not** certify the 20 UI/release checks. Realistic match AI, keeper saves, release readiness and GPU FPS remain outside scope.a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94  experiments/m21/team.ts
+d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201  experiments/m21/tactics.ts
+73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da  experiments/m21/interaction.ts
+9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da  experiments/m21/motor.ts
+import type {Body} from './motor.ts'
+import {HALF_WIDTH,HALF_LENGTH} from '../../lib/league/laws.ts'
+import type {SimulationState} from '../../lib/league/simulation.ts'
+export const LIMIT_X=HALF_WIDTH-.32, LIMIT_Z=HALF_LENGTH-.32
+const clamp=(v:number,limit:number)=>Math.max(-limit,Math.min(limit,v))
+export function pursuitTarget(s:SimulationState,id:string){
+ const b=s.bodies[id],v=s.interaction!.velocity
+ const horizon=Math.min(1,Math.hypot(b.x-s.ball.x,b.z-s.ball.z)/4.8)
+ return {x:clamp(s.ball.x+v.x*horizon*.5,LIMIT_X),z:clamp(s.ball.z+v.z*horizon*.5,LIMIT_Z)}
+}
+export function avoidWish(bodies:Readonly<Record<string,Body>>,id:string,x:number,z:number){
+ const b=bodies[id]
+ let ax=0,az=0
+ for(const [other,p] of Object.entries(bodies)){
+  if(other===id)continue
+  const dx=b.x-p.x,dz=b.z-p.z,d=Math.hypot(dx,dz)
+  if(d>=1.2||d===0)continue
+  const gain=(1.2-d)*.45
+  ax+=dx/d*gain;az+=dz/d*gain
+ }
+ return {x:x+ax,z:z+az}
+}
+/** Stable projection in canonical player order; early exit makes sparse starts cheap. */
+export function resolveSeparation(bodies:Record<string,Body>,ids:readonly string[]){
+ for(const id of ids){bodies[id].x=clamp(bodies[id].x,LIMIT_X);bodies[id].z=clamp(bodies[id].z,LIMIT_Z)}
+ // A singular full-squad pile-up has no meaningful pair normals. Seed a
+ // compact canonical lattice inside the pitch before relaxation; unlike a
+ // collinear push chain, it has a bounded footprint even at a corner.
+ if(ids.length>=3){
+  const first=bodies[ids[0]]
+  if(ids.every(id=>Math.hypot(bodies[id].x-first.x,bodies[id].z-first.z)<.05)){
+   const spacing=.6400002,columns=Math.ceil(Math.sqrt(ids.length)),rows=Math.ceil(ids.length/columns)
+   const cx=clamp(ids.reduce((sum,id)=>sum+bodies[id].x,0)/ids.length,LIMIT_X-(columns-1)*spacing/2)
+   const cz=clamp(ids.reduce((sum,id)=>sum+bodies[id].z,0)/ids.length,LIMIT_Z-(rows-1)*spacing/2)
+   ids.forEach((id,i)=>{bodies[id].x=cx+(i%columns-(columns-1)/2)*spacing;bodies[id].z=cz+(Math.floor(i/columns)-(rows-1)/2)*spacing})
+  }
+ }
+ for(let iteration=0;iteration<512;iteration++){
+  let penetration=0
+  for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
+   const p=bodies[ids[a]],q=bodies[ids[b]],dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz)
+   if(d>=.6400002)continue
+   penetration=Math.max(penetration,.6400002-d)
+   const angle=(a*31+b*17)*2.399963229728653
+   const nx=d>.01?dx/d:Math.cos(angle),nz=d>.01?dz/d:Math.sin(angle),correction=(.6400002-d)/2
+   p.x=clamp(p.x-nx*correction,LIMIT_X);p.z=clamp(p.z-nz*correction,LIMIT_Z)
+   q.x=clamp(q.x+nx*correction,LIMIT_X);q.z=clamp(q.z+nz*correction,LIMIT_Z)
+   const closing=(q.vx-p.vx)*nx+(q.vz-p.vz)*nz
+   if(closing<0){p.vx+=closing*nx/2;p.vz+=closing*nz/2;q.vx-=closing*nx/2;q.vz-=closing*nz/2}
+  }
+  if(penetration<1e-8)break
+ }
+}
+export function scoreReceivers(s:SimulationState,actor:string,bodies:Record<string,Body>){
+ const side=s.setup.players.find(p=>p.id===actor)!.side,origin=bodies[actor],sign=side==='home'?1:-1
+ const rivals=s.setup.players.filter(p=>p.side!==side).map(p=>bodies[p.id])
+ return s.setup.players.filter(p=>p.side===side&&p.id!==actor&&!p.id.endsWith('-0')).map(p=>{
+  const target=bodies[p.id],dx=target.x-origin.x,dz=target.z-origin.z,distance=Math.hypot(dx,dz)
+  let pressure=Infinity,lane=Infinity
+  for(const rival of rivals){
+   pressure=Math.min(pressure,Math.hypot(rival.x-target.x,rival.z-target.z))
+   const t=distance?Math.max(0,Math.min(1,((rival.x-origin.x)*dx+(rival.z-origin.z)*dz)/(distance*distance))):0
+   lane=Math.min(lane,Math.hypot(rival.x-origin.x-t*dx,rival.z-origin.z-t*dz))
+  }
+  const space=Math.min(6,pressure),progress=-sign*dz
+  const viable=distance>=1.5&&distance<=35&&pressure>=1.2&&lane>=.8
+  const score=space+Math.min(4,lane)*.7+progress*.08-distance*.03
+  return {id:p.id,pressure,lane,space,progress,distance,viable,score}
+ })
+}
+export function chooseReceiver(s:SimulationState,actor:string,bodies:Record<string,Body>){
+ const candidates=scoreReceivers(s,actor,bodies).filter(p=>p.viable)
+ let best:typeof candidates[number]|undefined
+ for(const p of candidates)if(!best||p.score>best.score)best=p
+ return best?.id??null
+}
+// Experimental M1.3 fork. Production source and replay rules remain unchanged.
+import { BALL, HALF_LENGTH, HALF_WIDTH, PITCH, goalFrame } from '../../lib/league/laws.ts'
+import { bodyForward, turnTo, type Body } from './motor.ts'
+import { resolveSeparation } from './tactics.ts'
+import { takeBall } from '../../lib/league/possession.ts'
+import type { SimulationEvent, SimulationInput, SimulationSetup } from '../../lib/league/simulation.ts'
+
+export const CONTACT = { lateral: 0.13, forward: 0.42, passTicks: 10, shootTicks: 14, recoveryTicks: 20 } as const
+export const ANIMATION_STATES = ['idle', 'walk', 'run', 'sprint', 'turn', 'pass', 'shoot', 'recover'] as const
+export type AnimationState = typeof ANIMATION_STATES[number]
+export type Motion = { state: AnimationState; weights: number[]; phase: number; speed: number; turn: number }
+export type Kick = { cancelAt: number | null; cancelFeet: FootGoals | null; kind: 'pass' | 'shoot'; playerId: string; targetId: string | null; start: number; contact: number; released: boolean }
+export type Interaction = {
+  kick: Kick | null; recoveries: Record<string, Kick>; releaseOwner: string | null; releaseUntil: number; velocity: { x: number; y: number; z: number }; roll: number
+  blockedClaims?: string[];
+  motions: Record<string, Motion>; lastContact: { tick: number; playerId: string; kind: 'pass' | 'shoot' } | null
+}
+export const RIG = { hipY: 0.91, upper: 0.43, lower: 0.43, ankleY: 0.075, toeY: 0.035, toeForward: 0.19 } as const
+export type FootGoals = { leftY: number; leftZ: number; rightY: number; rightZ: number; bob: number; contactBlend: number }
+const smooth = (x: number) => { const p = Math.max(0, Math.min(1, x)); return p * p * (3 - 2 * p) }
+const mix = (a: number, b: number, t: number) => a + (b - a) * t
+export function footGoals(motion: Motion, active: Kick | null, playTicks: number): FootGoals {
+  const speed = motion.speed
+  const phase = motion.phase
+  const weights = motion.weights
+  const locomotion = weights[1] * 0.45 + weights[2] * 0.8 + weights[3] + weights[4] * 0.65
+  const swing = Math.sin(phase) * Math.min(0.30, speed * 0.045) * locomotion
+  let leftZ = swing, rightZ = -swing
+  let leftY = RIG.ankleY + Math.max(0, -Math.cos(phase)) * 0.10 * locomotion
+  let rightY = RIG.ankleY + Math.max(0, Math.cos(phase)) * 0.10 * locomotion
+  let contactBlend = 0
+  if (active?.cancelAt !== null && active?.cancelFeet) {
+    const blend = smooth((playTicks - active.cancelAt) / 12)
+    leftY = mix(active.cancelFeet.leftY, leftY, blend); leftZ = mix(active.cancelFeet.leftZ, leftZ, blend)
+    rightY = mix(active.cancelFeet.rightY, rightY, blend); rightZ = mix(active.cancelFeet.rightZ, rightZ, blend)
+    contactBlend = active.cancelFeet.contactBlend * (1 - blend)
+  } else if (active) {
+    const contactZ = -(CONTACT.forward - RIG.toeForward - 0.11)
+    const elapsed = playTicks - active.start, windup = active.contact - active.start
+    if (elapsed <= windup) {
+      const p = Math.max(0, elapsed / windup)
+      contactBlend = smooth(p)
+      // Continuous backswing, then exact contact at the authoritative release tick.
+      const targetZ = p < 0.5 ? mix(0, 0.27, smooth(p * 2)) : mix(0.27, contactZ, smooth((p - 0.5) * 2))
+      rightZ = mix(rightZ, targetZ, Math.min(1, p * 4))
+      rightY = mix(rightY, RIG.ankleY + Math.sin(Math.PI * p) * 0.15, Math.min(1, p * 4))
+    } else {
+      const p = Math.min(1, (playTicks - active.contact) / CONTACT.recoveryTicks)
+      const followZ = p < 0.35 ? mix(contactZ, -0.48, smooth(p / 0.35)) : mix(-0.48, rightZ, smooth((p - 0.35) / 0.65))
+      rightZ = followZ; rightY = mix(RIG.ankleY, rightY, smooth(p)) + Math.sin(Math.PI * p) * 0.22
+      contactBlend = 1 - smooth(p)
+    }
+    leftZ = mix(leftZ, 0.025, contactBlend); leftY = mix(leftY, RIG.ankleY, contactBlend)
+  }
+  const bob = Math.abs(Math.sin(phase)) * 0.015 * locomotion * (1 - contactBlend)
+  return { leftY, leftZ, rightY, rightZ, bob: active?.cancelFeet && active.cancelAt !== null ? mix(active.cancelFeet.bob, bob, smooth((playTicks - active.cancelAt) / 12)) : bob, contactBlend }
+}
+const DT = 1 / 60
+export function footContact(body: Body) {
+  const f = bodyForward(body.yaw)
+  return { x: body.x + f.x * CONTACT.forward + Math.cos(body.yaw) * CONTACT.lateral,
+    y: BALL.radius, z: body.z + f.z * CONTACT.forward - Math.sin(body.yaw) * CONTACT.lateral }
+}
+export function initialInteraction(setup: SimulationSetup): Interaction {
+  return { kick: null, recoveries: {}, releaseOwner: null, releaseUntil: 0, velocity: { x: 0, y: 0, z: 0 }, roll: 0, lastContact: null,
+    motions: Object.fromEntries(setup.players.map(p => [p.id, { state: 'idle', weights: [1, 0, 0, 0, 0, 0, 0, 0], phase: 0, speed: 0, turn: 0 }])) }
+}
+export function precise<T>(value: T): T {
+  if (typeof value === 'number') return (Math.round(value * 1e9) / 1e9) as T
+  if (Array.isArray(value)) return value.map(item => precise(item)) as T
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, precise(v)])) as T
+  return value
+}
+
+/** Swept sphere against the existing measured posts/bar, bounded by kick speed. */
+export function collideFrame(from: { x: number; y: number; z: number }, ball: { x: number; y: number; z: number }, velocity: { x: number; y: number; z: number }) {
+  const travel = Math.hypot(ball.x-from.x, ball.y-from.y, ball.z-from.z)
+  const samples = Math.min(32, Math.max(1, Math.ceil(travel / 0.07)))
+  for (let i=1;i<=samples;i++) for (const sign of [-1,1]) for (const frame of goalFrame(sign * HALF_LENGTH)) {
+    const u=i/samples, p={x:from.x+(ball.x-from.x)*u,y:from.y+(ball.y-from.y)*u,z:from.z+(ball.z-from.z)*u}
+    const dx=frame.b.x-frame.a.x,dy=frame.b.y-frame.a.y,dz=frame.b.z-frame.a.z
+    const t=Math.max(0,Math.min(1,((p.x-frame.a.x)*dx+(p.y-frame.a.y)*dy+(p.z-frame.a.z)*dz)/(dx*dx+dy*dy+dz*dz)))
+    const q={x:frame.a.x+dx*t,y:frame.a.y+dy*t,z:frame.a.z+dz*t}
+    const distance=Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z), radius=BALL.radius+frame.radius
+    if(distance>=radius)continue
+    const nx=distance?(p.x-q.x)/distance:0,ny=distance?(p.y-q.y)/distance:0,nz=distance?(p.z-q.z)/distance:sign * -1
+    ball.x=q.x+nx*(radius+0.001);ball.y=q.y+ny*(radius+0.001);ball.z=q.z+nz*(radius+0.001)
+    const dot=velocity.x*nx+velocity.y*ny+velocity.z*nz
+    if(dot<0){velocity.x-=1.6*dot*nx;velocity.y-=1.6*dot*ny;velocity.z-=1.6*dot*nz}
+    return true
+  }
+  return false
+}
+
+export function stepInteraction(args: {
+  previous: Interaction; setup: SimulationSetup; bodies: Record<string, Body>; before: Readonly<Record<string, Body>>
+  holder: SimulationSetup['holder']; ball: SimulationSetup['ball']; controlledId: string
+  input: SimulationInput; previousInput: SimulationInput; tick: number; playTick: number
+}) {
+  const { setup, bodies, before, input, previousInput, tick, playTick } = args
+  const interaction = structuredClone(args.previous)
+  let holder = args.holder ? { ...args.holder } : null, ball = { ...args.ball }, controlledId = args.controlledId
+  const events: SimulationEvent[] = []
+  const emit = (kind: SimulationEvent['kind'], playerId: string | null, targetId?: string) => events.push({ tick, kind, playerId, ...(targetId ? { targetId } : {}) })
+  resolveSeparation(bodies, setup.players.map(p => p.id))
+  // Geometric eligibility survives ownership changes. No possession timer.
+  interaction.blockedClaims = (interaction.blockedClaims ?? []).filter(id => Math.hypot(bodies[id].x-ball.x,bodies[id].z-ball.z) <= 1.2)
+  const blockContest = (point: {x:number;z:number}, winner: string) => {
+    const blocked = new Set(interaction.blockedClaims)
+    for (const p of setup.players) if (p.id !== winner && Math.hypot(bodies[p.id].x-point.x,bodies[p.id].z-point.z) <= 1.2) blocked.add(p.id)
+    interaction.blockedClaims = setup.players.filter(p => blocked.has(p.id)).map(p => p.id)
+  }
+  // Aim first: possession and release must adjudicate the identical foot point.
+  const requestedTarget = setup.players.find(p => p.id === input.passTargetId && p.side === 'home' && p.id !== controlledId)
+  const aimId = interaction.kick?.targetId ?? (!interaction.recoveries[controlledId] && holder?.id === controlledId && !(input.shoot && !previousInput.shoot) && input.passTargetId !== previousInput.passTargetId ? requestedTarget?.id : null)
+  if (aimId && holder) {
+    const body = bodies[holder.id], receiver = bodies[aimId]
+    body.yaw = turnTo(body.yaw, Math.atan2(body.x-receiver.x,body.z-receiver.z),9,DT)
+    body.yaw = Math.atan2(Math.sin(body.yaw),Math.cos(body.yaw))
+  }
+  if (holder) {
+    const desired = footContact(bodies[holder.id])
+    const ownWindup = interaction.kick?.playerId === holder.id
+    const candidate = ownWindup ? desired : { x: ball.x + (desired.x-ball.x)*0.65, y: BALL.radius, z: ball.z+(desired.z-ball.z)*0.65 }
+    const rival = setup.players.find(p => p.side !== holder?.side && !interaction.blockedClaims!.includes(p.id) && Math.hypot(bodies[p.id].x-candidate.x,bodies[p.id].z-candidate.z)<0.60)
+    if (rival) { blockContest(candidate,rival.id); holder={id:rival.id,side:rival.side};ball=candidate;emit('possession',rival.id);if(rival.side==='home')controlledId=rival.id }
+  }
+  if (interaction.kick && holder?.id !== interaction.kick.playerId) {
+    const cancelled = interaction.kick
+    cancelled.cancelAt = playTick
+    cancelled.cancelFeet = footGoals(args.previous.motions[cancelled.playerId], cancelled, playTick-1)
+    interaction.recoveries[cancelled.playerId] = cancelled; interaction.kick = null
+  }
+  const target = setup.players.find(p => p.id === input.passTargetId && p.side === 'home' && p.id !== controlledId)
+  if (!interaction.kick && !interaction.recoveries[controlledId] && holder?.id === controlledId) {
+    const shoot = input.shoot && !previousInput.shoot
+    const pass = !shoot && target && input.passTargetId !== previousInput.passTargetId
+    if (shoot || pass) {
+      const kind = shoot ? 'shoot' : 'pass'
+      interaction.kick = { cancelAt: null, cancelFeet: null, kind, playerId: controlledId, targetId: pass ? target.id : null, start: playTick,
+        contact: playTick + (shoot ? CONTACT.shootTicks : CONTACT.passTicks), released: false }
+      emit('kick-start', controlledId, pass ? target.id : undefined)
+    }
+  }
+  const kick = interaction.kick
+  let releasedNow = false
+  if (kick && !kick.released) {
+    if (holder?.id !== kick.playerId) interaction.kick = null // Lost possession cancels wind-up.
+    else {
+      const body = bodies[kick.playerId]
+      ball = footContact(body)
+      if (playTick >= kick.contact) {
+        const destination = kick.targetId ? bodies[kick.targetId] : null
+        const f = bodyForward(body.yaw)
+        const dx = destination ? destination.x - ball.x : f.x, dz = destination ? destination.z - ball.z : f.z
+        const distance = Math.hypot(dx, dz), pace = destination ? Math.min(24, Math.max(10, distance / 0.65 + 1)) : 22
+        interaction.velocity = { x: dx / (distance || 1) * pace, y: destination ? 0.6 : 4.2, z: dz / (distance || 1) * pace }
+        kick.released = true; releasedNow = true; holder = null
+        interaction.recoveries[kick.playerId] = kick; interaction.kick = null
+        interaction.releaseOwner = kick.playerId; interaction.releaseUntil = playTick + 12
+        interaction.lastContact = { tick, playerId: kick.playerId, kind: kick.kind }
+        emit('contact', kick.playerId, kick.targetId ?? undefined); emit(kick.kind, kick.playerId, kick.targetId ?? undefined)
+      }
+    }
+  }
+  for (const [id, recovery] of Object.entries(interaction.recoveries)) if (playTick >= (recovery.cancelAt !== null ? recovery.cancelAt + 12 : recovery.contact + CONTACT.recoveryTicks)) delete interaction.recoveries[id]
+  if (holder) {
+    const desired = footContact(bodies[holder.id])
+    if (interaction.kick?.playerId !== holder.id) ball = { x: ball.x + (desired.x - ball.x) * 0.65, y: BALL.radius, z: ball.z + (desired.z - ball.z) * 0.65 }
+    interaction.velocity = { x: 0, y: 0, z: 0 }
+  } else if (!releasedNow) {
+    const v = interaction.velocity, old = { ...ball }
+    ball.x += v.x * DT; ball.z += v.z * DT; ball.y += v.y * DT
+    v.y -= 9.81 * DT
+    if (ball.y <= BALL.radius) {
+      ball.y = BALL.radius; v.y = Math.abs(v.y) > 0.8 ? -v.y * 0.42 : 0
+      const speed = Math.hypot(v.x, v.z), gain = speed ? Math.max(0, speed - 3 * DT) / speed : 0
+      v.x *= gain; v.z *= gain
+    } else { v.x *= 0.9975; v.z *= 0.9975 }
+    if (collideFrame(old, ball, v)) emit('collision', null)
+    const inMouth = Math.abs(ball.x) < PITCH.goalWidth / 2 - BALL.radius && ball.y < PITCH.goalHeight - BALL.radius
+    const inGoal = Math.abs(ball.z) > HALF_LENGTH && (Math.abs(old.z) > HALF_LENGTH || inMouth)
+    if (inGoal) {
+      const side = PITCH.goalWidth / 2 - BALL.radius, roof = PITCH.goalHeight - BALL.radius
+      if (Math.abs(ball.x) > side) { ball.x = Math.sign(ball.x)*side; v.x *= -0.55; emit('collision',null) }
+      if (ball.y > roof) { ball.y = roof; v.y = -Math.abs(v.y)*0.55; emit('collision',null) }
+    }
+    for (const axis of ['x', 'z'] as const) {
+      const limit = (axis === 'x' ? HALF_WIDTH : HALF_LENGTH + (inGoal || inMouth ? 1.5 : 0)) - BALL.radius
+      if (Math.abs(ball[axis]) > limit) { ball[axis] = Math.sign(ball[axis]) * limit; v[axis] *= -0.55; emit('collision', null) }
+    }
+    const canReclaim = playTick > interaction.releaseUntil
+    if (ball.y < 0.35) {
+      const candidates = setup.players.filter(p => !interaction.blockedClaims!.includes(p.id) && (canReclaim || p.id !== interaction.releaseOwner))
+      const claimed = takeBall(ball, null,
+        candidates.filter(p => p.side === 'home').map(p => ({ id: p.id, ...bodies[p.id] })),
+        candidates.filter(p => p.side === 'away').map(p => ({ id: p.id, ...bodies[p.id] })), 0, 0.6)
+      if (claimed.holder) { blockContest(ball,claimed.holder.id); holder = claimed.holder; interaction.velocity = { x: 0, y: 0, z: 0 }; emit('possession', holder.id); if (holder.side === 'home') controlledId = holder.id }
+    }
+    if (!holder) for (const player of setup.players) {
+      if (!canReclaim && player.id === interaction.releaseOwner) continue
+      const body = bodies[player.id], dx = ball.x - old.x, dz = ball.z - old.z
+      const denominator = dx * dx + dz * dz
+      const t = denominator ? Math.max(0, Math.min(1, ((body.x - old.x) * dx + (body.z - old.z) * dz) / denominator)) : 0
+      const px = old.x + dx * t - body.x, pz = old.z + dz * t - body.z, distance = Math.hypot(px, pz)
+      if (ball.y > 1.15 || distance >= 0.43) continue
+      const nx = distance ? px / distance : 1, nz = distance ? pz / distance : 0
+      ball.x = body.x + nx * 0.431; ball.z = body.z + nz * 0.431
+      const dot = v.x * nx + v.z * nz
+      if (dot < 0) { v.x -= 1.45 * dot * nx; v.z -= 1.45 * dot * nz }
+      emit('collision', player.id); break
+    }
+    interaction.roll += Math.hypot(ball.x - old.x, ball.z - old.z) / BALL.radius
+  }
+  for (const p of setup.players) {
+    const b = bodies[p.id], prior = before[p.id], speed = Math.hypot(b.vx, b.vz)
+    const angular = Math.atan2(Math.sin(b.yaw - prior.yaw), Math.cos(b.yaw - prior.yaw)) / DT
+    const active = interaction.kick?.playerId === p.id ? interaction.kick : interaction.recoveries[p.id] ?? null
+    const state: AnimationState = active ? (active.cancelAt === null && playTick < active.contact ? active.kind : 'recover')
+      : speed < 0.08 ? 'idle' : Math.abs(angular) > 1.5 ? 'turn' : speed < 2.4 ? 'walk' : speed < 5.5 ? 'run' : 'sprint'
+    const old = interaction.motions[p.id], selected = ANIMATION_STATES.indexOf(state)
+    const weights = old.weights.map((v, i) => v + ((i === selected ? 1 : 0) - v) * 0.22)
+    interaction.motions[p.id] = { state, weights, phase: old.phase + Math.hypot(b.x - prior.x, b.z - prior.z) * 2.7, speed, turn: angular }
+  }
+  return precise({ interaction, bodies, holder, ball, controlledId, events })
+}
+import { HALF_LENGTH, HALF_WIDTH } from '../../lib/league/laws.ts'
+
+/** One player on the pitch. Velocity is metres per second. Yaw 0 faces the goal, which is −z. */
+export type Body = { x: number; z: number; vx: number; vz: number; yaw: number }
+
+const WALK = 4.8
+const SPRINT = 7.6
+// Experimental body-radius inset: reachable ball targets use these same limits.
+const EDGE = 0.32
+
+const live = new Map<string, Body>()
+
+export function rememberBody(id: string, body: Body) {
+  live.set(id, body)
+}
+
+export function recallBody(id: string): Body | undefined {
+  return live.get(id)
+}
+
+/** Local forward is −z. Running toward +x faces yaw −π/2. */
+export function facingYaw(vx: number, vz: number): number {
+  return Math.atan2(-vx, -vz)
+}
+
+/**
+ * World forward of that same yaw. This is the only place the heading becomes
+ * a direction: local −z at rotation.y = yaw is (−sin yaw, −cos yaw).
+ */
+export function bodyForward(yaw: number): { x: number; z: number } {
+  return { x: -Math.sin(yaw), z: -Math.cos(yaw) }
+}
+
+function approach(current: number, target: number, rate: number, dt: number): number {
+  const gain = 1 - Math.exp(-rate * dt)
+  return current + (target - current) * gain
+}
+
+export function turnTo(current: number, target: number, speed: number, dt: number): number {
+  let delta = target - current
+  while (delta > Math.PI) delta -= Math.PI * 2
+  while (delta < -Math.PI) delta += Math.PI * 2
+  const step = Math.min(Math.abs(delta), speed * dt)
+  return current + Math.sign(delta) * step
+}
+
+/**
+ * Integrate one player. Wish is on the pitch axes: +x is right, −z attacks.
+ * The camera does not change that. Time is the step, so the same wish held
+ * longer travels further.
+ */
+export function stepBody(body: Body, wishX: number, wishZ: number, sprint: boolean, dt: number, realistic = false): Body {
+  const step = Math.min(0.05, Math.max(0, dt))
+  const wish = Math.hypot(wishX, wishZ)
+  const top = sprint ? SPRINT : WALK
+  const pushing = wish > 0.15
+  const nx = pushing ? wishX / wish : 0
+  const nz = pushing ? wishZ / wish : 0
+  const mag = pushing ? Math.min(1, wish) : 0
+  if (realistic) {
+    const speed = Math.hypot(body.vx, body.vz)
+    const yaw = pushing ? turnTo(body.yaw, facingYaw(nx, nz), speed > 5 ? 3.4 : 7.5, step) : body.yaw
+    const forward = bodyForward(yaw)
+    const alignment = pushing ? Math.max(0, nx * forward.x + nz * forward.z) : 0
+    const targetX = forward.x * top * mag * alignment, targetZ = forward.z * top * mag * alignment
+    const dx = targetX - body.vx, dz = targetZ - body.vz, distance = Math.hypot(dx, dz)
+    const acceleration = pushing && alignment > 0.7 ? (sprint ? 9 : 7) : 18
+    const gain = distance ? Math.min(1, acceleration * step / distance) : 0
+    let vx = body.vx + dx * gain, vz = body.vz + dz * gain
+    if (!pushing && Math.hypot(vx, vz) < 0.04) { vx = 0; vz = 0 }
+    const limitX = HALF_WIDTH - EDGE, limitZ = HALF_LENGTH - EDGE
+    const x = Math.max(-limitX, Math.min(limitX, body.x + vx * step))
+    const z = Math.max(-limitZ, Math.min(limitZ, body.z + vz * step))
+    if (Math.abs(x) === limitX && Math.sign(vx) === Math.sign(x)) vx = 0
+    if (Math.abs(z) === limitZ && Math.sign(vz) === Math.sign(z)) vz = 0
+    return { x, z, vx, vz, yaw: Math.atan2(Math.sin(yaw), Math.cos(yaw)) }
+  }
+  const rate = pushing ? 10 : 14
+  let vx = approach(body.vx, nx * top * mag, rate, step)
+  let vz = approach(body.vz, nz * top * mag, rate, step)
+  if (!pushing && Math.hypot(vx, vz) < 0.08) {
+    vx = 0
+    vz = 0
+  }
+  const x = Math.min(HALF_WIDTH - EDGE, Math.max(-HALF_WIDTH + EDGE, body.x + vx * step))
+  const z = Math.min(HALF_LENGTH - EDGE, Math.max(-HALF_LENGTH + EDGE, body.z + vz * step))
+  const moving = Math.hypot(vx, vz) > 0.4
+  const yaw = moving ? turnTo(body.yaw, facingYaw(vx, vz), 8, step) : body.yaw
+  return { x, z, vx, vz, yaw }
+}
+
+exec
+/bin/zsh -lc 'cat experiments/m21/team.ts experiments/m21/behavior.test.ts' in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 0ms:
+import { stepBody } from './motor.ts'
+import { stepInteraction } from './interaction.ts'
+import { createSimulation, M13_RULES, NEUTRAL_INPUT, stateHash, type SimulationState, type SimulationInput } from '../../lib/league/simulation.ts'
+import {pursuitTarget,avoidWish,chooseReceiver,LIMIT_X,LIMIT_Z} from './tactics.ts'
+import { z } from 'zod'
+
+export const TEAM_RULES = 'standread-experimental-m2.1-fixed60-v3' as const
+export const CONFIG = { hz: 60, formation: '4-4-2', passPeriod: 120, realistic: true } as const
+export type TeamState = { rulesVersion: typeof TEAM_RULES; seed: number; config: typeof CONFIG; simulation: SimulationState }
+export type Role = 'GK' | 'D' | 'M' | 'F'
+export const FORMATION: readonly { x: number; z: number; role: Role }[] = [
+  {x:0,z:49,role:'GK'}, ...[-23,-8,8,23].map(x=>({x,z:32,role:'D' as const})),
+  ...[-23,-8,8,23].map(x=>({x,z:15,role:'M' as const})), ...[-9,9].map(x=>({x,z:3,role:'F' as const})),
+]
+export function createTeamSimulation(seed: number): TeamState {
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('Seed must be uint32')
+  const players = (['home','away'] as const).flatMap(side => FORMATION.map((a,i)=>({
+    id:`${side}-${i}`,side,body:{x:side==='home'?a.x:-a.x,z:side==='home'?a.z:-a.z,vx:0,vz:0,yaw:side==='home'?0:Math.PI},
+  })))
+  const simulation = createSimulation({players,controlledId:'home-9',holder:{id:'home-9',side:'home'},ball:{x:-9,y:0.11,z:3}},seed,M13_RULES)
+  return {rulesVersion:TEAM_RULES,seed,config:{...CONFIG},simulation}
+}
+
+/** One motor step for each body, then one existing interaction adjudication for all 22.
+ * Only an away holder relabels sides for passing; loose balls use canonical home-first claims.
+ * Canonical sides are restored by ID; coordinates and setup array order never change.
+ * Experimental v3 uses geometric eligibility, pressure-aware targets and converged separation.
+ * No score, offside, fouls, throw-ins, substitutions or keeper catching are added.
+ */
+export function stepTeamSimulation(state: TeamState): TeamState {
+  if (state.rulesVersion !== TEAM_RULES || state.simulation.rulesVersion !== M13_RULES || state.seed !== state.simulation.seed || Object.keys(state.config).length!==Object.keys(CONFIG).length || Object.entries(CONFIG).some(([key,value])=>state.config[key as keyof typeof CONFIG]!==value)) throw new Error('Experimental identity mismatch')
+  const s=state.simulation, tick=s.tick+1
+  const chasers = (['home','away'] as const).map(side => s.setup.players
+    .filter(p=>p.side===side && !p.id.endsWith('-0'))
+    .reduce((best,p)=>Math.hypot(s.bodies[p.id].x-s.ball.x,s.bodies[p.id].z-s.ball.z)<Math.hypot(s.bodies[best.id].x-s.ball.x,s.bodies[best.id].z-s.ball.z)?p:best).id)
+  const bodies = Object.fromEntries(s.setup.players.map((p,i)=>{
+    const b=s.bodies[p.id], a=FORMATION[i%11], sign=p.side==='home'?1:-1
+    const phase=((state.seed + i*17)%31-15)/100
+    const keeper=a.role==='GK'
+    let tx=keeper?Math.max(-3,Math.min(3,s.ball.x*0.45)):sign*a.x + Math.max(-3,Math.min(3,s.ball.x*0.08))+phase
+    let tz=keeper?sign*a.z:sign*a.z+Math.max(-5,Math.min(5,s.ball.z*0.08))-sign*1.5
+    if (!keeper) {
+      if (s.holder?.id===p.id) { tx=b.x; tz=b.z-sign*8 }
+      else if (s.holder?.side!==p.side && chasers.includes(p.id)) { const target=pursuitTarget(s,p.id);tx=target.x;tz=target.z }
+      else if (s.holder?.side===p.side) { tz-=sign*4 }
+      tx=Math.max(-LIMIT_X,Math.min(LIMIT_X,tx));tz=Math.max(-LIMIT_Z,Math.min(LIMIT_Z,tz))
+    }
+    const wish=keeper?{x:(tx-b.x)*.5,z:(tz-b.z)*.5}:avoidWish(s.bodies,p.id,(tx-b.x)*.5,(tz-b.z)*.5)
+    return [p.id,stepBody(b,wish.x,wish.z,false,1 / 60,!keeper)]
+  }))
+  // A loose ball must retain canonical home-first equal-distance claim priority.
+  // Pending kicks with no holder cancel inside the shared interaction.
+  const actor=s.holder?.id ?? s.setup.players.find(p=>p.side==='home')!.id
+  const swap=s.holder?.side==='away'
+  const view={...s.setup,players:s.setup.players.map(p=>({...p,side:swap?(p.side==='home'?'away':'home'):p.side}))}
+  const holder=s.holder?{...s.holder,side:swap?(s.holder.side==='home'?'away':'home') as 'home'|'away':s.holder.side}:null
+  const target=chooseReceiver(s,actor,bodies)
+  const input: SimulationInput={...NEUTRAL_INPUT,passTargetId:tick%CONFIG.passPeriod===1?target:null}
+  const result=stepInteraction({previous:s.interaction!,setup:view,bodies,before:s.bodies,holder,ball:s.ball,controlledId:actor,input,previousInput:s.previousInput,tick,playTick:s.playTicks+1})
+  const canonicalHolder=result.holder?{id:result.holder.id,side:s.setup.players.find(p=>p.id===result.holder!.id)!.side}:null
+  return {...state,config:{...state.config},simulation:{...s,...result,setup:structuredClone(s.setup),holder:canonicalHolder,tick,playTicks:s.playTicks+1,previousInput:input}}
+}
+
+export type TeamClock = {state:TeamState; pending:number}
+export function advanceTeamClock(clock:TeamClock, elapsed:number, budget=600):TeamClock {
+  if (!Number.isFinite(elapsed)||elapsed<0||!Number.isSafeInteger(budget)||budget<1) throw new Error('Invalid clock input')
+  let pending=clock.pending+elapsed, state=clock.state, count=0
+  while(pending+1e-10>=1/60 && count++<budget){state=stepTeamSimulation(state);pending=Math.max(0,pending-1/60)}
+  return {state,pending}
+}
+const hash=z.string().regex(/^[a-f0-9]{8}$/)
+const replaySchema=z.object({rulesVersion:z.literal(TEAM_RULES),seed:z.number().int().min(0).max(0xffffffff),config:z.object({hz:z.literal(60),formation:z.literal('4-4-2'),passPeriod:z.literal(120),realistic:z.literal(true)}).strict(),initialStateHash:hash,inputs:z.array(z.object({tick:z.number().int().min(1),mode:z.literal('automatic')}).strict()).max(36000),finalStateHash:hash,trajectoryHash:hash}).strict()
+export function recordTeamReplay(seed:number,ticks:number){
+  if(!Number.isSafeInteger(ticks)||ticks<0||ticks>36000)throw new Error('Replay bounded to 36000 ticks')
+  let state=createTeamSimulation(seed),trajectoryHash=stateHash(state)
+  const initialStateHash=trajectoryHash,inputs=[]
+  for(let tick=1;tick<=ticks;tick++){inputs.push({tick,mode:'automatic' as const});state=stepTeamSimulation(state);trajectoryHash=stateHash([trajectoryHash,inputs[tick-1],stateHash(state)])}
+  return {rulesVersion:TEAM_RULES,seed,config:{...CONFIG},initialStateHash,inputs,finalStateHash:stateHash(state),trajectoryHash}
+}
+export function replayTeamSimulation(raw:unknown){
+  const r=replaySchema.parse(raw)
+  const expected=recordTeamReplay(r.seed,r.inputs.length)
+  if(stateHash(r)!==stateHash(expected))throw new Error('Replay identity or trajectory mismatch')
+  let state=createTeamSimulation(r.seed)
+  for(const _ of r.inputs)state=stepTeamSimulation(state)
+  return state
+}
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {createTeamSimulation,stepTeamSimulation} from './team.ts'
+import {stepInteraction,footContact,type Interaction} from './interaction.ts'
+import {chooseReceiver,scoreReceivers,resolveSeparation,avoidWish,LIMIT_X,LIMIT_Z} from './tactics.ts'
+import {NEUTRAL_INPUT,type SimulationState} from '../../lib/league/simulation.ts'
+const interaction=(s:ReturnType<typeof createTeamSimulation>)=>s.simulation.interaction! as Interaction
+function minDistance(bodies:ReturnType<typeof createTeamSimulation>['simulation']['bodies']){
+ const all=Object.values(bodies);let min=Infinity
+ for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)min=Math.min(min,Math.hypot(all[i].x-all[j].x,all[i].z-all[j].z))
+ return min
+}
+test('recovery acquires mirrored edge and rolling balls within 240 ticks',()=>{
+ for(const sign of [-1,1])for(const mode of ['edge','rolling']){
+  let state=createTeamSimulation(4)
+  state.simulation.holder=null;state.simulation.tick=state.simulation.playTicks=2
+  const ball=mode==='edge'?{x:31*sign,y:.11,z:50*sign}:{x:0,y:.11,z:0}
+  state.simulation.ball=ball
+  const id=sign===1?'home-1':'away-1'
+  state.simulation.bodies[id]={x:mode==='edge'?ball.x:-4,z:mode==='edge'?ball.z-4*sign:0,vx:0,vz:0,yaw:sign===1?Math.PI:0}
+  if(mode==='rolling')interaction(state).velocity={x:2,y:0,z:0}
+  let acquired=false
+  for(let tick=1;tick<=240;tick++){
+   state=stepTeamSimulation(state)
+   if(state.simulation.holder){acquired=true;break}
+  }
+  assert.ok(acquired,`recovery exceeded240 ticks: ${sign}/${mode}`)
+ }
+})
+test('seed4 recovery has no loose episode exceeding 600 ticks',()=>{
+ let state=createTeamSimulation(4),loose=0,maxLoose=0,claims=0
+ for(let i=0;i<1800;i++){
+  const before=state;state=stepTeamSimulation(state)
+  if(state.simulation.holder){if(!before.simulation.holder)claims++;loose=0}else loose++
+  maxLoose=Math.max(maxLoose,loose)
+ }
+ assert.ok(claims>0,'seed4 never reacquired');assert.ok(maxLoose<=600,`loose episode ${maxLoose}>600`)
+})
+test('possession eligibility prevents continuous-contest reclaims and rearms on exit without timer',()=>{
+ const state=createTeamSimulation(42),s=state.simulation
+ s.holder={id:'home-9',side:'home'};s.bodies['home-9']={x:0,z:0,vx:0,vz:0,yaw:0};s.bodies['away-9']={x:.6,z:-.3,vx:0,vz:0,yaw:Math.PI};s.ball=footContact(s.bodies['home-9'])
+ const step=(previous:Interaction,holder:SimulationState['holder'],ball:typeof s.ball,tick:number)=>stepInteraction({previous,setup:s.setup,bodies:structuredClone(s.bodies),before:s.bodies,holder,ball,controlledId:holder?.id??'home-9',input:{...NEUTRAL_INPUT},previousInput:{...NEUTRAL_INPUT},tick,playTick:tick})
+ let r=step(interaction(state),s.holder,s.ball,2)
+ assert.equal(r.holder?.id,'away-9','valid initial tackle must work')
+ assert.ok(r.interaction.blockedClaims!.includes('home-9'),'dispossessed actor must become ineligible')
+ for(let tick=3;tick<=20;tick++){
+  r=step(r.interaction,r.holder,footContact(s.bodies['away-9']),tick)
+  assert.equal(r.holder?.id,'away-9','continuous-contest reclaim oscillation')
+ }
+ s.bodies['home-9']={...s.bodies['home-9'],x:10,z:10}
+ r=step(r.interaction,r.holder,footContact(s.bodies['away-9']),21)
+ assert.ok(!r.interaction.blockedClaims!.includes('home-9'),'geometric exit must rearm')
+ s.bodies['home-9']={...s.bodies['home-9'],x:-.03,z:.12}
+ r=step(r.interaction,r.holder,footContact(s.bodies['away-9']),22)
+ assert.equal(r.holder?.id,'home-9','re-entry must allow tackle immediately; no immunity timer')
+})
+test('all original seeds require eligible possession transitions',()=>{
+ for(const seed of [4,42,43]){
+  let state=createTeamSimulation(seed)
+  for(let tick=1;tick<=1800;tick++){
+   const before=state;state=stepTeamSimulation(state)
+   const a=before.simulation.holder,b=state.simulation.holder
+   if(a&&b&&a.id!==b.id){
+    const blocked=interaction(before).blockedClaims??[],body=state.simulation.bodies[b.id]
+    assert.ok(!blocked.includes(b.id)||Math.hypot(body.x-before.simulation.ball.x,body.z-before.simulation.ball.z)>1.2,'transfer to actor who never left contest')
+    assert.ok(interaction(state).blockedClaims!.includes(a.id),'previous owner eligibility must not reset on transfer')
+    assert.ok(state.simulation.events.some(e=>e.kind==='possession'&&e.playerId===b.id),'transfer must emit possession event')
+   }
+  }
+ }
+})
+test('pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams',()=>{
+ for(const side of ['home','away'] as const){
+  const state=createTeamSimulation(42),s=state.simulation,sign=side==='home'?1:-1,actor=`${side}-9`,marked=`${side}-7`,safe=`${side}-10`
+  for(const [i,p] of s.setup.players.entries())s.bodies[p.id]={x:(i%2?1:-1)*(26+i*.1),z:sign*(28+(i%3)*2),vx:0,vz:0,yaw:0}
+  s.bodies[actor]={x:0,z:0,vx:0,vz:0,yaw:0}
+  s.bodies[marked]={x:0,z:-10*sign,vx:0,vz:0,yaw:0}
+  s.bodies[safe]={x:12,z:-10*sign,vx:0,vz:0,yaw:0}
+  const rival=side==='home'?'away':'home'
+  s.bodies[`${rival}-1`]={x:.7,z:-10*sign,vx:0,vz:0,yaw:0}
+  s.bodies[`${rival}-2`]={x:0,z:-5*sign,vx:0,vz:0,yaw:0}
+  s.holder={id:actor,side};s.ball=footContact(s.bodies[actor])
+  const scores=scoreReceivers(s,actor,s.bodies)
+  assert.ok(!scores.find(p=>p.id===marked)!.viable);assert.ok(scores.find(p=>p.id===safe)!.viable)
+  assert.equal(chooseReceiver(s,actor,s.bodies),safe,'marked receiver chosen over objectively safer viable receiver')
+  assert.equal(stepTeamSimulation(state).simulation.interaction!.kick?.targetId,safe,'authority must apply pressure selection')
+ }
+})
+test('separation resolves dense22 within one step and bounded correction',()=>{
+ let state=createTeamSimulation(42)
+ for(const p of state.simulation.setup.players)state.simulation.bodies[p.id]={...state.simulation.bodies[p.id],x:0,z:0}
+ state.simulation.holder=null;state.simulation.ball={x:0,y:.11,z:0}
+ state=stepTeamSimulation(state)
+ assert.ok(minDistance(state.simulation.bodies)>=.64-1e-6,'dense overlap remains after one step')
+ for(const b of Object.values(state.simulation.bodies)){assert.ok(Math.hypot(b.x,b.z)<=4,'unbounded fault correction');assert.ok(Math.abs(b.x)<=LIMIT_X&&Math.abs(b.z)<=LIMIT_Z)}
+})
+test('separation maintains reachable non-overlap during headon and boundary play',()=>{
+ for(const boundary of [false,true]){
+  let state=createTeamSimulation(42);state.simulation.holder=null
+  state.simulation.bodies['home-9']={x:boundary?33.2:-1,z:boundary?2:0,vx:0,vz:0,yaw:0}
+  state.simulation.bodies['away-9']={x:boundary?33.2:1,z:boundary?0:0,vx:0,vz:0,yaw:Math.PI}
+  state.simulation.ball={x:boundary?33.2:0,y:.11,z:boundary?1:0}
+  for(let tick=0;tick<240;tick++){
+   const before=state;state=stepTeamSimulation(state)
+   assert.ok(minDistance(state.simulation.bodies)>=.64-1e-6,'reachable scenario overlap')
+   for(const [id,b] of Object.entries(state.simulation.bodies)){
+    const old=before.simulation.bodies[id]
+    assert.ok(Math.hypot(b.x-old.x,b.z-old.z)<=.2,'ordinary step displaced >0.2m')
+   }
+  }
+ }
+})
+test('avoidance reduces approaching wish while isolated wish remains unchanged',()=>{
+ const body={x:0,z:0,vx:1,vz:0,yaw:0},near={...body,x:.8,vx:-1}
+ const isolated=avoidWish({a:body},'a',1,0),approaching=avoidWish({a:body,b:near},'a',1,0)
+ assert.deepEqual(isolated,{x:1,z:0});assert.ok(approaching.x<.9&&approaching.x>0,'avoidance must alter approaching wish before motor integration')
+ const bodies={a:{...body},b:{...body}}
+ resolveSeparation(bodies,['a','b']);assert.ok(minDistance(bodies)>=.64-1e-6)
+})
+
+test('pressure lane rejects near-passer obstruction independently of receiver pressure',()=>{
+ for(const side of ['home','away'] as const){
+  const state=createTeamSimulation(42),s=state.simulation,sign=side==='home'?1:-1,actor=`${side}-9`,receiver=`${side}-7`
+  for(const [i,p] of s.setup.players.entries())s.bodies[p.id]={x:25+(i%3),z:25*sign,vx:0,vz:0,yaw:0}
+  s.bodies[actor]={x:0,z:0,vx:0,vz:0,yaw:0};s.bodies[receiver]={x:0,z:-30*sign,vx:0,vz:0,yaw:0}
+  s.bodies[`${side==='home'?'away':'home'}-1`]={x:.7,z:-1*sign,vx:0,vz:0,yaw:0}
+  const score=scoreReceivers(s,actor,s.bodies).find(p=>p.id===receiver)!
+  assert.ok(score.pressure>3,'receiver itself is unmarked')
+  assert.ok(score.lane<.8&&!score.viable,'near-passer obstructed lane must be rejected')
+ }
+})
+test('separation bounds full-squad coincidence at every pitch corner',()=>{
+ for(const xsign of [-1,1])for(const zsign of [-1,1]){
+  let state=createTeamSimulation(42);const x=xsign*LIMIT_X,z=zsign*LIMIT_Z
+  for(const b of Object.values(state.simulation.bodies)){b.x=x;b.z=z}
+  state.simulation.holder=null;state.simulation.ball={x,y:.11,z}
+  state=stepTeamSimulation(state)
+  assert.ok(minDistance(state.simulation.bodies)>=.64-1e-6,'corner overlap persists')
+  for(const b of Object.values(state.simulation.bodies)){
+   assert.ok(Math.hypot(b.x-x,b.z-z)<=4,'corner recovery exceeds4m')
+   assert.ok(Math.abs(b.x)<=LIMIT_X+1e-8&&Math.abs(b.z)<=LIMIT_Z+1e-8)
+  }
+ }
+})
+test('avoidance is applied inside authoritative body integration',()=>{
+ const state=createTeamSimulation(42),s=state.simulation
+ s.bodies['home-2']={x:-9.13,z:26.74,vx:0,vz:0,yaw:-Math.PI/2}
+ s.bodies['home-1']={x:-8.33,z:26.74,vx:0,vz:0,yaw:0}
+ const next=stepTeamSimulation(state)
+ // Anchor wish is +0.2x. Neighbor0.8m ahead subtracts0.18; remaining
+ //0.02 is below the existing0.15 motor deadzone, so this actor stays put.
+ assert.equal(next.simulation.bodies['home-2'].x,s.bodies['home-2'].x,'authority omitted avoidance before motor integration')
+ assert.equal(next.simulation.bodies['home-2'].z,s.bodies['home-2'].z)
+})
+
+exec
+/bin/zsh -lc "cat docs/quality/m2-1/remediation/performance-after.json docs/quality/m2-1/remediation/mutations.json; cat experiments/m21/behavior-remediation.ts; rg -n 'hash|serial|blockedClaims|oracle|keeper' experiments/m21/team.test.ts experiments/m21/benchmark.ts" in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 0ms:
+{
+  "phase": "after",
+  "node": "v25.5.0",
+  "timestamp": "2026-10-29T20:55:44.779Z",
+  "unit": "ms; warmed simulation stepping only, no hashing/rendering",
+  "batches": [
+    {
+      "baseline": {
+        "samples": 10000,
+        "p50": 0.11812499999996362,
+        "p95": 0.1538749999999709,
+        "p99": 0.21879200000000765
+      },
+      "current": {
+        "samples": 10000,
+        "p50": 0.1332919999999831,
+        "p95": 0.17287499999974898,
+        "p99": 0.2485830000000533
+      }
+    },
+    {
+      "current": {
+        "samples": 10000,
+        "p50": 0.13208399999984977,
+        "p95": 0.16804099999990285,
+        "p99": 0.24441700000079436
+      },
+      "baseline": {
+        "samples": 10000,
+        "p50": 0.11587499999950523,
+        "p95": 0.14654200000040873,
+        "p99": 0.23012500000004366
+      }
+    },
+    {
+      "baseline": {
+        "samples": 10000,
+        "p50": 0.11179199999969569,
+        "p95": 0.13191600000027393,
+        "p99": 0.16508300000077725
+      },
+      "current": {
+        "samples": 10000,
+        "p50": 0.12708399999974063,
+        "p95": 0.1454169999997248,
+        "p99": 0.17479199999979755
+      }
+    },
+    {
+      "current": {
+        "samples": 10000,
+        "p50": 0.12566599999991013,
+        "p95": 0.14787499999874854,
+        "p99": 0.213832999999795
+      },
+      "baseline": {
+        "samples": 10000,
+        "p50": 0.10954099999980826,
+        "p95": 0.12254199999915727,
+        "p99": 0.17150000000037835
+      }
+    },
+    {
+      "baseline": {
+        "samples": 10000,
+        "p50": 0.10929200000100536,
+        "p95": 0.12304100000073959,
+        "p99": 0.18224999999983993
+      },
+      "current": {
+        "samples": 10000,
+        "p50": 0.12479100000018661,
+        "p95": 0.14654200000040873,
+        "p99": 0.2128339999999298
+      }
+    }
+  ],
+  "baselineMedianP95": 0.13191600000027393,
+  "currentMedianP95": 0.14787499999874854,
+  "ratio": 1.1209785014588183,
+  "sourceHashes": {
+    "team.baseline.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "team.ts": "a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94",
+    "tactics.ts": "d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201",
+    "interaction.ts": "73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da",
+    "motor.ts": "9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da"
+  }
+}
+[
+  {
+    "name": "pursuit disabled",
+    "mutatedFile": "team.ts",
+    "test": "recovery acquires",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "recovery exceeded240"
+  },
+  {
+    "name": "eligibility disabled",
+    "mutatedFile": "interaction.ts",
+    "test": "possession eligibility",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "continuous-contest reclaim oscillation"
+  },
+  {
+    "name": "pressure choice disabled",
+    "mutatedFile": "tactics.ts",
+    "test": "pressure selection",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "marked receiver chosen over objectively safer"
+  },
+  {
+    "name": "separation capped at three",
+    "mutatedFile": "tactics.ts",
+    "test": "separation resolves dense22",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "dense overlap remains"
+  },
+  {
+    "name": "avoidance disabled",
+    "mutatedFile": "tactics.ts",
+    "test": "avoidance is applied",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "authority omitted avoidance"
+  },
+  {
+    "name": "lane origin blindspot",
+    "mutatedFile": "tactics.ts",
+    "test": "pressure lane rejects",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "near-passer obstructed lane"
+  },
+  {
+    "name": "corner lattice disabled",
+    "mutatedFile": "tactics.ts",
+    "test": "separation bounds full-squad",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "corner recovery exceeds4m"
+  },
+  {
+    "name": "render delta",
+    "mutatedFile": "team.ts",
+    "test": "30 60 144",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected values"
+  },
+  {
+    "name": "frozen away",
+    "mutatedFile": "team.ts",
+    "test": "clone immutability",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "seed removal",
+    "mutatedFile": "team.ts",
+    "test": "seed identity",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "ZodError"
+  },
+  {
+    "name": "axis reversal",
+    "mutatedFile": "team.ts",
+    "test": "axis orientation",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "assert.ok"
+  },
+  {
+    "name": "away pass relabel removed",
+    "mutatedFile": "team.ts",
+    "test": "both sides held pass",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "loose ball side priority",
+    "mutatedFile": "team.ts",
+    "test": "tied loose ball",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "double interaction",
+    "mutatedFile": "team.ts",
+    "test": "contacts rules authority",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "trajectory verification removed",
+    "mutatedFile": "team.ts",
+    "test": "seed identity",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Missing expected exception"
+  }
+]
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {createTeamSimulation,stepTeamSimulation,advanceTeamClock,FORMATION} from './team.ts'
+import {stateHash} from '../../lib/league/simulation.ts'
+import {type Interaction} from './interaction.ts'
+import {footContact} from '../../lib/league/football-interaction.ts'
+
+// Diagnostic evidence, not a tactical acceptance suite. No production rules change.
+const runs=[]
+const traceRuns=[]
+for(const seed of [4,42,43]){
+ let state=createTeamSimulation(seed),minSeparation=Infinity,overlapTicks=0,sideChanges=0,claims=0
+ const travel=Object.fromEntries(state.simulation.setup.players.map(p=>[p.id,0]))
+ const events:Record<string,number>={},heldTicks={home:0,away:0,loose:0}
+ let lastSide=state.simulation.holder?.side
+ let looseEpisode=0,maxLooseEpisode=0
+ const transitions=[]
+ let maxAnchorError=0,maxKeeperLateral=0,maxKeeperDepthError=0
+ for(let tick=1;tick<=1800;tick++){
+  const previous=state;state=stepTeamSimulation(state)
+  const s=state.simulation,players=s.setup.players
+  for(const [i,p] of players.entries()){
+   const b=s.bodies[p.id],old=previous.simulation.bodies[p.id],a=FORMATION[i%11],sign=p.side==='home'?1:-1
+   assert.ok(Object.values(b).every(Number.isFinite));travel[p.id]+=Math.hypot(b.x-old.x,b.z-old.z)
+   if(a.role==='GK'){maxKeeperLateral=Math.max(maxKeeperLateral,Math.abs(b.x));maxKeeperDepthError=Math.max(maxKeeperDepthError,Math.abs(b.z-sign*49))}
+   else maxAnchorError=Math.max(maxAnchorError,Math.hypot(b.x-sign*a.x,b.z-sign*a.z))
+  }
+  let minimum=Infinity
+  for(let i=0;i<players.length;i++)for(let j=i+1;j<players.length;j++){
+   const a=s.bodies[players[i].id],b=s.bodies[players[j].id]
+   minimum=Math.min(minimum,Math.hypot(a.x-b.x,a.z-b.z))
+  }
+  minSeparation=Math.min(minSeparation,minimum);if(minimum<.64-1e-6)overlapTicks++
+  heldTicks[s.holder?.side??'loose']++
+  looseEpisode=s.holder?0:looseEpisode+1;maxLooseEpisode=Math.max(maxLooseEpisode,looseEpisode)
+  if(previous.simulation.holder?.id!==s.holder?.id||s.events.length)transitions.push({tick,from:previous.simulation.holder,to:s.holder,events:s.events,ball:s.ball,blockedBefore:(previous.simulation.interaction as Interaction).blockedClaims??[],blockedAfter:(s.interaction as Interaction).blockedClaims??[]})
+  if(s.holder){assert.equal(s.holder.side,players.find(p=>p.id===s.holder!.id)!.side);if(!previous.simulation.holder)claims++;if(lastSide&&lastSide!==s.holder.side)sideChanges++;lastSide=s.holder.side}
+  for(const event of s.events)events[event.kind]=(events[event.kind]??0)+1
+ }
+ assert.ok(Object.values(travel).every(distance=>distance>.01))
+ runs.push({seed,ticks:1800,seconds:30,minSeparation,overlapTicks,sideChanges,claims,maxLooseEpisode,heldTicks,events,travel,maxAnchorError,maxKeeperLateral,maxKeeperDepthError,finalHash:stateHash(state)})
+ traceRuns.push({seed,transitions})
+}
+// Same carrier and seed, but the selected receiver is tightly marked. Choice is
+// observed at windup, before interception/contact physics; this isolates policy.
+const passing=[]
+for(const side of ['home','away'] as const){
+ const clear=createTeamSimulation(42),actor=`${side}-9`
+ clear.simulation.holder={id:actor,side};clear.simulation.ball=footContact(clear.simulation.bodies[actor])
+ const first=stepTeamSimulation(clear).simulation.interaction!.kick
+ assert.ok(first?.targetId)
+ const marked=structuredClone(clear),target=marked.simulation.bodies[first.targetId]
+ const opponent=`${side==='home'?'away':'home'}-1`
+ marked.simulation.bodies[opponent]={...target,x:target.x+.7}
+ const second=stepTeamSimulation(marked).simulation.interaction!.kick
+ assert.ok(second)
+ const originalMarked=structuredClone(clear),originalTarget=originalMarked.simulation.bodies[`${side}-7`]
+ originalMarked.simulation.bodies[opponent]={...originalTarget,x:originalTarget.x+.7}
+ const originalChoice=stepTeamSimulation(originalMarked).simulation.interaction!.kick?.targetId??null
+ passing.push({side,actor,originalMarkedReceiver:`${side}-7`,originalMarkedChoice:originalChoice,clearTarget:first.targetId,markedTarget:second.targetId,markingDistance:.7,pressureChangesChoice:second.targetId!==first.targetId})
+}
+// Dense pile-up is a fault scenario, not an ordinary formation start.
+let crowded=createTeamSimulation(42)
+for(const p of crowded.simulation.setup.players)crowded.simulation.bodies[p.id]={...crowded.simulation.bodies[p.id],x:0,z:0}
+crowded.simulation.holder=null;crowded.simulation.ball={x:0,y:.11,z:0}
+crowded=stepTeamSimulation(crowded)
+let crowdedMinimum=Infinity
+const bodies=Object.values(crowded.simulation.bodies)
+for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++)crowdedMinimum=Math.min(crowdedMinimum,Math.hypot(bodies[i].x-bodies[j].x,bodies[i].z-bodies[j].z))
+// Longer intermediate-state comparisons than the original 180-tick coverage.
+const replay=[]
+for(const seed of [4,42,43]){
+ let state=createTeamSimulation(seed);const expected=[]
+ for(let tick=0;tick<600;tick++){state=stepTeamSimulation(state);expected.push(stateHash(state))}
+ for(const schedule of [[1/30],[1/60],[1/144],[.004,.031,.009,.072]]){
+  let clock={state:createTeamSimulation(seed),pending:0},elapsed=0,index=0;const actual=[]
+  while(elapsed<10-1e-10){const delta=Math.min(schedule[index++%schedule.length],10-elapsed);elapsed+=delta
+   const tick=clock.state.simulation.tick;clock=advanceTeamClock(clock,delta,1)
+   if(clock.state.simulation.tick!==tick)actual.push(stateHash(clock.state))
+   while(clock.pending+1e-10>=1/60){clock=advanceTeamClock(clock,0,1);actual.push(stateHash(clock.state))}
+  }
+  assert.deepEqual(actual,expected)
+ }
+ replay.push({seed,ticks:600,schedules:4,allIntermediateHashesMatch:true,finalHash:expected.at(-1)})
+}
+const sourceHash=(path:string)=>createHash('sha256').update(readFileSync(path)).digest('hex')
+const report={classification:'Local diagnostic only; tactical design acceptance remains HOLD',generatedAt:new Date().toISOString(),sources:Object.fromEntries(['experiments/m21/team.ts','experiments/m21/behavior-remediation.ts','experiments/m21/tactics.ts','experiments/m21/interaction.ts','experiments/m21/motor.ts','lib/league/football-interaction.ts','lib/league/possession.ts'].map(p=>[p,sourceHash(p)])),runs,passing,crowded:{players:22,steps:1,minSeparation:crowdedMinimum,requiredDiskDiameter:.64},replay,limitations:['No new browser execution or GPU measurements','No independent reviewer used for this audit','No production integration or rules changes','Keeper tracking is measured; saves/catching and shot threat decisions are unimplemented','Maximum anchor error includes designated chasers and carriers; it is not by itself formation failure','No tactical pass-rate, match-law or real-football acceptance claim']}
+writeFileSync('docs/quality/m2-1/remediation/traces-after.json',JSON.stringify(traceRuns,null,2)+'\n')
+writeFileSync('docs/quality/m2-1/remediation/after.json',JSON.stringify(report,null,2)+'\n')
+console.log(JSON.stringify(report,null,2))
+experiments/m21/benchmark.ts:16:const report={sourceHashes,rulesVersion:TEAM_RULES,config:CONFIG,seed:42,node:process.version,platform:process.platform,arch:process.arch,timestamp:new Date().toISOString(),base:'5a520b25a32373c17c19a928939974f2a65b2f1d',classification:'local non-UI experimental benchmark; no production or tactical credibility claim',step:{warmup,measuredTicks:steps,...distribution(timings),includes:'identity/config guard, 22 motors, tactical wishes, shared interaction, canonical side restoration, cloning and nanounit precision',excludes:'state/trajectory hashing, replay, rendering, frame scheduling, browser and build'},replay:{ticks:600,warmup:3,...distribution(replayTimings),includes:'strict validation, regeneration and hash comparison of entire replay, then state reconstruction; currently two simulation traversals per verification'},tests:{logs:'docs/quality/m2-1/{focused-tests,mutations,benchmark,core-lint,core-typecheck}.log',focused:11,mutantsKilled:['render delta','frozen away','seed removal','axis reversal','away pass relabel removed','loose ball side priority','double interaction','trajectory verification removed'],commands:['node --experimental-strip-types --test experiments/m21/team.test.ts','node scripts/test-m21-mutations.mjs','node_modules/.bin/tsc --noEmit --incremental false']},semantics:{authority:'One fixed 1/60 motor integration per player, then one all-player stepInteraction; no stepSimulation or postmovement',identity:'Outer experimental version distinct from V1/V2. Inner SimulationState M13 shape is renderer compatibility only. Seed changes deterministic target offsets/receiver selection and binds initial state. Replay inputs are contiguous automatic tick tokens, included in trajectory hashes; config and rules included in initial hash.',sides:'Only an away HOLDER maps to home at the one interaction boundary. Loose balls always use canonical sides and a canonical home actor, preserving shared home-first equal-distance claim priority; pending kicks without holders cancel in shared rules. Canonical setup and returned holder sides restored by ID; controlledId denotes experimental actor and may be away while held.',tactics:'Mirrored 4-4-2; one nearest outfielder per side contests free/opponent ball, carrier progresses goalward, teammates support; keepers lateral direct motor, outfielders realistic motor.',limits:['No scoring, offside, fouls, throw-ins, keeper saves/catching, substitutions or match AI','Shared interaction uses rebound pitch boundaries, setup-order separation and canonical home-first equal-distance free-ball claims','Keeper tracking is not a special collision constraint: shared separation may displace keeper under crowding','Automatic pass pulse every 120 ticks; contact delayed by existing 10-tick windup and may cancel on possession loss','Replay capped at 36000 ticks; no pause/reset/manual command surface','32-bit canonical FNV fingerprint is integrity regression evidence, not cryptographic authenticity','Measurements are local wall-clock observations; no enforced performance budget or production readiness claim']},quality:Array.from({length:20},(_,i)=>({id:`Q${String(i+1).padStart(2,'0')}`,status:'N/A',reason:i===16?'No shipped route bundle; local simulation timing measured above, no public performance claim.':i===14?'No shipped client code; benchmark emits intentional CLI results only.':'Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately.'}))}
+experiments/m21/team.test.ts:29:test('keeper lateral tracking bounds and no teleport',()=>{
+experiments/m21/team.test.ts:84: // Independent direct composition oracle: reconstruct the same wishes, then call shared rules.
+
+exec
+/bin/zsh -lc 'node --experimental-strip-types --test experiments/m21/behavior.test.ts experiments/m21/team.test.ts experiments/m21/team.baseline.test.ts' in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 1370ms:
+(node:42927) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recovery acquires mirrored edge and rolling balls within 240 ticks (63.876833ms)
+✔ seed4 recovery has no loose episode exceeding 600 ticks (286.709834ms)
+✔ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (2.975792ms)
+✔ all original seeds require eligible possession transitions (770.110458ms)
+✔ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (1.3045ms)
+✔ separation resolves dense22 within one step and bounded correction (0.508791ms)
+✔ separation maintains reachable non-overlap during headon and boundary play (70.991458ms)
+✔ avoidance reduces approaching wish while isolated wish remains unchanged (0.93775ms)
+✔ pressure lane rejects near-passer obstruction independently of receiver pressure (0.38275ms)
+✔ separation bounds full-squad coincidence at every pitch corner (1.418459ms)
+✔ avoidance is applied inside authoritative body integration (0.361292ms)
+(node:42928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (22.265417ms)
+✔ axis orientation approaches shifted anchors for both sides (18.964583ms)
+✔ keeper lateral tracking bounds and no teleport (49.889292ms)
+✔ both sides held pass one contact matches interaction authority (22.32ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (235.2685ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (56.93225ms)
+✔ contacts rules authority once all22 no postmovement (0.967416ms)
+✔ closest outfielders contest free ball and carrier advances goalward (14.6095ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (0.998083ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.847417ms)
+✔ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (3.324958ms)
+(node:42929) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (25.397583ms)
+✔ axis orientation approaches shifted anchors for both sides (21.216833ms)
+✔ keeper lateral tracking bounds and no teleport (52.472ms)
+✔ both sides held pass one contact matches interaction authority (20.893292ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (242.591583ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (59.735458ms)
+✔ contacts rules authority once all22 no postmovement (1.049375ms)
+✔ closest outfielders contest free ball and carrier advances goalward (14.876125ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (0.8845ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.741083ms)
+✔ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (2.970417ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1408.388167
+
+exec
+/bin/zsh -lc "cat docs/quality/m2-1/remediation/after.json; cat experiments/m21/team.test.ts; rg -n 'function stateHash|canonical' lib/league/simulation.ts; git diff HEAD -- lib; git ls-files --others --exclude-standard lib; diff -u experiments/m21/team.baseline.test.ts experiments/m21/team.test.ts" in /Users/favl/workspace/standread-m21-benchmark
+ exited 1 in 0ms:
+{
+  "classification": "Local diagnostic only; tactical design acceptance remains HOLD",
+  "generatedAt": "2026-10-29T20:55:21.985Z",
+  "sources": {
+    "experiments/m21/team.ts": "a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94",
+    "experiments/m21/behavior-remediation.ts": "111585709f924d8f19f998ae74d45a99aff33c7ad34af16ba3217df7a00480e1",
+    "experiments/m21/tactics.ts": "d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201",
+    "experiments/m21/interaction.ts": "73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da",
+    "experiments/m21/motor.ts": "9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da",
+    "lib/league/football-interaction.ts": "76bd4a60ae981663b845305309e83c3d2a2d622c5be5efe8d4705a0420810002",
+    "lib/league/possession.ts": "58d05b0d2cd13d3c66978a889ca9aecf45b3c4d7c0a78a694f419d0e19c9dde8"
+  },
+  "runs": [
+    {
+      "seed": 4,
+      "ticks": 1800,
+      "seconds": 30,
+      "minSeparation": 0.6400001989759626,
+      "overlapTicks": 0,
+      "sideChanges": 1,
+      "claims": 9,
+      "maxLooseEpisode": 406,
+      "heldTicks": {
+        "home": 10,
+        "away": 718,
+        "loose": 1072
+      },
+      "events": {
+        "kick-start": 10,
+        "contact": 10,
+        "pass": 10,
+        "collision": 3,
+        "possession": 9
+      },
+      "travel": {
+        "home-0": 11.387244282999996,
+        "home-1": 22.130000751812002,
+        "home-2": 22.086350589708243,
+        "home-3": 22.139993261800377,
+        "home-4": 22.098162914674933,
+        "home-5": 22.12846671274938,
+        "home-6": 35.87743195725835,
+        "home-7": 22.139460422783337,
+        "home-8": 39.85374321602309,
+        "home-9": 105.05615402198116,
+        "home-10": 29.89041984183856,
+        "away-0": 11.387244282999996,
+        "away-1": 54.92189428172288,
+        "away-2": 54.887827854592835,
+        "away-3": 54.929859179028334,
+        "away-4": 72.86349715113019,
+        "away-5": 55.280094542730325,
+        "away-6": 55.290136690547044,
+        "away-7": 70.16244884216135,
+        "away-8": 59.1643964089014,
+        "away-9": 83.32783747459085,
+        "away-10": 68.78040071040913
+      },
+      "maxAnchorError": 33.53143342574592,
+      "maxKeeperLateral": 2.772426829,
+      "maxKeeperDepthError": 0,
+      "finalHash": "0372bf1f"
+    },
+    {
+      "seed": 42,
+      "ticks": 1800,
+      "seconds": 30,
+      "minSeparation": 0.6400001991610672,
+      "overlapTicks": 0,
+      "sideChanges": 3,
+      "claims": 7,
+      "maxLooseEpisode": 454,
+      "heldTicks": {
+        "home": 209,
+        "away": 167,
+        "loose": 1424
+      },
+      "events": {
+        "kick-start": 8,
+        "contact": 8,
+        "pass": 8,
+        "collision": 4,
+        "possession": 7
+      },
+      "travel": {
+        "home-0": 22.504324869000005,
+        "home-1": 38.08918552237499,
+        "home-2": 82.42702423979485,
+        "home-3": 34.30305996877462,
+        "home-4": 34.35099283209587,
+        "home-5": 41.05683951634302,
+        "home-6": 35.7469463822669,
+        "home-7": 37.07710674785102,
+        "home-8": 68.99560125024419,
+        "home-9": 34.06087607982682,
+        "home-10": 66.29276748539799,
+        "away-0": 22.504324869000005,
+        "away-1": 35.09597957425305,
+        "away-2": 35.05845865169562,
+        "away-3": 35.02694731539159,
+        "away-4": 35.06611659233262,
+        "away-5": 43.88005023670999,
+        "away-6": 39.79686136627289,
+        "away-7": 35.039570887288065,
+        "away-8": 35.08188322763201,
+        "away-9": 133.0458400138385,
+        "away-10": 36.48144589550598
+      },
+      "maxAnchorError": 41.15477767695369,
+      "maxKeeperLateral": 2.778087488,
+      "maxKeeperDepthError": 0,
+      "finalHash": "ac2e37ab"
+    },
+    {
+      "seed": 43,
+      "ticks": 1800,
+      "seconds": 30,
+      "minSeparation": 0.6400001989763311,
+      "overlapTicks": 0,
+      "sideChanges": 4,
+      "claims": 9,
+      "maxLooseEpisode": 454,
+      "heldTicks": {
+        "home": 379,
+        "away": 167,
+        "loose": 1254
+      },
+      "events": {
+        "kick-start": 9,
+        "contact": 9,
+        "pass": 9,
+        "collision": 3,
+        "possession": 9
+      },
+      "travel": {
+        "home-0": 22.50581680500001,
+        "home-1": 43.7440622448969,
+        "home-2": 76.27918974076363,
+        "home-3": 39.95552071636987,
+        "home-4": 40.00433647114427,
+        "home-5": 46.707329588647674,
+        "home-6": 44.023478204703096,
+        "home-7": 42.75251478710642,
+        "home-8": 74.64939824576581,
+        "home-9": 38.91240155852953,
+        "home-10": 66.33212210358091,
+        "away-0": 22.50581680500001,
+        "away-1": 34.829730857215196,
+        "away-2": 34.7917956412619,
+        "away-3": 34.75975321260614,
+        "away-4": 34.799511076941585,
+        "away-5": 43.58804688355255,
+        "away-6": 39.50102407323649,
+        "away-7": 34.77261159546648,
+        "away-8": 34.8154371870925,
+        "away-9": 131.5171976076781,
+        "away-10": 36.66828051096858
+      },
+      "maxAnchorError": 41.153660852678584,
+      "maxKeeperLateral": 2.778449495,
+      "maxKeeperDepthError": 0,
+      "finalHash": "0cb5bf11"
+    }
+  ],
+  "passing": [
+    {
+      "side": "home",
+      "actor": "home-9",
+      "originalMarkedReceiver": "home-7",
+      "originalMarkedChoice": "home-10",
+      "clearTarget": "home-10",
+      "markedTarget": "home-6",
+      "markingDistance": 0.7,
+      "pressureChangesChoice": true
+    },
+    {
+      "side": "away",
+      "actor": "away-9",
+      "originalMarkedReceiver": "away-7",
+      "originalMarkedChoice": "away-10",
+      "clearTarget": "away-10",
+      "markedTarget": "away-6",
+      "markingDistance": 0.7,
+      "pressureChangesChoice": true
+    }
+  ],
+  "crowded": {
+    "players": 22,
+    "steps": 1,
+    "minSeparation": 0.6400002,
+    "requiredDiskDiameter": 0.64
+  },
+  "replay": [
+    {
+      "seed": 4,
+      "ticks": 600,
+      "schedules": 4,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "971d2085"
+    },
+    {
+      "seed": 42,
+      "ticks": 600,
+      "schedules": 4,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "a21dcb57"
+    },
+    {
+      "seed": 43,
+      "ticks": 600,
+      "schedules": 4,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "9cd0a53c"
+    }
+  ],
+  "limitations": [
+    "No new browser execution or GPU measurements",
+    "No independent reviewer used for this audit",
+    "No production integration or rules changes",
+    "Keeper tracking is measured; saves/catching and shot threat decisions are unimplemented",
+    "Maximum anchor error includes designated chasers and carriers; it is not by itself formation failure",
+    "No tactical pass-rate, match-law or real-football acceptance claim"
+  ]
+}
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createTeamSimulation,stepTeamSimulation,advanceTeamClock,recordTeamReplay,replayTeamSimulation,FORMATION,TEAM_RULES} from './team.ts'
+import {stateHash,NEUTRAL_INPUT} from '../../lib/league/simulation.ts'
+import {chooseReceiver} from './tactics.ts'
+import {stepBody} from './motor.ts'
+import {stepInteraction,footContact} from './interaction.ts'
+function run(s= createTeamSimulation(42),n=60){for(let i=0;i<n;i++)s=stepTeamSimulation(s);return s}
+function freeze(o:unknown){if(o&&typeof o==='object'){Object.freeze(o);Object.values(o).forEach(freeze)}return o}
+test('clone immutability and 22 active canonical formation roles',()=>{
+ const s=createTeamSimulation(42),copy=structuredClone(s);freeze(s);const next=run(s)
+ assert.deepEqual(s,copy);assert.equal(Object.keys(next.simulation.bodies).length,22)
+ for(const side of ['home','away']){
+  assert.equal(s.simulation.setup.players.filter(p=>p.side===side).length,11)
+  for(const p of s.simulation.setup.players.filter(p=>p.side===side))assert.notDeepEqual(next.simulation.bodies[p.id],s.simulation.bodies[p.id])
+ }
+ assert.deepEqual(FORMATION.reduce((a,p)=>(a[p.role]=(a[p.role]??0)+1,a),{} as Record<string,number>),{GK:1,D:4,M:4,F:2})
+ assert.equal(s.rulesVersion,TEAM_RULES);assert.notEqual(s.rulesVersion,s.simulation.rulesVersion)
+ assert.deepEqual(next.simulation.setup,s.simulation.setup)
+})
+test('axis orientation approaches shifted anchors for both sides',()=>{
+ const s=createTeamSimulation(7);s.simulation.holder=null;s.simulation.ball={x:20,y:0.11,z:0}
+ const next=run(s,120)
+ assert.ok(next.simulation.bodies['home-2'].x>s.simulation.bodies['home-2'].x)
+ assert.ok(next.simulation.bodies['home-2'].z<s.simulation.bodies['home-2'].z)
+ assert.ok(next.simulation.bodies['away-2'].z>s.simulation.bodies['away-2'].z)
+})
+test('keeper lateral tracking bounds and no teleport',()=>{
+ let s=createTeamSimulation(42);s.simulation.holder=null;s.simulation.ball.x=28
+ for(let i=0;i<360;i++){
+  const next=stepTeamSimulation(s)
+  for(const id of ['home-0','away-0']){
+   const b=next.simulation.bodies[id],old=s.simulation.bodies[id]
+   assert.ok(Math.abs(b.x)<=3.1);assert.ok(Math.abs(b.z-old.z)<1e-8)
+   assert.ok(Math.hypot(b.x-old.x,b.z-old.z)<=7.6/60+1e-8)
+  }s=next
+ }
+ assert.ok(s.simulation.bodies['home-0'].x>0.1);assert.ok(s.simulation.bodies['away-0'].x>0.1)
+})
+test('both sides held pass one contact matches interaction authority',()=>{
+ for(const side of ['home','away'] as const){
+  let s=createTeamSimulation(42);const actor=`${side}-9`
+  s.simulation.holder={id:actor,side};s.simulation.ball=footContact(s.simulation.bodies[actor])
+  let contacts=0,starts=0
+  for(let i=0;i<40;i++){
+   s=stepTeamSimulation(s);contacts+=s.simulation.events.filter(e=>e.kind==='contact').length;starts+=s.simulation.events.filter(e=>e.kind==='kick-start').length
+   if(s.simulation.holder)assert.equal(s.simulation.holder.side,s.simulation.setup.players.find(p=>p.id===s.simulation.holder!.id)!.side)
+  }
+  assert.equal(starts,1);assert.equal(contacts,1);assert.equal(s.simulation.interaction!.lastContact!.playerId,actor)
+ }
+ // Held button edge behavior belongs to shared interaction, not a second kick scheduler.
+ const s=createTeamSimulation(2).simulation,input={...NEUTRAL_INPUT,passTargetId:'home-10'}
+ let interaction=s.interaction!,ball=s.ball,holder=s.holder,count=0
+ for(let tick=1;tick<=80;tick++){
+  const r=stepInteraction({previous:interaction,setup:s.setup,bodies:structuredClone(s.bodies),before:s.bodies,holder,ball,controlledId:'home-9',input,previousInput:tick===1?{...NEUTRAL_INPUT}:input,tick,playTick:tick})
+  interaction=r.interaction;ball=r.ball;holder=r.holder;count+=r.events.filter(e=>e.kind==='contact').length
+ }assert.equal(count,1)
+})
+test('30 60 144 jitter frame schedules retain every tick trajectory',()=>{
+ const expected=[];let s=createTeamSimulation(42)
+ for(let i=0;i<180;i++){s=stepTeamSimulation(s);expected.push(stateHash(s))}
+ for(const schedule of [[1/30],[1/60],[1/144],[0.004,0.031,0.009,0.072]]){
+  let clock={state:createTeamSimulation(42),pending:0},index=0,elapsed=0;const actual=[]
+  while(elapsed<3-1e-10){const delta=Math.min(schedule[index++%schedule.length],3-elapsed);elapsed+=delta
+   // Budget 1 permits observing each intermediate tick while retaining catch-up debt.
+   clock=advanceTeamClock(clock,delta,1);if(clock.state.simulation.tick>actual.length)actual.push(stateHash(clock.state))
+   while(clock.pending+1e-10>=1/60){clock=advanceTeamClock(clock,0,1);actual.push(stateHash(clock.state))}
+  }assert.deepEqual(actual,expected)
+ }
+})
+test('seed identity replay rejects malformed and tampered inputs rules config',()=>{
+ const r=recordTeamReplay(42,30)
+ assert.equal(stateHash(replayTeamSimulation(JSON.parse(JSON.stringify(r)))),r.finalStateHash)
+ assert.notEqual(stateHash(createTeamSimulation(42)),stateHash(createTeamSimulation(43)))
+ for(const patch of [{seed:43},{seed:undefined},{rulesVersion:'standread-football-m1.3-v2'},{config:{...r.config,hz:30}},{extra:1},{inputs:[{tick:2,mode:'automatic'}]},{inputs:[{tick:1,mode:'manual'}]},{finalStateHash:'00000000'},{initialStateHash:'00000000'},{trajectoryHash:'00000000'}])assert.throws(()=>replayTeamSimulation({...r,...patch}))
+ assert.throws(()=>createTeamSimulation(NaN));assert.throws(()=>recordTeamReplay(1,36001))
+})
+test('contacts rules authority once all22 no postmovement',()=>{
+ const source=readFileSync(new URL('./team.ts',import.meta.url),'utf8')
+ const s=createTeamSimulation(42);s.simulation.bodies['home-1']={...s.simulation.bodies['home-2']}
+ const n=stepTeamSimulation(s)
+ assert.ok(Math.hypot(n.simulation.bodies['home-1'].x-n.simulation.bodies['home-2'].x,n.simulation.bodies['home-1'].z-n.simulation.bodies['home-2'].z)>=0.639999)
+ // Independent direct composition oracle: reconstruct the same wishes, then call shared rules.
+ const bodies=Object.fromEntries(s.simulation.setup.players.map((p,i)=>{
+  const b=s.simulation.bodies[p.id],a=FORMATION[i%11],sign=p.side==='home'?1:-1,phase=((s.seed+i*17)%31-15)/100
+  let x=a.role==='GK'?Math.max(-3,Math.min(3,s.simulation.ball.x*.45)):sign*a.x+Math.max(-3,Math.min(3,s.simulation.ball.x*.08))+phase
+  let z=a.role==='GK'?sign*a.z:sign*a.z+Math.max(-5,Math.min(5,s.simulation.ball.z*.08))-sign*1.5
+  if(a.role!=='GK'){
+   if(p.id==='home-9'){x=b.x;z=b.z-8}
+   else if(p.id==='away-10'){x=s.simulation.ball.x;z=s.simulation.ball.z}
+   else if(p.side==='home')z-=4
+   x=Math.max(-30,Math.min(30,x));z=Math.max(-48,Math.min(48,z))
+  }
+  return [p.id,stepBody(b,(x-b.x)*.5,(z-b.z)*.5,false,1/60,a.role!=='GK')]
+ }))
+ const target=chooseReceiver(s.simulation,'home-9',bodies)
+ const direct=stepInteraction({previous:s.simulation.interaction!,setup:s.simulation.setup,bodies,before:s.simulation.bodies,holder:s.simulation.holder,ball:s.simulation.ball,controlledId:'home-9',input:{...NEUTRAL_INPUT,passTargetId:target},previousInput:s.simulation.previousInput,tick:1,playTick:1})
+ assert.deepEqual(n.simulation.bodies,direct.bodies);assert.deepEqual(n.simulation.ball,direct.ball);assert.deepEqual(n.simulation.events,direct.events)
+ assert.equal((source.match(/stepInteraction\(\{/g)||[]).length,1)
+ assert.equal((source.match(/stepBody\(/g)||[]).length,1)
+ assert.doesNotMatch(source,/stepSimulation\(/)
+
+})
+
+test('closest outfielders contest free ball and carrier advances goalward',()=>{
+ let s=createTeamSimulation(4);s.simulation.holder=null;s.simulation.ball={x:0,y:0.11,z:0}
+ const distance=(s:ReturnType<typeof createTeamSimulation>,id:string)=>Math.hypot(s.simulation.bodies[id].x,s.simulation.bodies[id].z)
+ const n=run(s,60)
+ for(const id of ['home-9','away-9'])assert.ok(distance(n,id)<distance(s,id))
+ for(const side of ['home','away'] as const){s=createTeamSimulation(4);s.simulation.tick=2;s.simulation.playTicks=2;s.simulation.holder={id:`${side}-9`,side};s.simulation.ball=footContact(s.simulation.bodies[`${side}-9`]);const n=run(s,30);assert.ok((n.simulation.bodies[`${side}-9`].z-s.simulation.bodies[`${side}-9`].z)*(side==='home'?-1:1)>0)}
+})
+test('away boundary restores canonical sides on opponent turnover and free claim',()=>{
+ for(const mode of ['turnover','free']){
+  const s=createTeamSimulation(42),actor='away-9',rival='home-4'
+  s.simulation.tick=2;s.simulation.playTicks=2
+  const body=s.simulation.bodies[actor]
+  const foot=footContact(body)
+  s.simulation.holder=mode==='free'?null:{id:actor,side:'away'}
+  s.simulation.controlledId=actor;s.simulation.ball=foot
+  s.simulation.bodies[rival]={...body,x:foot.x,z:foot.z}
+  const n=stepTeamSimulation(s)
+  assert.deepEqual(n.simulation.setup,s.simulation.setup)
+  assert.ok(n.simulation.holder)
+  assert.equal(n.simulation.holder!.side,'home')
+  assert.equal(n.simulation.holder!.id,rival)
+ }
+})
+test('step rejects seed config and rules identity faults; clock bounded debt',()=>{
+ const original=createTeamSimulation(42)
+ for(const patch of [
+  {seed:43},{config:{...original.config,hz:30}},{config:{...original.config,extra:1}},
+  {rulesVersion:'standread-football-m1.1-v1'},
+  {simulation:{...original.simulation,rulesVersion:'standread-football-m1.1-v1'}},
+ ])assert.throws(()=>stepTeamSimulation({...original,...patch} as unknown as ReturnType<typeof createTeamSimulation>))
+ const clock=advanceTeamClock({state:createTeamSimulation(42),pending:0},1,2)
+ assert.equal(clock.state.simulation.tick,2);assert.ok(clock.pending>.96)
+ for(const delta of [-1,NaN,Infinity])assert.throws(()=>advanceTeamClock(clock,delta))
+})
+test('tied loose ball preserves canonical shared priority regardless of actor or pending away kick',()=>{
+ for(const actor of ['home-9','away-9'])for(const pending of [false,true]){
+  const state=createTeamSimulation(42),s=state.simulation
+  s.tick=s.playTicks=2;s.holder=null;s.controlledId=actor;s.ball={x:0,y:0.11,z:0}
+  s.bodies['home-0']={x:-0.4,z:0,vx:0,vz:0,yaw:0}
+  s.bodies['away-0']={x:0.4,z:0,vx:0,vz:0,yaw:Math.PI}
+  if(pending)s.interaction!.kick={cancelAt:null,cancelFeet:null,kind:'pass',playerId:'away-9',targetId:'away-10',start:1,contact:11,released:false}
+  const before=structuredClone(state),next=stepTeamSimulation(state).simulation
+  assert.deepEqual(state,before)
+  // Feed equivalent motor output to canonical shared rules. These isolated disks do
+  // not overlap, so separation is idempotent; compare complete returned bodies too.
+  const bodies=structuredClone(next.bodies)
+  assert.equal(Math.hypot(bodies['home-0'].x,bodies['home-0'].z),Math.hypot(bodies['away-0'].x,bodies['away-0'].z))
+  const canonical=stepInteraction({previous:s.interaction!,setup:s.setup,bodies,before:s.bodies,holder:null,ball:s.ball,controlledId:'home-0',input:{...NEUTRAL_INPUT},previousInput:s.previousInput,tick:3,playTick:3})
+  assert.deepEqual(canonical.holder,{id:'home-0',side:'home'})
+  assert.deepEqual(next.holder,canonical.holder)
+  assert.deepEqual(next.bodies,canonical.bodies)
+  assert.deepEqual(next.ball,canonical.ball)
+  assert.deepEqual(next.events,canonical.events)
+  // Reusing rounded tick-boundary bodies can shift motion telemetry by nanounits.
+  // Possession, collision geometry, ball, events and kick lifecycle must match exactly.
+  assert.deepEqual({...next.interaction,motions:{}},{...canonical.interaction,motions:{}})
+  assert.deepEqual(next.setup,s.setup)
+  if(pending){assert.equal(next.interaction!.kick,null);assert.equal(next.interaction!.recoveries['away-9'].cancelAt,3);assert.ok(!next.events.some(e=>e.kind==='contact'))}
+ }
+})
+218:export function stateHash(value: unknown): string {
+219:  function canonical(item: unknown): string {
+222:    if (Array.isArray(item)) return `[${item.map(canonical).join(',')}]`
+224:      return `{${Object.keys(item).sort().map(key => `${JSON.stringify(key)}:${canonical((item as Record<string, unknown>)[key])}`).join(',')}}`
+229:  const text = canonical(value)
+--- experiments/m21/team.baseline.test.ts	2026-10-29 20:38:14
++++ experiments/m21/team.test.ts	2026-10-29 20:43:19
+@@ -1,10 +1,11 @@
+ import {test} from 'node:test'
+ import assert from 'node:assert/strict'
+ import {readFileSync} from 'node:fs'
+-import {createTeamSimulation,stepTeamSimulation,advanceTeamClock,recordTeamReplay,replayTeamSimulation,FORMATION,TEAM_RULES} from './team.baseline.ts'
++import {createTeamSimulation,stepTeamSimulation,advanceTeamClock,recordTeamReplay,replayTeamSimulation,FORMATION,TEAM_RULES} from './team.ts'
+ import {stateHash,NEUTRAL_INPUT} from '../../lib/league/simulation.ts'
+-import {stepBody} from '../../lib/league/motor.ts'
+-import {stepInteraction,footContact} from '../../lib/league/football-interaction.ts'
++import {chooseReceiver} from './tactics.ts'
++import {stepBody} from './motor.ts'
++import {stepInteraction,footContact} from './interaction.ts'
+ function run(s= createTeamSimulation(42),n=60){for(let i=0;i<n;i++)s=stepTeamSimulation(s);return s}
+ function freeze(o:unknown){if(o&&typeof o==='object'){Object.freeze(o);Object.values(o).forEach(freeze)}return o}
+ test('clone immutability and 22 active canonical formation roles',()=>{
+@@ -76,7 +77,7 @@
+  assert.throws(()=>createTeamSimulation(NaN));assert.throws(()=>recordTeamReplay(1,36001))
+ })
+ test('contacts rules authority once all22 no postmovement',()=>{
+- const source=readFileSync(new URL('./team.baseline.ts',import.meta.url),'utf8')
++ const source=readFileSync(new URL('./team.ts',import.meta.url),'utf8')
+  const s=createTeamSimulation(42);s.simulation.bodies['home-1']={...s.simulation.bodies['home-2']}
+  const n=stepTeamSimulation(s)
+  assert.ok(Math.hypot(n.simulation.bodies['home-1'].x-n.simulation.bodies['home-2'].x,n.simulation.bodies['home-1'].z-n.simulation.bodies['home-2'].z)>=0.639999)
+@@ -93,7 +94,7 @@
+   }
+   return [p.id,stepBody(b,(x-b.x)*.5,(z-b.z)*.5,false,1/60,a.role!=='GK')]
+  }))
+- const target=s.simulation.setup.players.filter(p=>p.side==='home'&&p.id!=='home-9'&&!p.id.endsWith('-0'))[42%9].id
++ const target=chooseReceiver(s.simulation,'home-9',bodies)
+  const direct=stepInteraction({previous:s.simulation.interaction!,setup:s.simulation.setup,bodies,before:s.simulation.bodies,holder:s.simulation.holder,ball:s.simulation.ball,controlledId:'home-9',input:{...NEUTRAL_INPUT,passTargetId:target},previousInput:s.simulation.previousInput,tick:1,playTick:1})
+  assert.deepEqual(n.simulation.bodies,direct.bodies);assert.deepEqual(n.simulation.ball,direct.ball);assert.deepEqual(n.simulation.events,direct.events)
+  assert.equal((source.match(/stepInteraction\(\{/g)||[]).length,1)
+
+codex
+All 33 permitted tests passed, including the new lane, corner and integrated avoidance cases. The initial review’s two HOLD findings appear corrected. I’m independently checking those reproductions, replay serialization and artifact consistency; the retained composition oracle still uses old pursuit clamps and omits avoidance, which limits its coverage.
+exec
+/bin/zsh -lc "node --experimental-strip-types --input-type=module -e 'import assert from \"node:assert/strict\"; import {readFileSync} from \"node:fs\"; import {createHash} from \"node:crypto\"; import {createTeamSimulation as create,stepTeamSimulation as step,advanceTeamClock as advance} from \"./experiments/m21/team.ts\"; import {scoreReceivers,LIMIT_X,LIMIT_Z} from \"./experiments/m21/tactics.ts\"; import {stateHash} from \"./lib/league/simulation.ts\"; const root=\"docs/quality/m2-1/remediation/\"; const report=JSON.parse(readFileSync(root+\"after.json\")); const perf=JSON.parse(readFileSync(root+\"performance-after.json\")); for(const [p,h] of Object.entries(report.sources))assert.equal(createHash(\"sha256\").update(readFileSync(p)).digest(\"hex\"),h); for(const [p,h] of Object.entries(perf.sourceHashes))assert.equal(createHash(\"sha256\").update(readFileSync(\"experiments/m21/\"+p)).digest(\"hex\"),h); let corners=[]; for(const xs of [-1,1])for(const zs of [-1,1]){let s=create(42); const x=xs*LIMIT_X,z=zs*LIMIT_Z; for(const b of Object.values(s.simulation.bodies)){b.x=x;b.z=z;} s.simulation.holder=null;s.simulation.ball={x,y:.11,z};s=step(s);const bs=Object.values(s.simulation.bodies); const max=Math.max(...bs.map(b=>Math.hypot(b.x-x,b.z-z)));let min=Infinity;for(let i=0;i<22;i++)for(let j=i+1;j<22;j++)min=Math.min(min,Math.hypot(bs[i].x-bs[j].x,bs[i].z-bs[j].z));assert.ok(max<=4&&min>=.64-1e-6);corners.push({xs,zs,max,min});} let lanes=[];for(const sign of [-1,1]){const s=create(42).simulation,side=sign===1?\"home\":\"away\",actor=side+\"-9\",receiver=side+\"-7\";for(const b of Object.values(s.bodies)){b.x=28;b.z=25*sign;}s.bodies[actor].x=0;s.bodies[actor].z=0;s.bodies[receiver].x=0;s.bodies[receiver].z=-30*sign;for(const z of [-1,-29,-31,1]){s.bodies[(side===\"home\"?\"away\":\"home\")+\"-1\"].x=.7;s.bodies[(side===\"home\"?\"away\":\"home\")+\"-1\"].z=z*sign;const score=scoreReceivers(s,actor,s.bodies).find(p=>p.id===receiver);if(z<0)assert.equal(score.viable,false);lanes.push({side,z,lane:score.lane,viable:score.viable});}}let comparisons=0,roundtrips=0;for(const seed of [4,42,43]){let s=create(seed),expected=[];for(let i=0;i<600;i++){s=step(s);expected.push(stateHash(s));const copy=JSON.parse(JSON.stringify(s));assert.equal(stateHash(copy),stateHash(s));assert.equal(stateHash(step(copy)),stateHash(step(s)));roundtrips++;}assert.equal(expected.at(-1),report.replay.find(r=>r.seed===seed).finalHash);for(const schedule of [[1/30],[1/60],[1/144],[.004,.031,.009,.072]]){let c={state:create(seed),pending:0},elapsed=0,index=0,actual=[];while(elapsed<10-1e-10){const delta=Math.min(schedule[index++%schedule.length],10-elapsed);elapsed+=delta;const tick=c.state.simulation.tick;c=advance(c,delta,1);if(c.state.simulation.tick"'!==tick)actual.push(stateHash(c.state));while(c.pending+1e-10>=1/60){c=advance(c,0,1);actual.push(stateHash(c.state));}}assert.deepEqual(actual,expected);comparisons++;}}const s=create(42),a=stateHash(s);s.simulation.interaction.blockedClaims=["home-9"];assert.notEqual(stateHash(s),a);const traces=JSON.parse(readFileSync(root+"traces-after.json"));for(const run of report.runs){let s=create(run.seed),transitions=[];for(let i=0;i<1800;i++){const old=s;s=step(s);const q=s.simulation;if(old.simulation.holder?.id!==q.holder?.id||q.events.length)transitions.push({tick:q.tick,from:old.simulation.holder,to:q.holder,events:q.events,ball:q.ball,blockedBefore:old.simulation.interaction.blockedClaims??[],blockedAfter:q.interaction.blockedClaims??[]});}assert.equal(stateHash(s),run.finalHash);assert.deepEqual(transitions,traces.find(r=>r.seed===run.seed).transitions);}console.log(JSON.stringify({corners,lanes,comparisons,roundtrips,sourceHashesMatch:true,tracesAndFinalHashesMatch:true,blockedClaimsHashSensitive:true}));'"'" in /Users/favl/workspace/standread-m21-benchmark
+ exited 1 in 58ms:
+(node:42940) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at file:///Users/favl/workspace/standread-m21-benchmark/[eval1]:1:1864
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:262:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:259:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.5.0
+
+exec
+/bin/zsh -lc "node --experimental-strip-types --input-type=module -e 'import assert from \"node:assert/strict\";import {readFileSync} from \"node:fs\";import {createHash} from \"node:crypto\";import {createTeamSimulation as create,stepTeamSimulation as step,advanceTeamClock as advance} from \"./experiments/m21/team.ts\";import {scoreReceivers,LIMIT_X,LIMIT_Z} from \"./experiments/m21/tactics.ts\";import {stateHash} from \"./lib/league/simulation.ts\";const root=\"docs/quality/m2-1/remediation/\",report=JSON.parse(readFileSync(root+\"after.json\")),perf=JSON.parse(readFileSync(root+\"performance-after.json\"));for(const [p,h] of Object.entries(report.sources))assert.equal(createHash(\"sha256\").update(readFileSync(p)).digest(\"hex\"),h);for(const [p,h] of Object.entries(perf.sourceHashes))assert.equal(createHash(\"sha256\").update(readFileSync(\"experiments/m21/\"+p)).digest(\"hex\"),h);let corners=[];for(const xs of [-1,1])for(const zs of [-1,1]){let s=create(42);const x=xs*LIMIT_X,z=zs*LIMIT_Z;for(const b of Object.values(s.simulation.bodies)){b.x=x;b.z=z;}s.simulation.holder=null;s.simulation.ball={x,y:.11,z};s=step(s);const bs=Object.values(s.simulation.bodies);const max=Math.max(...bs.map(b=>Math.hypot(b.x-x,b.z-z)));let min=Infinity;for(let i=0;i<22;i++)for(let j=i+1;j<22;j++)min=Math.min(min,Math.hypot(bs[i].x-bs[j].x,bs[i].z-bs[j].z));assert.ok(max<=4&&min>=.64-1e-6);corners.push({xs,zs,max,min});}let lanes=[];for(const sign of [-1,1]){const s=create(42).simulation,side=sign===1?\"home\":\"away\",actor=side+\"-9\",receiver=side+\"-7\";for(const b of Object.values(s.bodies)){b.x=28;b.z=25*sign;}s.bodies[actor].x=0;s.bodies[actor].z=0;s.bodies[receiver].x=0;s.bodies[receiver].z=-30*sign;for(const z of [-1,-29]){const b=s.bodies[(side===\"home\"?\"away\":\"home\")+\"-1\"];b.x=.7;b.z=z*sign;const score=scoreReceivers(s,actor,s.bodies).find(p=>p.id===receiver);assert.equal(score.viable,false);lanes.push({side,z,lane:score.lane});}}let comparisons=0,roundtrips=0;for(const seed of [4,42,43]){let s=create(seed),expected=[];for(let i=0;i<600;i++){s=step(s);expected.push(stateHash(s));const copy=JSON.parse(JSON.stringify(s));assert.equal(stateHash(copy),stateHash(s));assert.equal(stateHash(step(copy)),stateHash(step(s)));roundtrips++;}assert.equal(expected.at(-1),report.replay.find(r=>r.seed===seed).finalHash);for(const schedule of [[1/30],[1/60],[1/144],[.004,.031,.009,.072]]){let c={state:create(seed),pending:0},elapsed=0,index=0,actual=[];while(elapsed<10-1e-10){const delta=Math.min(schedule[index++%schedule.length],10-elapsed);elapsed+=delta;const tick=c.state.simulation.tick;c=advance(c,delta,1);if(c.state.simulation.tick"'!==tick)actual.push(stateHash(c.state));while(c.pending+1e-10>=1/60){c=advance(c,0,1);actual.push(stateHash(c.state));}}assert.deepEqual(actual,expected);comparisons++;}}const s=create(42),a=stateHash(s);s.simulation.interaction.blockedClaims=["home-9"];assert.notEqual(stateHash(s),a);const traces=JSON.parse(readFileSync(root+"traces-after.json"));for(const run of report.runs){let s=create(run.seed),transitions=[];for(let i=0;i<1800;i++){const old=s;s=step(s);const q=s.simulation;if(old.simulation.holder?.id!==q.holder?.id||q.events.length)transitions.push({tick:q.tick,from:old.simulation.holder,to:q.holder,events:q.events,ball:q.ball,blockedBefore:old.simulation.interaction.blockedClaims??[],blockedAfter:q.interaction.blockedClaims??[]});}assert.equal(stateHash(s),run.finalHash);assert.deepEqual(transitions,traces.find(r=>r.seed===run.seed).transitions);}console.log(JSON.stringify({corners,lanes,comparisons,roundtrips,sourceHashesMatch:true,tracesAndFinalHashesMatch:true,blockedClaimsHashSensitive:true}));'"'" in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 4829ms:
+(node:42992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"corners":[{"xs":-1,"zs":-1,"max":3.2000010000000016,"min":0.6400001999999958},{"xs":-1,"zs":1,"max":3.620387851045972,"min":0.6400001999999958},{"xs":1,"zs":-1,"max":3.620387851045972,"min":0.6400001999999958},{"xs":1,"zs":1,"max":3.620387851045972,"min":0.6400001999999958}],"lanes":[{"side":"away","z":-1,"lane":0.7},{"side":"away","z":-29,"lane":0.7},{"side":"home","z":-1,"lane":0.7},{"side":"home","z":-29,"lane":0.7}],"comparisons":12,"roundtrips":1800,"sourceHashesMatch":true,"tracesAndFinalHashesMatch":true,"blockedClaimsHashSensitive":true}
+
+exec
+/bin/zsh -lc "node --experimental-strip-types --input-type=module -e 'import assert from \"node:assert/strict\";import {createTeamSimulation} from \"./experiments/m21/team.ts\";import {stepInteraction,footContact} from \"./experiments/m21/interaction.ts\";import {NEUTRAL_INPUT} from \"./lib/league/simulation.ts\";const s=createTeamSimulation(42).simulation;for(const [i,b] of Object.values(s.bodies).entries()){b.x=20+(i%3);b.z=20+Math.floor(i/3);}s.bodies[\"home-9\"]={x:0,z:0,vx:0,vz:0,yaw:0};s.bodies[\"away-9\"]={x:.6,z:-.3,vx:0,vz:0,yaw:Math.PI};s.bodies[\"home-10\"]={x:-.6,z:-.3,vx:0,vz:0,yaw:0};let holder={id:\"home-9\",side:\"home\"},ball=footContact(s.bodies[holder.id]),previous=s.interaction;const run=(tick,input=NEUTRAL_INPUT)=>{const r=stepInteraction({previous,setup:s.setup,bodies:structuredClone(s.bodies),before:s.bodies,holder,ball,controlledId:holder?.id??\"home-9\",input,previousInput:NEUTRAL_INPUT,tick,playTick:tick});previous=r.interaction;holder=r.holder;ball=r.ball;return r;};run(2);assert.equal(holder.id,\"away-9\");assert.ok(previous.blockedClaims.includes(\"home-9\")&&previous.blockedClaims.includes(\"home-10\"));for(let t=3;t<10;t++){ball=footContact(s.bodies[\"away-9\"]);run(t);assert.equal(holder.id,\"away-9\");}holder=null;ball={x:.13,y:.11,z:-.42};run(10);assert.notEqual(holder?.id,\"home-9\");s.bodies[\"home-9\"].x=10;s.bodies[\"home-9\"].z=10;run(11);assert.ok("'!previous.blockedClaims.includes("home-9"));console.log("Three contestants: turnover blocks both losers, loose release preserves eligibility, geometric exit rearms: PASS");'"'" in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 55ms:
+(node:43047) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Three contestants: turnover blocks both losers, loose release preserves eligibility, geometric exit rearms: PASS
+
+exec
+/bin/zsh -lc 'shasum -a 256 experiments/m21/{team,tactics,interaction,motor}.ts; nl -ba experiments/m21/tactics.ts | head -85; git diff HEAD -- lib; git ls-files --others --exclude-standard lib' in /Users/favl/workspace/standread-m21-benchmark
+ succeeded in 0ms:
+a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94  experiments/m21/team.ts
+d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201  experiments/m21/tactics.ts
+73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da  experiments/m21/interaction.ts
+9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da  experiments/m21/motor.ts
+     1	import type {Body} from './motor.ts'
+     2	import {HALF_WIDTH,HALF_LENGTH} from '../../lib/league/laws.ts'
+     3	import type {SimulationState} from '../../lib/league/simulation.ts'
+     4	export const LIMIT_X=HALF_WIDTH-.32, LIMIT_Z=HALF_LENGTH-.32
+     5	const clamp=(v:number,limit:number)=>Math.max(-limit,Math.min(limit,v))
+     6	export function pursuitTarget(s:SimulationState,id:string){
+     7	 const b=s.bodies[id],v=s.interaction!.velocity
+     8	 const horizon=Math.min(1,Math.hypot(b.x-s.ball.x,b.z-s.ball.z)/4.8)
+     9	 return {x:clamp(s.ball.x+v.x*horizon*.5,LIMIT_X),z:clamp(s.ball.z+v.z*horizon*.5,LIMIT_Z)}
+    10	}
+    11	export function avoidWish(bodies:Readonly<Record<string,Body>>,id:string,x:number,z:number){
+    12	 const b=bodies[id]
+    13	 let ax=0,az=0
+    14	 for(const [other,p] of Object.entries(bodies)){
+    15	  if(other===id)continue
+    16	  const dx=b.x-p.x,dz=b.z-p.z,d=Math.hypot(dx,dz)
+    17	  if(d>=1.2||d===0)continue
+    18	  const gain=(1.2-d)*.45
+    19	  ax+=dx/d*gain;az+=dz/d*gain
+    20	 }
+    21	 return {x:x+ax,z:z+az}
+    22	}
+    23	/** Stable projection in canonical player order; early exit makes sparse starts cheap. */
+    24	export function resolveSeparation(bodies:Record<string,Body>,ids:readonly string[]){
+    25	 for(const id of ids){bodies[id].x=clamp(bodies[id].x,LIMIT_X);bodies[id].z=clamp(bodies[id].z,LIMIT_Z)}
+    26	 // A singular full-squad pile-up has no meaningful pair normals. Seed a
+    27	 // compact canonical lattice inside the pitch before relaxation; unlike a
+    28	 // collinear push chain, it has a bounded footprint even at a corner.
+    29	 if(ids.length>=3){
+    30	  const first=bodies[ids[0]]
+    31	  if(ids.every(id=>Math.hypot(bodies[id].x-first.x,bodies[id].z-first.z)<.05)){
+    32	   const spacing=.6400002,columns=Math.ceil(Math.sqrt(ids.length)),rows=Math.ceil(ids.length/columns)
+    33	   const cx=clamp(ids.reduce((sum,id)=>sum+bodies[id].x,0)/ids.length,LIMIT_X-(columns-1)*spacing/2)
+    34	   const cz=clamp(ids.reduce((sum,id)=>sum+bodies[id].z,0)/ids.length,LIMIT_Z-(rows-1)*spacing/2)
+    35	   ids.forEach((id,i)=>{bodies[id].x=cx+(i%columns-(columns-1)/2)*spacing;bodies[id].z=cz+(Math.floor(i/columns)-(rows-1)/2)*spacing})
+    36	  }
+    37	 }
+    38	 for(let iteration=0;iteration<512;iteration++){
+    39	  let penetration=0
+    40	  for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
+    41	   const p=bodies[ids[a]],q=bodies[ids[b]],dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz)
+    42	   if(d>=.6400002)continue
+    43	   penetration=Math.max(penetration,.6400002-d)
+    44	   const angle=(a*31+b*17)*2.399963229728653
+    45	   const nx=d>.01?dx/d:Math.cos(angle),nz=d>.01?dz/d:Math.sin(angle),correction=(.6400002-d)/2
+    46	   p.x=clamp(p.x-nx*correction,LIMIT_X);p.z=clamp(p.z-nz*correction,LIMIT_Z)
+    47	   q.x=clamp(q.x+nx*correction,LIMIT_X);q.z=clamp(q.z+nz*correction,LIMIT_Z)
+    48	   const closing=(q.vx-p.vx)*nx+(q.vz-p.vz)*nz
+    49	   if(closing<0){p.vx+=closing*nx/2;p.vz+=closing*nz/2;q.vx-=closing*nx/2;q.vz-=closing*nz/2}
+    50	  }
+    51	  if(penetration<1e-8)break
+    52	 }
+    53	}
+    54	export function scoreReceivers(s:SimulationState,actor:string,bodies:Record<string,Body>){
+    55	 const side=s.setup.players.find(p=>p.id===actor)!.side,origin=bodies[actor],sign=side==='home'?1:-1
+    56	 const rivals=s.setup.players.filter(p=>p.side!==side).map(p=>bodies[p.id])
+    57	 return s.setup.players.filter(p=>p.side===side&&p.id!==actor&&!p.id.endsWith('-0')).map(p=>{
+    58	  const target=bodies[p.id],dx=target.x-origin.x,dz=target.z-origin.z,distance=Math.hypot(dx,dz)
+    59	  let pressure=Infinity,lane=Infinity
+    60	  for(const rival of rivals){
+    61	   pressure=Math.min(pressure,Math.hypot(rival.x-target.x,rival.z-target.z))
+    62	   const t=distance?Math.max(0,Math.min(1,((rival.x-origin.x)*dx+(rival.z-origin.z)*dz)/(distance*distance))):0
+    63	   lane=Math.min(lane,Math.hypot(rival.x-origin.x-t*dx,rival.z-origin.z-t*dz))
+    64	  }
+    65	  const space=Math.min(6,pressure),progress=-sign*dz
+    66	  const viable=distance>=1.5&&distance<=35&&pressure>=1.2&&lane>=.8
+    67	  const score=space+Math.min(4,lane)*.7+progress*.08-distance*.03
+    68	  return {id:p.id,pressure,lane,space,progress,distance,viable,score}
+    69	 })
+    70	}
+    71	export function chooseReceiver(s:SimulationState,actor:string,bodies:Record<string,Body>){
+    72	 const candidates=scoreReceivers(s,actor,bodies).filter(p=>p.viable)
+    73	 let best:typeof candidates[number]|undefined
+    74	 for(const p of candidates)if(!best||p.score>best.score)best=p
+    75	 return best?.id??null
+    76	}
+
+codex
+**PASS for the registered four-defect remediation only.** Both initial HOLD findings are closed; no additional reproducible correctness blocker was found in this review.
+
+- **Lane eligibility:** Independent mirrored probes at the first and last portions of the passing segment returned lane clearance **0.7 m** and rejected the receiver. The full clamped-segment calculation closes the initial blind spot in [tactics.ts:62](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/tactics.ts:62).
+- **Corner separation:** Independently repeated authoritative 22-body coincidence at all four corners. Minimum separation was **0.6400002 m**; maximum displacement was **3.620388 m**, within the registered 4 m bound. The lattice initialization closes the initial excessive-displacement finding in [tactics.ts:29](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/tactics.ts:29).
+- **Possession:** The permitted tests passed turnover and immediate exit/reentry cases. An additional three-contestant probe confirmed that both losing contestants remain blocked across turnover and subsequent loose-ball adjudication, and geometric exit rearms eligibility.
+- **Recovery and avoidance:** Mirrored edge/rolling recovery, seed4 recovery, ordinary separation bounds, keeper tracking, and the new authoritative avoidance assertion passed.
+
+Exactly what ran:
+
+```text
+node --experimental-strip-types --test experiments/m21/behavior.test.ts experiments/m21/team.test.ts experiments/m21/team.baseline.test.ts
+```
+
+Result: **33/33 passed**.
+
+Additional read-only inline Node probes independently verified:
+
+- **12 schedules × 600 intermediate replay hashes**, across seeds 4/42/43.
+- **1,800 JSON round-trip and next-step equivalence comparisons**.
+- `interaction.blockedClaims` affects state hashing.
+- All recorded transitions in `traces-after.json` and all three 1,800-step final hashes match regenerated results.
+- Every source hash recorded in `after.json` and `performance-after.json` matches current files.
+
+One preliminary probe had an incorrect expectation for an opponent beyond the receiver; it stopped before replay verification. The corrected probe passed.
+
+Evidence limitations:
+
+- The retained composition oracle still uses old pursuit clamps and omits avoidance ([team.test.ts:84](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts:84)); its passing fixture is limited coverage. Separate behavioral tests cover these paths.
+- Performance was **not rerun**. The current five paired 10,000-step report records median p95 **0.147875 ms**, ratio **1.1209785014588183**, satisfying both registered bounds.
+- `mutations.json` reports **15/15 designated detections** with passing unmutated tests. I inspected that record but did not execute mutations.
+- Experimental v3 remains isolated through local motor/interaction imports. `git diff HEAD -- lib` and the untracked-production-file check were empty.
+
+Final SHA256 values, unchanged between opening and closing checks:
+
+```text
+team.ts
+a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94
+tactics.ts
+d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201
+interaction.ts
+73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da
+motor.ts
+9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da
+```
+
+Read the required quality gate and preregistration. This was a non-UI correctness review: no browser harness, writers, mutation runner, external services, edits or Git mutations were used. No all-20 UI certification, production acceptance, realistic match AI, keeper saves, release readiness or GPU FPS claim is made.
+tokens used
+46.783
+**PASS for the registered four-defect remediation only.** Both initial HOLD findings are closed; no additional reproducible correctness blocker was found in this review.
+
+- **Lane eligibility:** Independent mirrored probes at the first and last portions of the passing segment returned lane clearance **0.7 m** and rejected the receiver. The full clamped-segment calculation closes the initial blind spot in [tactics.ts:62](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/tactics.ts:62).
+- **Corner separation:** Independently repeated authoritative 22-body coincidence at all four corners. Minimum separation was **0.6400002 m**; maximum displacement was **3.620388 m**, within the registered 4 m bound. The lattice initialization closes the initial excessive-displacement finding in [tactics.ts:29](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/tactics.ts:29).
+- **Possession:** The permitted tests passed turnover and immediate exit/reentry cases. An additional three-contestant probe confirmed that both losing contestants remain blocked across turnover and subsequent loose-ball adjudication, and geometric exit rearms eligibility.
+- **Recovery and avoidance:** Mirrored edge/rolling recovery, seed4 recovery, ordinary separation bounds, keeper tracking, and the new authoritative avoidance assertion passed.
+
+Exactly what ran:
+
+```text
+node --experimental-strip-types --test experiments/m21/behavior.test.ts experiments/m21/team.test.ts experiments/m21/team.baseline.test.ts
+```
+
+Result: **33/33 passed**.
+
+Additional read-only inline Node probes independently verified:
+
+- **12 schedules × 600 intermediate replay hashes**, across seeds 4/42/43.
+- **1,800 JSON round-trip and next-step equivalence comparisons**.
+- `interaction.blockedClaims` affects state hashing.
+- All recorded transitions in `traces-after.json` and all three 1,800-step final hashes match regenerated results.
+- Every source hash recorded in `after.json` and `performance-after.json` matches current files.
+
+One preliminary probe had an incorrect expectation for an opponent beyond the receiver; it stopped before replay verification. The corrected probe passed.
+
+Evidence limitations:
+
+- The retained composition oracle still uses old pursuit clamps and omits avoidance ([team.test.ts:84](/Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts:84)); its passing fixture is limited coverage. Separate behavioral tests cover these paths.
+- Performance was **not rerun**. The current five paired 10,000-step report records median p95 **0.147875 ms**, ratio **1.1209785014588183**, satisfying both registered bounds.
+- `mutations.json` reports **15/15 designated detections** with passing unmutated tests. I inspected that record but did not execute mutations.
+- Experimental v3 remains isolated through local motor/interaction imports. `git diff HEAD -- lib` and the untracked-production-file check were empty.
+
+Final SHA256 values, unchanged between opening and closing checks:
+
+```text
+team.ts
+a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94
+tactics.ts
+d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201
+interaction.ts
+73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da
+motor.ts
+9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da
+```
+
+Read the required quality gate and preregistration. This was a non-UI correctness review: no browser harness, writers, mutation runner, external services, edits or Git mutations were used. No all-20 UI certification, production acceptance, realistic match AI, keeper saves, release readiness or GPU FPS claim is made.

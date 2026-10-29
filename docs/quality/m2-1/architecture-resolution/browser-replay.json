@@ -1,0 +1,1285 @@
+{
+  "rulesVersion": "standread-football-m2.1-v3",
+  "provenance": "synthetic-simulation",
+  "seed": 334461,
+  "initialState": {
+    "rulesVersion": "standread-football-m2.1-v3",
+    "provenance": "synthetic-simulation",
+    "seed": 334461,
+    "setup": {
+      "players": [
+        {
+          "id": "home-0",
+          "side": "home",
+          "body": {
+            "x": 0,
+            "z": 49,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-1",
+          "side": "home",
+          "body": {
+            "x": -23,
+            "z": 32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-2",
+          "side": "home",
+          "body": {
+            "x": -8,
+            "z": 32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-3",
+          "side": "home",
+          "body": {
+            "x": 8,
+            "z": 32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-4",
+          "side": "home",
+          "body": {
+            "x": 23,
+            "z": 32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-5",
+          "side": "home",
+          "body": {
+            "x": -23,
+            "z": 15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-6",
+          "side": "home",
+          "body": {
+            "x": -8,
+            "z": 15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-7",
+          "side": "home",
+          "body": {
+            "x": 8,
+            "z": 15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-8",
+          "side": "home",
+          "body": {
+            "x": 23,
+            "z": 15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-9",
+          "side": "home",
+          "body": {
+            "x": -9,
+            "z": 3,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "home-10",
+          "side": "home",
+          "body": {
+            "x": 9,
+            "z": 3,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 0
+          }
+        },
+        {
+          "id": "away-0",
+          "side": "away",
+          "body": {
+            "x": 0,
+            "z": -49,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-1",
+          "side": "away",
+          "body": {
+            "x": 23,
+            "z": -32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-2",
+          "side": "away",
+          "body": {
+            "x": 8,
+            "z": -32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-3",
+          "side": "away",
+          "body": {
+            "x": -8,
+            "z": -32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-4",
+          "side": "away",
+          "body": {
+            "x": -23,
+            "z": -32,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-5",
+          "side": "away",
+          "body": {
+            "x": 23,
+            "z": -15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-6",
+          "side": "away",
+          "body": {
+            "x": 8,
+            "z": -15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-7",
+          "side": "away",
+          "body": {
+            "x": -8,
+            "z": -15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-8",
+          "side": "away",
+          "body": {
+            "x": -23,
+            "z": -15,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-9",
+          "side": "away",
+          "body": {
+            "x": 9,
+            "z": -3,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        },
+        {
+          "id": "away-10",
+          "side": "away",
+          "body": {
+            "x": -9,
+            "z": -3,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 3.141592653589793
+          }
+        }
+      ],
+      "controlledId": "home-9",
+      "holder": {
+        "side": "home",
+        "id": "home-9"
+      },
+      "ball": {
+        "x": -9,
+        "y": 0.11,
+        "z": 3
+      },
+      "team": {
+        "revision": "m21-policy-v1",
+        "control": "human",
+        "roles": {
+          "home-0": "GK",
+          "home-1": "D",
+          "home-2": "D",
+          "home-3": "D",
+          "home-4": "D",
+          "home-5": "M",
+          "home-6": "M",
+          "home-7": "M",
+          "home-8": "M",
+          "home-9": "F",
+          "home-10": "F",
+          "away-0": "GK",
+          "away-1": "D",
+          "away-2": "D",
+          "away-3": "D",
+          "away-4": "D",
+          "away-5": "M",
+          "away-6": "M",
+          "away-7": "M",
+          "away-8": "M",
+          "away-9": "F",
+          "away-10": "F"
+        }
+      }
+    },
+    "tick": 0,
+    "playTicks": 0,
+    "paused": false,
+    "controlledId": "home-9",
+    "bodies": {
+      "home-0": {
+        "x": 0,
+        "z": 49,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-1": {
+        "x": -23,
+        "z": 32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-2": {
+        "x": -8,
+        "z": 32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-3": {
+        "x": 8,
+        "z": 32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-4": {
+        "x": 23,
+        "z": 32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-5": {
+        "x": -23,
+        "z": 15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-6": {
+        "x": -8,
+        "z": 15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-7": {
+        "x": 8,
+        "z": 15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-8": {
+        "x": 23,
+        "z": 15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-9": {
+        "x": -9,
+        "z": 3,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "home-10": {
+        "x": 9,
+        "z": 3,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 0
+      },
+      "away-0": {
+        "x": 0,
+        "z": -49,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-1": {
+        "x": 23,
+        "z": -32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-2": {
+        "x": 8,
+        "z": -32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-3": {
+        "x": -8,
+        "z": -32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-4": {
+        "x": -23,
+        "z": -32,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-5": {
+        "x": 23,
+        "z": -15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-6": {
+        "x": 8,
+        "z": -15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-7": {
+        "x": -8,
+        "z": -15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-8": {
+        "x": -23,
+        "z": -15,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-9": {
+        "x": 9,
+        "z": -3,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      },
+      "away-10": {
+        "x": -9,
+        "z": -3,
+        "vx": 0,
+        "vz": 0,
+        "yaw": 3.141592654
+      }
+    },
+    "holder": {
+      "side": "home",
+      "id": "home-9"
+    },
+    "ball": {
+      "x": -8.87,
+      "y": 0.11,
+      "z": 2.58
+    },
+    "action": {
+      "move": "idle",
+      "age": 0
+    },
+    "movedId": null,
+    "possessionLock": 0,
+    "interaction": {
+      "kick": null,
+      "recoveries": {},
+      "releaseOwner": null,
+      "releaseUntil": 0,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "roll": 0,
+      "lastContact": null,
+      "motions": {
+        "home-0": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-1": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-2": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-3": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-4": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-5": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-6": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-7": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-8": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-9": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "home-10": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-0": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-1": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-2": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-3": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-4": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-5": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-6": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-7": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-8": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-9": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        },
+        "away-10": {
+          "state": "idle",
+          "weights": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "speed": 0,
+          "turn": 0
+        }
+      },
+      "blockedClaims": [],
+      "receiving": null
+    },
+    "team": {
+      "revision": "m21-policy-v1",
+      "control": "human",
+      "roles": {
+        "home-0": "GK",
+        "home-1": "D",
+        "home-2": "D",
+        "home-3": "D",
+        "home-4": "D",
+        "home-5": "M",
+        "home-6": "M",
+        "home-7": "M",
+        "home-8": "M",
+        "home-9": "F",
+        "home-10": "F",
+        "away-0": "GK",
+        "away-1": "D",
+        "away-2": "D",
+        "away-3": "D",
+        "away-4": "D",
+        "away-5": "M",
+        "away-6": "M",
+        "away-7": "M",
+        "away-8": "M",
+        "away-9": "F",
+        "away-10": "F"
+      },
+      "phase": "home",
+      "previousActor": null,
+      "previousAction": {
+        "x": 0,
+        "z": 0,
+        "sprint": false,
+        "shoot": false,
+        "passTargetId": null,
+        "selectId": null,
+        "pause": false,
+        "reset": false
+      }
+    },
+    "flight": null,
+    "previousInput": {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": null,
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    "events": []
+  },
+  "initialStateHash": "5c3ab0cc",
+  "inputs": [
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": null,
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": null,
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": "home-6",
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": "home-6",
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "sprint": false,
+      "shoot": false,
+      "passTargetId": null,
+      "selectId": null,
+      "pause": false,
+      "reset": false
+    }
+  ],
+  "finalStateHash": "0b8968ee",
+  "trajectoryHash": "e1ba10e2"
+}

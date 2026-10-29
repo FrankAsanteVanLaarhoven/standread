@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-10-29T21:07:29.619550+00:00",
+  "sourceHashesMatch": true,
+  "baselineSourceAndOriginal11TestsPreserved": true,
+  "tests": {
+    "production": 264,
+    "baseline": 11,
+    "correctedInvariants": 11,
+    "behavior": 11
+  },
+  "mutations": {
+    "baseline": 8,
+    "corrected": 15
+  },
+  "extendedReplayComparisons": 12,
+  "registeredPerformanceGatePassed": true,
+  "browserTargetPassed": true,
+  "independentScopedPass": true,
+  "trackedProductionDiffEmpty": true,
+  "headUnchanged": "5a520b25a32373c17c19a928939974f2a65b2f1d",
+  "branch": "codex/standread-m21-benchmark",
+  "verdict": "M2.1_DESIGN_VERIFIED = PASS for registered four-defect experimental scope only"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "seed": 4,
+    "looseTicksBefore": 1790,
+    "looseTicksAfter": 1072,
+    "maxLooseEpisodeBefore": 1790,
+    "maxLooseEpisodeAfter": 406,
+    "teamChangesBefore": 0,
+    "teamChangesAfter": 1,
+    "reacquisitionsBefore": 0,
+    "reacquisitionsAfter": 9,
+    "passContactsBefore": 1,
+    "passContactsAfter": 10,
+    "ordinaryMinSeparationBefore": 0.6399999988816993,
+    "ordinaryMinSeparationAfter": 0.6400001989759626
+  },
+  {
+    "seed": 42,
+    "looseTicksBefore": 982,
+    "looseTicksAfter": 1424,
+    "maxLooseEpisodeBefore": 403,
+    "maxLooseEpisodeAfter": 454,
+    "teamChangesBefore": 278,
+    "teamChangesAfter": 3,
+    "reacquisitionsBefore": 6,
+    "reacquisitionsAfter": 7,
+    "passContactsBefore": 7,
+    "passContactsAfter": 8,
+    "ordinaryMinSeparationBefore": 0.6399999987767347,
+    "ordinaryMinSeparationAfter": 0.6400001991610672
+  },
+  {
+    "seed": 43,
+    "looseTicksBefore": 1181,
+    "looseTicksAfter": 1254,
+    "maxLooseEpisodeBefore": 432,
+    "maxLooseEpisodeAfter": 454,
+    "teamChangesBefore": 239,
+    "teamChangesAfter": 4,
+    "reacquisitionsBefore": 4,
+    "reacquisitionsAfter": 9,
+    "passContactsBefore": 4,
+    "passContactsAfter": 9,
+    "ordinaryMinSeparationBefore": 0.6399999989705137,
+    "ordinaryMinSeparationAfter": 0.6400001989763311
+  }
+]

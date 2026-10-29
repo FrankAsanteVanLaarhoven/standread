@@ -1,0 +1,6 @@
+
+/Users/favl/workspace/standread-m21-benchmark/scripts/freeze-m21-contract.mjs
+  17:28  error  'structuredClone' is not defined  no-undef
+
+✖ 1 problem (1 error, 0 warnings)
+

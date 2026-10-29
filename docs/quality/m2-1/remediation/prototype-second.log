@@ -1,0 +1,108 @@
+(node:41978) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (21.013125ms)
+✔ axis orientation approaches shifted anchors for both sides (19.296292ms)
+✔ keeper lateral tracking bounds and no teleport (49.767292ms)
+✔ both sides held pass one contact matches interaction authority (22.022333ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (221.849375ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (52.024375ms)
+✖ contacts rules authority once all22 no postmovement (2.829709ms)
+✔ closest outfielders contest free ball and carrier advances goalward (14.489542ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (1.005833ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.964083ms)
+✖ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (1.135291ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 591.954
+
+✖ failing tests:
+
+test at experiments/m21/team.test.ts:78:1
+✖ contacts rules authority once all22 no postmovement (2.829709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      'away-0': {
+        vx: -0.736887721,
+        vz: 0,
+        x: -0.012281462,
+  ...
+        vz: -0.2976593,
+  +     x: -8.040328826,
+  -     x: -8.040328813,
+        yaw: 0.125,
+  +     z: 31.679051516
+  -     z: 31.679051616
+      },
+      'home-10': {
+        vx: -0.013130735,
+        vz: -0.115925385,
+        x: 8.999781154,
+  ...
+        vz: -0.115756395,
+  +     x: -7.960536971,
+  -     x: -7.960536984,
+        yaw: 0.125,
+  +     z: 32.314058222
+  -     z: 32.314058123
+      },
+      'home-3': {
+        vx: -0.014545386,
+        vz: -0.115756395,
+        x: 7.999757577,
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts:98:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:786:18)
+      at Test.postRun (node:internal/test_runner/test:1238:19)
+      at Test.run (node:internal/test_runner/test:1166:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:786:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'home-0': { x: -0.012281462, z: 49, vx: -0.736887721, vz: 0, yaw: 0.133333333 }, 'home-1': { x: -8.040328826, z: 31.679051516, vx: -0.03740242, vz: -0.2976593, yaw: 0.125 }, 'home-2': { x: -7.960536971, z: 32.314058222, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-3': { x: 7.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-4': { x: 22.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-5': { x: -23.000242423, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-6': { x: -8.000240425, z: 14.998070477, vx: -0.014425497, vz: -0.115771396, yaw: 0.123964373 }, 'home-7': { x: 7.999757577, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-8': { x: 22.999770354, z: 14.998069164, vx: -0.013778762, vz: -0.115850148, yaw: 0.118379971 }, 'home-9': { x: -9, z: 2.998055556, vx: 0, vz: -0.116666667, yaw: -0.15 }, 'home-10': { x: 8.999781154, z: 2.99806791, vx: -0.013130735, vz: -0.115925385, yaw: 0.112788141 }, 'away-0': { x: -0.012281462, z: -49, vx: -0.736887721, vz: 0, yaw: 3.008259321 }, 'away-1': { x: 22.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-2': { x: 7.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-3': { x: -8.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-4': { x: -23.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-5': { x: 22.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-6': { x: 7.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-7': { x: -8.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-8': { x: -23.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-9': { x: 8.999757577, z: -2.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-10': { x: -8.999954712, z: -2.998056083, vx: 0.002717303, vz: 0.116635018, yaw: -3.118299376 } },
+    expected: { 'home-0': { x: -0.012281462, z: 49, vx: -0.736887721, vz: 0, yaw: 0.133333333 }, 'home-1': { x: -8.040328813, z: 31.679051616, vx: -0.03740242, vz: -0.2976593, yaw: 0.125 }, 'home-2': { x: -7.960536984, z: 32.314058123, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-3': { x: 7.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-4': { x: 22.999757577, z: 31.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-5': { x: -23.000242423, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-6': { x: -8.000240425, z: 14.998070477, vx: -0.014425497, vz: -0.115771396, yaw: 0.123964373 }, 'home-7': { x: 7.999757577, z: 14.998070727, vx: -0.014545386, vz: -0.115756395, yaw: 0.125 }, 'home-8': { x: 22.999770354, z: 14.998069164, vx: -0.013778762, vz: -0.115850148, yaw: 0.118379971 }, 'home-9': { x: -9, z: 2.998055556, vx: 0, vz: -0.116666667, yaw: -0.15 }, 'home-10': { x: 8.999781154, z: 2.99806791, vx: -0.013130735, vz: -0.115925385, yaw: 0.112788141 }, 'away-0': { x: -0.012281462, z: -49, vx: -0.736887721, vz: 0, yaw: 3.008259321 }, 'away-1': { x: 22.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-2': { x: 7.999757577, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-3': { x: -8.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-4': { x: -23.000242423, z: -31.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-5': { x: 22.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-6': { x: 7.999757577, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-7': { x: -8.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-8': { x: -23.000242423, z: -14.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-9': { x: 8.999757577, z: -2.998070727, vx: -0.014545386, vz: 0.115756395, yaw: 3.016592654 }, 'away-10': { x: -8.999954712, z: -2.998056083, vx: 0.002717303, vz: 0.116635018, yaw: -3.118299376 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/m21/team.test.ts:139:1
+✖ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (1.135291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   blockedClaims: [
+  +     'away-0'
+  +   ],
+      kick: null,
+      lastContact: null,
+      motions: {},
+      recoveries: {},
+      releaseOwner: null,
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts:160:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:786:18)
+      at Test.postRun (node:internal/test_runner/test:1238:19)
+      at Test.run (node:internal/test_runner/test:1166:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:786:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kick: null, recoveries: {}, releaseOwner: null, releaseUntil: 0, velocity: { x: 0, y: 0, z: 0 }, roll: 0, lastContact: null, motions: {}, blockedClaims: [ 'away-0' ] },
+    expected: { kick: null, recoveries: {}, releaseOwner: null, releaseUntil: 0, velocity: { x: 0, y: 0, z: 0 }, roll: 0, lastContact: null, motions: {} },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,88 @@
+{
+  "stage": "final",
+  "timestamp": "2026-10-29T22:40:08.842Z",
+  "node": "v25.5.0",
+  "warmup": 2000,
+  "samplesPerBatch": 10000,
+  "batches": [
+    {
+      "baseline": {
+        "p50": 0.11762500000008913,
+        "p95": 0.1418340000000171,
+        "p99": 0.19116699999995035
+      },
+      "integrated": {
+        "p50": 0.09283400000003894,
+        "p95": 0.11066600000003746,
+        "p99": 0.15791600000011385
+      }
+    },
+    {
+      "integrated": {
+        "p50": 0.0904579999996713,
+        "p95": 0.10575000000017099,
+        "p99": 0.15337499999986903
+      },
+      "baseline": {
+        "p50": 0.114875000000211,
+        "p95": 0.1262090000000171,
+        "p99": 0.17729199999939738
+      }
+    },
+    {
+      "baseline": {
+        "p50": 0.1157920000005106,
+        "p95": 0.1327500000006694,
+        "p99": 0.17566600000009203
+      },
+      "integrated": {
+        "p50": 0.08983299999999872,
+        "p95": 0.10404099999959726,
+        "p99": 0.1297919999997248
+      }
+    },
+    {
+      "integrated": {
+        "p50": 0.08974999999918509,
+        "p95": 0.10412499999983993,
+        "p99": 0.13116599999921164
+      },
+      "baseline": {
+        "p50": 0.11433299999953306,
+        "p95": 0.13591699999960838,
+        "p99": 0.1875419999996666
+      }
+    },
+    {
+      "baseline": {
+        "p50": 0.11345900000014808,
+        "p95": 0.14016600000104518,
+        "p99": 0.2012909999994008
+      },
+      "integrated": {
+        "p50": 0.08920899999975518,
+        "p95": 0.10808300000098825,
+        "p99": 0.1636659999985568
+      }
+    }
+  ],
+  "baselineMedianP95": 0.13591699999960838,
+  "integratedMedianP95": 0.10575000000017099,
+  "ratio": 0.7780483677573496,
+  "gate": {
+    "maxRatio": 1.25,
+    "maxP95Ms": 0.25
+  },
+  "passed": true,
+  "baselineProvenance": "Frozen pre-edit motor+interaction plus unchanged experimental-v2 team policy; hot baseline does not import modified handlers",
+  "scope": "Integrated authoritative22player stepping; no rendering/replay hashing",
+  "sourceHashes": {
+    "lib/league/simulation.ts": "f1370ebe4f393fa415c11f4e398ee2f9bddc31b5e0de01c95aa808b5a698a5be",
+    "lib/league/motor.ts": "2ef280f50eeae039d6c19085d702fc16f3aaf29ed05870cf27a1df923c854f10",
+    "lib/league/football-interaction.ts": "4d2fd8e56ac3e0c117ac61342e326e2b2b91a57bdb48f24a8f8b3e9396843257",
+    "experiments/m21/team.baseline.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "lib/league/team-contract.ts": "de0d9c97f787d44398185a0d2a0a2b8e6d607a1f09ae6a8a3f06a9b3fca7ee9f",
+    "lib/league/team-policy.ts": "b7efd516631206b8209536562ca8db48b7bbc1c2bc732b1771090296a176bead",
+    "lib/league/team-collision.ts": "f8738f816c2aeafc8c245202824ae588bc299c7387fdd19eb847a70401c1fe21"
+  }
+}

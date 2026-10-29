@@ -1,0 +1,23 @@
+(node:39760) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (21.31625ms)
+✔ axis orientation approaches shifted anchors for both sides (20.002167ms)
+✔ keeper lateral tracking bounds and no teleport (49.624458ms)
+✔ both sides held pass one contact matches interaction authority (22.452583ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (233.671209ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (55.635ms)
+✔ contacts rules authority once all22 no postmovement (0.885167ms)
+✔ closest outfielders contest free ball and carrier advances goalward (14.616417ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (1.002875ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.919125ms)
+✔ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (2.882041ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 618.949917

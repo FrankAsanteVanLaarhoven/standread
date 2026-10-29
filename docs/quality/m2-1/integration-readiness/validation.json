@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-10-29T21:30:59.408368+00:00",
+  "verdict": "M2.1_INTEGRATION_READY = HOLD",
+  "head": "5a520b25a32373c17c19a928939974f2a65b2f1d",
+  "branch": "codex/standread-m21-benchmark",
+  "allAcceptedManifestHashesUnchanged": true,
+  "acceptedManifestFilesVerified": 31,
+  "trackedDiffEmpty": true,
+  "noUntrackedProductionFiles": true,
+  "noProductionImportsOfExperimentalAuthority": true,
+  "productionTestsPassed": 264,
+  "experimentalTestsPassed": 33,
+  "extendedReplayComparisonsPassed": 12,
+  "counterfactualVariantsIncludingBaseline": 7,
+  "seededRollouts": 21,
+  "temporaryCopiesRemoved": true,
+  "newAuditLintPassed": true,
+  "newBrowserRun": false,
+  "newPerformanceMeasurement": false,
+  "authenticationDeploymentIngestionChanges": false,
+  "commitPushMergeDeploy": false
+}

@@ -1,0 +1,63 @@
+▲ Next.js 16.4.3 (webpack)
+✓ Running next.config.mjs took 16ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.0s
+  Skipping validation of types
+  Finished TypeScript config validation in 6ms ...
+  Collecting page data using 9 workers ...
+2026-10-29T22:40:36.096Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:40:36.096Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:40:36.096Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:40:36.116Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:40:36.116Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:40:36.131Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:40:36.131Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+  Generating static pages using 9 workers (0/22) ...
+  Generating static pages using 9 workers (5/22) 
+  Generating static pages using 9 workers (10/22) 
+  Generating static pages using 9 workers (16/22) 
+✓ Generating static pages using 9 workers (22/22) in 565ms
+(node:52292) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /account
+├ ƒ /api/auth/[...all]
+├ ƒ /api/decisions
+├ ƒ /api/entity-graph/[kind]/[id]
+├ ƒ /api/entity/[kind]/[id]
+├ ƒ /api/evidence/[fixtureId]
+├ ƒ /api/fixtures
+├ ƒ /api/fixtures/[id]
+├ ƒ /api/fixtures/[id]/brief
+├ ƒ /api/fixtures/[id]/reading
+├ ƒ /api/fpl/bootstrap-static
+├ ƒ /api/fpl/fixtures
+├ ƒ /api/graph
+├ ƒ /api/intelligence/link
+├ ƒ /api/intelligence/read
+├ ƒ /api/investigation
+├ ƒ /api/match/[id]
+├ ƒ /api/multiview
+├ ƒ /api/news
+├ ƒ /api/registry
+├ ƒ /api/status
+├ ƒ /api/tactical/[fixtureId]
+├ ƒ /api/tactical/[fixtureId]/scene
+├ ƒ /api/tactical/portrait
+├ ƒ /api/wire
+├ ƒ /api/workspace/[fixtureId]
+├ ƒ /app
+├ ƒ /play
+├ ƒ /sign-in
+└ ƒ /sign-up
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

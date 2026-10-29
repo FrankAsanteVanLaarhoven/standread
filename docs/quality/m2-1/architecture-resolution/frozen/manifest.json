@@ -1,0 +1,42 @@
+{
+  "lib/league/simulation.ts": {
+    "snapshot": "lib__league__simulation.ts.source",
+    "sha256": "32a4b80898206dd7afd1d25a92a782fa9ee696ec4f20af61ed616c56b8c3e7e2"
+  },
+  "lib/league/football-interaction.ts": {
+    "snapshot": "lib__league__football-interaction.ts.source",
+    "sha256": "76bd4a60ae981663b845305309e83c3d2a2d622c5be5efe8d4705a0420810002"
+  },
+  "lib/league/motor.ts": {
+    "snapshot": "lib__league__motor.ts.source",
+    "sha256": "139df6e7ffc5426fa8a6916b3fd4876a7756b09f6fd7b5706d723444b807c0e7"
+  },
+  "lib/league/play-session.ts": {
+    "snapshot": "lib__league__play-session.ts.source",
+    "sha256": "fc8c80c553eefad7ed6c3838469628a2ebef2fa560766e81d7aed7a16b7cda4b"
+  },
+  "experiments/m21/team.ts": {
+    "snapshot": "experiments__m21__team.ts.source",
+    "sha256": "a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94"
+  },
+  "experiments/m21/tactics.ts": {
+    "snapshot": "experiments__m21__tactics.ts.source",
+    "sha256": "d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201"
+  },
+  "experiments/m21/interaction.ts": {
+    "snapshot": "experiments__m21__interaction.ts.source",
+    "sha256": "73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da"
+  },
+  "experiments/m21/motor.ts": {
+    "snapshot": "experiments__m21__motor.ts.source",
+    "sha256": "9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da"
+  },
+  "experiments/m21/team.test.ts": {
+    "snapshot": "experiments__m21__team.test.ts.source",
+    "sha256": "e9d640107baad81aa066924cab70e06701e2447084de3258238c9aaf96a6ceb7"
+  },
+  "experiments/m21/behavior.test.ts": {
+    "snapshot": "experiments__m21__behavior.test.ts.source",
+    "sha256": "eee7f17dab2b09931ebc29956df3b5b2e50e4aff813d15a88975fd9554f301e5"
+  }
+}

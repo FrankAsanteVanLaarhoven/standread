@@ -48,7 +48,7 @@ export function turnTo(current: number, target: number, speed: number, dt: numbe
  * The camera does not change that. Time is the step, so the same wish held
  * longer travels further.
  */
-export function stepBody(body: Body, wishX: number, wishZ: number, sprint: boolean, dt: number, realistic = false): Body {
+export function stepBody(body: Body, wishX: number, wishZ: number, sprint: boolean, dt: number, realistic = false, edge = EDGE): Body {
   const step = Math.min(0.05, Math.max(0, dt))
   const wish = Math.hypot(wishX, wishZ)
   const top = sprint ? SPRINT : WALK
@@ -67,7 +67,7 @@ export function stepBody(body: Body, wishX: number, wishZ: number, sprint: boole
     const gain = distance ? Math.min(1, acceleration * step / distance) : 0
     let vx = body.vx + dx * gain, vz = body.vz + dz * gain
     if (!pushing && Math.hypot(vx, vz) < 0.04) { vx = 0; vz = 0 }
-    const limitX = HALF_WIDTH - EDGE, limitZ = HALF_LENGTH - EDGE
+    const limitX = HALF_WIDTH - edge, limitZ = HALF_LENGTH - edge
     const x = Math.max(-limitX, Math.min(limitX, body.x + vx * step))
     const z = Math.max(-limitZ, Math.min(limitZ, body.z + vz * step))
     if (Math.abs(x) === limitX && Math.sign(vx) === Math.sign(x)) vx = 0
@@ -81,8 +81,8 @@ export function stepBody(body: Body, wishX: number, wishZ: number, sprint: boole
     vx = 0
     vz = 0
   }
-  const x = Math.min(HALF_WIDTH - EDGE, Math.max(-HALF_WIDTH + EDGE, body.x + vx * step))
-  const z = Math.min(HALF_LENGTH - EDGE, Math.max(-HALF_LENGTH + EDGE, body.z + vz * step))
+  const x = Math.min(HALF_WIDTH - edge, Math.max(-HALF_WIDTH + edge, body.x + vx * step))
+  const z = Math.min(HALF_LENGTH - edge, Math.max(-HALF_LENGTH + edge, body.z + vz * step))
   const moving = Math.hypot(vx, vz) > 0.4
   const yaw = moving ? turnTo(body.yaw, facingYaw(vx, vz), 8, step) : body.yaw
   return { x, z, vx, vz, yaw }

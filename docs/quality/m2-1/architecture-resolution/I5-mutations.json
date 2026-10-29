@@ -1,0 +1,16 @@
+[
+  {
+    "name": "separation disabled",
+    "test": "separation resolves dense22",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "dense overlap remains"
+  },
+  {
+    "name": "eligibility disabled",
+    "test": "possession eligibility",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "continuous-contest reclaim oscillation"
+  }
+]

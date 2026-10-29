@@ -1,0 +1,1032 @@
+{
+  "timestamp": "2026-10-29T21:30:59.408368+00:00",
+  "scope": "Every untracked M2.1 source, runner and record in this worktree, including audit additions; mixed modules retain multiple classifications. Zero standalone renderer-only primary modules; browser shell is mixed driver/test infrastructure.",
+  "files": [
+    {
+      "path": "docs/quality/m2-1/ARCHITECTURE.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/BEHAVIOR-VERIFICATION.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/INDEPENDENT-REVIEW.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/QUALITY.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/RELEASE-AUDIT.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/REPORT.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/REVIEW-INITIAL.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/behavior-audit.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/behavior-audit.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/behavior-typecheck.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/benchmark.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/browser-benchmark.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/browser-lint.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/browser-run.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/core-lint.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/core-typecheck.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/desktop-1080p.png",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/focused-tests-first-attempt.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/focused-tests.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/ACCEPTANCE-SCENARIOS.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/CHANGE-INVENTORY.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/DEPENDENCIES.mmd",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/QUALITY.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/REPORT.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/audit-lint.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/experimental-tests.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/interface-probes.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/investigation.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/loose-ball-investigation.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/loose-ball-summary.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/production-tests.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/source-manifest.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/validation.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "audit-only",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/legacy-tests.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/lint.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/mobile.png",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/mutations.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/INDEPENDENT-REVIEW-INITIAL.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/INDEPENDENT-REVIEW.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/PREREGISTRATION.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/QUALITY.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/REMEDIATION-REPORT.md",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/after.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/after.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/baseline-mutations.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "archived-v2",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/before.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/before.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/behavior-first.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/browser-benchmark.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/browser.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/comparison.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/desktop-1080p.png",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/evidence-validation.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/legacy-tests.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/lint-first.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/lint.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mobile.png",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mutations-first.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mutations.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mutations.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-after.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-after.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-before.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-before.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/prototype-first.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/prototype-second.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/reviewer-prompt.txt",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/reviewer.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/source-manifest-final.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/tests-second.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/tests-third.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/trace-summary.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/traces-after.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/traces-before.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/typecheck-first.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/typecheck.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/source-manifest.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "docs/quality/m2-1/typecheck.log",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/behavior-audit.baseline.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "archived-v2",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/behavior-audit.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "archived-v2",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/behavior-remediation.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/behavior.test.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/benchmark.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "archived-v2",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/browser.tsx",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure",
+        "renderer-only behavior",
+        "simulation authority"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Benchmark UI renders snapshots, but lines8\u201323 also own the isolated team driver; cannot be classified wholly renderer-only.",
+      "symbolReferences": [
+        "clock/session cast:8/10",
+        "setInterval driver:14",
+        "Benchmark shell:24",
+        "m21Probe:36"
+      ]
+    },
+    {
+      "path": "experiments/m21/interaction.ts",
+      "primaryCategory": "simulation authority",
+      "categories": [
+        "simulation authority"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Initializes or integrates bodies/ball/ownership/lifecycle/replay; experimental only.",
+      "symbolReferences": [
+        "stepInteraction:95",
+        "blockedClaims:15",
+        "footGoals:22 (canonical recovery animation and presentation)"
+      ]
+    },
+    {
+      "path": "experiments/m21/motor.ts",
+      "primaryCategory": "simulation authority",
+      "categories": [
+        "simulation authority"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Initializes or integrates bodies/ball/ownership/lifecycle/replay; experimental only.",
+      "symbolReferences": [
+        "EDGE:9",
+        "stepBody:52",
+        "rememberBody/recallBody:13/17 (copied cache; not used by fixed-step prototype)"
+      ]
+    },
+    {
+      "path": "experiments/m21/performance-remediation.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/results.local.json",
+      "primaryCategory": "documentation",
+      "categories": [
+        "documentation"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Source-bound review, design, measurement, diagnostic or visual evidence; no runtime imports.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/tactics.ts",
+      "primaryCategory": "tactical policy",
+      "categories": [
+        "tactical policy",
+        "simulation authority"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Mixed module: pure pursuit/avoidance/receiver policy plus authoritative limits/collision projection.",
+      "symbolReferences": [
+        "pursuitTarget:6",
+        "avoidWish:11",
+        "resolveSeparation:24",
+        "scoreReceivers:54",
+        "chooseReceiver:71",
+        "LIMIT_X/LIMIT_Z:4"
+      ]
+    },
+    {
+      "path": "experiments/m21/team.baseline.test.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "archived-v2",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/team.baseline.ts",
+      "primaryCategory": "simulation authority",
+      "categories": [
+        "simulation authority"
+      ],
+      "scope": "archived-v2",
+      "reason": "Initializes or integrates bodies/ball/ownership/lifecycle/replay; experimental only.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/team.test.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "experiments/m21/team.ts",
+      "primaryCategory": "simulation authority",
+      "categories": [
+        "simulation authority",
+        "tactical policy"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Initializes or integrates bodies/ball/ownership/lifecycle/replay; experimental only.",
+      "symbolReferences": [
+        "createTeamSimulation:15",
+        "stepTeamSimulation:30",
+        "advanceTeamClock:65",
+        "recordTeamReplay:73",
+        "replayTeamSimulation:80"
+      ]
+    },
+    {
+      "path": "experiments/m21/trace-behavior.ts",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "scripts/audit-m21-integration.mjs",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "audit-only",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "scripts/benchmark-m21-browser.mjs",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "scripts/benchmark-m21-remediation-browser.mjs",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "scripts/test-m21-behavior-mutations.mjs",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "existing-m21-accepted-source-or-record",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    },
+    {
+      "path": "scripts/test-m21-mutations.mjs",
+      "primaryCategory": "test infrastructure",
+      "categories": [
+        "test infrastructure"
+      ],
+      "scope": "archived-v2",
+      "reason": "Offline tests, mutation/bundling/browser harness, timing, reproduction or audit runner; no shipped authority.",
+      "symbolReferences": []
+    }
+  ],
+  "primaryCategoryCounts": {
+    "documentation": 79,
+    "test infrastructure": 15,
+    "simulation authority": 4,
+    "tactical policy": 1
+  }
+}

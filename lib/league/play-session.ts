@@ -1,4 +1,5 @@
-import { advanceClock, M13_RULES, createClock, createSimulation, normalizeInput, recordReplay, replaySimulation, type SimulationInput, type SimulationReplay, type SimulationState } from './simulation.ts'
+import { advanceClock, M13_RULES, M21_RULES, createClock, createSimulation, normalizeInput, recordReplay, replaySimulation, type SimulationInput, type SimulationReplay, type SimulationState,type SimulationSetup,type RulesVersion } from './simulation.ts'
+import {createTeamSetup,type TeamConfig} from './team-contract.ts'
 import { BALL } from './laws.ts'
 
 export const TRAINING_SETUP = {
@@ -14,7 +15,16 @@ export const TRAINING_SETUP = {
 /** A single controller shared by both views. No renderer is allowed to step rules. */
 export class PlaySession {
   passAction = new PassAction()
-  clock = createClock(createSimulation(TRAINING_SETUP, 334461, M13_RULES))
+  clock:ReturnType<typeof createClock>
+  readonly setup:SimulationSetup
+  readonly seed:number
+  readonly rules:RulesVersion
+  constructor(options:{fullTeam?:boolean;seed?:number;control?:TeamConfig['control']}={}){
+    this.setup=options.fullTeam?createTeamSetup(options.control??'human'):TRAINING_SETUP
+    this.seed=options.seed??334461
+    this.rules=options.fullTeam?M21_RULES:M13_RULES
+    this.clock=createClock(createSimulation(this.setup,this.seed,this.rules))
+  }
   inputs: SimulationInput[] = []
   playback: SimulationReplay | null = null
   finished = false
@@ -23,29 +33,31 @@ export class PlaySession {
   get state(): SimulationState { return this.clock.state }
   advance(seconds: number, read: (state: Readonly<SimulationState>) => SimulationInput) {
     if (!this.running || this.finished) return
-    const remaining = this.playback ? this.playback.inputs.length - this.state.tick : 216000 - this.inputs.length
+    const remaining = this.playback ? this.playback.inputs.length - this.state.tick : (this.rules===M21_RULES?36000:216000) - this.inputs.length
     if (remaining <= 0) { this.finished = true; this.running = false; return }
+    const captured:SimulationInput[]=[]
     this.clock = advanceClock(this.clock, seconds, (_tick, state) => {
       const input = this.playback ? this.playback.inputs[state.tick] : normalizeInput(read(state))
-      if (!this.playback) this.inputs.push(input)
+      if (!this.playback) captured.push(input)
       return input
     }, Math.min(remaining, 120))
+    this.inputs.push(...captured)
     for (const event of this.clock.events) {
       if (event.playerId && ['pass', 'shoot'].includes(event.kind)) this.cues[event.playerId] = { tick: event.tick, kind: event.kind }
     }
     if (this.playback && this.state.tick === this.playback.inputs.length) { this.finished = true; this.running = false }
   }
-  record() { return recordReplay(TRAINING_SETUP, 334461, this.inputs, M13_RULES) }
+  record() { return recordReplay(this.setup, this.seed, this.inputs, this.rules) }
   replay() {
     const recording = this.record()
     replaySimulation(recording) // Verify before playback, never accept unchecked state.
-    this.clock = createClock(createSimulation(TRAINING_SETUP, recording.seed, recording.rulesVersion))
+    this.clock = createClock(createSimulation(this.setup, recording.seed, recording.rulesVersion))
     this.passAction = new PassAction()
     this.cues = {}; this.playback = recording; this.finished = false; this.running = true
   }
   reset() {
     this.passAction = new PassAction()
-    this.clock = createClock(createSimulation(TRAINING_SETUP, 334461, M13_RULES))
+    this.clock = createClock(createSimulation(this.setup, this.seed, this.rules))
     this.inputs = []; this.playback = null; this.cues = {}; this.finished = false; this.running = false
   }
 }
@@ -99,3 +111,6 @@ export function deviceInput(keys: ReadonlySet<string>, pad: Pad | null, state: R
   pass.observe(raw.passTargetId)
   return { ...raw, passTargetId: consume ? pass.consume(state.previousInput) : pass.target }
 }
+
+/** Rendering cannot obtain a gameplay mutator through its session interface. */
+export type SimulationReader={readonly state:Readonly<SimulationState>;readonly cues:Readonly<Record<string,{tick:number;kind:string}>>;readonly running:boolean}

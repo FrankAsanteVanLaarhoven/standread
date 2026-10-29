@@ -1,0 +1,8 @@
+{
+  "lib/league/simulation.ts": "9b39ff92692135275a0ae494f02b2758edc75c75537544f541dab3a138da0db9",
+  "lib/league/team-policy.ts": "5157b477821f75e1a6a5150a83cd2928f49c27b5325490a2cdf09a5cff89f861",
+  "lib/league/team-contract.ts": "e8a060c49c7081aa33e8decd9e97d79aa30eb61252976f038506f962a44fe7e1",
+  "lib/league/team-collision.ts": "f8738f816c2aeafc8c245202824ae588bc299c7387fdd19eb847a70401c1fe21",
+  "lib/league/football-interaction.ts": "b48638071e918e7e89cd7b4cccd5e566303ea5958a5b354e6f3a5f497c835e45",
+  "lib/league/motor.ts": "2ef280f50eeae039d6c19085d702fc16f3aaf29ed05870cf27a1df923c854f10"
+}
