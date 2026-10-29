@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { spawn } from 'node:child_process'
 import { freePort, localProcessEnv } from './auth-test-fixture.mjs'
+import { monitorRuntime } from './browser-runtime-guard.mjs'
 import { replaySimulation } from '../lib/league/simulation.ts'
 
 let origin = process.env.STANDREAD_TEST_ORIGIN
@@ -46,14 +47,17 @@ try {
         }
       }
     })
-    const errors = [], consoleErrors = [], failed = []
-    page.on('pageerror', e => errors.push(e.message))
-    page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()) })
-    page.on('response', r => { if (r.status() >= 400) failed.push({ path: new URL(r.url()).pathname, status: r.status() }) })
+    const runtime = monitorRuntime(page, origin)
+    if (process.env.STANDREAD_BROWSER_CONSOLE_MUTATION === 'application') {
+      await page.addInitScript(() => console.error('STANDREAD_UNEXPECTED_APPLICATION_ERROR'))
+    } else if (process.env.STANDREAD_BROWSER_CONSOLE_MUTATION === 'analytics-lookalike') {
+      await page.addInitScript(() => console.error('Failed to load resource: the server responded with a status of 404 (Not Found)'))
+    }
     await page.goto(origin + '/play')
     await page.getByRole('heading', { name: 'Don’t just watch. Enter the game.' }).waitFor()
     await page.locator('canvas').waitFor()
     await page.waitForTimeout(2000)
+    runtime.assertClean()
     const surface = page.getByLabel('Training controls', { exact: true })
     const renderer = page.getByTestId('training-renderer')
     const tickAfter = async tick => page.waitForFunction(tick => Number(globalThis.document.querySelector('[data-testid="training-renderer"]').getAttribute('data-tick')) > tick, tick, { timeout: 15000 })
@@ -210,14 +214,12 @@ try {
     const overflow = await page.evaluate(() => Math.max(0, globalThis.document.documentElement.scrollWidth - globalThis.innerWidth))
     assert.equal(overflow, 0)
     const resources = await page.evaluate(() => globalThis.performance.getEntriesByType('resource').filter(e => new URL(e.name).pathname.endsWith('.js')).map(e => ({ path: new URL(e.name).pathname, encoded: e.encodedBodySize, transfer: e.transferSize })))
-    assert.deepEqual(errors, [])
-    assert.ok(failed.every(r => r.path === '/_vercel/insights/script.js' && r.status === 404), 'unexplained resource errors are not allowed')
-    report.viewports.push({ width, keyboardBefore: before, keyboardAfter: after, pauseState: paused, overflow, pageErrors: errors, consoleErrors, failedResponses: failed, renderPerformance, jsEncodedBytes: resources.reduce((a,e)=>a+e.encoded,0), jsTransferBytes: resources.reduce((a,e)=>a+e.transfer,0), tests: ['keyboard', 'pointer', 'gamepad-standard-virtual', 'gamepad-pause', 'gamepad-player-switch', 'camera-state-invariance', '2d-3d-state-invariance', 'recorded-pass', 'recorded-shoot', 'replay-hash', 'download', 'reset'] })
+    runtime.assertClean()
+    report.viewports.push({ width, keyboardBefore: before, keyboardAfter: after, pauseState: paused, overflow, ...runtime.evidence, renderPerformance, jsEncodedBytes: resources.reduce((a,e)=>a+e.encoded,0), jsTransferBytes: resources.reduce((a,e)=>a+e.transfer,0), tests: ['keyboard', 'pointer', 'gamepad-standard-virtual', 'gamepad-pause', 'gamepad-player-switch', 'camera-state-invariance', '2d-3d-state-invariance', 'recorded-pass', 'recorded-shoot', 'replay-hash', 'download', 'reset'] })
     await page.close()
   }
   const fallback = await browser.newPage({ viewport: { width: 1280, height: 900 } })
-  const fallbackErrors = []
-  fallback.on('pageerror', error => fallbackErrors.push(error.message))
+  const fallbackRuntime = monitorRuntime(fallback, origin)
   await fallback.addInitScript(() => {
     const original = globalThis.HTMLCanvasElement.prototype.getContext
     globalThis.HTMLCanvasElement.prototype.getContext = function (type, ...args) {
@@ -234,9 +236,9 @@ try {
   await fallback.getByLabel('Training controls', { exact: true }).focus()
   await fallback.keyboard.down('KeyW'); await fallback.waitForTimeout(300); await fallback.keyboard.up('KeyW')
   assert.ok(Number(await fallback.getByTestId('training-renderer').getAttribute('data-player-z')) < 0)
-  assert.deepEqual(fallbackErrors, [])
+  fallbackRuntime.assertClean()
   await fallback.screenshot({ path: `${output}/webgl-fallback.png`, fullPage: true })
-  report.webglFallback = { status: 'PASS', preservesState: true, twoDControlsWork: true, pageErrors: fallbackErrors }
+  report.webglFallback = { status: 'PASS', preservesState: true, twoDControlsWork: true, ...fallbackRuntime.evidence }
   report.status = 'PASS'
 } catch (e) { report.status = 'FAIL'; report.failure = e.message; throw e }
 finally {

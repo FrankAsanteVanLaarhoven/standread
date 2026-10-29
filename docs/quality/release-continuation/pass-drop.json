@@ -1,0 +1,7 @@
+{
+  "scope": "Local production /play; synthetic training only; software WebGL; no hardware gamepad or device latency claim",
+  "viewports": [],
+  "passHolds": [],
+  "status": "FAIL",
+  "failure": "page.waitForFunction: Timeout 15000ms exceeded."
+}

@@ -1,4 +1,4 @@
-import { advanceClock, createClock, createSimulation, normalizeInput, recordReplay, replaySimulation, type SimulationInput, type SimulationReplay, type SimulationState } from './simulation.ts'
+import { advanceClock, M13_RULES, createClock, createSimulation, normalizeInput, recordReplay, replaySimulation, type SimulationInput, type SimulationReplay, type SimulationState } from './simulation.ts'
 import { BALL } from './laws.ts'
 
 export const TRAINING_SETUP = {
@@ -14,7 +14,7 @@ export const TRAINING_SETUP = {
 /** A single controller shared by both views. No renderer is allowed to step rules. */
 export class PlaySession {
   passAction = new PassAction()
-  clock = createClock(createSimulation(TRAINING_SETUP, 334461))
+  clock = createClock(createSimulation(TRAINING_SETUP, 334461, M13_RULES))
   inputs: SimulationInput[] = []
   playback: SimulationReplay | null = null
   finished = false
@@ -35,17 +35,17 @@ export class PlaySession {
     }
     if (this.playback && this.state.tick === this.playback.inputs.length) { this.finished = true; this.running = false }
   }
-  record() { return recordReplay(TRAINING_SETUP, 334461, this.inputs) }
+  record() { return recordReplay(TRAINING_SETUP, 334461, this.inputs, M13_RULES) }
   replay() {
     const recording = this.record()
     replaySimulation(recording) // Verify before playback, never accept unchecked state.
-    this.clock = createClock(createSimulation(TRAINING_SETUP, recording.seed))
+    this.clock = createClock(createSimulation(TRAINING_SETUP, recording.seed, recording.rulesVersion))
     this.passAction = new PassAction()
     this.cues = {}; this.playback = recording; this.finished = false; this.running = true
   }
   reset() {
     this.passAction = new PassAction()
-    this.clock = createClock(createSimulation(TRAINING_SETUP, 334461))
+    this.clock = createClock(createSimulation(TRAINING_SETUP, 334461, M13_RULES))
     this.inputs = []; this.playback = null; this.cues = {}; this.finished = false; this.running = false
   }
 }

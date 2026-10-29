@@ -12,10 +12,11 @@ export function takeBall(
   home: readonly { id: string; x: number; z: number }[],
   away: readonly { id: string; x: number; z: number }[],
   lock: number,
+  reach = REACH,
 ): { holder: BallHolder | null; lock: number; changed: boolean } {
   if (lock > 0) return { holder, lock, changed: false }
   if (!holder) {
-    const next = nearestClaim(ball, home, away)
+    const next = nearestClaim(ball, home, away, reach)
     if (!next) return { holder: null, lock: 0, changed: false }
     return { holder: next, lock: 1.2, changed: true }
   }
@@ -23,7 +24,7 @@ export function takeBall(
   let best: { id: string; dist: number } | null = null
   for (const player of rivals) {
     const dist = Math.hypot(player.x - ball.x, player.z - ball.z)
-    if (dist > REACH) continue
+    if (dist > reach) continue
     if (!best || dist < best.dist) best = { id: player.id, dist }
   }
   if (!best) return { holder, lock: 0, changed: false }
@@ -34,12 +35,13 @@ function nearestClaim(
   ball: { x: number; z: number },
   home: readonly { id: string; x: number; z: number }[],
   away: readonly { id: string; x: number; z: number }[],
+  reach: number,
 ): BallHolder | null {
   let best: BallHolder & { dist: number } | null = null
   for (const side of ['home', 'away'] as const) {
     for (const player of side === 'home' ? home : away) {
       const dist = Math.hypot(player.x - ball.x, player.z - ball.z)
-      if (dist > REACH) continue
+      if (dist > reach) continue
       if (!best || dist < best.dist) best = { side, id: player.id, dist }
     }
   }

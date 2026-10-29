@@ -1,0 +1,32 @@
+{
+  "classification": "Versioned core Node/Chromium verification, not a 3D FPS or device-latency benchmark",
+  "rulesVersion": "standread-football-m1.1-v1",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 Max",
+    "logicalCpus": 10
+  },
+  "testBundleBytes": 473386,
+  "testBundleGzipBytes": 101003,
+  "browserVersion": "156.0.8078.4",
+  "nodeVersion": "v25.5.0",
+  "seed": 334461,
+  "ticks": 600,
+  "finalHash": "90be01ac",
+  "browser": {
+    "finalHash": "90be01ac",
+    "scheduleHashes": [
+      "90be01ac",
+      "90be01ac",
+      "90be01ac"
+    ],
+    "stepMs": {
+      "p50": 0,
+      "p95": 0.09999996423721313,
+      "max": 1.899999976158142
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+  },
+  "ui": []
+}

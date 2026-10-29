@@ -1,0 +1,1644 @@
+{
+  "checkedAt": "2026-10-28T18:20:56.963674+00:00",
+  "scope": "Local source/lockfile assessment; no hosted request-path exploitation attempted",
+  "beforeFullCounts": {
+    "info": 0,
+    "low": 6,
+    "moderate": 32,
+    "high": 31,
+    "critical": 0
+  },
+  "beforeProdCounts": {
+    "info": 0,
+    "low": 6,
+    "moderate": 31,
+    "high": 31,
+    "critical": 0
+  },
+  "uniqueAdvisoryCount": 67,
+  "packageCount": 17,
+  "finalFullCounts": {
+    "info": 0,
+    "low": 1,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "method": "Deduplicate by GHSA; preserve installed versions and all dependency paths. Source import/config inspection plus dependency graph. Server external-file traces are corroboration only: bundled code may be absent from NFT paths. No no-reachability claim inferred solely from trace absence. Advisory conditions paraphrased from npm audit primary GHSA records.",
+  "advisories": [
+    {
+      "advisoryId": "GHSA-frvp-7c67-39w9",
+      "package": "@hono/node-server",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-frvp-7c67-39w9",
+      "installedBefore": [
+        "1.19.14"
+      ],
+      "affectedRange": "<1.19.15",
+      "patchedRange": ">=1.19.15",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>@hono/node-server"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI adapter",
+      "exploitPrerequisites": "Windows Hono static serving receives encoded backslashes across middleware prefixes.",
+      "productionReachability": "Only old shadcn MCP adapter; no deployed application Hono static server identified.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-22jm-h49p-29qw",
+      "package": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw",
+      "installedBefore": [
+        "1.29.0"
+      ],
+      "affectedRange": ">=1.24.0 <1.32.0",
+      "patchedRange": ">=1.32.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI MCP implementation",
+      "exploitPrerequisites": "An SDK HTTP server shares an experimental taskStore across sessions.",
+      "productionReachability": "Old shadcn CLI uses MCP; Standread imports CSS only and defines no SDK HTTP/OAuth service, taskStore or bearer middleware.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; no SDK imports in app/lib/components",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [],
+      "upstreamReplacement": "shadcn 4.23.0 uses @modelcontextprotocol/server 2.3.1; app does not expose a CLI MCP service."
+    },
+    {
+      "advisoryId": "GHSA-46jr-4wx8-v453",
+      "package": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+      "installedBefore": [
+        "1.29.0"
+      ],
+      "affectedRange": ">=1.3.0 <1.32.0",
+      "patchedRange": ">=1.32.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI MCP implementation",
+      "exploitPrerequisites": "An SDK HTTP MCP tool accepts collections/records without element and body-size limits; patched SDK additionally requires configuration.",
+      "productionReachability": "Old shadcn CLI uses MCP; Standread imports CSS only and defines no SDK HTTP/OAuth service, taskStore or bearer middleware.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; no SDK imports in app/lib/components",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [],
+      "upstreamReplacement": "shadcn 4.23.0 uses @modelcontextprotocol/server 2.3.1; app does not expose a CLI MCP service."
+    },
+    {
+      "advisoryId": "GHSA-6prh-2h8m-c8cw",
+      "package": "@modelcontextprotocol/sdk",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw",
+      "installedBefore": [
+        "1.29.0"
+      ],
+      "affectedRange": "<1.32.0",
+      "patchedRange": ">=1.32.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI MCP implementation",
+      "exploitPrerequisites": "An SDK HTTP/OAuth client follows cross-origin redirects while holding custom credentials or sensitive request bodies.",
+      "productionReachability": "Old shadcn CLI uses MCP; Standread imports CSS only and defines no SDK HTTP/OAuth service, taskStore or bearer middleware.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; no SDK imports in app/lib/components",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [],
+      "upstreamReplacement": "shadcn 4.23.0 uses @modelcontextprotocol/server 2.3.1; app does not expose a CLI MCP service."
+    },
+    {
+      "advisoryId": "GHSA-6qxp-vccf-f47h",
+      "package": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h",
+      "installedBefore": [
+        "1.29.0"
+      ],
+      "affectedRange": ">=1.12.0 <1.31.0",
+      "patchedRange": ">=1.31.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI MCP implementation",
+      "exploitPrerequisites": "An SDK HTTP OAuth client holds legitimate credentials while connecting to a malicious authorization-server selection.",
+      "productionReachability": "Old shadcn CLI uses MCP; Standread imports CSS only and defines no SDK HTTP/OAuth service, taskStore or bearer middleware.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; no SDK imports in app/lib/components",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [],
+      "upstreamReplacement": "shadcn 4.23.0 uses @modelcontextprotocol/server 2.3.1; app does not expose a CLI MCP service."
+    },
+    {
+      "advisoryId": "GHSA-f897-62hf-6gxq",
+      "package": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+      "installedBefore": [
+        "1.29.0"
+      ],
+      "affectedRange": ">=1.10.0 <1.30.1",
+      "patchedRange": ">=1.30.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI MCP implementation",
+      "exploitPrerequisites": "An SDK Streamable HTTP service accepts untrusted oversized bodies or JSON-RPC batches.",
+      "productionReachability": "Old shadcn CLI uses MCP; Standread imports CSS only and defines no SDK HTTP/OAuth service, taskStore or bearer middleware.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; no SDK imports in app/lib/components",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [],
+      "upstreamReplacement": "shadcn 4.23.0 uses @modelcontextprotocol/server 2.3.1; app does not expose a CLI MCP service."
+    },
+    {
+      "advisoryId": "GHSA-rvq5-wwqv-78pq",
+      "package": "@modelcontextprotocol/sdk",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq",
+      "installedBefore": [
+        "1.29.0"
+      ],
+      "affectedRange": ">=1.6.0 <1.32.0",
+      "patchedRange": ">=1.32.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI MCP implementation",
+      "exploitPrerequisites": "An SDK bearer-auth server accepts tokens from a multi-service issuer without validating audience; upgrade also requires audience configuration.",
+      "productionReachability": "Old shadcn CLI uses MCP; Standread imports CSS only and defines no SDK HTTP/OAuth service, taskStore or bearer middleware.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; no SDK imports in app/lib/components",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [],
+      "upstreamReplacement": "shadcn 4.23.0 uses @modelcontextprotocol/server 2.3.1; app does not expose a CLI MCP service."
+    },
+    {
+      "advisoryId": "GHSA-w5vr-8v7q-w6rv",
+      "package": "baseline-browser-mapping",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv",
+      "installedBefore": [
+        "2.9.19"
+      ],
+      "affectedRange": ">=2.0.0 <2.11.0",
+      "patchedRange": ">=2.11.0",
+      "dependencyPaths": [
+        ".>eslint-plugin-react-hooks>@babel/core>@babel/helper-compilation-targets>browserslist>baseline-browser-mapping"
+      ],
+      "productionAuditListed": true,
+      "role": "framework/build target data",
+      "exploitPrerequisites": "Untrusted invalid/conflicting parameters reach baseline-browser-mapping in a long-lived process.",
+      "productionReachability": "Build/compiler browser support data; no request-derived public API to the mapper identified.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "Next dependency path; app/lib/components imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "2.11.0",
+        "2.11.34"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-27r3-jxmh-p828",
+      "package": "body-parser",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+      "installedBefore": [
+        "2.2.2"
+      ],
+      "affectedRange": ">=2.0.0 <2.4.0",
+      "patchedRange": ">=2.4.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express>body-parser"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP implementation",
+      "exploitPrerequisites": "A body-parser HTTP service accepts compressed bodies with trailing bytes.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Express/body-parser server or middleware found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Express imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-v422-hmwv-36x6",
+      "package": "body-parser",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-v422-hmwv-36x6",
+      "installedBefore": [
+        "2.2.2"
+      ],
+      "affectedRange": ">=2.0.0 <2.3.0",
+      "patchedRange": ">=2.3.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express>body-parser"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP implementation",
+      "exploitPrerequisites": "A body-parser HTTP service uses an invalid computed or configurable body-size limit.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Express/body-parser server or middleware found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Express imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+      "installedBefore": [
+        "5.0.6"
+      ],
+      "affectedRange": ">=3.0.0 <5.0.7",
+      "patchedRange": ">=5.0.7",
+      "dependencyPaths": [
+        ".>eslint>minimatch>brace-expansion"
+      ],
+      "productionAuditListed": true,
+      "role": "lint/CLI patterns",
+      "exploitPrerequisites": "Attacker-controlled consecutive non-expanding brace groups reach expand().",
+      "productionReachability": "ESLint/minimatch and CLI file matching; no request-derived expand() call found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; pnpm dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "5.0.12"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+      "installedBefore": [
+        "5.0.6"
+      ],
+      "affectedRange": ">=4.0.0 <5.0.10",
+      "patchedRange": ">=5.0.10",
+      "dependencyPaths": [
+        ".>eslint>minimatch>brace-expansion"
+      ],
+      "productionAuditListed": true,
+      "role": "lint/CLI patterns",
+      "exploitPrerequisites": "Large nested/comma brace input reaches recursive parseCommaParts or unbounded argument expansion.",
+      "productionReachability": "ESLint/minimatch and CLI file matching; no request-derived expand() call found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; pnpm dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "5.0.12"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+      "installedBefore": [
+        "5.0.6"
+      ],
+      "affectedRange": ">=4.0.0 <5.0.8",
+      "patchedRange": ">=5.0.8",
+      "dependencyPaths": [
+        ".>eslint>minimatch>brace-expansion"
+      ],
+      "productionAuditListed": true,
+      "role": "lint/CLI patterns",
+      "exploitPrerequisites": "Attacker-controlled chained brace groups create excessive aggregate expansion length.",
+      "productionReachability": "ESLint/minimatch and CLI file matching; no request-derived expand() call found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; pnpm dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "5.0.12"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+      "installedBefore": [
+        "5.0.6"
+      ],
+      "affectedRange": ">=4.0.0 <5.0.12",
+      "patchedRange": ">=5.0.12",
+      "dependencyPaths": [
+        ".>eslint>minimatch>brace-expansion"
+      ],
+      "productionAuditListed": true,
+      "role": "lint/CLI patterns",
+      "exploitPrerequisites": "Attacker-controlled repeated brace-rewrite patterns cause quadratic expansion work.",
+      "productionReachability": "ESLint/minimatch and CLI file matching; no request-derived expand() call found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; pnpm dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "5.0.12"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+      "installedBefore": [
+        "5.0.6"
+      ],
+      "affectedRange": ">=4.0.0 <5.0.11",
+      "patchedRange": ">=5.0.11",
+      "dependencyPaths": [
+        ".>eslint>minimatch>brace-expansion"
+      ],
+      "productionAuditListed": true,
+      "role": "lint/CLI patterns",
+      "exploitPrerequisites": "Deeply nested brace alternatives reach recursive expansion paths.",
+      "productionReachability": "ESLint/minimatch and CLI file matching; no request-derived expand() call found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; pnpm dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "5.0.12"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+      "installedBefore": [
+        "5.0.6"
+      ],
+      "affectedRange": ">=4.0.0 <5.0.9",
+      "patchedRange": ">=5.0.9",
+      "dependencyPaths": [
+        ".>eslint>minimatch>brace-expansion"
+      ],
+      "productionAuditListed": true,
+      "role": "lint/CLI patterns",
+      "exploitPrerequisites": "Attacker-controlled comma alternatives exceed intermediate expansion memory bounds.",
+      "productionReachability": "ESLint/minimatch and CLI file matching; no request-derived expand() call found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; pnpm dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "5.0.12"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-73wf-gq98-2v4g",
+      "package": "browserslist",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g",
+      "installedBefore": [
+        "4.28.1"
+      ],
+      "affectedRange": "<=4.28.6",
+      "patchedRange": ">=4.28.7",
+      "dependencyPaths": [
+        ".>eslint-plugin-react-hooks>@babel/core>@babel/helper-compilation-targets>browserslist"
+      ],
+      "productionAuditListed": true,
+      "role": "build/lint/CLI targets",
+      "exploitPrerequisites": "Untrusted custom browser statistics reach Browserslist normalization.",
+      "productionReachability": "Compiler/browser-target configuration; no app API accepts Browserslist queries or stats.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "4.29.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-c83g-rgw3-j3cx",
+      "package": "browserslist",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx",
+      "installedBefore": [
+        "4.28.1"
+      ],
+      "affectedRange": "<=4.28.6",
+      "patchedRange": ">=4.28.7",
+      "dependencyPaths": [
+        ".>eslint-plugin-react-hooks>@babel/core>@babel/helper-compilation-targets>browserslist"
+      ],
+      "productionAuditListed": true,
+      "role": "build/lint/CLI targets",
+      "exploitPrerequisites": "An unbounded series of distinct Browserslist queries fills process-global caches.",
+      "productionReachability": "Compiler/browser-target configuration; no app API accepts Browserslist queries or stats.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "eslint.config.mjs; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "4.29.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-gcqx-w48m-w2h4",
+      "package": "deepmerge",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
+      "installedBefore": [
+        "4.3.1"
+      ],
+      "affectedRange": ">=4.2.0 <=4.3.1",
+      "patchedRange": null,
+      "dependencyPaths": [
+        ".>shadcn>deepmerge"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI object merging",
+      "exploitPrerequisites": "Untrusted source objects reach deepmerge and returned objects are used without own-property checks.",
+      "productionReachability": "Production-listed shadcn CLI depends on deepmerge. No Standread deepmerge JavaScript import or request-path merge found; static CSS import does not invoke the CLI.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3; package.json; dependency paths",
+      "remediationPath": "No published patch; upstream replacement/fix required. Do not use this CLI on untrusted registries/configuration; retain finding and require risk decision before release.",
+      "disposition": "UNRESOLVED_UNPATCHED_TOOLING",
+      "installedAfter": [
+        "4.3.1"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-333x-w4r6-6crp",
+      "package": "fast-uri",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.9",
+      "patchedRange": ">=3.1.9",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Untrusted references use the non-default suffix serialization option and are later consumed as URLs.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-4c8g-83qw-93j6",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-4c8g-83qw-93j6",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.3",
+      "patchedRange": ">=3.1.3",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Unicode/IDN hosts pass fast-uri policy checks then a different network parser.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-7p8r-x3mc-p8w7",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-7p8r-x3mc-p8w7",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.5",
+      "patchedRange": ">=3.1.5",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Host policy uses fast-uri on backslash authority introducers later interpreted by a WHATWG consumer.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-f65p-4m7j-42xc",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-f65p-4m7j-42xc",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.6",
+      "patchedRange": ">=3.1.6",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Untrusted malformed IPv6 URLs are normalized before outbound destination/host-policy checks.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-fph4-wmhf-6fwf",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-fph4-wmhf-6fwf",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.1.2 <3.1.6",
+      "patchedRange": ">=3.1.6",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Nested percent-encoded hosts are normalized before SSRF or redirect checks.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-hrr3-gc8f-f4qj",
+      "package": "fast-uri",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-hrr3-gc8f-f4qj",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.8",
+      "patchedRange": ">=3.1.8",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Security/cache comparisons depend on fast-uri equivalence of percent-encoded host case.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-jqff-g426-hqxp",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-jqff-g426-hqxp",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.6",
+      "patchedRange": ">=3.1.6",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Percent-encoded scheme characters are normalized into URL structure before host-policy enforcement.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-qw65-cvwx-89v3",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-qw65-cvwx-89v3",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.7",
+      "patchedRange": ">=3.1.7",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Untrusted port text is serialized into an authority before outbound use or redirect.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-v2hh-gcrm-f6hx",
+      "package": "fast-uri",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-v2hh-gcrm-f6hx",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <=3.1.3",
+      "patchedRange": ">=3.1.4",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "fast-uri enforces outbound host policy on URLs with literal backslash delimiters before WHATWG URL/fetch consumption.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-w74x-v6f9-j3xg",
+      "package": "fast-uri",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.9",
+      "patchedRange": ">=3.1.9",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Encoded dangerous schemes are screened before fast-uri normalization and then rendered or used.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-xhq7-xmqj-769h",
+      "package": "fast-uri",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h",
+      "installedBefore": [
+        "3.1.2"
+      ],
+      "affectedRange": ">=3.0.0 <3.1.9",
+      "patchedRange": ">=3.1.9",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>ajv>fast-uri"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema/URI utilities",
+      "exploitPrerequisites": "Relative references are normalized before resolution or used as authorization/cache keys.",
+      "productionReachability": "Only old shadcn MCP/AJV chain; app URL handling uses the standard URL API, not fast-uri authorization.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-54fx-42gc-7vw4",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-54fx-42gc-7vw4",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=4.12.0 <4.12.34",
+      "patchedRange": ">=4.12.34",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono languageDetector receives an attacker-controlled language tag with many subtags.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-5r4p-p66f-jhc7",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-5r4p-p66f-jhc7",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=4.12.4 <4.13.11",
+      "patchedRange": ">=4.13.11",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono serveStatic and prefix middleware disagree after a second path decoding.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-79qm-7rj5-m7r9",
+      "package": "hono",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-79qm-7rj5-m7r9",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=4.7.0 <4.12.34",
+      "patchedRange": ">=4.12.34",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono proxy helper forwards response Connection-nominated hop-by-hop headers.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-8j4g-w8fx-2239",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-8j4g-w8fx-2239",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": "<4.12.34",
+      "patchedRange": ">=4.12.34",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono CORS middleware parses a crafted Access-Control-Request-Headers value with default reflected headers.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-crvj-82cr-hjcx",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-crvj-82cr-hjcx",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": "<4.13.5",
+      "patchedRange": ">=4.13.5",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono query helpers receive a URL containing query-like text after a fragment.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-f23p-vx2j-j53r",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-f23p-vx2j-j53r",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=3.8.0 <4.12.34",
+      "patchedRange": ">=4.12.34",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono memo() caches request-dependent SSR output across users.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-g6gw-c38x-mqfc",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-g6gw-c38x-mqfc",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": "<4.13.5",
+      "patchedRange": ">=4.13.5",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono parseBody expands untrusted dotted form names without sufficient nesting/object bounds.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-gqvv-2mrq-wpjv",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-gqvv-2mrq-wpjv",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": "<4.13.5",
+      "patchedRange": ">=4.13.5",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono toSSG receives attacker-controlled route parameters containing traversal segments.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-hvrm-45r6-mjfj",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-hvrm-45r6-mjfj",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=4.11.8 <4.12.27",
+      "patchedRange": ">=4.12.27",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Concurrent Hono JSX SSR requests read request context after an asynchronous suspension.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-hxh3-vqpv-xpqv",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-hxh3-vqpv-xpqv",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": "<4.13.7",
+      "patchedRange": ">=4.13.7",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Untrusted plain strings reach Hono JSX boundary/provider/root rendering paths.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-w62v-xxxg-mg59",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w62v-xxxg-mg59",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=4.0.0 <4.12.27",
+      "patchedRange": ">=4.12.27",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Untrusted class names pass through Hono cx() during JSX server rendering.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-xgm2-5f3f-mvvc",
+      "package": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-xgm2-5f3f-mvvc",
+      "installedBefore": [
+        "4.12.25"
+      ],
+      "affectedRange": ">=4.3.3 <4.12.27",
+      "patchedRange": ">=4.12.27",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>hono"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP/SSR implementation",
+      "exploitPrerequisites": "Hono API Gateway v1/VPC Lattice adapter receives repeated security-sensitive headers.",
+      "productionReachability": "Only the old shadcn MCP chain; no Standread Hono adapter, JSX, CORS, language, proxy, SSG or static server found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app API route handlers use Next; no Hono imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-22jq-vg5j-6vgg",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-22jq-vg5j-6vgg",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": ">=10.1.1 <=10.2.0",
+      "patchedRange": ">=10.2.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "IPv4-mapped/NAT64 addresses are classified before network trust or SSRF decisions.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-2vr4-cq9g-pvrc",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-2vr4-cq9g-pvrc",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": ">=10.2.0 <=10.5.0",
+      "patchedRange": ">=10.5.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "Network policy relies on classifiers for NAT64 local-use IPv6 ranges.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-4xrf-jv44-h6hh",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4xrf-jv44-h6hh",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": ">=10.1.1 <=10.2.1",
+      "patchedRange": ">=10.2.2",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "Untrusted address CIDR suffixes influence special-use classification used for network trust decisions.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-h3mg-xc3c-68pw",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-h3mg-xc3c-68pw",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": "<=10.7.0",
+      "patchedRange": ">=10.7.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "Attacker-controlled oversized invalid IPv6 strings reach Address6 parsing/validation.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-j6r3-76f7-8jcv",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-j6r3-76f7-8jcv",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": "<=10.7.0",
+      "patchedRange": ">=10.7.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "Network allowlists compare addresses and subnets from different IP families.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-mwp4-54f8-5fhr",
+      "package": "ip-address",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mwp4-54f8-5fhr",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": "<=10.3.0",
+      "patchedRange": ">=10.3.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "ip-address classifications gate network access for leading-zero IPv4 literals.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-rpw4-54j3-4h4q",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rpw4-54j3-4h4q",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": "<=10.5.0",
+      "patchedRange": ">=10.5.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "Network policy relies on Address6.isLinkLocal outside fe80::/64 but inside fe80::/10.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-rxp7-6hxx-x8q5",
+      "package": "ip-address",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rxp7-6hxx-x8q5",
+      "installedBefore": [
+        "10.2.0"
+      ],
+      "affectedRange": "<=10.7.3",
+      "patchedRange": ">=10.7.4",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI rate-limit utilities",
+      "exploitPrerequisites": "Long zone strings with repeated percent characters and a line terminator reach Address6 parsing.",
+      "productionReachability": "Only old shadcn MCP Express rate limiter; no app ip-address trust or SSRF filtering found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "10.7.5"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
+      "installedBefore": [
+        "4.2.0"
+      ],
+      "affectedRange": ">=4.0.0 <4.3.2",
+      "patchedRange": ">=4.3.2",
+      "dependencyPaths": [
+        ".>shadcn>cosmiconfig>js-yaml"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI configuration",
+      "exploitPrerequisites": "Untrusted YAML repeatedly merges large sequences of empty mappings.",
+      "productionReachability": "cosmiconfig YAML is consumed by shadcn tooling; no app YAML parser import found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3 imports shadcn CSS, not CLI JavaScript",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m",
+      "installedBefore": [
+        "4.2.0"
+      ],
+      "affectedRange": ">=4.0.0 <4.3.0",
+      "patchedRange": ">=4.3.0",
+      "dependencyPaths": [
+        ".>shadcn>cosmiconfig>js-yaml"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI configuration",
+      "exploitPrerequisites": "Untrusted YAML contains a chain of merge mappings.",
+      "productionReachability": "cosmiconfig YAML is consumed by shadcn tooling; no app YAML parser import found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3 imports shadcn CSS, not CLI JavaScript",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
+      "installedBefore": [
+        "4.2.0"
+      ],
+      "affectedRange": ">=4.0.0 <4.3.1",
+      "patchedRange": ">=4.3.1",
+      "dependencyPaths": [
+        ".>shadcn>cosmiconfig>js-yaml"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI configuration",
+      "exploitPrerequisites": "Untrusted YAML uses ordered-map resolution to cause excessive CPU work.",
+      "productionReachability": "cosmiconfig YAML is consumed by shadcn tooling; no app YAML parser import found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3 imports shadcn CSS, not CLI JavaScript",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-28wg-ghj8-5hjv",
+      "package": "nanoid",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+      "installedBefore": [
+        "3.3.11"
+      ],
+      "affectedRange": "<3.3.16",
+      "patchedRange": ">=3.3.16",
+      "dependencyPaths": [
+        ".>postcss>nanoid"
+      ],
+      "productionAuditListed": true,
+      "role": "CSS build identifiers",
+      "exploitPrerequisites": "Unvalidated negative size reaches Nano ID non-secure generators.",
+      "productionReachability": "Via PostCSS; no app import of affected Nano ID 3 or user-selected identifier size found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "postcss.config.mjs; app/lib/components imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "3.3.20"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-2v37-7h3g-55p8",
+      "package": "nanoid",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+      "installedBefore": [
+        "3.3.11",
+        "3.3.16"
+      ],
+      "affectedRange": "<3.3.18",
+      "patchedRange": ">=3.3.18",
+      "dependencyPaths": [
+        ".>@tailwindcss/postcss>postcss>nanoid",
+        ".>postcss>nanoid"
+      ],
+      "productionAuditListed": true,
+      "role": "CSS build identifiers",
+      "exploitPrerequisites": "Unvalidated zero size reaches customAlphabet/customRandom generators.",
+      "productionReachability": "Via PostCSS; no app import of affected Nano ID 3 or user-selected identifier size found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "postcss.config.mjs; app/lib/components imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "3.3.20"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-xwg4-73v4-xw9w",
+      "package": "nanoid",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-xwg4-73v4-xw9w",
+      "installedBefore": [
+        "3.3.11"
+      ],
+      "affectedRange": "<3.3.12",
+      "patchedRange": ">=3.3.12",
+      "dependencyPaths": [
+        ".>postcss>nanoid"
+      ],
+      "productionAuditListed": true,
+      "role": "CSS build identifiers",
+      "exploitPrerequisites": "User-influenced oversized size reaches Nano ID and overflows the generator pool indexing.",
+      "productionReachability": "Via PostCSS; no app import of affected Nano ID 3 or user-selected identifier size found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "postcss.config.mjs; app/lib/components imports",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "3.3.20"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q",
+      "installedBefore": [
+        "8.5.6"
+      ],
+      "affectedRange": "<=8.5.11",
+      "patchedRange": ">=8.5.12",
+      "dependencyPaths": [
+        ".>postcss"
+      ],
+      "productionAuditListed": true,
+      "role": "build processing",
+      "exploitPrerequisites": "Untrusted CSS reaches PostCSS with automatic previous-source-map loading and filesystem access.",
+      "productionReachability": "Repository CSS and imported package CSS only; no app request-path PostCSS API found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css; postcss.config.mjs; package.json",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "8.5.23",
+        "8.5.32"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+      "installedBefore": [
+        "8.5.19",
+        "8.5.6"
+      ],
+      "affectedRange": "<=8.5.22",
+      "patchedRange": ">=8.5.23",
+      "dependencyPaths": [
+        ".>@tailwindcss/postcss>postcss",
+        ".>postcss"
+      ],
+      "productionAuditListed": true,
+      "role": "build processing",
+      "exploitPrerequisites": "Untrusted CSS with sourceMappingURL reaches PostCSS without from and with source-map loading enabled.",
+      "productionReachability": "Repository CSS and imported package CSS only; no app request-path PostCSS API found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css; postcss.config.mjs; package.json",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "8.5.23",
+        "8.5.32"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93",
+      "installedBefore": [
+        "8.5.6"
+      ],
+      "affectedRange": "<8.5.10",
+      "patchedRange": ">=8.5.10",
+      "dependencyPaths": [
+        ".>postcss"
+      ],
+      "productionAuditListed": true,
+      "role": "build processing",
+      "exploitPrerequisites": "Untrusted CSS is stringified and embedded directly in an HTML style element.",
+      "productionReachability": "Repository CSS and imported package CSS only; no app request-path PostCSS API found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css; postcss.config.mjs; package.json",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "8.5.23",
+        "8.5.32"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849",
+      "installedBefore": [
+        "8.5.6"
+      ],
+      "affectedRange": "<=8.5.17",
+      "patchedRange": ">=8.5.18",
+      "dependencyPaths": [
+        ".>postcss"
+      ],
+      "productionAuditListed": true,
+      "role": "build processing",
+      "exploitPrerequisites": "Untrusted CSS controls sourceMappingURL and previous-map loading can traverse the filesystem.",
+      "productionReachability": "Repository CSS and imported package CSS only; no app request-path PostCSS API found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css; postcss.config.mjs; package.json",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "8.5.23",
+        "8.5.32"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+      "installedBefore": [
+        "7.1.1"
+      ],
+      "affectedRange": ">=7.0.0 <7.1.6",
+      "patchedRange": ">=7.1.6",
+      "dependencyPaths": [
+        ".>shadcn>postcss-selector-parser"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI CSS tooling",
+      "exploitPrerequisites": "Untrusted large flat selectors reach synchronous selector parsing.",
+      "productionReachability": "shadcn selector tooling; no HTTP CSS sanitization or selector-processing endpoint identified.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3 static CSS import",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "7.1.7"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-w9m9-85wc-3x92",
+      "package": "postcss-selector-parser",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-w9m9-85wc-3x92",
+      "installedBefore": [
+        "7.1.1"
+      ],
+      "affectedRange": ">=7.1.0 <7.1.3",
+      "patchedRange": ">=7.1.3",
+      "dependencyPaths": [
+        ".>shadcn>postcss-selector-parser"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI CSS tooling",
+      "exploitPrerequisites": "Untrusted deeply recursive selector ASTs are serialized synchronously.",
+      "productionReachability": "shadcn selector tooling; no HTTP CSS sanitization or selector-processing endpoint identified.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/globals.css:3 static CSS import",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "7.1.7"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-4mjr-xmp4-gh2g",
+      "package": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+      "installedBefore": [
+        "6.15.2"
+      ],
+      "affectedRange": ">=2.2.5 <6.16.0",
+      "patchedRange": ">=6.16.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express>qs"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP query utilities",
+      "exploitPrerequisites": "Attacker-controlled objects reach qs.stringify with a non-callable constructor.isBuffer.",
+      "productionReachability": "Only old shadcn MCP Express chain; no app qs parser/stringifier import found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-6pq8-jhm2-2vcw",
+      "package": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+      "installedBefore": [
+        "6.15.2"
+      ],
+      "affectedRange": ">=6.7.0 <=6.16.0",
+      "patchedRange": ">=6.16.1",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express>qs"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP query utilities",
+      "exploitPrerequisites": "Untrusted array elements with non-callable toString reach qs comma-array serialization without an error boundary.",
+      "productionReachability": "Only old shadcn MCP Express chain; no app qs parser/stringifier import found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-x5fp-wj9c-mxmx",
+      "package": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-x5fp-wj9c-mxmx",
+      "installedBefore": [
+        "6.15.2"
+      ],
+      "affectedRange": ">=6.14.2 <=6.15.3",
+      "patchedRange": ">=6.16.0",
+      "dependencyPaths": [
+        ".>shadcn>@modelcontextprotocol/sdk>express>qs"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI HTTP query utilities",
+      "exploitPrerequisites": "Untrusted qs input uses bracket keys and comma parsing with array limits.",
+      "productionReachability": "Only old shadcn MCP Express chain; no app qs parser/stringifier import found.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "app/lib/components imports; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": []
+    },
+    {
+      "advisoryId": "GHSA-68fv-2mgg-jv7q",
+      "package": "source-map-js",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+      "installedBefore": [
+        "1.2.1"
+      ],
+      "affectedRange": ">=1.0.0 <1.2.2",
+      "patchedRange": ">=1.2.2",
+      "dependencyPaths": [
+        ".>@tailwindcss/postcss>@tailwindcss/node>source-map-js"
+      ],
+      "productionAuditListed": true,
+      "role": "CSS build maps",
+      "exploitPrerequisites": "Untrusted indexed source maps control extremely large section offsets.",
+      "productionReachability": "Tailwind/PostCSS build consumers; no public source-map processing endpoint identified.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "postcss.config.mjs; dependency paths",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "1.2.2"
+      ]
+    },
+    {
+      "advisoryId": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+      "installedBefore": [
+        "3.25.76"
+      ],
+      "affectedRange": "<4.6.6",
+      "patchedRange": ">=4.6.6",
+      "dependencyPaths": [
+        ".>shadcn>zod"
+      ],
+      "productionAuditListed": true,
+      "role": "CLI schema validation",
+      "exploitPrerequisites": "Large attacker-controlled invalid collections reach Zod validation with unbounded issue accumulation.",
+      "productionReachability": "Affected Zod 3 is under old shadcn only. App imports resolve direct already-patched Zod 4.6.7.",
+      "reachabilityStatus": "No affected request-path call identified; scoped static assessment, not a formal absence proof",
+      "evidence": "lib/league/simulation.ts:1; lib/contracts/index.ts:17; package.json",
+      "remediationPath": "Use compatible upstream shadcn/PostCSS update and version-scoped same-major build-tool patches; no forced Zod/SDK major override.",
+      "disposition": "REMOVED_FROM_FINAL_AUDIT",
+      "installedAfter": [
+        "4.6.7"
+      ]
+    }
+  ]
+}

@@ -35,12 +35,16 @@ jobs:
         run: pnpm run typecheck
       - name: Unit and determinism tests
         run: pnpm test
+      - name: Browser runtime attribution policy
+        run: pnpm run test:browser:guard
       - name: Adversarial mutations
         run: pnpm run test:simulation:mutations
       - name: Renderer and Pass action mutations
         run: |
           pnpm run test:renderer:mutations
           pnpm run test:pass:mutations
+      - name: M1.3 movement contact animation and replay mutations
+        run: pnpm run test:m13:mutations
       - name: Authentication policy mutations
         run: pnpm run test:auth:mutations
       - name: Install test browser
@@ -49,6 +53,11 @@ jobs:
         run: pnpm run test:simulation:browser
         env:
           STANDREAD_TEST_RESULTS_DIR: /tmp/standread-m1-ci
+      - name: M1.3 browser and Node replay parity
+        run: pnpm run test:simulation:browser
+        env:
+          STANDREAD_SIMULATION_RULES: standread-football-m1.3-v2
+          STANDREAD_TEST_RESULTS_DIR: /tmp/standread-m13-ci
       - name: Production compilation with disposable CI-only configuration
         run: pnpm build
         env:
@@ -62,6 +71,10 @@ jobs:
         run: pnpm run test:renderer:browser
         env:
           STANDREAD_TEST_RESULTS_DIR: /tmp/standread-renderer-ci
+      - name: Browser console negative controls
+        run: pnpm run test:browser:mutations
+        env:
+          STANDREAD_TEST_RESULTS_DIR: /tmp/standread-console-ci
       - name: Local synthetic authentication integration and browser tests
         run: pnpm run test:auth:integration
         env:

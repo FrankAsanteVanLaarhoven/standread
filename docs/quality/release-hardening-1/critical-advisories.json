@@ -1,0 +1,196 @@
+{
+  "checkedAt": "2026-10-28T15:29:31.461428+00:00",
+  "criticalAdvisories": [
+    {
+      "ghsa": "GHSA-p293-qw3h-jr36",
+      "module": "next",
+      "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+      "url": "https://github.com/advisories/GHSA-p293-qw3h-jr36",
+      "affectedRange": ">=16.0.0 <16.3.3",
+      "patchedRange": ">=16.3.3",
+      "lockedFindings": [
+        {
+          "version": "16.3.0",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "precondition": "Windows-hosted Next server without Cache Components.",
+      "assessment": "Not reproduced: observed local host is macOS and CI uses Ubuntu; no Windows deployment attested.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "direct production",
+      "installedAfter": "16.4.3",
+      "compatibilityRisk": "Same major 16; build, TypeScript, lint, replay and browser regressions required. Matching ESLint plugin upgraded."
+    },
+    {
+      "ghsa": "GHSA-2xp9-vwfh-vxw4",
+      "module": "next",
+      "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+      "url": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+      "affectedRange": ">=16.0.0 <16.3.3",
+      "patchedRange": ">=16.3.3",
+      "lockedFindings": [
+        {
+          "version": "16.3.0",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "precondition": "Image optimization processing AVIF.",
+      "assessment": "Reviewed config and compiled fixture have images.unoptimized=true; the installed Next handler returns404 before optimizer processing. AVIF is not in configured formats.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "direct production",
+      "installedAfter": "16.4.3",
+      "compatibilityRisk": "Same major 16; build, TypeScript, lint, replay and browser regressions required. Matching ESLint plugin upgraded."
+    },
+    {
+      "ghsa": "GHSA-vcvr-r3jv-pc5j",
+      "module": "next",
+      "title": "Next.js: Remote Code Execution in next/og ImageResponse",
+      "url": "https://github.com/advisories/GHSA-vcvr-r3jv-pc5j",
+      "affectedRange": ">=16.2.0 <16.3.6",
+      "patchedRange": ">=16.3.6",
+      "lockedFindings": [
+        {
+          "version": "16.3.0",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "precondition": "Node ImageResponse receives attacker-controlled SVG content/attributes/styles.",
+      "assessment": "No next/og, ImageResponse or dynamic OG route found in app/lib. No reachable application path identified.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "direct production",
+      "installedAfter": "16.4.3",
+      "compatibilityRisk": "Same major 16; build, TypeScript, lint, replay and browser regressions required. Matching ESLint plugin upgraded."
+    },
+    {
+      "ghsa": "GHSA-jqcg-44mw-7w3h",
+      "module": "proxy-addr",
+      "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+      "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+      "affectedRange": ">=1.1.0 <2.0.8",
+      "patchedRange": ">=2.0.8",
+      "lockedFindings": [
+        {
+          "version": "2.0.7",
+          "paths": [
+            ".>shadcn>@modelcontextprotocol/sdk>express>proxy-addr"
+          ]
+        }
+      ],
+      "precondition": "Express trusts incorrectly sized IPv4-mapped IPv6 proxy subnets.",
+      "assessment": "Package is pulled through production-listed shadcn CLI -> MCP SDK -> Express. No app Express server or trust-proxy setting found; still installed in production dependency graph.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "transitive production (shadcn CLI chain)",
+      "installedAfter": "2.0.8",
+      "compatibilityRisk": "Patch update within the existing transitive range; no Express runtime introduced."
+    },
+    {
+      "ghsa": "GHSA-2464-fhr4-w9xw",
+      "module": "next",
+      "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+      "url": "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+      "affectedRange": ">=16.0.0 <=16.4.0",
+      "patchedRange": ">=16.4.1",
+      "lockedFindings": [
+        {
+          "version": "16.3.0",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "precondition": "glibc Linux image optimization with affected upstream image library.",
+      "assessment": "Lockfile sharp0.35.3 is below advisory workaround0.35.5, but reviewed optimizer is disabled. No exploit demonstrated; package remains affected.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "direct production",
+      "installedAfter": "16.4.3",
+      "compatibilityRisk": "Same major 16; build, TypeScript, lint, replay and browser regressions required. Matching ESLint plugin upgraded."
+    },
+    {
+      "ghsa": "GHSA-673q-mjm6-r5xr",
+      "module": "next",
+      "title": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+      "url": "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
+      "affectedRange": ">=16.0.0 <=16.4.0",
+      "patchedRange": ">=16.4.1",
+      "lockedFindings": [
+        {
+          "version": "16.3.0",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "precondition": "Cache Components and use-cache function returning multiple typed arrays.",
+      "assessment": "Compiled fixture has cacheComponents=false and no app/lib use-cache directive found. Maintainer still recommends upgrading affected packages.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "direct production",
+      "installedAfter": "16.4.3",
+      "compatibilityRisk": "Same major 16; build, TypeScript, lint, replay and browser regressions required. Matching ESLint plugin upgraded."
+    },
+    {
+      "ghsa": "GHSA-965c-763c-88jm",
+      "module": "better-auth",
+      "title": "better-auth: OAuth state can be used as a Magic Link to sign in as another user",
+      "url": "https://github.com/advisories/GHSA-965c-763c-88jm",
+      "affectedRange": ">=1.4.0-beta.18 <1.7.7",
+      "patchedRange": ">=1.7.7",
+      "lockedFindings": [
+        {
+          "version": "1.6.26",
+          "paths": [
+            ".>better-auth"
+          ]
+        }
+      ],
+      "precondition": "Magic Link plus social/Generic OAuth and affected token/state storage configuration.",
+      "assessment": "Factory configures email/password only, socialProviders={}, no Magic Link/Generic OAuth/OAuth Proxy plugin. Prerequisites absent in reviewed source, not a demonstrated account takeover.",
+      "introducedByPRs": false,
+      "remediated": true,
+      "dependencyKind": "direct production",
+      "installedAfter": "1.7.14",
+      "compatibilityRisk": "Same major 1; actual legacy short-key, whitespace-key and rotation-issued sessions must remain valid; TLS/cookies/Origins and browser flows retested."
+    }
+  ],
+  "availableVersionsVerifiedViaNpm": {
+    "nextLatest": "16.4.3",
+    "nextMinimumForAllFiveListedCriticals": "16.4.1",
+    "betterAuthLatest": "1.7.14",
+    "betterAuthMinimumForListedCritical": "1.7.7",
+    "proxyAddrMinimum": "2.0.8"
+  },
+  "upgradesPerformed": true,
+  "beforeTotals": {
+    "info": 0,
+    "low": 10,
+    "moderate": 36,
+    "high": 38,
+    "critical": 7
+  },
+  "productionAfter": {
+    "info": 0,
+    "low": 6,
+    "moderate": 31,
+    "high": 31,
+    "critical": 0
+  },
+  "allAfter": {
+    "info": 0,
+    "low": 6,
+    "moderate": 32,
+    "high": 31,
+    "critical": 0
+  },
+  "remediationVerifiedAt": "2026-10-28T17:25:08.294775+00:00"
+}
