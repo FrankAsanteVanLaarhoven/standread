@@ -1,0 +1,79 @@
+(node:50770) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/simulation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "runs": [
+    {
+      "seed": 4,
+      "ticks": 1800,
+      "looseTicks": 667,
+      "longestLooseEpisode": 55,
+      "teamChanges": 0,
+      "reacquisitions": 15,
+      "events": {
+        "kick-start": 15,
+        "contact": 15,
+        "pass": 15,
+        "possession": 15
+      },
+      "minSeparation": 0.640000199039083,
+      "activePlayers": 22,
+      "finalHash": "48814771"
+    },
+    {
+      "seed": 42,
+      "ticks": 1800,
+      "looseTicks": 643,
+      "longestLooseEpisode": 55,
+      "teamChanges": 0,
+      "reacquisitions": 15,
+      "events": {
+        "kick-start": 15,
+        "contact": 15,
+        "pass": 15,
+        "possession": 15
+      },
+      "minSeparation": 0.640000199125706,
+      "activePlayers": 22,
+      "finalHash": "764860e5"
+    },
+    {
+      "seed": 43,
+      "ticks": 1800,
+      "looseTicks": 657,
+      "longestLooseEpisode": 54,
+      "teamChanges": 0,
+      "reacquisitions": 15,
+      "events": {
+        "kick-start": 15,
+        "contact": 15,
+        "pass": 15,
+        "possession": 15
+      },
+      "minSeparation": 0.6400001987919214,
+      "activePlayers": 22,
+      "finalHash": "a793e817"
+    }
+  ],
+  "receptions": [
+    {
+      "seed": 42,
+      "releaseTick": 371,
+      "oldAcquisitionTick": 825,
+      "oldLooseTicks": 454,
+      "acquiredAt": 411,
+      "newLooseTicks": 40,
+      "traceTicks": 41
+    },
+    {
+      "seed": 43,
+      "releaseTick": 371,
+      "oldAcquisitionTick": 825,
+      "oldLooseTicks": 454,
+      "acquiredAt": 411,
+      "newLooseTicks": 40,
+      "traceTicks": 41
+    }
+  ]
+}

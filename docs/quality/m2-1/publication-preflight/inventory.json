@@ -1,0 +1,1313 @@
+{
+  "base": "5a520b25a32373c17c19a928939974f2a65b2f1d",
+  "files": [
+    {
+      "path": "app/play/page.tsx",
+      "bytes": 2027,
+      "sha256": "4dfecf46563afc26681dd5ea538e44ec327f4282a801930b6819cb717279028b",
+      "category": "renderer/UI adapter"
+    },
+    {
+      "path": "components/os/league/play-profile.tsx",
+      "bytes": 2232,
+      "sha256": "ee2c4e4ca7a11031b001ca3de01557d3360a8543ea7224654b11f000fab83471",
+      "category": "renderer/UI adapter"
+    },
+    {
+      "path": "components/os/league/play-stadium.tsx",
+      "bytes": 8651,
+      "sha256": "1ac988e9f4efb03cd2e8e7b88bd8315257809898410687651d01e7b420518af7",
+      "category": "renderer/UI adapter"
+    },
+    {
+      "path": "components/os/league/play-training.tsx",
+      "bytes": 13821,
+      "sha256": "041af045a72c54d34a44d317fc1f550ec23451e402ebe9119d8ac613bf4000c5",
+      "category": "renderer/UI adapter"
+    },
+    {
+      "path": "docs/quality/m2-1/ARCHITECTURE.md",
+      "bytes": 7488,
+      "sha256": "135389ff4f4a8962733c03d11b935f99ea02bac74e725b736da3bd5724affa5b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/BEHAVIOR-VERIFICATION.md",
+      "bytes": 9924,
+      "sha256": "cbc657922295bd82b7c22a17e928bf7a9e62b064d490b3215690342d4abf8b66",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/INDEPENDENT-REVIEW.md",
+      "bytes": 18583,
+      "sha256": "0c92254382b39f61a6ab6e66be329afe1d5097773eddeb70623c8c394b341e92",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/QUALITY.md",
+      "bytes": 5083,
+      "sha256": "8d6c16485e2c136618dc128de1e22c8f8056de5ddf3f340846788624487946fe",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/RELEASE-AUDIT.md",
+      "bytes": 13842,
+      "sha256": "3e218db3aac55de7ac61ed836101d8c56c24b89203d3333b2edd30ec97e7ada1",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/REPORT.md",
+      "bytes": 6394,
+      "sha256": "4f2b7846c37f7df10e399e4d1b8cc2955780605142c0b25be5c0423b73f049c2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/REVIEW-INITIAL.md",
+      "bytes": 12178,
+      "sha256": "76e4670b78b88f48f036f074be3284478dbf075e2ab9733c6a22e3e503108e31",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/AUTHORITY-MAP.md",
+      "bytes": 5032,
+      "sha256": "8c59cb9a96287a7a78181354501a21ad2d7ae8855409a200125de40532835d8f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/CONTRACT.md",
+      "bytes": 2777,
+      "sha256": "96c51f68b4c7cb2b86c38e84f436687ba482f67439aa31a74cc9f6cc257128db",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I1-mutations.json",
+      "bytes": 164,
+      "sha256": "fbc3d44f8e9d3b5bc16a44aa4a582f74dfaf577eb55cb9e79db8658d8abfd48f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I1-mutations.log",
+      "bytes": 1592,
+      "sha256": "9c494a60b397d2c7f5691518fcd09cec99d9f8c8928069ef8cb3e58cc1386ef8",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I1-performance.json",
+      "bytes": 2287,
+      "sha256": "0603082627678b3c42e6f20bb566c969878e6b8a9262ffb28ff2a32ac164f830",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I1-performance.log",
+      "bytes": 2762,
+      "sha256": "8af660ca0a801e20a4dc72277f5be63910dbfd077bc30c09ad67bc4b21b2de75",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I1-prototype.log",
+      "bytes": 4369,
+      "sha256": "b3c562073992171328356a5c6dc249807879170ff6ad9a3de632f9064a550e7b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I1-tests.log",
+      "bytes": 38664,
+      "sha256": "4d172a908a3b2c979dad636bf93463270584b6aabe4fd6dc7ecc5d369a9f2248",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I2-mutations.json",
+      "bytes": 169,
+      "sha256": "49d2e9b48de6d342042108fe22c277d8f4764edeb3fbb3d9715ff650cb3a3192",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I2-mutations.log",
+      "bytes": 1640,
+      "sha256": "9142dff02a55c5e62ac03b03c1f1d56f18f2d0dbcbe0e7d98c1a6bea27aade6c",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I2-performance.json",
+      "bytes": 2391,
+      "sha256": "2bde5e717f07ac9f328213cf4a67c305ec5f5d4c079a1d9dd8861d164ada8c08",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I2-performance.log",
+      "bytes": 2866,
+      "sha256": "e5e4697e9a4cc87b35d56dcaec29c59b0e39f7059a86b2fd0f1e239c0781964d",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I2-prototype.log",
+      "bytes": 4377,
+      "sha256": "5eb8e44ee2e59d6b5dc0fecbcbf8f5520a0f308ee64158874bed2594e3951300",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I2-tests.log",
+      "bytes": 38773,
+      "sha256": "6fb0fff3ee16683a96ce8df6cb4a9262567599218b59354a8d295a39105d0ce7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-mutations.json",
+      "bytes": 191,
+      "sha256": "461164cbf36762a9d8be9cc884cab824094a28762f7ce1a9a75421564de69eb9",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-mutations.log",
+      "bytes": 1642,
+      "sha256": "c9bb6a13d11e733b7e0ed7215a9592c2a11ada401b49e3fea9ec43308def9ce6",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-performance.json",
+      "bytes": 2400,
+      "sha256": "36775e9bb71ae721bb67b73808afc1a8ea6220c0659cf68f0b53711f4d3f5c26",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-performance.log",
+      "bytes": 2875,
+      "sha256": "a5082ffa17ba4a23e09910df6449b10949ea0929ab06ce0073c9dfc141f11222",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-prototype.log",
+      "bytes": 4373,
+      "sha256": "c8612d6403aab5f323e9ae081143301fb0d7dce4ec2426e0ac0e786a156637e7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-source-snapshot.json",
+      "bytes": 604,
+      "sha256": "f87c51d08ba4622ec17e238b05456d26fe8930bcfe0c821bbc91f74bebd70916",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-tests-first.log",
+      "bytes": 39853,
+      "sha256": "c8df0178f38170289220140e76a181f4d54f8fa2422e33a62c4f3ccdf7e8b5f2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I3-tests.log",
+      "bytes": 38848,
+      "sha256": "fcd74fef8c9d15084d674a164438b9ce6635e10d1f1c96114a9771fd6087507b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-behavior.log",
+      "bytes": 1334,
+      "sha256": "bff0ff2cf898c39c45deb25398db55bcf9798119b21e52dfd3933ac04a4a99e2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-mutations.json",
+      "bytes": 195,
+      "sha256": "5ba4fd45cb3b2f4119a0b706e55fd662ef23f9d69ba2174f28fa981b42a0001b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-mutations.log",
+      "bytes": 1798,
+      "sha256": "403e01b64097bd80fe7e9ae73d1bfd97bba98408592598d85ab6b38bafa353b2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-performance.json",
+      "bytes": 2599,
+      "sha256": "abb34ad2040b46cd46040360b8363c9a009f7ace45c105d272cd6976bc6a179a",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-performance.log",
+      "bytes": 3074,
+      "sha256": "daaf23773a04b85a4ec4a4318090eceab0ce01af51a6a11e72f8dca16b835751",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-prototype.log",
+      "bytes": 4371,
+      "sha256": "85305fd47366ed5e82ef0bf40d0f39dd7a01c965dfa2aa1b0fe2445662321706",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-tests-first.log",
+      "bytes": 43244,
+      "sha256": "bbefd3528bef83b3e6e46b825b78f7961d52d5a3ca6f45dcfa18679802bbcb57",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I4-tests.log",
+      "bytes": 38843,
+      "sha256": "903e4163784e6436e485708260afca08a34c6fc47c63a5da377075933814d0bf",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I5-mutations.json",
+      "bytes": 362,
+      "sha256": "3007c47253dd179a2c208e26b7789f372a7fc5f8225eb877a49d618499614dc2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I5-mutations.log",
+      "bytes": 3352,
+      "sha256": "78d45e444f1e260e87875c20139262873ee777ce199d08ac0bb6e833ca775bd6",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I5-performance.json",
+      "bytes": 2603,
+      "sha256": "7c9c8e1ca81866f112594ba4ea2e2d0ba4b44344c893b55c3eb7c3e9af450e54",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I5-performance.log",
+      "bytes": 3078,
+      "sha256": "61bd856ad71edaeb87b7a240f66ac7ba74acd1e6fcb9d61b445b0b13b87d6012",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I5-prototype.log",
+      "bytes": 4375,
+      "sha256": "4c7d75fab422145410ad61098ee724f05b1d58c7c2b4e23df043639ce9b089d7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I5-tests.log",
+      "bytes": 40642,
+      "sha256": "17164f3f7d517cb7d7df55bb4a4d14ee7340d017b9c898ec43b4145bbf3667bf",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I6-performance.json",
+      "bytes": 2602,
+      "sha256": "9fd7ec5fdd4897f8061b367b529c54cc9d44aed774c89f2945171090bc8332e6",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I6-performance.log",
+      "bytes": 3077,
+      "sha256": "9e0750252f61a83c3176bcb48d9277af99233382e857414a44ee094ca05bea09",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I6-prototype.log",
+      "bytes": 4372,
+      "sha256": "867d870d2e8623bdecc0f2dc26f9693a5986f584c0de9fe1188476c1cd094644",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I6-tests-first.log",
+      "bytes": 40945,
+      "sha256": "be7ea3be765be8a3949aa5d107c1db1a8679d250792d9be3b7328a968133a562",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/I6-tests.log",
+      "bytes": 41315,
+      "sha256": "cd3c10b10b04405a490313f0b8e7a57ec64a5aa6bf59b5687b9d715043480415",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/INDEPENDENT-REVIEW-CORE.md",
+      "bytes": 7786,
+      "sha256": "d7e97a46b9df876010f94223720860c76c50347e53424b347081cc4f438325d2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/INDEPENDENT-REVIEW-INITIAL.md",
+      "bytes": 9128,
+      "sha256": "c43b70f9bfadd43ece725568adcdd4c51fcf07e2395693a2016354e95b108624",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/INDEPENDENT-REVIEW.md",
+      "bytes": 6928,
+      "sha256": "6a99643857c6419a5354849387a980342b89d12044a8e9505637f1e6c93ba293",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/QUALITY.md",
+      "bytes": 5061,
+      "sha256": "21e73dcc6dfaba6a616a63773896c8289642837091bfa781debc6153248ce13d",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/REPORT.md",
+      "bytes": 16146,
+      "sha256": "e30938397b6daf2df47bf500f1f50b57ab45b348f331fc6afbbeb8ef13722a6f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/browser-first.log",
+      "bytes": 2175,
+      "sha256": "30863087d2b75411f27a0fc21e52d33c1bfe4d12c19d177c308dc5a12d0cda4b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/browser-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/browser-replay.json",
+      "bytes": 23744,
+      "sha256": "bb7ef0c2a7bc7855f62be2e93123f93ec4651eeb31ef5e21258b9fc5e882b924",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/browser.json",
+      "bytes": 7315,
+      "sha256": "fdad9ab6779b5d0615ac6abe0988b84ecdead872c81c263518c13e32ec0a72ae",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/browser.log",
+      "bytes": 7793,
+      "sha256": "3c4eac77c367230b8219368166fc4b7f78b7b72f9c3082d30d18002ed4392b17",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/build.log",
+      "bytes": 2467,
+      "sha256": "7bd50ee501767808defb1132d22a6ba77cbd53e5df672a21d7eeceb290a641cc",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/bundle.json",
+      "bytes": 441,
+      "sha256": "a2e95d96bb5609aae2d70adb55212be12f13bac87fa7d8afb3907a0d33498d76",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/bundle.log",
+      "bytes": 441,
+      "sha256": "a2e95d96bb5609aae2d70adb55212be12f13bac87fa7d8afb3907a0d33498d76",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/desktop.png",
+      "bytes": 404403,
+      "sha256": "ecdd81c4f3c624a4e898d112f7f3d1a416898a9738375b51c07d05604bc4bc06",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/final-mutations.json",
+      "bytes": 2336,
+      "sha256": "70c6140727efa8d8f240695745046ecb080419b1e16404d4b40ffe475c24135f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/final-mutations.log",
+      "bytes": 21864,
+      "sha256": "7bc1d655125a97722e48b901f543a9289fd778ce9b41ca0a786ef1a7c8187173",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/final-performance.json",
+      "bytes": 2752,
+      "sha256": "36450829075191cc87431d7cc73f2837ce6b1216027a94e5ba39e924707309f7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/final-performance.log",
+      "bytes": 3227,
+      "sha256": "cd36fd9027a913cdb99dcbe530c5a2a7169a2e3043b5ba845a067a2f55fe5eeb",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/freeze.log",
+      "bytes": 557,
+      "sha256": "9cc9dc202b9cc35a5034e2d9768b782e44a4bc8f51d622f1a4150ccbd4d852f7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/experiments__m21__behavior.test.ts.source",
+      "bytes": 9568,
+      "sha256": "eee7f17dab2b09931ebc29956df3b5b2e50e4aff813d15a88975fd9554f301e5",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/experiments__m21__interaction.ts.source",
+      "bytes": 15908,
+      "sha256": "73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/experiments__m21__motor.ts.source",
+      "bytes": 3854,
+      "sha256": "9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/experiments__m21__tactics.ts.source",
+      "bytes": 4129,
+      "sha256": "d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/experiments__m21__team.test.ts.source",
+      "bytes": 11521,
+      "sha256": "e9d640107baad81aa066924cab70e06701e2447084de3258238c9aaf96a6ceb7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/experiments__m21__team.ts.source",
+      "bytes": 6737,
+      "sha256": "a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/lib__league__football-interaction.ts.source",
+      "bytes": 16121,
+      "sha256": "76bd4a60ae981663b845305309e83c3d2a2d622c5be5efe8d4705a0420810002",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/lib__league__motor.ts.source",
+      "bytes": 3757,
+      "sha256": "139df6e7ffc5426fa8a6916b3fd4876a7756b09f6fd7b5706d723444b807c0e7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/lib__league__play-session.ts.source",
+      "bytes": 5279,
+      "sha256": "fc8c80c553eefad7ed6c3838469628a2ebef2fa560766e81d7aed7a16b7cda4b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/lib__league__simulation.ts.source",
+      "bytes": 15646,
+      "sha256": "32a4b80898206dd7afd1d25a92a782fa9ee696ec4f20af61ed616c56b8c3e7e2",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/manifest.json",
+      "bytes": 1765,
+      "sha256": "40cc1e598646daf2c75b5ada3a29a178df24a0c73626f338f9186d84f112f4e5",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/standread-football-m1.1-v1.json",
+      "bytes": 133660,
+      "sha256": "c001523100848a9f72e1e0473602f946a9af0edbc92a3d707fb0b7acd73fa93a",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/frozen/standread-football-m1.3-v2.json",
+      "bytes": 135515,
+      "sha256": "21cda743930b3eceb042326bf82494d1376ac2b799090caa77e83851fcb076cb",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/integrated-metrics.json",
+      "bytes": 51947,
+      "sha256": "03216abe5049369fa6b284f9310560ebf84a329e29134c8d7de7ba9155e41003",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/keyboard-focus.png",
+      "bytes": 227753,
+      "sha256": "3dd23eaf436bf74a816d6ddf2130fcf91bd84811e1394f54d57722faafc43374",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/lint-first.log",
+      "bytes": 176,
+      "sha256": "9d898858641d417007055e4c5e7a5927e2244f5a60a42136ea3af98f1374bc0a",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/metrics-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/metrics.log",
+      "bytes": 2048,
+      "sha256": "03fae1ddeadaedd87735e1f2aa41745f2631ac1eb0f6615c99609c535a511a5e",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/mobile.png",
+      "bytes": 227950,
+      "sha256": "acf02e918d93ce5ef16bc168560f620970161306ec0e688fa41dde34ec73bb87",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/quality-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/quality-runtime.json",
+      "bytes": 368,
+      "sha256": "53bddee29a5571493648e820eb7e1eb9df84bc56e26074d1e899c1a9437e202e",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/quality-runtime.log",
+      "bytes": 368,
+      "sha256": "53bddee29a5571493648e820eb7e1eb9df84bc56e26074d1e899c1a9437e202e",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/reception-before.json",
+      "bytes": 659552,
+      "sha256": "1be312f708f11064713c576673bbe0c261bc1a2eb2fa18205d096439750b0088",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/reviewer-prompt.txt",
+      "bytes": 6053,
+      "sha256": "52d7980341c4c82f458926e8b38ce4d45466ca1455580c59ad55575d370a8080",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/reviewer.log",
+      "bytes": 329952,
+      "sha256": "ba7e4ce5140f517e56a381ac2c626c68ef1a70b20d0fbeea4acfb9c8a919ed25",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/source-manifest.json",
+      "bytes": 17484,
+      "sha256": "a9d49c9aed5a6d5517a88aabee214fd25991036a0ef1b21b4332799159d823ec",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/tablet.png",
+      "bytes": 285692,
+      "sha256": "fa16b1c808607b2cea360dc847660a253b4cdca5d9dc6f3b8c710650832fad58",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/typecheck-I3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/typecheck-I6-first.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/typecheck-initial.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/architecture-resolution/validation.json",
+      "bytes": 1294,
+      "sha256": "a1046c9968bc871de467e02d9174a95dbae6647c2dcc855713b728a690249883",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/behavior-audit.json",
+      "bytes": 6219,
+      "sha256": "f3965f54c423a4afb2868ae30b2856294d19f13ec9cd2c61e61750fa5e7f4022",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/behavior-audit.log",
+      "bytes": 6219,
+      "sha256": "f3965f54c423a4afb2868ae30b2856294d19f13ec9cd2c61e61750fa5e7f4022",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/behavior-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/benchmark.log",
+      "bytes": 1300,
+      "sha256": "ff70fad3d22f54c11eafdd43c3257e22fe1b727951c7224ca77e18dd3a3a8ad0",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/browser-benchmark.json",
+      "bytes": 2510,
+      "sha256": "129b7068547fb685bc431e79b118473079f3b88ffd97ede558147ba63e7c45ec",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/browser-lint.log",
+      "bytes": 670,
+      "sha256": "69842c3128b8e2b4dc2673b8043fb263323f25bb25da09f98ca9a97bf16102d7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/browser-run.log",
+      "bytes": 2984,
+      "sha256": "f339ea3935400706f75b031920cc19530d09dcb8f569667296ef8830c124e6d8",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/core-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/core-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/desktop-1080p.png",
+      "bytes": 86247,
+      "sha256": "da60a826318da834b1591931808138baec28dd8bb159c89ce032c26fcbdee70e",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/focused-tests-first-attempt.log",
+      "bytes": 8906,
+      "sha256": "3dd2d3bafa3cc6676e2a296c82eabf55f8de333a76b4e0efe7b5faae5d800427",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/focused-tests.log",
+      "bytes": 1508,
+      "sha256": "faae236e8f22e8e408de68683861c3bb8cb6eb5e70f71a6966f8a5a3f1b5d6d3",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/ACCEPTANCE-SCENARIOS.md",
+      "bytes": 9550,
+      "sha256": "79db7434cf07b474e8c168d19e04c716bd1bd5d0c1dceb59d488f3596dc1aede",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/CHANGE-INVENTORY.json",
+      "bytes": 37699,
+      "sha256": "a829c93336b6c6e1544a67fff188abefec2f7ecff40be211c8857b092d5f2af3",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/DEPENDENCIES.mmd",
+      "bytes": 1219,
+      "sha256": "ef50adb95494cbdd6f47bd009bee60b5c736430cbaeeb6a5151805bdf6be399c",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/QUALITY.md",
+      "bytes": 3089,
+      "sha256": "ae4d7e71d592f37082de37550cf052af39b6b3255fddf660d045fed12d6c353d",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/REPORT.md",
+      "bytes": 29066,
+      "sha256": "b4a160e13044037afc52e3b44a3dc0c8b503af63cb55e022ea229b4fab383bc9",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/audit-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/experimental-tests.log",
+      "bytes": 4360,
+      "sha256": "c1706f95f3923adb565f9e0076645b1e17158f947a914aa7040bac5acfc9367f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/interface-probes.json",
+      "bytes": 3381,
+      "sha256": "49c5cfc13311c8608f7512c5d6596d091ebeac393f9bc2fd7419d2424ffb0348",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/investigation.log",
+      "bytes": 17693,
+      "sha256": "e5c2a07704ebbe1e9f11c986b9e203d3ef4876b05af003a87749cd59783f1315",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/loose-ball-investigation.json",
+      "bytes": 1312473,
+      "sha256": "67a3d36dc4a9c4bb3de3e4e5c149aba22c3ff63e7532f500c988d66de4f83451",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/loose-ball-summary.json",
+      "bytes": 17219,
+      "sha256": "b0538714d9d1afd50cd0624a48c6c900185e0c199c3c490c52a5017fb47e6ad0",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/production-tests.log",
+      "bytes": 37891,
+      "sha256": "995d682b87124f76856b38254c4a37f28ac4ddb147ba2f3ca447a489b46f2a77",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/source-manifest.json",
+      "bytes": 7328,
+      "sha256": "ebad9a40f1685e2686358bc13fa67dfe260a0dae4e2fec4cfdd835c209430af0",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/integration-readiness/validation.json",
+      "bytes": 797,
+      "sha256": "4444ed448b78f91a00f1cdff85e7ba96ac132fd7dea23b0c4624aa00ca367bce",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/legacy-tests.log",
+      "bytes": 37967,
+      "sha256": "7e2fcd4a1d62a07b9f39f4fb7cf3e8c8540a9b2803c1a2cf0bf7cf6e01b40de6",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/mobile.png",
+      "bytes": 24256,
+      "sha256": "00c671983632c8fa612854984bf6e9c20d05e7767a6f46da87085ce557f9eea8",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/mutations.log",
+      "bytes": 33430,
+      "sha256": "6c358abfc4fe76d139c3a73f04d28228645ff600ef58e0649a54d25d57d81d54",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/publication-preflight/REPORT.md",
+      "bytes": 6665,
+      "sha256": "ef9841acb26ce051c2758e7600f813c61aa14bc6d6fff39f0c3b6419a2d760d1",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/publication-preflight/core-tests.log",
+      "bytes": 41293,
+      "sha256": "97b7c4857df5dbabfaf00f001b7f407f6d69e4ce4436fafd169130b21e1e092e",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/publication-preflight/initial-inventory.json",
+      "bytes": 49114,
+      "sha256": "096e52d187855b74536502dbfaf9b3cbf85e4fae6bca067e509220e287fdec03",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/publication-preflight/prototype-tests.log",
+      "bytes": 4370,
+      "sha256": "c7545a7369b6168d0c9ff36b317f5d9262c8fd668bd52e4a4cae1853e1765f88",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/publication-preflight/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/INDEPENDENT-REVIEW-INITIAL.md",
+      "bytes": 3697,
+      "sha256": "dc7f5d78e707f202fb616eec4398e4d1c36c1dc51ff3663c05487090210156f7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/INDEPENDENT-REVIEW.md",
+      "bytes": 3640,
+      "sha256": "c3800043893adecb4c88c6645de555ec0da37992dbe0687b101decf2060c6079",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/PREREGISTRATION.md",
+      "bytes": 6066,
+      "sha256": "49620d76823e666b724b7d3742deaa3799c7a487e00d3d34c6276a08fcdb3c79",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/QUALITY.md",
+      "bytes": 3613,
+      "sha256": "f7fcbf9ad79cd3c72d46c040f6368a0585a4a7d64bfe96756652d04544d9d9ec",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/REMEDIATION-REPORT.md",
+      "bytes": 12576,
+      "sha256": "a2f85f1ec767955bd13ced7865ce5166051faecf7139d45b971bf2df89627e8f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/after.json",
+      "bytes": 6812,
+      "sha256": "87836fc5ee60d8a62afbbfe194c6f9b45442cc8fca8deafcaca06c254d209383",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/after.log",
+      "bytes": 6812,
+      "sha256": "87836fc5ee60d8a62afbbfe194c6f9b45442cc8fca8deafcaca06c254d209383",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/baseline-mutations.log",
+      "bytes": 33494,
+      "sha256": "ee1b48bb9158287eaefee5f72040f7f159d5ec2018ac1bafa9d67be53bef7a96",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/before.json",
+      "bytes": 6237,
+      "sha256": "eba94c800a7f33de705ab52cfc2b662a9ed3c847c16af2e8a578d35cca501116",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/before.log",
+      "bytes": 6237,
+      "sha256": "eba94c800a7f33de705ab52cfc2b662a9ed3c847c16af2e8a578d35cca501116",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/behavior-first.log",
+      "bytes": 2289,
+      "sha256": "2dc918932506b2dc883785e239a027fcde6d804863750bc30d1553b53b2078f7",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/browser-benchmark.json",
+      "bytes": 2831,
+      "sha256": "645e2c69fdcc6bd66448f788b9c54477ee178063bfdfbbfca6b0004a77e76815",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/browser.log",
+      "bytes": 3305,
+      "sha256": "50efd28c32248169c3aa5e5b02d0c97752d0ea4efb3fd5ebf71456e0a24815e3",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/comparison.json",
+      "bytes": 1303,
+      "sha256": "e2bea095727162f1c67c0aea0fa6879cd7edbe345a7b6965d9d0baa302af0050",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/desktop-1080p.png",
+      "bytes": 85467,
+      "sha256": "b5f547e457f6f0d02934dcb122e0a68f9dcfaf84fdca050ca15a28a1717de944",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/evidence-validation.json",
+      "bytes": 692,
+      "sha256": "e7303fda25a6bccb2f0494a3b863da1a598d3e29d7f0a755d724a1a868ab99df",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/legacy-tests.log",
+      "bytes": 37890,
+      "sha256": "0ae3650006da5a36801fd1e0a257f814292919d7f886dfc891655a9eabda407d",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/lint-first.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mobile.png",
+      "bytes": 24235,
+      "sha256": "a36a323329fb251c9984e1a13687efd4ff80ae4f7a378c13c1b4aea494531c12",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mutations-first.log",
+      "bytes": 35156,
+      "sha256": "6859ecdaa3d325379a693b670c12c7a2ae761874511d8c2b31b143bf3f80c157",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mutations.json",
+      "bytes": 3083,
+      "sha256": "4b781204008e9b1e2a298dc416f800a79e8b7a4263f972784d5be4bcb1e65a70",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/mutations.log",
+      "bytes": 38384,
+      "sha256": "26b5a7afa4fa83b08d5ace62178f88d206d461d63eff36aa31dd62fd6a3ae734",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-after.json",
+      "bytes": 2422,
+      "sha256": "1aee377f6f06c3b2bc5c0bfa5d305496ec714ab7d5f5bfe6cd6d46b51f60e139",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-after.log",
+      "bytes": 2422,
+      "sha256": "1aee377f6f06c3b2bc5c0bfa5d305496ec714ab7d5f5bfe6cd6d46b51f60e139",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-before.json",
+      "bytes": 1334,
+      "sha256": "08113d7d80c0ed23aa56c3bb76b7bbf5a46dbbf40c35b1b0cf84a37ba6cbbe75",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/performance-before.log",
+      "bytes": 1334,
+      "sha256": "08113d7d80c0ed23aa56c3bb76b7bbf5a46dbbf40c35b1b0cf84a37ba6cbbe75",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/prototype-first.log",
+      "bytes": 1921,
+      "sha256": "cab2f12979c73f4a1c01f35c7984fd24b44071f73fc4e6fd4d3251742f13c446",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/prototype-second.log",
+      "bytes": 8853,
+      "sha256": "455a40c23ee1730ea79d5724e021dfada019b91500ebbf86434d9009f26e70fd",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/reviewer-prompt.txt",
+      "bytes": 3168,
+      "sha256": "a3f7c10543d813685379d8e5b083cd40da462cb2a4fc0eb2e7b144c8146a135a",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/reviewer.log",
+      "bytes": 134581,
+      "sha256": "4bda8cea361bbc1716034d2a3ec448f1a623cf2e9d6e794a22f44fb2a14e8dae",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/source-manifest-final.json",
+      "bytes": 3790,
+      "sha256": "475e670794b80aacb90c9700ff19f0d4dcf9e222c66df6f6bda82b5dea1b0401",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/tests-second.log",
+      "bytes": 4120,
+      "sha256": "839744876d1314b8990bfd4141188447cd2fe1b753d0619714e2d72181b7010f",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/tests-third.log",
+      "bytes": 4360,
+      "sha256": "dccd4c04cf9ad1b065045fb5e0b2205c2755763284bf6da66ab743b7b0f8f618",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/trace-summary.log",
+      "bytes": 22338,
+      "sha256": "fd65d9941947d2fddad073980784eed8f3d642e4687257b5309e5d7e0552ce50",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/traces-after.json",
+      "bytes": 46704,
+      "sha256": "d03372ea1aae7986e1fbe03dd587c7524dade7e03f6988d6fab56237b7126549",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/traces-before.json",
+      "bytes": 881411,
+      "sha256": "5e6a054fc22d2328d0d0ce8d1bce256acf7467f0d9ab0c5952fa93df8517512b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/typecheck-first.log",
+      "bytes": 1312,
+      "sha256": "91838d176b28a39b37855f6c4dc3d872cde5c4d20ac7bce5803c86eabe4bc374",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/remediation/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/source-manifest.json",
+      "bytes": 795,
+      "sha256": "69949fcaffe390b402eebc8b6df52e967f20c3aac04007a91f1fd3e983260f5b",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "docs/quality/m2-1/typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "documentation/evidence"
+    },
+    {
+      "path": "experiments/m21/behavior-audit.baseline.ts",
+      "bytes": 5931,
+      "sha256": "b02c4485943c1eaeff24a8b378b22a240139c2cd4dd163a382be5112fc784157",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/behavior-audit.ts",
+      "bytes": 5991,
+      "sha256": "383319ed099cb63af183487520cae89e5560551729846e5f12bcb4c61ab217b6",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/behavior-remediation.ts",
+      "bytes": 7033,
+      "sha256": "111585709f924d8f19f998ae74d45a99aff33c7ad34af16ba3217df7a00480e1",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/behavior.test.ts",
+      "bytes": 9568,
+      "sha256": "eee7f17dab2b09931ebc29956df3b5b2e50e4aff813d15a88975fd9554f301e5",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/benchmark.ts",
+      "bytes": 5115,
+      "sha256": "ed25f02e2b0ba8718afffcef2c56797cf92411d3c587c91685bd7b6bd35b83b1",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/browser.tsx",
+      "bytes": 3319,
+      "sha256": "4cb01a7f34832e5cc0ef19be36464662f788ffba17c9b638b6aab5ceaa6f8540",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/interaction.ts",
+      "bytes": 15908,
+      "sha256": "73d3ae0830bdb0d8da1811c8fcfdc2359c9229c6dcfe228110228d1a4d6d46da",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/motor.ts",
+      "bytes": 3854,
+      "sha256": "9d8ff05050b86d315b82d3b4cb05e315a0aeac2e7752e1a940351049b22158da",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/performance-remediation.ts",
+      "bytes": 1807,
+      "sha256": "ac52332d50756da556e80dbf4c5aab8677f5dd068d62001ab7cc7865b8d600f9",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/results.local.json",
+      "bytes": 8261,
+      "sha256": "5a11c4d8bdb7b15fabf61ad1766de5359d0f849ccf708d7cb7c18d7fda0b924a",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/tactics.ts",
+      "bytes": 4129,
+      "sha256": "d2662903a91282e02c13a9e7e4c17ec177e34507b63bbc22035045fb027be201",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/team.baseline.test.ts",
+      "bytes": 11591,
+      "sha256": "c1be85def3788bea7f6f0c25486568d55e9923ace2917614663fb49c4e51327c",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/team.baseline.ts",
+      "bytes": 6657,
+      "sha256": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/team.test.ts",
+      "bytes": 11521,
+      "sha256": "e9d640107baad81aa066924cab70e06701e2447084de3258238c9aaf96a6ceb7",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/team.ts",
+      "bytes": 6737,
+      "sha256": "a03b0cc404a091ee48b11e5c1baedb3454a2344f92753da8c3ff7be9bc7cac94",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "experiments/m21/trace-behavior.ts",
+      "bytes": 3262,
+      "sha256": "3906d2fec38ee9cfe0c73325f7bec7e18f35fae0b800ec895a84b209256a885f",
+      "category": "historical experiment/test oracle"
+    },
+    {
+      "path": "lib/league/football-interaction.ts",
+      "bytes": 18260,
+      "sha256": "4d2fd8e56ac3e0c117ac61342e326e2b2b91a57bdb48f24a8f8b3e9396843257",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/motor.ts",
+      "bytes": 3770,
+      "sha256": "2ef280f50eeae039d6c19085d702fc16f3aaf29ed05870cf27a1df923c854f10",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/play-session.ts",
+      "bytes": 6137,
+      "sha256": "2dff12a3fc7d7bd41d418044492cce0768b1f0cf6fd26090e3ca9d134952109c",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/simulation.ts",
+      "bytes": 18729,
+      "sha256": "f1370ebe4f393fa415c11f4e398ee2f9bddc31b5e0de01c95aa808b5a698a5be",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/team-collision.ts",
+      "bytes": 2054,
+      "sha256": "f8738f816c2aeafc8c245202824ae588bc299c7387fdd19eb847a70401c1fe21",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/team-contract.ts",
+      "bytes": 3051,
+      "sha256": "de0d9c97f787d44398185a0d2a0a2b8e6d607a1f09ae6a8a3f06a9b3fca7ee9f",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/team-integrated-behavior.test.ts",
+      "bytes": 10116,
+      "sha256": "ccd4f1f5ed12762d930895ef57508b0f1a022074a88fb3b489dda9d85614c5fc",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "lib/league/team-integration.test.ts",
+      "bytes": 13820,
+      "sha256": "599fc858a8b1354970ea437cb41d82fd7afc7eb63c7da4fcd6d9bf81cc355793",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "lib/league/team-local-access.ts",
+      "bytes": 439,
+      "sha256": "c5fb6427806b3c26f694190566a7c37cd93f9692028b7eef45c24d5a36d3f268",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "lib/league/team-policy.ts",
+      "bytes": 4469,
+      "sha256": "b7efd516631206b8209536562ca8db48b7bbc1c2bc732b1771090296a176bead",
+      "category": "simulation authority/tactical policy"
+    },
+    {
+      "path": "scripts/audit-m21-integration.mjs",
+      "bytes": 11775,
+      "sha256": "822fa60c100e8ea34f6ab2f4c41a4383f2e2ae36c2aa7b2aa642bbf9a9d41f4e",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/benchmark-m21-browser.mjs",
+      "bytes": 10204,
+      "sha256": "06abc907782edefd00d76fe786befc08c20971fc910fdf0e3c7b80b6fbc3ac71",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/benchmark-m21-remediation-browser.mjs",
+      "bytes": 10317,
+      "sha256": "729a283b71474a29b2e642ceb0309b68ad7f47e0fe89fdfdcfbaa6bd553e86ae",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/check-m21-bundle.mjs",
+      "bytes": 2097,
+      "sha256": "b756c3e120f693b42f3c2199a1cdbe6eca576a205b6f49cb2b809dab287cba4b",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/check-m21-quality.mjs",
+      "bytes": 3445,
+      "sha256": "b88d46b6fe4256d7e3871caeeb831a885667f4909b2dfcff3d87026135322d23",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/freeze-m21-contract.mjs",
+      "bytes": 1931,
+      "sha256": "079adbfc046daa1dfd58cb82d86dc7bc9e0f33be3eaad49a87feb0ce6ad9493e",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/measure-m21-integrated.mjs",
+      "bytes": 3448,
+      "sha256": "aa5eb7481b76adc2d78247856f65af42c305845f916f510e1c1415827622c5cd",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/report-m21-integrated.mjs",
+      "bytes": 2678,
+      "sha256": "075cee184ae29fe40437f6883f20daf3baeabe07cae46a82ecc430fdea25593e",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/test-m21-behavior-mutations.mjs",
+      "bytes": 5726,
+      "sha256": "f15b2dcd00ac667f00df08ed235e17cf79b275eb23b1d6fe2b40f18f990276b8",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/test-m21-integrated-browser.mjs",
+      "bytes": 13490,
+      "sha256": "009f022b16d05de0898afee4ec1832ac4c353ebc853882943cb972c3d49a23e1",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/test-m21-integration-mutations.mjs",
+      "bytes": 5294,
+      "sha256": "8b96fa78202229bfe7d68503d2b85323a07222859cc21521e371abaa62809ee5",
+      "category": "test infrastructure"
+    },
+    {
+      "path": "scripts/test-m21-mutations.mjs",
+      "bytes": 3578,
+      "sha256": "dd62f6269b6c4a5eebb408c4f3d03b6249c585a0036e0ee38f7f98a0d934c89e",
+      "category": "test infrastructure"
+    }
+  ]
+}

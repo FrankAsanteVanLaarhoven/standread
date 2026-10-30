@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-10-30T00:14:24.822058+00:00",
+  "integrationCommit": "5c416db8de037a657bb94f776293aafb4642943d",
+  "originalAllowlistFiles": 219,
+  "inventoryHashesMatch": true,
+  "branch": "codex/standread-m21-benchmark",
+  "targetBase": "codex/standread-m13-movement",
+  "exactBranchDeploymentEnabled": false,
+  "configurationDelta": "Only one exact branch key added; original four keys and all other JSON fields identical",
+  "conflictingAllowRules": false,
+  "liveProject": {
+    "id": "prj_cClhHMoNAYgzVvjQN9dbzUaLZD0x",
+    "name": "nq-fin-ui",
+    "repository": "FrankAsanteVanLaarhoven/standread",
+    "rootDirectory": null,
+    "productionBranch": "main",
+    "deployHooks": []
+  },
+  "prePublicationDeploymentCount": 9,
+  "prePublicationM21Deployments": 0,
+  "deploymentPaginationComplete": true,
+  "retainedEvidence": {
+    "coreTests": 290,
+    "prototypeTests": 33,
+    "integratedMutants": 13,
+    "replaySchedules": 12,
+    "nodeChromiumTicks": 1200,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "browserControls": "PASS"
+  },
+  "freshFullRepositoryLint": "PASS",
+  "hooks": "No configured hooksPath; only sample hooks present; normal identity retained; no bypass",
+  "safetyBoundary": "Git auto-deploy suppression only; does not authorize or prevent separately requested manual/CLI deployments",
+  "releaseVerdict": "HOLD"
+}

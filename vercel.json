@@ -5,7 +5,8 @@
       "codex/standread-m1-renderer": false,
       "codex/standread-release-hardening-1": false,
       "codex/standread-m1-core": false,
-      "codex/standread-m13-movement": false
+      "codex/standread-m13-movement": false,
+      "codex/standread-m21-benchmark": false
     }
   }
 }

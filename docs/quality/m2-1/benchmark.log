@@ -1,0 +1,27 @@
+(node:39821) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/benchmark.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "step": {
+    "warmup": 2000,
+    "measuredTicks": 10000,
+    "samples": 10000,
+    "p50": 0.11924999999996544,
+    "p95": 0.149291000000062,
+    "p99": 0.2264589999999771,
+    "unit": "milliseconds",
+    "includes": "identity/config guard, 22 motors, tactical wishes, shared interaction, canonical side restoration, cloning and nanounit precision",
+    "excludes": "state/trajectory hashing, replay, rendering, frame scheduling, browser and build"
+  },
+  "replay": {
+    "ticks": 600,
+    "warmup": 3,
+    "samples": 25,
+    "p50": 210.17641599999934,
+    "p95": 217.42120799999975,
+    "p99": 242.17587500000036,
+    "unit": "milliseconds",
+    "includes": "strict validation, regeneration and hash comparison of entire replay, then state reconstruction; currently two simulation traversals per verification"
+  }
+}

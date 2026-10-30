@@ -2,12 +2,12 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { Vector3 } from 'three'
-import type { PlaySession } from '@/lib/league/play-session'
+import type { SimulationReader } from '@/lib/league/play-session'
 import { BALL } from '@/lib/league/laws'
 import { RIG } from '@/lib/league/player-pose'
 
 /** Opt-in local measurement, read-only. No profile entry can step or alter gameplay. */
-export function FrameProfile({ session }: { session: PlaySession }) {
+export function FrameProfile({ session }: { session: SimulationReader }) {
   const enabled = useRef(false), point = useRef(new Vector3()), lastContact = useRef(-1), entries = useRef(0)
   useEffect(() => { enabled.current = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('profile') === '1' }, [])
   useFrame(({ scene, gl }) => {

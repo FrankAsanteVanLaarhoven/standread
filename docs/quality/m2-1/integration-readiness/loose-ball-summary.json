@@ -1,0 +1,666 @@
+[
+  {
+    "variant": "baseline-v2",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 1790,
+        "sideChanges": 0,
+        "directTransfers": 0,
+        "claims": 0,
+        "events": {
+          "kick-start": 1,
+          "contact": 1,
+          "pass": 1,
+          "collision": 2
+        },
+        "bins": {
+          "release": 1,
+          "airborne": 0,
+          "eligibilityBlocked": 1,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 280,
+          "slowPursuit": 78,
+          "stationaryPursuit": 1430
+        },
+        "longestLooseEpisode": 1790,
+        "passEpisodes": 1,
+        "closedPassEpisodes": 0,
+        "intendedReceptions": 0,
+        "meanReleaseDistance": 18.6959973939821,
+        "meanReleaseSpeed": 23.99999999971552,
+        "finalHash": "48d55d17"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 982,
+        "sideChanges": 278,
+        "directTransfers": 275,
+        "claims": 6,
+        "events": {
+          "kick-start": 7,
+          "contact": 7,
+          "pass": 7,
+          "possession": 281,
+          "collision": 2
+        },
+        "bins": {
+          "release": 7,
+          "airborne": 0,
+          "eligibilityBlocked": 4,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 739,
+          "slowPursuit": 190,
+          "stationaryPursuit": 42
+        },
+        "longestLooseEpisode": 403,
+        "passEpisodes": 7,
+        "closedPassEpisodes": 6,
+        "intendedReceptions": 3,
+        "meanReleaseDistance": 25.204889062780513,
+        "meanReleaseSpeed": 23.988252855190105,
+        "finalHash": "282cccd1"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1181,
+        "sideChanges": 239,
+        "directTransfers": 237,
+        "claims": 4,
+        "events": {
+          "kick-start": 4,
+          "contact": 4,
+          "pass": 4,
+          "collision": 3,
+          "possession": 241
+        },
+        "bins": {
+          "release": 4,
+          "airborne": 0,
+          "eligibilityBlocked": 3,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 821,
+          "slowPursuit": 285,
+          "stationaryPursuit": 68
+        },
+        "longestLooseEpisode": 432,
+        "passEpisodes": 4,
+        "closedPassEpisodes": 4,
+        "intendedReceptions": 2,
+        "meanReleaseDistance": 37.38893301262499,
+        "meanReleaseSpeed": 24.000000000186397,
+        "finalHash": "1293b4ef"
+      }
+    ]
+  },
+  {
+    "variant": "current",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 1072,
+        "sideChanges": 1,
+        "directTransfers": 0,
+        "claims": 9,
+        "events": {
+          "kick-start": 10,
+          "contact": 10,
+          "pass": 10,
+          "collision": 3,
+          "possession": 9
+        },
+        "bins": {
+          "release": 10,
+          "airborne": 0,
+          "eligibilityBlocked": 8,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 964,
+          "slowPursuit": 90,
+          "stationaryPursuit": 0
+        },
+        "longestLooseEpisode": 406,
+        "passEpisodes": 10,
+        "closedPassEpisodes": 9,
+        "intendedReceptions": 7,
+        "meanReleaseDistance": 18.368578734940034,
+        "meanReleaseSpeed": 22.04150602316011,
+        "finalHash": "0372bf1f"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 1424,
+        "sideChanges": 3,
+        "directTransfers": 0,
+        "claims": 7,
+        "events": {
+          "kick-start": 8,
+          "contact": 8,
+          "pass": 8,
+          "collision": 4,
+          "possession": 7
+        },
+        "bins": {
+          "release": 8,
+          "airborne": 0,
+          "eligibilityBlocked": 2,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1210,
+          "slowPursuit": 166,
+          "stationaryPursuit": 38
+        },
+        "longestLooseEpisode": 454,
+        "passEpisodes": 8,
+        "closedPassEpisodes": 7,
+        "intendedReceptions": 3,
+        "meanReleaseDistance": 20.11078333916726,
+        "meanReleaseSpeed": 23.858951593947126,
+        "finalHash": "ac2e37ab"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1254,
+        "sideChanges": 4,
+        "directTransfers": 0,
+        "claims": 9,
+        "events": {
+          "kick-start": 9,
+          "contact": 9,
+          "pass": 9,
+          "collision": 3,
+          "possession": 9
+        },
+        "bins": {
+          "release": 9,
+          "airborne": 0,
+          "eligibilityBlocked": 2,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1109,
+          "slowPursuit": 96,
+          "stationaryPursuit": 38
+        },
+        "longestLooseEpisode": 454,
+        "passEpisodes": 9,
+        "closedPassEpisodes": 9,
+        "intendedReceptions": 4,
+        "meanReleaseDistance": 19.661834621128182,
+        "meanReleaseSpeed": 23.874487515690234,
+        "finalHash": "0cb5bf11"
+      }
+    ]
+  },
+  {
+    "variant": "old-choice-only",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 997,
+        "sideChanges": 6,
+        "directTransfers": 0,
+        "claims": 10,
+        "events": {
+          "kick-start": 10,
+          "contact": 10,
+          "pass": 10,
+          "collision": 3,
+          "possession": 10
+        },
+        "bins": {
+          "release": 10,
+          "airborne": 0,
+          "eligibilityBlocked": 10,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 855,
+          "slowPursuit": 78,
+          "stationaryPursuit": 44
+        },
+        "longestLooseEpisode": 404,
+        "passEpisodes": 10,
+        "closedPassEpisodes": 10,
+        "intendedReceptions": 2,
+        "meanReleaseDistance": 34.15684912075548,
+        "meanReleaseSpeed": 24.000000000051823,
+        "finalHash": "1effeaa7"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 1465,
+        "sideChanges": 2,
+        "directTransfers": 1,
+        "claims": 4,
+        "events": {
+          "kick-start": 6,
+          "contact": 5,
+          "pass": 5,
+          "collision": 5,
+          "possession": 5
+        },
+        "bins": {
+          "release": 5,
+          "airborne": 0,
+          "eligibilityBlocked": 1,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1202,
+          "slowPursuit": 208,
+          "stationaryPursuit": 49
+        },
+        "longestLooseEpisode": 436,
+        "passEpisodes": 5,
+        "closedPassEpisodes": 4,
+        "intendedReceptions": 1,
+        "meanReleaseDistance": 36.040962284101894,
+        "meanReleaseSpeed": 24.00000000009607,
+        "finalHash": "bd3c0cad"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1081,
+        "sideChanges": 4,
+        "directTransfers": 2,
+        "claims": 9,
+        "events": {
+          "kick-start": 9,
+          "contact": 9,
+          "pass": 9,
+          "collision": 3,
+          "possession": 11
+        },
+        "bins": {
+          "release": 9,
+          "airborne": 0,
+          "eligibilityBlocked": 5,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 929,
+          "slowPursuit": 124,
+          "stationaryPursuit": 14
+        },
+        "longestLooseEpisode": 363,
+        "passEpisodes": 9,
+        "closedPassEpisodes": 9,
+        "intendedReceptions": 5,
+        "meanReleaseDistance": 31.944893803199687,
+        "meanReleaseSpeed": 23.159342166992325,
+        "finalHash": "22b37e29"
+      }
+    ]
+  },
+  {
+    "variant": "old-eligibility-only",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 1072,
+        "sideChanges": 1,
+        "directTransfers": 0,
+        "claims": 9,
+        "events": {
+          "kick-start": 10,
+          "contact": 10,
+          "pass": 10,
+          "collision": 3,
+          "possession": 9
+        },
+        "bins": {
+          "release": 10,
+          "airborne": 0,
+          "eligibilityBlocked": 8,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 964,
+          "slowPursuit": 90,
+          "stationaryPursuit": 0
+        },
+        "longestLooseEpisode": 406,
+        "passEpisodes": 10,
+        "closedPassEpisodes": 9,
+        "intendedReceptions": 7,
+        "meanReleaseDistance": 18.368578734940034,
+        "meanReleaseSpeed": 22.04150602316011,
+        "finalHash": "0372bf1f"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 1424,
+        "sideChanges": 3,
+        "directTransfers": 0,
+        "claims": 7,
+        "events": {
+          "kick-start": 8,
+          "contact": 8,
+          "pass": 8,
+          "collision": 4,
+          "possession": 7
+        },
+        "bins": {
+          "release": 8,
+          "airborne": 0,
+          "eligibilityBlocked": 2,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1210,
+          "slowPursuit": 166,
+          "stationaryPursuit": 38
+        },
+        "longestLooseEpisode": 454,
+        "passEpisodes": 8,
+        "closedPassEpisodes": 7,
+        "intendedReceptions": 3,
+        "meanReleaseDistance": 20.11078333916726,
+        "meanReleaseSpeed": 23.858951593947126,
+        "finalHash": "ac2e37ab"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1254,
+        "sideChanges": 4,
+        "directTransfers": 0,
+        "claims": 9,
+        "events": {
+          "kick-start": 9,
+          "contact": 9,
+          "pass": 9,
+          "collision": 3,
+          "possession": 9
+        },
+        "bins": {
+          "release": 9,
+          "airborne": 0,
+          "eligibilityBlocked": 2,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1109,
+          "slowPursuit": 96,
+          "stationaryPursuit": 38
+        },
+        "longestLooseEpisode": 454,
+        "passEpisodes": 9,
+        "closedPassEpisodes": 9,
+        "intendedReceptions": 4,
+        "meanReleaseDistance": 19.661834621128182,
+        "meanReleaseSpeed": 23.874487515690234,
+        "finalHash": "0cb5bf11"
+      }
+    ]
+  },
+  {
+    "variant": "old-choice-and-eligibility",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 1448,
+        "sideChanges": 55,
+        "directTransfers": 52,
+        "claims": 5,
+        "events": {
+          "kick-start": 5,
+          "contact": 5,
+          "pass": 5,
+          "collision": 4,
+          "possession": 57
+        },
+        "bins": {
+          "release": 5,
+          "airborne": 0,
+          "eligibilityBlocked": 3,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1176,
+          "slowPursuit": 180,
+          "stationaryPursuit": 84
+        },
+        "longestLooseEpisode": 429,
+        "passEpisodes": 5,
+        "closedPassEpisodes": 5,
+        "intendedReceptions": 1,
+        "meanReleaseDistance": 40.1409589372073,
+        "meanReleaseSpeed": 23.999999999943388,
+        "finalHash": "d4e9983f"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 1307,
+        "sideChanges": 9,
+        "directTransfers": 8,
+        "claims": 6,
+        "events": {
+          "kick-start": 7,
+          "contact": 6,
+          "pass": 6,
+          "collision": 4,
+          "possession": 14
+        },
+        "bins": {
+          "release": 6,
+          "airborne": 0,
+          "eligibilityBlocked": 1,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1049,
+          "slowPursuit": 202,
+          "stationaryPursuit": 49
+        },
+        "longestLooseEpisode": 436,
+        "passEpisodes": 6,
+        "closedPassEpisodes": 6,
+        "intendedReceptions": 3,
+        "meanReleaseDistance": 22.85434247350518,
+        "meanReleaseSpeed": 23.714994126108717,
+        "finalHash": "dfc30fd3"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1038,
+        "sideChanges": 408,
+        "directTransfers": 406,
+        "claims": 4,
+        "events": {
+          "kick-start": 5,
+          "contact": 5,
+          "pass": 5,
+          "collision": 3,
+          "possession": 410
+        },
+        "bins": {
+          "release": 5,
+          "airborne": 0,
+          "eligibilityBlocked": 1,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 923,
+          "slowPursuit": 95,
+          "stationaryPursuit": 14
+        },
+        "longestLooseEpisode": 363,
+        "passEpisodes": 5,
+        "closedPassEpisodes": 4,
+        "intendedReceptions": 2,
+        "meanReleaseDistance": 27.925778384462138,
+        "meanReleaseSpeed": 24.000000000203872,
+        "finalHash": "4e768b76"
+      }
+    ]
+  },
+  {
+    "variant": "old-pursuit-only",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 1328,
+        "sideChanges": 1,
+        "directTransfers": 1,
+        "claims": 6,
+        "events": {
+          "kick-start": 8,
+          "contact": 7,
+          "pass": 7,
+          "collision": 3,
+          "possession": 7
+        },
+        "bins": {
+          "release": 7,
+          "airborne": 0,
+          "eligibilityBlocked": 4,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1057,
+          "slowPursuit": 259,
+          "stationaryPursuit": 1
+        },
+        "longestLooseEpisode": 350,
+        "passEpisodes": 7,
+        "closedPassEpisodes": 6,
+        "intendedReceptions": 2,
+        "meanReleaseDistance": 17.307220973560938,
+        "meanReleaseSpeed": 22.932271410586246,
+        "finalHash": "2f9d758b"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 1322,
+        "sideChanges": 3,
+        "directTransfers": 1,
+        "claims": 7,
+        "events": {
+          "kick-start": 7,
+          "contact": 7,
+          "pass": 7,
+          "collision": 3,
+          "possession": 8
+        },
+        "bins": {
+          "release": 7,
+          "airborne": 0,
+          "eligibilityBlocked": 4,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1043,
+          "slowPursuit": 267,
+          "stationaryPursuit": 1
+        },
+        "longestLooseEpisode": 369,
+        "passEpisodes": 7,
+        "closedPassEpisodes": 7,
+        "intendedReceptions": 2,
+        "meanReleaseDistance": 17.191010768859673,
+        "meanReleaseSpeed": 23.099465931477884,
+        "finalHash": "5e1aa5ff"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1325,
+        "sideChanges": 3,
+        "directTransfers": 1,
+        "claims": 7,
+        "events": {
+          "kick-start": 7,
+          "contact": 7,
+          "pass": 7,
+          "collision": 3,
+          "possession": 8
+        },
+        "bins": {
+          "release": 7,
+          "airborne": 0,
+          "eligibilityBlocked": 4,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1045,
+          "slowPursuit": 268,
+          "stationaryPursuit": 1
+        },
+        "longestLooseEpisode": 372,
+        "passEpisodes": 7,
+        "closedPassEpisodes": 7,
+        "intendedReceptions": 2,
+        "meanReleaseDistance": 17.18174862986447,
+        "meanReleaseSpeed": 23.13432233852106,
+        "finalHash": "46d06acd"
+      }
+    ]
+  },
+  {
+    "variant": "avoidance-disabled",
+    "runs": [
+      {
+        "seed": 4,
+        "looseTicks": 1071,
+        "sideChanges": 1,
+        "directTransfers": 0,
+        "claims": 9,
+        "events": {
+          "kick-start": 10,
+          "contact": 10,
+          "pass": 10,
+          "collision": 3,
+          "possession": 9
+        },
+        "bins": {
+          "release": 10,
+          "airborne": 0,
+          "eligibilityBlocked": 7,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 964,
+          "slowPursuit": 90,
+          "stationaryPursuit": 0
+        },
+        "longestLooseEpisode": 406,
+        "passEpisodes": 10,
+        "closedPassEpisodes": 9,
+        "intendedReceptions": 7,
+        "meanReleaseDistance": 18.358776269123183,
+        "meanReleaseSpeed": 22.045226488998026,
+        "finalHash": "3885ec98"
+      },
+      {
+        "seed": 42,
+        "looseTicks": 1424,
+        "sideChanges": 3,
+        "directTransfers": 0,
+        "claims": 7,
+        "events": {
+          "kick-start": 8,
+          "contact": 8,
+          "pass": 8,
+          "collision": 4,
+          "possession": 7
+        },
+        "bins": {
+          "release": 8,
+          "airborne": 0,
+          "eligibilityBlocked": 2,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1210,
+          "slowPursuit": 166,
+          "stationaryPursuit": 38
+        },
+        "longestLooseEpisode": 454,
+        "passEpisodes": 8,
+        "closedPassEpisodes": 7,
+        "intendedReceptions": 3,
+        "meanReleaseDistance": 20.10853298826857,
+        "meanReleaseSpeed": 23.85895796922684,
+        "finalHash": "a92ec366"
+      },
+      {
+        "seed": 43,
+        "looseTicks": 1424,
+        "sideChanges": 3,
+        "directTransfers": 0,
+        "claims": 7,
+        "events": {
+          "kick-start": 8,
+          "contact": 8,
+          "pass": 8,
+          "collision": 4,
+          "possession": 7
+        },
+        "bins": {
+          "release": 8,
+          "airborne": 0,
+          "eligibilityBlocked": 2,
+          "eligibleAtEndpoint": 0,
+          "fastPursuit": 1210,
+          "slowPursuit": 166,
+          "stationaryPursuit": 38
+        },
+        "longestLooseEpisode": 454,
+        "passEpisodes": 8,
+        "closedPassEpisodes": 7,
+        "intendedReceptions": 3,
+        "meanReleaseDistance": 20.109368640689784,
+        "meanReleaseSpeed": 23.858800779982374,
+        "finalHash": "5076f8d6"
+      }
+    ]
+  }
+]

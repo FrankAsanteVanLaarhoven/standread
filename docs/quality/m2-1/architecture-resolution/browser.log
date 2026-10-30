@@ -1,0 +1,241 @@
+(node:52380) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/team-contract.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "scope": "Local compiled PlayTraining22player runtime, explicit loopback opt-in; no external service or deployment",
+  "browser": "156.0.8078.4",
+  "originClass": "127.0.0.1 only",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1
+  },
+  "canvas": {
+    "width": 1230,
+    "height": 558
+  },
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "durationMs": 30002.800000071526,
+  "ticksAdvanced": 1799,
+  "drawSubmissionsPerSecond": 119.98880104494974,
+  "submissionIntervalP95Ms": 9.5,
+  "rafIntervalP95Ms": 9.299999999999272,
+  "measurement": "Browser-observed RAF/draw-submission intervals; not GPU completion/presented FPS. Boundaries included for submissions.",
+  "jsResources": [
+    {
+      "path": "/_next/static/chunks/webpack-8211fe18161f3731.js",
+      "encodedBodySize": 1919,
+      "transferSize": 2219
+    },
+    {
+      "path": "/_next/static/chunks/e4d5be8a-7407ce39628cd9a7.js",
+      "encodedBodySize": 64116,
+      "transferSize": 64416
+    },
+    {
+      "path": "/_next/static/chunks/2010-1fc00fd1f0632592.js",
+      "encodedBodySize": 67182,
+      "transferSize": 67482
+    },
+    {
+      "path": "/_next/static/chunks/main-app-91d6c3db8048ba75.js",
+      "encodedBodySize": 517,
+      "transferSize": 817
+    },
+    {
+      "path": "/_next/static/chunks/1650-58d4846514155d80.js",
+      "encodedBodySize": 3234,
+      "transferSize": 3534
+    },
+    {
+      "path": "/_next/static/chunks/3096-99453ac8e4a0b8cb.js",
+      "encodedBodySize": 7268,
+      "transferSize": 7568
+    },
+    {
+      "path": "/_next/static/chunks/8137-cf4dceb56db824ac.js",
+      "encodedBodySize": 2595,
+      "transferSize": 2895
+    },
+    {
+      "path": "/_next/static/chunks/2005-ddfd17bcf8830c3b.js",
+      "encodedBodySize": 26484,
+      "transferSize": 26784
+    },
+    {
+      "path": "/_next/static/chunks/app/layout-76074ab3b97f639b.js",
+      "encodedBodySize": 1666,
+      "transferSize": 1966
+    },
+    {
+      "path": "/_next/static/chunks/6433-c1e92a494f390ab0.js",
+      "encodedBodySize": 46813,
+      "transferSize": 47113
+    },
+    {
+      "path": "/_next/static/chunks/app/play/page-52bb3dfea747103e.js",
+      "encodedBodySize": 14583,
+      "transferSize": 14883
+    },
+    {
+      "path": "/_next/static/chunks/98fe4201-685d57f7e1358e50.js",
+      "encodedBodySize": 99773,
+      "transferSize": 100073
+    },
+    {
+      "path": "/_next/static/chunks/f27bbf92.45be72cc7c7de2b8.js",
+      "encodedBodySize": 46298,
+      "transferSize": 46598
+    },
+    {
+      "path": "/_next/static/chunks/6eaafbd8.c857b7a33a9d3415.js",
+      "encodedBodySize": 87008,
+      "transferSize": 87308
+    },
+    {
+      "path": "/_next/static/chunks/27c5640f.4d45e2f93720ea98.js",
+      "encodedBodySize": 27951,
+      "transferSize": 28251
+    },
+    {
+      "path": "/_next/static/chunks/2664.f0e4c5906586e826.js",
+      "encodedBodySize": 3654,
+      "transferSize": 3954
+    },
+    {
+      "path": "/_next/static/chunks/345.97502f8cb5d65a5c.js",
+      "encodedBodySize": 18332,
+      "transferSize": 18632
+    },
+    {
+      "path": "/_next/static/chunks/4200.4341cb19b5307bd4.js",
+      "encodedBodySize": 3787,
+      "transferSize": 4087
+    },
+    {
+      "path": "/_vercel/insights/script.js",
+      "encodedBodySize": 0,
+      "transferSize": 300
+    }
+  ],
+  "encodedJsBytes": 523180,
+  "parity": [
+    {
+      "control": "human",
+      "ticks": 600,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "738b1aeb"
+    },
+    {
+      "control": "automatic",
+      "ticks": 600,
+      "allIntermediateHashesMatch": true,
+      "finalHash": "bcf1830c"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 768,
+      "height": 1024,
+      "noOverflow": true,
+      "touchMovement": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "noOverflow": true,
+      "touchMovement": true
+    }
+  ],
+  "replayVerified": true,
+  "manualSelectionPassShootPauseReset": true,
+  "rendererSwitchSameHash": true,
+  "webglRecovery2D": true,
+  "externalHostTeamRejected": true,
+  "runtime": {
+    "pageErrors": [],
+    "consoleErrors": [
+      {
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "pageUrl": "http://127.0.0.1:59286/play?mode=team&profile=1",
+        "location": {
+          "url": "http://127.0.0.1:59286/_vercel/insights/script.js",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        },
+        "argumentCount": 0
+      }
+    ],
+    "failedResponses": [
+      {
+        "url": "http://127.0.0.1:59286/_vercel/insights/script.js",
+        "status": 404,
+        "resourceType": "script",
+        "pageUrl": "http://127.0.0.1:59286/play?mode=team&profile=1"
+      }
+    ],
+    "failedRequests": [
+      {
+        "url": "http://127.0.0.1:59286/app?context=league&_rsc=Wo5TOlOgpSQutS66",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:59286/play?mode=team&profile=1"
+      },
+      {
+        "url": "http://127.0.0.1:59286/app?context=league&_rsc=eq_Odx1JGby41sXl",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:59286/play?mode=team&profile=1"
+      },
+      {
+        "url": "http://127.0.0.1:59286/app?_rsc=Wo5TOlOgpSQutS66",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "fetch",
+        "headers": {
+          "prefetch": "1",
+          "rsc": "1"
+        },
+        "pageUrl": "http://127.0.0.1:59286/play?mode=team&profile=1"
+      },
+      {
+        "url": "http://127.0.0.1:59286/_vercel/insights/script.js",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        },
+        "resourceType": "script",
+        "headers": {},
+        "pageUrl": "http://127.0.0.1:59286/play?mode=team&profile=1"
+      }
+    ]
+  },
+  "sourceHashes": {
+    "lib/league/simulation.ts": "f1370ebe4f393fa415c11f4e398ee2f9bddc31b5e0de01c95aa808b5a698a5be",
+    "lib/league/team-policy.ts": "b7efd516631206b8209536562ca8db48b7bbc1c2bc732b1771090296a176bead",
+    "lib/league/team-contract.ts": "de0d9c97f787d44398185a0d2a0a2b8e6d607a1f09ae6a8a3f06a9b3fca7ee9f",
+    "lib/league/team-collision.ts": "f8738f816c2aeafc8c245202824ae588bc299c7387fdd19eb847a70401c1fe21",
+    "lib/league/motor.ts": "2ef280f50eeae039d6c19085d702fc16f3aaf29ed05870cf27a1df923c854f10",
+    "lib/league/football-interaction.ts": "4d2fd8e56ac3e0c117ac61342e326e2b2b91a57bdb48f24a8f8b3e9396843257",
+    "lib/league/play-session.ts": "2dff12a3fc7d7bd41d418044492cce0768b1f0cf6fd26090e3ca9d134952109c",
+    "components/os/league/play-training.tsx": "041af045a72c54d34a44d317fc1f550ec23451e402ebe9119d8ac613bf4000c5",
+    "components/os/league/play-stadium.tsx": "1ac988e9f4efb03cd2e8e7b88bd8315257809898410687651d01e7b420518af7",
+    "components/os/league/play-profile.tsx": "ee2c4e4ca7a11031b001ca3de01557d3360a8543ea7224654b11f000fab83471",
+    "app/play/page.tsx": "4dfecf46563afc26681dd5ea538e44ec327f4282a801930b6819cb717279028b"
+  }
+}

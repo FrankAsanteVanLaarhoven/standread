@@ -1,0 +1,179 @@
+{
+  "sourceHashes": {
+    "experiments/m21/team.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "experiments/m21/team.test.ts": "c9a17de53cdcb3d8420ad29f82ebc56f13cc3a4b53a3807975773601660a70ca",
+    "experiments/m21/benchmark.ts": "44e8f4a98948dd5aa4b1476e925e0db17e730319f54b079a80b0990cf75956f7",
+    "scripts/test-m21-mutations.mjs": "d2532b60e34b59f062cec4225e118b10df39efc34edcb0946b20af0a3c278e0b"
+  },
+  "rulesVersion": "standread-experimental-m2.1-fixed60-v2",
+  "config": {
+    "hz": 60,
+    "formation": "4-4-2",
+    "passPeriod": 120,
+    "realistic": true
+  },
+  "seed": 42,
+  "node": "v25.5.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "timestamp": "2026-10-29T20:11:41.901Z",
+  "base": "5a520b25a32373c17c19a928939974f2a65b2f1d",
+  "classification": "local non-UI experimental benchmark; no production or tactical credibility claim",
+  "step": {
+    "warmup": 2000,
+    "measuredTicks": 10000,
+    "samples": 10000,
+    "p50": 0.11924999999996544,
+    "p95": 0.149291000000062,
+    "p99": 0.2264589999999771,
+    "unit": "milliseconds",
+    "includes": "identity/config guard, 22 motors, tactical wishes, shared interaction, canonical side restoration, cloning and nanounit precision",
+    "excludes": "state/trajectory hashing, replay, rendering, frame scheduling, browser and build"
+  },
+  "replay": {
+    "ticks": 600,
+    "warmup": 3,
+    "samples": 25,
+    "p50": 210.17641599999934,
+    "p95": 217.42120799999975,
+    "p99": 242.17587500000036,
+    "unit": "milliseconds",
+    "includes": "strict validation, regeneration and hash comparison of entire replay, then state reconstruction; currently two simulation traversals per verification"
+  },
+  "tests": {
+    "logs": "docs/quality/m2-1/{focused-tests,mutations,benchmark,core-lint,core-typecheck}.log",
+    "focused": 11,
+    "mutantsKilled": [
+      "render delta",
+      "frozen away",
+      "seed removal",
+      "axis reversal",
+      "away pass relabel removed",
+      "loose ball side priority",
+      "double interaction",
+      "trajectory verification removed"
+    ],
+    "commands": [
+      "node --experimental-strip-types --test experiments/m21/team.test.ts",
+      "node scripts/test-m21-mutations.mjs",
+      "node_modules/.bin/tsc --noEmit --incremental false"
+    ]
+  },
+  "semantics": {
+    "authority": "One fixed 1/60 motor integration per player, then one all-player stepInteraction; no stepSimulation or postmovement",
+    "identity": "Outer experimental version distinct from V1/V2. Inner SimulationState M13 shape is renderer compatibility only. Seed changes deterministic target offsets/receiver selection and binds initial state. Replay inputs are contiguous automatic tick tokens, included in trajectory hashes; config and rules included in initial hash.",
+    "sides": "Only an away HOLDER maps to home at the one interaction boundary. Loose balls always use canonical sides and a canonical home actor, preserving shared home-first equal-distance claim priority; pending kicks without holders cancel in shared rules. Canonical setup and returned holder sides restored by ID; controlledId denotes experimental actor and may be away while held.",
+    "tactics": "Mirrored 4-4-2; one nearest outfielder per side contests free/opponent ball, carrier progresses goalward, teammates support; keepers lateral direct motor, outfielders realistic motor.",
+    "limits": [
+      "No scoring, offside, fouls, throw-ins, keeper saves/catching, substitutions or match AI",
+      "Shared interaction uses rebound pitch boundaries, setup-order separation and canonical home-first equal-distance free-ball claims",
+      "Keeper tracking is not a special collision constraint: shared separation may displace keeper under crowding",
+      "Automatic pass pulse every 120 ticks; contact delayed by existing 10-tick windup and may cancel on possession loss",
+      "Replay capped at 36000 ticks; no pause/reset/manual command surface",
+      "32-bit canonical FNV fingerprint is integrity regression evidence, not cryptographic authenticity",
+      "Measurements are local wall-clock observations; no enforced performance budget or production readiness claim"
+    ]
+  },
+  "quality": [
+    {
+      "id": "Q01",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q02",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q03",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q04",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q05",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q06",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q07",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q08",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q09",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q10",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q11",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q12",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q13",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q14",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q15",
+      "status": "N/A",
+      "reason": "No shipped client code; benchmark emits intentional CLI results only."
+    },
+    {
+      "id": "Q16",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q17",
+      "status": "N/A",
+      "reason": "No shipped route bundle; local simulation timing measured above, no public performance claim."
+    },
+    {
+      "id": "Q18",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q19",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    },
+    {
+      "id": "Q20",
+      "status": "N/A",
+      "reason": "Non-UI local experiment; no routes, browser UI, public artifacts or deployment changed. Browser integration evidence owned separately."
+    }
+  ]
+}

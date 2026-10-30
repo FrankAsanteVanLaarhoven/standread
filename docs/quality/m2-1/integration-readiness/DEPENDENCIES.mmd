@@ -1,0 +1,31 @@
+flowchart TD
+  Contract["I1: versioned setup, state, human input and replay contract"]
+  Dispatcher["I2: stepSimulation dispatch and existing advanceClock"]
+  Motor["I2: per-actor motor limits and complete 22-player wishes"]
+  Interaction["I2: one separation, possession and ball adjudication"]
+  Policy["I3: deterministic pursuit, avoidance and receiver policy"]
+  Reception["I3: timed reception and loose-ball regression evidence"]
+  Replay["I4: human-input replay with policy state and action digest"]
+  Session["I5: PlaySession initialization, pause, reset and playback"]
+  View["I5: read-only session interface for 2D, 3D and profiling"]
+  Runtime["I6: integrated browser, controls, mutation and performance gates"]
+  Legacy["Frozen V1/V2 replay and original prototype evidence"]
+  Contract --> Dispatcher
+  Contract --> Motor
+  Contract --> Interaction
+  Contract --> Policy
+  Dispatcher --> Motor
+  Motor --> Interaction
+  Policy --> Reception
+  Dispatcher --> Policy
+  Dispatcher --> Replay
+  Contract --> Replay
+  Interaction --> Replay
+  Reception --> Replay
+  Replay --> Session
+  Session --> View
+  View --> Runtime
+  Legacy --> Dispatcher
+  Legacy --> Runtime
+  Motor --> Runtime
+  Interaction --> Runtime

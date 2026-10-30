@@ -1,0 +1,2091 @@
+{
+  "rules": "standread-football-m2.1-v3",
+  "timestamp": "2026-10-29T22:27:35.498Z",
+  "runs": [
+    {
+      "seed": 4,
+      "ticks": 1800,
+      "looseTicks": 667,
+      "longestLooseEpisode": 55,
+      "teamChanges": 0,
+      "reacquisitions": 15,
+      "events": {
+        "kick-start": 15,
+        "contact": 15,
+        "pass": 15,
+        "possession": 15
+      },
+      "minSeparation": 0.640000199039083,
+      "activePlayers": 22,
+      "finalHash": "48814771"
+    },
+    {
+      "seed": 42,
+      "ticks": 1800,
+      "looseTicks": 643,
+      "longestLooseEpisode": 55,
+      "teamChanges": 0,
+      "reacquisitions": 15,
+      "events": {
+        "kick-start": 15,
+        "contact": 15,
+        "pass": 15,
+        "possession": 15
+      },
+      "minSeparation": 0.640000199125706,
+      "activePlayers": 22,
+      "finalHash": "764860e5"
+    },
+    {
+      "seed": 43,
+      "ticks": 1800,
+      "looseTicks": 657,
+      "longestLooseEpisode": 54,
+      "teamChanges": 0,
+      "reacquisitions": 15,
+      "events": {
+        "kick-start": 15,
+        "contact": 15,
+        "pass": 15,
+        "possession": 15
+      },
+      "minSeparation": 0.6400001987919214,
+      "activePlayers": 22,
+      "finalHash": "a793e817"
+    }
+  ],
+  "receptions": [
+    {
+      "seed": 42,
+      "releaseTick": 371,
+      "oldAcquisitionTick": 825,
+      "oldLooseTicks": 454,
+      "acquiredAt": 411,
+      "newLooseTicks": 40,
+      "trace": [
+        {
+          "tick": 371,
+          "ball": {
+            "x": 24.083341915,
+            "y": 0.11,
+            "z": -11.007872613
+          },
+          "receiver": {
+            "x": 15.666615572,
+            "z": 1.821761173,
+            "vx": -4.49553215,
+            "vz": -0.200476171,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -8.669247663,
+            "z": 20.267577916999997
+          },
+          "distance": 15.344079816522816,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": [
+            {
+              "tick": 371,
+              "kind": "contact",
+              "playerId": "away-5",
+              "targetId": "away-9"
+            },
+            {
+              "tick": 371,
+              "kind": "pass",
+              "playerId": "away-5",
+              "targetId": "away-9"
+            }
+          ]
+        },
+        {
+          "tick": 372,
+          "ball": {
+            "x": 23.863928918,
+            "y": 0.12,
+            "z": -10.673420917
+          },
+          "receiver": {
+            "x": 15.596685072,
+            "z": 1.818642655,
+            "vx": -4.195830007,
+            "vz": -0.187111093,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -8.936037856,
+            "z": 20.204045084999997
+          },
+          "distance": 14.97995237295881,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 373,
+          "ball": {
+            "x": 23.645064454,
+            "y": 0.127275,
+            "z": -10.33980535
+          },
+          "receiver": {
+            "x": 15.531749608,
+            "z": 1.815746888,
+            "vx": -3.896127864,
+            "vz": -0.173746015,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -9.202910329,
+            "z": 20.140637672
+          },
+          "distance": 14.614490343527919,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 374,
+          "ball": {
+            "x": 23.426747151,
+            "y": 0.131825,
+            "z": -10.007023822
+          },
+          "receiver": {
+            "x": 15.471809179,
+            "z": 1.813073872,
+            "vx": -3.596425721,
+            "vz": -0.160380937,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -9.469864877,
+            "z": 20.077355365
+          },
+          "distance": 14.247657619204347,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 375,
+          "ball": {
+            "x": 23.208975641,
+            "y": 0.13365,
+            "z": -9.675074248
+          },
+          "receiver": {
+            "x": 15.416863786,
+            "z": 1.810623608,
+            "vx": -3.296723578,
+            "vz": -0.147015859,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -9.736901294,
+            "z": 20.014197851
+          },
+          "distance": 13.879418662183026,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 376,
+          "ball": {
+            "x": 22.99174856,
+            "y": 0.13275,
+            "z": -9.343954548
+          },
+          "receiver": {
+            "x": 15.366913429,
+            "z": 1.808396095,
+            "vx": -2.997021435,
+            "vz": -0.133650781,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -10.004019374999999,
+            "z": 19.951164818
+          },
+          "distance": 13.509738548149414,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 377,
+          "ball": {
+            "x": 22.775064547,
+            "y": 0.129125,
+            "z": -9.013662647
+          },
+          "receiver": {
+            "x": 15.321958107,
+            "z": 1.806391333,
+            "vx": -2.697319292,
+            "vz": -0.120285703,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -10.271218916,
+            "z": 19.888255955
+          },
+          "distance": 13.138583018578652,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 378,
+          "ball": {
+            "x": 22.558922244,
+            "y": 0.122775,
+            "z": -8.684196476
+          },
+          "receiver": {
+            "x": 15.281997821,
+            "z": 1.804609323,
+            "vx": -2.397617149,
+            "vz": -0.106920625,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -10.538499713,
+            "z": 19.825470951
+          },
+          "distance": 12.765918539109904,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 379,
+          "ball": {
+            "x": 22.343320296,
+            "y": 0.1137,
+            "z": -8.355553971
+          },
+          "receiver": {
+            "x": 15.247032571,
+            "z": 1.803050064,
+            "vx": -2.097915006,
+            "vz": -0.093555547,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -10.805861564,
+            "z": 19.762809497000003
+          },
+          "distance": 12.391712368188022,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 380,
+          "ball": {
+            "x": 22.128257353,
+            "y": 0.11,
+            "z": -8.027733072
+          },
+          "receiver": {
+            "x": 15.217062357,
+            "z": 1.801713556,
+            "vx": -1.798212863,
+            "vz": -0.080190469,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -11.078137082,
+            "z": 19.707637957000003
+          },
+          "distance": 12.015932643179887,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 381,
+          "ball": {
+            "x": 21.913651521,
+            "y": 0.1161005,
+            "z": -7.700608947
+          },
+          "receiver": {
+            "x": 15.192087178,
+            "z": 1.800599799,
+            "vx": -1.49851072,
+            "vz": -0.066825391,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -11.34564835,
+            "z": 19.64520426
+          },
+          "distance": 11.63840173100052,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 382,
+          "ball": {
+            "x": 21.699582203,
+            "y": 0.119476,
+            "z": -7.374302633
+          },
+          "receiver": {
+            "x": 15.172107035,
+            "z": 1.799708794,
+            "vx": -1.198808577,
+            "vz": -0.053460313,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -11.613240095,
+            "z": 19.582893235
+          },
+          "distance": 11.259236995977266,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 383,
+          "ball": {
+            "x": 21.486048058,
+            "y": 0.1201265,
+            "z": -7.048812084
+          },
+          "receiver": {
+            "x": 15.157121928,
+            "z": 1.79904054,
+            "vx": -0.899106434,
+            "vz": -0.040095235,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -11.880912116,
+            "z": 19.520704575
+          },
+          "distance": 10.878409902877372,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 384,
+          "ball": {
+            "x": 21.273047749,
+            "y": 0.118052,
+            "z": -6.724135262
+          },
+          "receiver": {
+            "x": 15.147131856,
+            "z": 1.798595037,
+            "vx": -0.599404291,
+            "vz": -0.026730157,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.148664213,
+            "z": 19.458637974
+          },
+          "distance": 10.495893353002526,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 385,
+          "ball": {
+            "x": 21.060579941,
+            "y": 0.1132525,
+            "z": -6.400270132
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": -0.299702148,
+            "vz": -0.013365079,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.416496185,
+            "z": 19.396693126
+          },
+          "distance": 10.111661904689115,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 386,
+          "ball": {
+            "x": 20.848643302,
+            "y": 0.11,
+            "z": -6.077214665
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.688771708,
+            "z": 19.341521585
+          },
+          "distance": 9.725692060304475,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 387,
+          "ball": {
+            "x": 20.637163774,
+            "y": 0.11,
+            "z": -5.754855972
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.661345083,
+            "z": 19.299715123
+          },
+          "distance": 9.340587687219486,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 388,
+          "ball": {
+            "x": 20.426141356,
+            "y": 0.11,
+            "z": -5.433194053
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.633918458,
+            "z": 19.257908661
+          },
+          "distance": 8.956352809700299,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 389,
+          "ball": {
+            "x": 20.215576048,
+            "y": 0.11,
+            "z": -5.112228909
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.606491833,
+            "z": 19.216102199
+          },
+          "distance": 8.572992154233239,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 390,
+          "ball": {
+            "x": 20.005467851,
+            "y": 0.11,
+            "z": -4.791960539
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.579065208,
+            "z": 19.174295737
+          },
+          "distance": 8.190511306466771,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 391,
+          "ball": {
+            "x": 19.795816764,
+            "y": 0.11,
+            "z": -4.472388943
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.551638583,
+            "z": 19.132489275
+          },
+          "distance": 7.808916916725229,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 392,
+          "ball": {
+            "x": 19.586622788,
+            "y": 0.11,
+            "z": -4.153514122
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.524211958,
+            "z": 19.090682813
+          },
+          "distance": 7.428216968659709,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 393,
+          "ball": {
+            "x": 19.377885922,
+            "y": 0.11,
+            "z": -3.835336075
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.496785333,
+            "z": 19.048876351
+          },
+          "distance": 7.048421124755184,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 394,
+          "ball": {
+            "x": 19.169606166,
+            "y": 0.11,
+            "z": -3.517854802
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.469358708,
+            "z": 19.007069889
+          },
+          "distance": 6.6695411974254,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 395,
+          "ball": {
+            "x": 18.961783521,
+            "y": 0.11,
+            "z": -3.201070304
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.441932083,
+            "z": 18.965263427
+          },
+          "distance": 6.291591780397558,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 396,
+          "ball": {
+            "x": 18.754417986,
+            "y": 0.11,
+            "z": -2.88498258
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.414505458,
+            "z": 18.923456965
+          },
+          "distance": 5.914591112082407,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 397,
+          "ball": {
+            "x": 18.547509562,
+            "y": 0.11,
+            "z": -2.569591631
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.387078833,
+            "z": 18.881650503
+          },
+          "distance": 5.538562294690795,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 398,
+          "ball": {
+            "x": 18.341058248,
+            "y": 0.11,
+            "z": -2.254897456
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.359652208,
+            "z": 18.839844041
+          },
+          "distance": 5.163535020112705,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 399,
+          "ball": {
+            "x": 18.135064045,
+            "y": 0.11,
+            "z": -1.940900055
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.332225583,
+            "z": 18.798037579
+          },
+          "distance": 4.78954810126319,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 400,
+          "ball": {
+            "x": 17.929526952,
+            "y": 0.11,
+            "z": -1.627599429
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.304798958,
+            "z": 18.756231117
+          },
+          "distance": 4.416653251043263,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 401,
+          "ball": {
+            "x": 17.724446969,
+            "y": 0.11,
+            "z": -1.314995577
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.277372333,
+            "z": 18.714424655
+          },
+          "distance": 4.044920908496183,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 402,
+          "ball": {
+            "x": 17.519824097,
+            "y": 0.11,
+            "z": -1.003088499
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.249945708,
+            "z": 18.672618193
+          },
+          "distance": 3.674449525724975,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 403,
+          "ball": {
+            "x": 17.315658335,
+            "y": 0.11,
+            "z": -0.691878196
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.222519083,
+            "z": 18.630811731
+          },
+          "distance": 3.3053809522155118,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 404,
+          "ball": {
+            "x": 17.111949684,
+            "y": 0.11,
+            "z": -0.381364667
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.195092458,
+            "z": 18.589005269
+          },
+          "distance": 2.9379271440002737,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 405,
+          "ball": {
+            "x": 16.908698143,
+            "y": 0.11,
+            "z": -0.071547913
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.167665833,
+            "z": 18.547198807
+          },
+          "distance": 2.572419184065402,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 406,
+          "ball": {
+            "x": 16.705903712,
+            "y": 0.11,
+            "z": 0.237572067
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.140239208,
+            "z": 18.505392345
+          },
+          "distance": 2.209403588334597,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 407,
+          "ball": {
+            "x": 16.503566392,
+            "y": 0.11,
+            "z": 0.545995273
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.112812583,
+            "z": 18.463585883
+          },
+          "distance": 1.8498482808616783,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 408,
+          "ball": {
+            "x": 16.301686182,
+            "y": 0.11,
+            "z": 0.853721704
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.085385958,
+            "z": 18.421779421
+          },
+          "distance": 1.4956334594370204,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 409,
+          "ball": {
+            "x": 16.100263083,
+            "y": 0.11,
+            "z": 1.160751361
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.057959333,
+            "z": 18.379972959
+          },
+          "distance": 1.1508980753516818,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 410,
+          "ball": {
+            "x": 15.899297094,
+            "y": 0.11,
+            "z": 1.467084244
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": -12.030532708,
+            "z": 18.338166497
+          },
+          "distance": 0.826464425910728,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 411,
+          "ball": {
+            "x": 15.698788216,
+            "y": 0.11,
+            "z": 1.772720352
+          },
+          "receiver": {
+            "x": 15.14213682,
+            "z": 1.798372286,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526231317
+          },
+          "relativeVelocity": {
+            "x": 0,
+            "z": 0
+          },
+          "distance": 0.5572421362268745,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": {
+            "side": "away",
+            "id": "away-9"
+          },
+          "events": [
+            {
+              "tick": 411,
+              "kind": "possession",
+              "playerId": "away-9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "releaseTick": 371,
+      "oldAcquisitionTick": 825,
+      "oldLooseTicks": 454,
+      "acquiredAt": 411,
+      "newLooseTicks": 40,
+      "trace": [
+        {
+          "tick": 371,
+          "ball": {
+            "x": 24.094059907,
+            "y": 0.11,
+            "z": -11.009188584
+          },
+          "receiver": {
+            "x": 15.670841934,
+            "z": 1.820955205,
+            "vx": -4.495549087,
+            "vz": -0.200095973,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -8.675960945,
+            "z": 20.262780825
+          },
+          "distance": 15.348067978318493,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": [
+            {
+              "tick": 371,
+              "kind": "contact",
+              "playerId": "away-5",
+              "targetId": "away-9"
+            },
+            {
+              "tick": 371,
+              "kind": "pass",
+              "playerId": "away-5",
+              "targetId": "away-9"
+            }
+          ]
+        },
+        {
+          "tick": 372,
+          "ball": {
+            "x": 23.87453474,
+            "y": 0.12,
+            "z": -10.674810503
+          },
+          "receiver": {
+            "x": 15.60091117,
+            "z": 1.817842601,
+            "vx": -4.195845814,
+            "vz": -0.186756241,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -8.942735443,
+            "z": 20.199284381000002
+          },
+          "distance": 14.983965715221736,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 373,
+          "ball": {
+            "x": 23.655558386,
+            "y": 0.127275,
+            "z": -10.341268367
+          },
+          "receiver": {
+            "x": 15.535975461,
+            "z": 1.814952326,
+            "vx": -3.896142541,
+            "vz": -0.173416509,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -9.209592263000001,
+            "z": 20.135913328999997
+          },
+          "distance": 14.618526889289255,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 374,
+          "ball": {
+            "x": 23.437129473,
+            "y": 0.131825,
+            "z": -10.008560087
+          },
+          "receiver": {
+            "x": 15.476034807,
+            "z": 1.81228438,
+            "vx": -3.596439268,
+            "vz": -0.160076778,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -9.476531199,
+            "z": 20.072667356
+          },
+          "distance": 14.251715412329077,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 375,
+          "ball": {
+            "x": 23.219246632,
+            "y": 0.13365,
+            "z": -9.676683577
+          },
+          "receiver": {
+            "x": 15.421089207,
+            "z": 1.809838763,
+            "vx": -3.296735995,
+            "vz": -0.146737046,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -9.743552046,
+            "z": 20.009546148
+          },
+          "distance": 13.883495766283136,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 376,
+          "ball": {
+            "x": 23.001908498,
+            "y": 0.13275,
+            "z": -9.345636759
+          },
+          "receiver": {
+            "x": 15.371138662,
+            "z": 1.807615474,
+            "vx": -2.997032722,
+            "vz": -0.133397315,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -10.010654599,
+            "z": 19.946549394
+          },
+          "distance": 13.513833048507257,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 377,
+          "ball": {
+            "x": 22.785113709,
+            "y": 0.129125,
+            "z": -9.015417558
+          },
+          "receiver": {
+            "x": 15.326183171,
+            "z": 1.805614514,
+            "vx": -2.697329449,
+            "vz": -0.120057583,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -10.277838654,
+            "z": 19.883676782000002
+          },
+          "distance": 13.142693022130645,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 378,
+          "ball": {
+            "x": 22.568860907,
+            "y": 0.122775,
+            "z": -8.686023905
+          },
+          "receiver": {
+            "x": 15.286222735,
+            "z": 1.803835883,
+            "vx": -2.397626176,
+            "vz": -0.106717852,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -10.545104006999999,
+            "z": 19.820928003
+          },
+          "distance": 12.770042173625383,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 379,
+          "ball": {
+            "x": 22.353148737,
+            "y": 0.1137,
+            "z": -8.357453736
+          },
+          "receiver": {
+            "x": 15.251257353,
+            "z": 1.802279581,
+            "vx": -2.097922903,
+            "vz": -0.09337812,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -10.812450454999999,
+            "z": 19.758302746000002
+          },
+          "distance": 12.395847784750075,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 380,
+          "ball": {
+            "x": 22.137975848,
+            "y": 0.11,
+            "z": -8.029704992
+          },
+          "receiver": {
+            "x": 15.221287026,
+            "z": 1.800945608,
+            "vx": -1.79821963,
+            "vz": -0.080038389,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -11.084713082,
+            "z": 19.703165754999997
+          },
+          "distance": 12.020078014707728,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 381,
+          "ball": {
+            "x": 21.923260303,
+            "y": 0.1161005,
+            "z": -7.702652869
+          },
+          "receiver": {
+            "x": 15.196311753,
+            "z": 1.799833964,
+            "vx": -1.498516357,
+            "vz": -0.066698657,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -11.352209023,
+            "z": 19.640768205
+          },
+          "distance": 11.642555252421413,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 382,
+          "ball": {
+            "x": 21.709081547,
+            "y": 0.119476,
+            "z": -7.376418377
+          },
+          "receiver": {
+            "x": 15.176331535,
+            "z": 1.798944649,
+            "vx": -1.198813084,
+            "vz": -0.053358926,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -11.619785483000001,
+            "z": 19.5784933
+          },
+          "distance": 11.263396884518183,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 383,
+          "ball": {
+            "x": 21.495438238,
+            "y": 0.1201265,
+            "z": -7.050999471
+          },
+          "receiver": {
+            "x": 15.161346371,
+            "z": 1.798277662,
+            "vx": -0.899109811,
+            "vz": -0.040019194,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -11.887442259999998,
+            "z": 19.516340732
+          },
+          "distance": 10.882574399296896,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 384,
+          "ball": {
+            "x": 21.282329037,
+            "y": 0.118052,
+            "z": -6.726394112
+          },
+          "receiver": {
+            "x": 15.151356262,
+            "z": 1.797833004,
+            "vx": -0.599406538,
+            "vz": -0.026679463,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.155179153,
+            "z": 19.454310197
+          },
+          "distance": 10.500060718535911,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 385,
+          "ball": {
+            "x": 21.069752609,
+            "y": 0.1132525,
+            "z": -6.402600266
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": -0.299703265,
+            "vz": -0.013339731,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.422995962,
+            "z": 19.392401388
+          },
+          "distance": 10.115830423961091,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 386,
+          "ball": {
+            "x": 20.857707622,
+            "y": 0.11,
+            "z": -6.079615905
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.695258581,
+            "z": 19.337264397
+          },
+          "distance": 9.729860042845898,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 387,
+          "ball": {
+            "x": 20.646119979,
+            "y": 0.11,
+            "z": -5.757328165
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.667817935,
+            "z": 19.295467137
+          },
+          "distance": 9.344755075192285,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 388,
+          "ball": {
+            "x": 20.43498968,
+            "y": 0.11,
+            "z": -5.435737046
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.640377289,
+            "z": 19.253669877
+          },
+          "distance": 8.960519536709072,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 389,
+          "ball": {
+            "x": 20.224316725,
+            "y": 0.11,
+            "z": -5.114842548
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.612936643,
+            "z": 19.211872617
+          },
+          "distance": 8.577158141995158,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 390,
+          "ball": {
+            "x": 20.014101114,
+            "y": 0.11,
+            "z": -4.794644671
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.585495997,
+            "z": 19.170075357
+          },
+          "distance": 8.194676463371232,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 391,
+          "ball": {
+            "x": 19.804342847,
+            "y": 0.11,
+            "z": -4.475143415
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.558055351,
+            "z": 19.128278097
+          },
+          "distance": 7.813081135049913,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 392,
+          "ball": {
+            "x": 19.595041924,
+            "y": 0.11,
+            "z": -4.15633878
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.530614705,
+            "z": 19.086480837
+          },
+          "distance": 7.432380118481904,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 393,
+          "ball": {
+            "x": 19.386198346,
+            "y": 0.11,
+            "z": -3.838230766
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.503174059,
+            "z": 19.044683577
+          },
+          "distance": 7.052583051964506,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 394,
+          "ball": {
+            "x": 19.177812112,
+            "y": 0.11,
+            "z": -3.520819373
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.475733413,
+            "z": 19.002886317
+          },
+          "distance": 6.673701713953936,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 395,
+          "ball": {
+            "x": 18.969883222,
+            "y": 0.11,
+            "z": -3.204104601
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.448292767,
+            "z": 18.961089057
+          },
+          "distance": 6.295750653711945,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 396,
+          "ball": {
+            "x": 18.762411676,
+            "y": 0.11,
+            "z": -2.88808645
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.420852121,
+            "z": 18.919291797
+          },
+          "distance": 5.91874805464435,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 397,
+          "ball": {
+            "x": 18.555397474,
+            "y": 0.11,
+            "z": -2.57276492
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.393411475,
+            "z": 18.877494537
+          },
+          "distance": 5.542716942463761,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 398,
+          "ball": {
+            "x": 18.348840616,
+            "y": 0.11,
+            "z": -2.258140011
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.365970829,
+            "z": 18.835697277
+          },
+          "distance": 5.167686908632671,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 399,
+          "ball": {
+            "x": 18.142741102,
+            "y": 0.11,
+            "z": -1.944211723
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.338530183,
+            "z": 18.793900017
+          },
+          "distance": 4.793696624458198,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 400,
+          "ball": {
+            "x": 17.937098932,
+            "y": 0.11,
+            "z": -1.630980056
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.311089537,
+            "z": 18.752102757
+          },
+          "distance": 4.42079760279249,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 401,
+          "ball": {
+            "x": 17.731914106,
+            "y": 0.11,
+            "z": -1.31844501
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.283648891,
+            "z": 18.710305497
+          },
+          "distance": 4.049059992192882,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 402,
+          "ball": {
+            "x": 17.527186624,
+            "y": 0.11,
+            "z": -1.006606585
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.256208245,
+            "z": 18.668508237
+          },
+          "distance": 3.6785818059074717,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 403,
+          "ball": {
+            "x": 17.322916487,
+            "y": 0.11,
+            "z": -0.695464781
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.228767599,
+            "z": 18.626710977
+          },
+          "distance": 3.3095042093722102,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 404,
+          "ball": {
+            "x": 17.119103694,
+            "y": 0.11,
+            "z": -0.385019598
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.201326953,
+            "z": 18.584913717
+          },
+          "distance": 2.9420380392995455,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 405,
+          "ball": {
+            "x": 16.915748245,
+            "y": 0.11,
+            "z": -0.075271036
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.173886307,
+            "z": 18.543116457
+          },
+          "distance": 2.576512447107897,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 406,
+          "ball": {
+            "x": 16.71285014,
+            "y": 0.11,
+            "z": 0.233780905
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.146445661,
+            "z": 18.501319197
+          },
+          "distance": 2.213470380108294,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 407,
+          "ball": {
+            "x": 16.510409379,
+            "y": 0.11,
+            "z": 0.542136225
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.119005015,
+            "z": 18.459521937
+          },
+          "distance": 1.8538725704349919,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 408,
+          "ball": {
+            "x": 16.308425962,
+            "y": 0.11,
+            "z": 0.849794924
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.091564369,
+            "z": 18.417724677
+          },
+          "distance": 1.4995830054827832,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 409,
+          "ball": {
+            "x": 16.106899889,
+            "y": 0.11,
+            "z": 1.156757002
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.064123723,
+            "z": 18.375927417
+          },
+          "distance": 1.154698223734155,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 410,
+          "ball": {
+            "x": 15.90583116,
+            "y": 0.11,
+            "z": 1.463022459
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": -12.036683077,
+            "z": 18.334130157
+          },
+          "distance": 0.829905947850083,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": null,
+          "events": []
+        },
+        {
+          "tick": 411,
+          "ball": {
+            "x": 15.705219775,
+            "y": 0.11,
+            "z": 1.768591295
+          },
+          "receiver": {
+            "x": 15.146361208,
+            "z": 1.797610675,
+            "vx": 0,
+            "vz": 0,
+            "yaw": 1.526315889
+          },
+          "relativeVelocity": {
+            "x": 0,
+            "z": 0
+          },
+          "distance": 0.5596114923095107,
+          "heightEligible": true,
+          "blocked": false,
+          "holder": {
+            "side": "away",
+            "id": "away-9"
+          },
+          "events": [
+            {
+              "tick": 411,
+              "kind": "possession",
+              "playerId": "away-9"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

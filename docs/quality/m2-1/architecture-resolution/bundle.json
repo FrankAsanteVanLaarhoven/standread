@@ -1,0 +1,12 @@
+{
+  "scope": "Raw minified PlayTraining client, same dependencies and scene; independent from actual HTTP gzip transfer",
+  "baseline": "unchanged HEAD source via in-memory esbuild loader, no checkout/source mutation",
+  "baselineBytes": 1707237,
+  "currentBytes": 1716495,
+  "deltaBytes": 9258,
+  "ratio": 1.005422797186331,
+  "maxRatio": 1.05,
+  "passed": true,
+  "actualCompiledRouteEncodedJsBytes": 523180,
+  "publicSourceMaps": false
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "pressure choice removed",
+    "test": "pressure selection",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "marked receiver chosen over objectively safer"
+  }
+]

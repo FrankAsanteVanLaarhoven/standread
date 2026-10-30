@@ -1,0 +1,40 @@
+KILLED pressure choice removed
+(node:49082) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-2kb45g/team-integrated-behavior.fixture.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (4.983709ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.860458
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-2kb45g/team-integrated-behavior.fixture.ts:77:1
+✖ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (4.983709ms)
+  AssertionError [ERR_ASSERTION]: marked receiver chosen over objectively safer viable receiver
+  + actual - expected
+  
+  + 'home-7'
+  - 'home-10'
+          ^
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-2kb45g/team-integrated-behavior.fixture.ts:90:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'home-7',
+    expected: 'home-10',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

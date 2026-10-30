@@ -1,0 +1,87 @@
+{
+  "stage": "I6",
+  "timestamp": "2026-10-29T22:17:44.182Z",
+  "node": "v25.5.0",
+  "warmup": 2000,
+  "samplesPerBatch": 10000,
+  "batches": [
+    {
+      "baseline": {
+        "p50": 0.11275000000000546,
+        "p95": 0.13283300000011877,
+        "p99": 0.18049999999993815
+      },
+      "integrated": {
+        "p50": 0.08895899999970425,
+        "p95": 0.10533399999985704,
+        "p99": 0.1512920000000122
+      }
+    },
+    {
+      "integrated": {
+        "p50": 0.08533399999987523,
+        "p95": 0.0972910000000411,
+        "p99": 0.13795899999968242
+      },
+      "baseline": {
+        "p50": 0.10908300000028248,
+        "p95": 0.12104199999976117,
+        "p99": 0.16933400000016263
+      }
+    },
+    {
+      "baseline": {
+        "p50": 0.11095800000020972,
+        "p95": 0.13029199999982666,
+        "p99": 0.1735000000007858
+      },
+      "integrated": {
+        "p50": 0.08633300000019517,
+        "p95": 0.10045799999988958,
+        "p99": 0.12354099999993196
+      }
+    },
+    {
+      "integrated": {
+        "p50": 0.08704199999920093,
+        "p95": 0.10445799999979499,
+        "p99": 0.13720800000010058
+      },
+      "baseline": {
+        "p50": 0.10850000000027649,
+        "p95": 0.12329200000021956,
+        "p99": 0.150166999999783
+      }
+    },
+    {
+      "baseline": {
+        "p50": 0.10837499999979627,
+        "p95": 0.12570799999957671,
+        "p99": 0.1537079999998241
+      },
+      "integrated": {
+        "p50": 0.08616699999947741,
+        "p95": 0.10020800000165764,
+        "p99": 0.12291700000059791
+      }
+    }
+  ],
+  "baselineMedianP95": 0.12570799999957671,
+  "integratedMedianP95": 0.10045799999988958,
+  "ratio": 0.7991376841587476,
+  "gate": {
+    "maxRatio": 1.25,
+    "maxP95Ms": 0.25
+  },
+  "passed": true,
+  "scope": "Integrated authoritative22player stepping; no rendering/replay hashing",
+  "sourceHashes": {
+    "lib/league/simulation.ts": "0f74eca19ebc2b614adda04fc8378c62df3ab251ee224c0151154b5b3b3a9bdb",
+    "lib/league/motor.ts": "2ef280f50eeae039d6c19085d702fc16f3aaf29ed05870cf27a1df923c854f10",
+    "lib/league/football-interaction.ts": "e094f11286f54209a26f0198d03a89dd50c7dfebee14f78658e8cf78380a67fc",
+    "experiments/m21/team.baseline.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "lib/league/team-contract.ts": "de0d9c97f787d44398185a0d2a0a2b8e6d607a1f09ae6a8a3f06a9b3fca7ee9f",
+    "lib/league/team-policy.ts": "821bd13c68c8d6df4f51677e03d2f4dddccfd947c5ae1a65921f0efb6f8c5839",
+    "lib/league/team-collision.ts": "f8738f816c2aeafc8c245202824ae588bc299c7387fdd19eb847a70401c1fe21"
+  }
+}

@@ -1,0 +1,34 @@
+KILLED role validation removed
+(node:48634) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-tGYlrE/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I2 explicit team version roles and same clock preserve manual pause reset replay (4.701458ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.234792
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-tGYlrE/team-integration.test.ts:20:1
+✖ I2 explicit team version roles and same clock preserve manual pause reset replay (4.701458ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-tGYlrE/team-integration.test.ts:24:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /22explicit/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+

@@ -1,0 +1,93 @@
+[
+  {
+    "name": "foreign state guard",
+    "test": "I1 refuses",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "Missing expected exception"
+  },
+  {
+    "name": "role validation removed",
+    "test": "I2 explicit",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "Missing expected exception"
+  },
+  {
+    "name": "receiver braking removed",
+    "test": "I3 original moving",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "moving receiver missed registered window"
+  },
+  {
+    "name": "pressure choice removed",
+    "test": "pressure selection",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "marked receiver chosen over objectively safer"
+  },
+  {
+    "name": "separation disabled",
+    "test": "separation resolves dense22",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "dense overlap remains"
+  },
+  {
+    "name": "eligibility disabled",
+    "test": "possession eligibility",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "continuous-contest reclaim oscillation"
+  },
+  {
+    "name": "pause guard removed",
+    "test": "I6 manual controls",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "paused playTicks advanced"
+  },
+  {
+    "name": "replay final verification removed",
+    "test": "I6 manual controls",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "Missing expected exception"
+  },
+  {
+    "name": "record before commit",
+    "test": "I6 selection while",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "recording changed after rejected advance"
+  },
+  {
+    "name": "expired receiving retained",
+    "test": "I6 receiving version",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "expired receiving intent still applied"
+  },
+  {
+    "name": "deflection ignored",
+    "test": "I6 receiving version",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "deflection retained obsolete"
+  },
+  {
+    "name": "airborne claim allowed",
+    "test": "I6 receiving never",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "airborne ball claimed outside eligibility"
+  },
+  {
+    "name": "AI passing absent in manual mode",
+    "test": "I6 manual route",
+    "baselinePassed": true,
+    "killed": true,
+    "reason": "human mode disabled AI passing"
+  }
+]

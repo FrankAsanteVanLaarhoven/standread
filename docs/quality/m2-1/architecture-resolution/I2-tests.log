@@ -1,0 +1,431 @@
+
+> my-project@0.1.0 test
+> node --experimental-strip-types --test 'lib/**/*.test.ts'
+
+(node:48293) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/auth-environment.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Preview uses only the verified deployment origin and its own credential keys (4.172834ms)
+✔ Preview rejects inherited Production credentials and a Production URL override (0.28675ms)
+✔ Preview never falls back when an origin, database, or secret is missing (0.201667ms)
+✔ origins reject wildcards, paths, URL credentials, malformed hosts and non-HTTPS (0.123333ms)
+✔ Preview cookies remain host-only and retain Better Auth validation (0.145041ms)
+✔ database configuration rejects query overrides and cannot disable certificate validation (0.244708ms)
+✔ Production requires its own explicit configuration and retains the existing cookie prefix (0.1445ms)
+✔ configuration errors do not reveal credentials (0.22175ms)
+✔ malformed rotation configuration rejects before SDK parsing without exposing its contents (0.153667ms)
+✔ Production rotation parsing preserves SDK key order and historical previous keys (0.162208ms)
+(node:48294) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/auth-factory.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-10-29T22:06:24.804Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:06:24.806Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:06:24.807Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+2026-10-29T22:06:24.807Z WARN [Better Auth]: [better-auth] Warning: your BETTER_AUTH_SECRET should be at least 32 characters long for adequate security. Generate one with `npx auth secret` or `openssl rand -base64 32`.
+2026-10-29T22:06:24.807Z WARN [Better Auth]: [better-auth] Warning: your BETTER_AUTH_SECRET appears low-entropy. Use a randomly generated secret for production.
+2026-10-29T22:06:24.807Z ERROR [Better Auth]: Could not validate the database schema. Check your database connection.
+✔ real Better Auth context receives the selected secret, isolated cookies and no OAuth providers (13.420625ms)
+✔ Production keeps the existing secret bytes, cookie name and session lifetime (1.924875ms)
+✔ ambient rotation keys cannot override the actual Preview SDK secret (1.051875ms)
+✔ existing short Production legacy secrets retain SDK compatibility; Preview still rejects short keys (1.049125ms)
+(node:48295) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/contracts/coverage.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ facetOf takes the segment before the first dot (0.812083ms)
+✔ coverage groups fields by facet (13.340333ms)
+✔ coverage reports the WEAKEST confidence and observability in a facet (0.130083ms)
+✔ coverage counts fields backed by at least one real (verifiable) lineage (0.123042ms)
+✔ coverage rows are ordered strongest facet first (0.104042ms)
+(node:48296) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/contracts/invariants.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid real + synthetic baselines are internally consistent (1.737792ms)
+✔ CORROBORATED with a single lineage is caught (0.1125ms)
+✔ observed tier with no verifiable source is caught (0.069459ms)
+✔ model-inferred value labelled REAL_DATA is caught (0.059458ms)
+✔ synthetic value not marked demonstration-only is caught (0.069375ms)
+✔ synthetic value marked commercially usable is caught (0.057583ms)
+✔ weakening (or holding) never violates non-strengthening (0.116875ms)
+✔ derived → observed is caught (0.072667ms)
+✔ observability strengthened within a tier is caught (0.064834ms)
+✔ single lineage → corroborated is caught (0.108584ms)
+✔ synthetic → live is caught (0.065667ms)
+✔ protected source → identifiable is caught (0.073958ms)
+✔ redacted → unredacted is caught (0.055834ms)
+✔ safe container posture is weakest-wins over its fields (0.0975ms)
+✔ a container advertising the safe posture never strengthens a field (0.080875ms)
+✔ a live match strengthening an unavailable minute is caught (0.052958ms)
+✔ a container must not lift a model estimate to the scoreline's source status (0.049583ms)
+✔ independent lineage count sums only real lineages (0.050167ms)
+✔ clampConfidence caps single-lineage assertions at partially corroborated (0.058667ms)
+✔ real permitted field is exportable; synthetic is not (0.046791ms)
+✔ assertNoSyntheticInExport throws on a synthetic field, passes on real (0.260375ms)
+✔ redactFieldForExport wipes a blocked value's display (0.067541ms)
+✔ sanitizeMoneyForExport zeroes a synthetic estimate (0.066208ms)
+(node:48297) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/contracts/match-lineage.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a real goal's FACT is provider-reported real data (4.641459ms)
+✔ a real goal's MINUTE is a separate UNAVAILABLE field (0.2475ms)
+✔ a structural beat (kick-off) DOES carry a real provider minute (0.087167ms)
+✔ no match lineage ever tags DERIVED as REAL_DATA (the old defect) (0.417917ms)
+✔ a single provider lineage cannot exceed PARTIALLY_CORROBORATED (0.102458ms)
+✔ win probability is always demonstration-only, never commercial (0.098833ms)
+✔ real in-play stats are honest model estimates, not observed (0.083875ms)
+✔ a synthetic scoreline is prohibited from commercial export (0.063667ms)
+✔ buildMatchLineage reconciles flat tags and fieldIds from lineage (0.158583ms)
+✔ match lineage rolls up into distinct coverage facets (0.330916ms)
+✔ facetOf derives the match facet from the dotted fieldId (0.065167ms)
+(node:48298) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/contracts/stale.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ stale sits between synthetic and live (0.849417ms)
+✔ real may weaken to stale — the provider stopped answering (0.921833ms)
+✔ MUTATION: stale may not be promoted back to live (0.094333ms)
+✔ MUTATION: synthetic may not be aged into stale (0.094667ms)
+✔ MUTATION: stale cannot be built from nothing (0.127125ms)
+✔ MUTATION: a model guess does not become an aged observation (0.073292ms)
+✔ a stale value backed by a real observation is internally consistent (0.062667ms)
+✔ a stale value was measured, not demonstrated (0.081166ms)
+✔ stale is not exportable — a report loses the badge and the timestamp (0.110541ms)
+(node:48299) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/contracts/time-machine.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clockToMs parses MM:SS.mmm and orders correctly (1.018666ms)
+✔ nothing is known before the first assertion (0.21525ms)
+✔ a single tracking flag is only an unverifiable claim (0.093333ms)
+✔ a second angle corroborates and supersedes the first flag (0.085875ms)
+✔ an on-field penalty stands as contested before VAR (0.080042ms)
+✔ VAR confirmation supersedes the on-field conflict once it occurs (0.069667ms)
+✔ supersession is evaluated relative to the scrub position (0.076792ms)
+✔ timeline markers are distinct and ascending (0.8505ms)
+✔ log extent spans first to last assertion (0.11025ms)
+✔ isSettled is true only once the log reaches confirmed (0.166125ms)
+✔ empty log extent is zero-width (0.082375ms)
+(node:48300) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/family/read.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a started match with no score stays v (0.970916ms)
+✔ a finished score is the published score (0.082ms)
+✔ the row status stays short (0.066208ms)
+✔ a hypothesis is only offered before kickoff (0.23875ms)
+(node:48301) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/intelligence/openrouter.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a packet keeps the board counts and drops anything else (0.94225ms)
+✔ the prompt forbids invented match facts (0.188959ms)
+✔ an unknown model falls back to the configured alias (0.32275ms)
+✔ a reading returns the model text and does not echo the key (33.606167ms)
+✔ an upstream failure stays a short note (0.182334ms)
+(node:48302) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/badge.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48302) Warning: `--localstorage-file` was provided without a valid path
+✔ a club code becomes the public emblem (0.795416ms)
+✔ a portrait is used only from https (0.076375ms)
+✔ mapFpl keeps the emblem beside the club (0.984875ms)
+✔ a fixture action uses the squad name and drops a non-https portrait (0.198708ms)
+(node:48303) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/board.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a player already on the pitch is refused (0.992792ms)
+✔ a side stops at 16 players (0.254625ms)
+✔ a pass stays on the player who moves (0.188333ms)
+✔ taking a player off lifts their pass and an older line that touched them (0.888042ms)
+(node:48304) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/flight.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the measured far-post strike is still a goal (8.548375ms)
+✔ a straight driven kick meets the wall (2.45825ms)
+✔ a published score is shown, and a blank score stays v (0.112833ms)
+✔ the season gap is returns minus expected goals and assists (0.308083ms)
+(node:48305) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/kick-session.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ training names the flight and leaves the gameweek (0.859417ms)
+✔ recovery is a practice kick and not a fitness number (0.078625ms)
+✔ only a match strike scores the gameweek (0.459917ms)
+(node:48306) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m13.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ M1.3 bounded acceleration braking turning and pitch velocity constraints (1.349125ms)
+✔ M1.3 release occurs exactly at contact with actual rig toe aligned for pass and shot (32.039834ms)
+✔ M1.3 animation blends idle walk run sprint turn kick recovery without render time (74.592292ms)
+✔ M1.3 ball/player collisions and low-only possession remain deterministic (0.783958ms)
+✔ M1.3 held shots release once and wind-up pause/reset cannot release early (20.445416ms)
+✔ M1.3 replay every tick matches 30/60/144 Hz and jitter, preserving V1 replay support (495.455875ms)
+✔ M1.3 held Pass survives possession changes with one contact, release/repress rearms (71.126583ms)
+✔ M1.3 measured posts collide while an unobstructed goal-mouth shot crosses the goal line (0.377125ms)
+✔ review regression: goal side and roof collisions never teleport longitudinally (0.247541ms)
+✔ review regression: receiver moves its ball and can kick during original player recovery (0.745542ms)
+✔ review regression: release tick obeys the same possession reach as wind-up (0.604583ms)
+✔ review regression: interrupted kick blends out without a foot snap (2.772667ms)
+✔ M1.3 decodes frozen V1 replay produced by the reviewed pre-M1.3 commit (4.863458ms)
+✔ review regression: pass aiming precedes the release-tick rival reach check (0.600291ms)
+✔ M1.3 non-cardinal initial foot-ball offsets obey versioned numeric precision (1.01625ms)
+✔ M1.3 control handoff decelerates the old player instead of erasing momentum (2.152334ms)
+(node:48307) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/play-session.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one session has equivalent 2D/3D positions, authority and replay across frame schedules (286.936709ms)
+✔ rendered articulated pose is stable while paused and cannot advance player position (0.4525ms)
+✔ pause, reset and device boundaries do not add a second simulation authority (7.160208ms)
+✔ keyboard: held Pass and possession changes allow exactly one activation (13.395334ms)
+✔ keyboard: releasing Pass rearms exactly one second press (46.451666ms)
+✔ keyboard: pause and camera/view projection never rearm held Pass (30.400292ms)
+✔ keyboard: release/repress while paused rearms on recorded ticks only (35.277209ms)
+✔ touch: held Pass and possession changes allow exactly one activation (5.306917ms)
+✔ touch: releasing Pass rearms exactly one second press (40.847791ms)
+✔ touch: pause and camera/view projection never rearm held Pass (39.498166ms)
+✔ touch: release/repress while paused rearms on recorded ticks only (48.542292ms)
+✔ gamepad: held Pass and possession changes allow exactly one activation (16.914583ms)
+✔ gamepad: releasing Pass rearms exactly one second press (29.508166ms)
+✔ gamepad: pause and camera/view projection never rearm held Pass (28.766292ms)
+✔ gamepad: release/repress while paused rearms on recorded ticks only (37.381334ms)
+✔ held Pass complete trajectories and JSON replay match across 2D/3D render schedules (1404.317ms)
+(node:48308) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/renderer-authority.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ stadium renderer cannot trigger Pass or advance football simulation (1.239834ms)
+✔ local frame profiler cannot advance simulation or normalize input (6.298208ms)
+(node:48309) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/simulation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ pure step preserves its arguments, uses existing movement, and avoids the global body cache (11.505666ms)
+✔ pure squad transition and legacy adapter produce identical bodies, actions and commits (4.563125ms)
+✔ 30, 60, 144 Hz, jitter and a delayed render reproduce every state tick and event (132.337417ms)
+✔ fixed clock preserves catch-up debt and rejects invalid timing (0.60075ms)
+✔ pause freezes all gameplay clocks and flight, reset restores the seeded initial state (0.610958ms)
+✔ shoot uses existing touch flight, progresses on ticks, and is edge-triggered (0.69775ms)
+✔ pass uses the shared pass law and transfers possession only within receiver reach (1.233416ms)
+✔ possession uses existing rival reach rules and cannot be controlled via selection (0.229125ms)
+✔ normalization clips input and preserves speed across diagonals and device equivalents (0.75225ms)
+✔ coordinate boundary aligns both goals, touchlines, up and a forward shot (0.207125ms)
+✔ 2D and 3D projections have one authority and cannot independently advance gameplay (47.263041ms)
+✔ JSON replay preserves complete initial state, final hash and ordered events (87.634ms)
+✔ replay rejects missing or altered seed, rules, input and hash (24.017625ms)
+✔ invalid setups and non-JSON hash data fail closed (9.01675ms)
+✔ trajectory checksum catches altered movement or events even when reset erases the final difference (1.035125ms)
+✔ seeded analog inputs normalize idempotently and remain replayable through turns and boundaries (115.406042ms)
+✔ initializer rejects unsupported airborne loose balls both above a player and away from players (0.536916ms)
+(node:48310) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ I1 frozen standread-football-m1.1-v1 differential every tick includes manual lifecycle (99.469292ms)
+✔ I1 frozen standread-football-m1.3-v2 differential every tick includes manual lifecycle (86.530875ms)
+✔ I1 refuses foreign interaction fields under legacy rules (0.415ms)
+✔ I2 explicit team version roles and same clock preserve manual pause reset replay (3.087958ms)
+(node:48311) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/news/dedupe.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a re-headlined link stays as one row, the newer headline (9.132583ms)
+✔ the same headline from two rows stays once (0.839459ms)
+(node:48312) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/news/fact-file.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the fact file is named correspondents with unique handles (5.646ms)
+✔ a post stays on the file only when it belongs to that correspondent (3.46625ms)
+✔ the note does not invent a post, a stream, or a Redis account (0.202834ms)
+✔ redis urls stay on the redis scheme (0.238709ms)
+✔ a bulk redis reply keeps newlines inside the snapshot (0.374666ms)
+(node:48313) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/nqfin/memberships.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ server-resolved capabilities survive parsing (34.278583ms)
+✔ every canonical subscription field survives parsing (0.3265ms)
+✔ nullable fields are carried as null, not defaulted away (0.184917ms)
+✔ history is preserved, because a downgrade must not erase what was true (0.188958ms)
+✔ MUTATION: the stale shape is not what the backend sends (0.200375ms)
+(node:48314) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/nqfin/nqfin.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MUTATION: a synthetic value cannot become REAL_DATA because transport changed (2.01775ms)
+✔ a value the backend cannot source is not made real by arriving over HTTP (0.110042ms)
+✔ MUTATION: one independent lineage cannot be admitted as CORROBORATED (0.085791ms)
+✔ MUTATION: confidence cannot be strengthened against a prior claim (0.302459ms)
+✔ two genuinely independent lineages still support corroboration (0.114375ms)
+✔ MUTATION: a protected source cannot be made identifiable by a later fetch (0.180792ms)
+✔ MUTATION: a redacted field cannot be un-redacted by transport (1.195417ms)
+✔ observability cannot be strengthened from derived to observed (0.419167ms)
+✔ MUTATION: rights refusals must not collapse to one message (0.314292ms)
+✔ MUTATION: capacity and coverage refusals lead to different remedies (0.116042ms)
+✔ an unrecognised refusal keeps its own identity (0.124625ms)
+✔ every declared rights refusal is recognised as one (0.062416ms)
+✔ MUTATION: an UNAVAILABLE capability throws rather than returning data (0.27475ms)
+✔ the domains with no backend are all declared UNAVAILABLE (0.0495ms)
+✔ every capability record explains itself (0.084791ms)
+✔ a backend reason code survives the transport intact (46.077083ms)
+✔ an unreachable backend is distinguishable from a refusal (0.255584ms)
+✔ the session cookie and CSRF header are relayed (0.215625ms)
+✔ configuration fails closed rather than guessing an origin (0.191834ms)
+(node:48315) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/nqfin/routes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ entityAliases requests the path the backend serves (54.905291ms)
+✔ MUTATION: entityAliases must not call the customer-intelligence path (0.34925ms)
+✔ entityAliases returns the array the backend sends, not a wrapper (1.742333ms)
+✔ an entity id is encoded into the path (0.650291ms)
+✔ relationships uses the customer facade (0.318042ms)
+✔ currentRelationships uses the same route and does not ask for history (0.21125ms)
+✔ relationshipHistory uses the same route with exactly history=true (0.197458ms)
+✔ MUTATION: no relationship method may call the internal router (0.579042ms)
+✔ the policy envelope survives parsing (0.219542ms)
+✔ canonical row and pagination fields survive parsing (0.2135ms)
+✔ MUTATION: the stale frontend shape is not what the backend sends (0.165458ms)
+✔ relationship entity ids are encoded (0.118584ms)
+(node:48316) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/profile-tier-writers.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ completeOnboarding calls the tier authority (0.8625ms)
+✔ completeOnboarding refuses before it touches a session or a database (0.425292ms)
+✔ changeTier calls the tier authority (0.133625ms)
+✔ changeTier refuses before it touches a session or a database (0.123333ms)
+✔ every database write of a tier is either guarded or a hard-coded free (10.879584ms)
+✔ the extraction can actually fail (3.826083ms)
+(node:48317) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/reality/layout.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a missing layout falls back to the open panels (1.618958ms)
+✔ panel sizes stay inside the rails (0.137125ms)
+✔ the pitch and the reading cannot both be hidden (0.072709ms)
+✔ the drag steps stay inside the rails (0.086125ms)
+✔ open panels share the row around the drag bar (0.081958ms)
+(node:48318) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/reality/reading.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every requested heading is in the reading (1.906292ms)
+✔ an empty feed does not invent a placement percentage (0.407916ms)
+✔ a published possession count is quoted and stays out of placement (0.312208ms)
+✔ a named goalkeeper does not gain a dive preference (0.190291ms)
+✔ a synthetic scene is not treated as observed tracking (0.105208ms)
+✔ a timeline name is kept when the lineup did not list them (0.112667ms)
+✔ an observed frame keeps the licensed portrait and drops an unlicensed one (2.589417ms)
+(node:48319) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/seat-sync.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the shell and the account read the same seat (0.849625ms)
+✔ choosing a plan writes the seat and not the profile (0.147791ms)
+✔ profile actions do not write the seat (0.083875ms)
+✔ an unknown plan is refused before a session lookup (0.101334ms)
+(node:48320) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/seat.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a stored seat is the plan (0.805041ms)
+✔ a missing or unknown seat is Supporter (0.094125ms)
+(node:48321) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/server/fallback-policy.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ development serves synthetic when a provider fails (0.7925ms)
+✔ MUTATION: production never serves synthetic (0.088416ms)
+✔ production serves the last real answer when it has one (0.056917ms)
+✔ MUTATION: production with an empty cache is UNAVAILABLE, not stale (0.051375ms)
+✔ the environment gate is not overridable by a flag (8.83525ms)
+✔ the observation timestamp is not the response timestamp (0.088625ms)
+(node:48322) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/server/providers/lineup-read.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a lineup row keeps the published role and drops a non-https portrait (0.923666ms)
+✔ a blank weather string and a missing formation stay empty (0.104333ms)
+(node:48323) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/server/providers/news-identity.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ REGRESSION: two Guardian URLs sharing a long prefix get different ids (1.423916ms)
+✔ REGRESSION: a whole page of one publisher produces a whole page of unique ids (0.367167ms)
+✔ the old algorithm really did collide — the guard is not vacuous (0.1145ms)
+✔ the same article always gets the same id (0.14825ms)
+✔ a different title does not change the id when the URL is the same (0.082666ms)
+✔ tracking-parameter variants of one article share an id (0.618708ms)
+✔ a fragment does not change identity (0.114291ms)
+✔ MUTATION: a meaningful query parameter is NOT stripped (0.120542ms)
+✔ canonicalisation keeps non-tracking parameters (0.131083ms)
+✔ two sources syndicating one URL do not share an id (0.118917ms)
+✔ the source/url separator cannot be forged by concatenation (0.080125ms)
+✔ an unparseable URL is preserved rather than discarded (0.075ms)
+✔ the title identifies an item only when there is no URL (0.062666ms)
+(node:48324) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/server/providers/timeline-read.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a timeline row keeps the published minute and player (1.167375ms)
+✔ a missing minute stays missing (0.103125ms)
+✔ a stat needs both published numbers (5.7585ms)
+(node:48325) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/tactical/lineup-board.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a goalkeeper, a defender, a midfielder and a forward map to board roles (0.896916ms)
+✔ a published lineup replaces the synthetic names and keeps formation spots (0.802584ms)
+✔ a non-https portrait and a short lineup are dropped (0.223167ms)
+✔ a substitute is not given a pitch slot (0.150458ms)
+✔ a published squad replaces the reconstruction and keeps the portrait https-only (0.421917ms)
+✔ a short squad side is omitted and the other side keeps its portraits (0.1225ms)
+✔ two short squads leave the reconstruction (0.075875ms)
+✔ a forward does not fill an empty defender slot, and a higher number waits (0.160625ms)
+✔ a squad row keeps an https cutout and drops a departed player (0.194292ms)
+✔ a missing squad number is not presented as published (0.177416ms)
+(node:48326) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/tactical/playback.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ playback starts on the first stored frame (1.541084ms)
+✔ a clock that steps backwards still names a stored frame (0.099125ms)
+✔ the last pair is the furthest the blend can reach (0.084625ms)
+(node:48327) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/tactical/portrait.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a published portrait host is proxied and every other url is dropped (0.794666ms)
+(node:48328) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/tier-authority.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free is permitted — it carries no commercial meaning yet (0.993459ms)
+✔ pro cannot be self-assigned (0.249375ms)
+✔ enterprise cannot be self-assigned (0.073958ms)
+✔ the refusal names the sanctioned route instead of just denying (0.073167ms)
+✔ every paid tier is refused, not just the one we thought of (0.079125ms)
+✔ free is the only tier a member may grant themselves (0.068125ms)
+✔ an unknown tier id is refused as invalid (0.126375ms)
+✔ the tier check is exact — no case-folding, no trimming (0.103459ms)
+✔ an empty tier is refused (0.095292ms)
+✔ isTier accepts exactly the known tiers (0.139125ms)
+✔ isTier rejects anything else, returning false rather than throwing (0.070167ms)
+ℹ tests 268
+ℹ suites 0
+ℹ pass 268
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2702.842

@@ -1,0 +1,53 @@
+(node:43529) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recovery acquires mirrored edge and rolling balls within 240 ticks (63.2565ms)
+✔ seed4 recovery has no loose episode exceeding 600 ticks (274.664333ms)
+✔ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (3.006542ms)
+✔ all original seeds require eligible possession transitions (751.925417ms)
+✔ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (1.288ms)
+✔ separation resolves dense22 within one step and bounded correction (0.480292ms)
+✔ separation maintains reachable non-overlap during headon and boundary play (69.08525ms)
+✔ avoidance reduces approaching wish while isolated wish remains unchanged (0.962208ms)
+✔ pressure lane rejects near-passer obstruction independently of receiver pressure (0.39875ms)
+✔ separation bounds full-squad coincidence at every pitch corner (1.339291ms)
+✔ avoidance is applied inside authoritative body integration (0.3405ms)
+(node:43530) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.baseline.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (20.572125ms)
+✔ axis orientation approaches shifted anchors for both sides (18.662292ms)
+✔ keeper lateral tracking bounds and no teleport (48.00975ms)
+✔ both sides held pass one contact matches interaction authority (21.701709ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (227.316ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (53.487334ms)
+✔ contacts rules authority once all22 no postmovement (0.879667ms)
+✔ closest outfielders contest free ball and carrier advances goalward (14.843666ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (0.947875ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.840208ms)
+✔ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (3.117208ms)
+(node:43531) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/team.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clone immutability and 22 active canonical formation roles (21.721541ms)
+✔ axis orientation approaches shifted anchors for both sides (19.980083ms)
+✔ keeper lateral tracking bounds and no teleport (52.133ms)
+✔ both sides held pass one contact matches interaction authority (21.043583ms)
+✔ 30 60 144 jitter frame schedules retain every tick trajectory (230.856417ms)
+✔ seed identity replay rejects malformed and tampered inputs rules config (54.364708ms)
+✔ contacts rules authority once all22 no postmovement (1.0905ms)
+✔ closest outfielders contest free ball and carrier advances goalward (15.107084ms)
+✔ away boundary restores canonical sides on opponent turnover and free claim (0.943542ms)
+✔ step rejects seed config and rules identity faults; clock bounded debt (0.810083ms)
+✔ tied loose ball preserves canonical shared priority regardless of actor or pending away kick (2.929416ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1368.094792

@@ -1,0 +1,20 @@
+(node:49073) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/team-integrated-behavior.fixture.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recovery acquires mirrored edge and rolling balls within 240 ticks (56.917458ms)
+✔ seed4 recovery has no loose episode exceeding 600 ticks (228.144958ms)
+✔ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (3.383583ms)
+✔ all original seeds require eligible possession transitions (654.995792ms)
+✔ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (1.231125ms)
+✔ avoidance reduces approaching wish while isolated wish remains unchanged (1.034833ms)
+✔ pressure lane rejects near-passer obstruction independently of receiver pressure (0.459708ms)
+✔ avoidance is applied inside authoritative body integration (0.412875ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1133.313583

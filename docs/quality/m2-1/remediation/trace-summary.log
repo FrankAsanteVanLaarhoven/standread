@@ -1,0 +1,964 @@
+{
+  "seeds": [
+    {
+      "seed": 4,
+      "final": {
+        "tick": 1800,
+        "holder": null,
+        "ball": {
+          "x": -14.843270803,
+          "y": 0.11,
+          "z": 50.656225769
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nearest": {
+          "id": "home-1",
+          "body": {
+            "x": -15.124315912,
+            "z": 48.142037335,
+            "vx": 0.034708233,
+            "vz": -0.017541195,
+            "yaw": -1.10284617
+          },
+          "distance": 2.529847788890118
+        },
+        "clampedChaseTarget": {
+          "x": -14.843270803,
+          "z": 48
+        },
+        "separationFromClampedTarget": 2.6562257690000024
+      },
+      "firstTransitions": [
+        {
+          "tick": 1,
+          "from": {
+            "side": "home",
+            "id": "home-9"
+          },
+          "to": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "ballBefore": {
+            "x": -8.87,
+            "y": 0.11,
+            "z": 2.58
+          },
+          "ballAfter": {
+            "x": -8.934223776,
+            "y": 0.11,
+            "z": 2.563344746
+          },
+          "candidate": {
+            "x": -8.934223775507226,
+            "y": 0.11,
+            "z": 2.5633447460452947
+          },
+          "events": [
+            {
+              "tick": 1,
+              "kind": "kick-start",
+              "playerId": "home-9",
+              "targetId": "home-5"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -9,
+              "z": 2.998055556,
+              "vx": 0,
+              "vz": -0.116666667,
+              "yaw": 0.15,
+              "distance": 0.439658958739612
+            }
+          ]
+        },
+        {
+          "tick": 11,
+          "from": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "to": null,
+          "ballBefore": {
+            "x": -9.041516078,
+            "y": 0.11,
+            "z": 2.455229109
+          },
+          "ballAfter": {
+            "x": -9.055423782,
+            "y": 0.11,
+            "z": 2.435095889
+          },
+          "candidate": {
+            "x": -9.055423782549259,
+            "y": 0.11,
+            "z": 2.4350958890186636
+          },
+          "events": [
+            {
+              "tick": 11,
+              "kind": "contact",
+              "playerId": "home-9",
+              "targetId": "home-5"
+            },
+            {
+              "tick": 11,
+              "kind": "pass",
+              "playerId": "home-9",
+              "targetId": "home-5"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -9.011606008,
+              "z": 2.872565891,
+              "vx": -0.177504095,
+              "vz": -1.265510869,
+              "yaw": 0.4,
+              "distance": 0.4396589587396122
+            }
+          ]
+        },
+        {
+          "tick": 104,
+          "from": null,
+          "to": null,
+          "ballBefore": {
+            "x": -33.802390394,
+            "y": 0.11,
+            "z": 24.484576874
+          },
+          "ballAfter": {
+            "x": -33.89,
+            "y": 0.11,
+            "z": 24.698366112
+          },
+          "candidate": {
+            "x": -33.89,
+            "y": 0.11,
+            "z": 24.698366112
+          },
+          "events": [
+            {
+              "tick": 104,
+              "kind": "collision",
+              "playerId": null
+            }
+          ],
+          "nearby": []
+        }
+      ],
+      "lateTransitions": [
+        {
+          "tick": 11,
+          "from": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "to": null,
+          "ballBefore": {
+            "x": -9.041516078,
+            "y": 0.11,
+            "z": 2.455229109
+          },
+          "ballAfter": {
+            "x": -9.055423782,
+            "y": 0.11,
+            "z": 2.435095889
+          },
+          "candidate": {
+            "x": -9.055423782549259,
+            "y": 0.11,
+            "z": 2.4350958890186636
+          },
+          "events": [
+            {
+              "tick": 11,
+              "kind": "contact",
+              "playerId": "home-9",
+              "targetId": "home-5"
+            },
+            {
+              "tick": 11,
+              "kind": "pass",
+              "playerId": "home-9",
+              "targetId": "home-5"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -9.011606008,
+              "z": 2.872565891,
+              "vx": -0.177504095,
+              "vz": -1.265510869,
+              "yaw": 0.4,
+              "distance": 0.4396589587396122
+            }
+          ]
+        },
+        {
+          "tick": 104,
+          "from": null,
+          "to": null,
+          "ballBefore": {
+            "x": -33.802390394,
+            "y": 0.11,
+            "z": 24.484576874
+          },
+          "ballAfter": {
+            "x": -33.89,
+            "y": 0.11,
+            "z": 24.698366112
+          },
+          "candidate": {
+            "x": -33.89,
+            "y": 0.11,
+            "z": 24.698366112
+          },
+          "events": [
+            {
+              "tick": 104,
+              "kind": "collision",
+              "playerId": null
+            }
+          ],
+          "nearby": []
+        },
+        {
+          "tick": 293,
+          "from": null,
+          "to": null,
+          "ballBefore": {
+            "x": -16.838485738,
+            "y": 0.11,
+            "z": 52.321736115
+          },
+          "ballAfter": {
+            "x": -16.789151233,
+            "y": 0.11,
+            "z": 52.39
+          },
+          "candidate": {
+            "x": -16.789151233,
+            "y": 0.11,
+            "z": 52.39
+          },
+          "events": [
+            {
+              "tick": 293,
+              "kind": "collision",
+              "playerId": null
+            }
+          ],
+          "nearby": []
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "final": {
+        "tick": 1800,
+        "holder": null,
+        "ball": {
+          "x": 27.885523785,
+          "y": 0.11,
+          "z": 29.624289413
+        },
+        "velocity": {
+          "x": 18.169645083,
+          "y": 0,
+          "z": 3.100090114
+        },
+        "nearest": {
+          "id": "home-4",
+          "body": {
+            "x": 22.901249996,
+            "z": 31.664392687,
+            "vx": -1.299323814,
+            "vz": -1.414839809,
+            "yaw": -1.081280157
+          },
+          "distance": 5.385629635641307
+        },
+        "clampedChaseTarget": {
+          "x": 27.885523785,
+          "z": 29.624289413
+        },
+        "separationFromClampedTarget": 0
+      },
+      "firstTransitions": [
+        {
+          "tick": 1,
+          "from": {
+            "side": "home",
+            "id": "home-9"
+          },
+          "to": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "ballBefore": {
+            "x": -8.87,
+            "y": 0.11,
+            "z": 2.58
+          },
+          "ballAfter": {
+            "x": -8.808695744,
+            "y": 0.11,
+            "z": 2.60219866
+          },
+          "candidate": {
+            "x": -8.808695744229402,
+            "y": 0.11,
+            "z": 2.6021986604884306
+          },
+          "events": [
+            {
+              "tick": 1,
+              "kind": "kick-start",
+              "playerId": "home-9",
+              "targetId": "home-7"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -9,
+              "z": 2.998055556,
+              "vx": 0,
+              "vz": -0.116666667,
+              "yaw": -0.15,
+              "distance": 0.4396589587396123
+            }
+          ]
+        },
+        {
+          "tick": 11,
+          "from": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "to": null,
+          "ballBefore": {
+            "x": -8.716551941,
+            "y": 0.11,
+            "z": 2.550459967
+          },
+          "ballAfter": {
+            "x": -8.705100359,
+            "y": 0.11,
+            "z": 2.536344658
+          },
+          "candidate": {
+            "x": -8.705100359009993,
+            "y": 0.11,
+            "z": 2.536344658018913
+          },
+          "events": [
+            {
+              "tick": 11,
+              "kind": "contact",
+              "playerId": "home-9",
+              "targetId": "home-7"
+            },
+            {
+              "tick": 11,
+              "kind": "pass",
+              "playerId": "home-9",
+              "targetId": "home-7"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -8.988393992,
+              "z": 2.872565891,
+              "vx": 0.177504095,
+              "vz": -1.265510869,
+              "yaw": -0.4,
+              "distance": 0.4396589587396116
+            }
+          ]
+        },
+        {
+          "tick": 62,
+          "from": null,
+          "to": {
+            "id": "home-7",
+            "side": "home"
+          },
+          "ballBefore": {
+            "x": 6.48840821,
+            "y": 0.11,
+            "z": 13.769195724
+          },
+          "ballAfter": {
+            "x": 6.774966823,
+            "y": 0.11,
+            "z": 13.981053979
+          },
+          "candidate": {
+            "x": 6.774966823,
+            "y": 0.11,
+            "z": 13.981053979
+          },
+          "events": [
+            {
+              "tick": 62,
+              "kind": "possession",
+              "playerId": "home-7"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-7",
+              "side": "home",
+              "x": 7.366514591,
+              "z": 14.016706311,
+              "vx": -2.09245572,
+              "vz": -1.20757731,
+              "yaw": 1.285639153,
+              "distance": 0.5926211695533834
+            }
+          ]
+        }
+      ],
+      "lateTransitions": [
+        {
+          "tick": 1611,
+          "from": null,
+          "to": {
+            "id": "home-2",
+            "side": "home"
+          },
+          "ballBefore": {
+            "x": -10.149656776,
+            "y": 0.11,
+            "z": 27.698661285
+          },
+          "ballAfter": {
+            "x": -9.890802984,
+            "y": 0.11,
+            "z": 27.956754205
+          },
+          "candidate": {
+            "x": -9.890802984,
+            "y": 0.11,
+            "z": 27.956754205
+          },
+          "events": [
+            {
+              "tick": 1611,
+              "kind": "possession",
+              "playerId": "home-2"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-2",
+              "side": "home",
+              "x": -9.623800795,
+              "z": 28.336815433,
+              "vx": -1.807769456,
+              "vz": 0.19574483,
+              "yaw": 1.263686183,
+              "distance": 0.4644746558851862
+            }
+          ]
+        },
+        {
+          "tick": 1681,
+          "from": {
+            "id": "home-2",
+            "side": "home"
+          },
+          "to": {
+            "id": "home-2",
+            "side": "home"
+          },
+          "ballBefore": {
+            "x": -10.319018849,
+            "y": 0.11,
+            "z": 23.971118501
+          },
+          "ballAfter": {
+            "x": -10.257714593,
+            "y": 0.11,
+            "z": 23.872184682
+          },
+          "candidate": {
+            "x": -10.257714593229402,
+            "y": 0.11,
+            "z": 23.87218468248843
+          },
+          "events": [
+            {
+              "tick": 1681,
+              "kind": "kick-start",
+              "playerId": "home-2",
+              "targetId": "home-4"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-2",
+              "side": "home",
+              "x": -10.449018849,
+              "z": 24.268041578,
+              "vx": 0,
+              "vz": -4.8,
+              "yaw": -0.15,
+              "distance": 0.43965895873961036
+            }
+          ]
+        },
+        {
+          "tick": 1691,
+          "from": {
+            "id": "home-2",
+            "side": "home"
+          },
+          "to": null,
+          "ballBefore": {
+            "x": -10.088261662,
+            "y": 0.11,
+            "z": 23.218242458
+          },
+          "ballAfter": {
+            "x": -10.061083587,
+            "y": 0.11,
+            "z": 23.149870063
+          },
+          "candidate": {
+            "x": -10.061083587009993,
+            "y": 0.11,
+            "z": 23.149870063018916
+          },
+          "events": [
+            {
+              "tick": 1691,
+              "kind": "contact",
+              "playerId": "home-2",
+              "targetId": "home-4"
+            },
+            {
+              "tick": 1691,
+              "kind": "pass",
+              "playerId": "home-2",
+              "targetId": "home-4"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-2",
+              "side": "home",
+              "x": -10.34437722,
+              "z": 23.486091296,
+              "vx": 1.121093698,
+              "vz": -4.520936127,
+              "yaw": -0.4,
+              "distance": 0.43965895873961025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "final": {
+        "tick": 1800,
+        "holder": {
+          "id": "away-1",
+          "side": "away"
+        },
+        "ball": {
+          "x": 23.110772247,
+          "y": 0.11,
+          "z": -43.806532598
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nearest": {
+          "id": "away-1",
+          "body": {
+            "x": 23.234016134,
+            "z": -44.197907423,
+            "vx": -0.726219693,
+            "vz": 3.246571028,
+            "yaw": -3.141592654
+          },
+          "distance": 0.410320983288266
+        },
+        "clampedChaseTarget": {
+          "x": 23.110772247,
+          "z": -43.806532598
+        },
+        "separationFromClampedTarget": 0
+      },
+      "firstTransitions": [
+        {
+          "tick": 1,
+          "from": {
+            "side": "home",
+            "id": "home-9"
+          },
+          "to": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "ballBefore": {
+            "x": -8.87,
+            "y": 0.11,
+            "z": 2.58
+          },
+          "ballAfter": {
+            "x": -8.808695744,
+            "y": 0.11,
+            "z": 2.60219866
+          },
+          "candidate": {
+            "x": -8.808695744229402,
+            "y": 0.11,
+            "z": 2.6021986604884306
+          },
+          "events": [
+            {
+              "tick": 1,
+              "kind": "kick-start",
+              "playerId": "home-9",
+              "targetId": "home-8"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -9,
+              "z": 2.998055556,
+              "vx": 0,
+              "vz": -0.116666667,
+              "yaw": -0.15,
+              "distance": 0.4396589587396123
+            }
+          ]
+        },
+        {
+          "tick": 11,
+          "from": {
+            "id": "home-9",
+            "side": "home"
+          },
+          "to": null,
+          "ballBefore": {
+            "x": -8.716551941,
+            "y": 0.11,
+            "z": 2.550459967
+          },
+          "ballAfter": {
+            "x": -8.705100359,
+            "y": 0.11,
+            "z": 2.536344658
+          },
+          "candidate": {
+            "x": -8.705100359009993,
+            "y": 0.11,
+            "z": 2.536344658018913
+          },
+          "events": [
+            {
+              "tick": 11,
+              "kind": "contact",
+              "playerId": "home-9",
+              "targetId": "home-8"
+            },
+            {
+              "tick": 11,
+              "kind": "pass",
+              "playerId": "home-9",
+              "targetId": "home-8"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "home-9",
+              "side": "home",
+              "x": -8.988393992,
+              "z": 2.872565891,
+              "vx": 0.177504095,
+              "vz": -1.265510869,
+              "yaw": -0.4,
+              "distance": 0.4396589587396116
+            }
+          ]
+        },
+        {
+          "tick": 145,
+          "from": null,
+          "to": null,
+          "ballBefore": {
+            "x": 33.824086013,
+            "y": 0.11,
+            "z": 19.091787701
+          },
+          "ballAfter": {
+            "x": 33.89,
+            "y": 0.11,
+            "z": 19.195972747
+          },
+          "candidate": {
+            "x": 33.89,
+            "y": 0.11,
+            "z": 19.195972747
+          },
+          "events": [
+            {
+              "tick": 145,
+              "kind": "collision",
+              "playerId": null
+            }
+          ],
+          "nearby": []
+        }
+      ],
+      "lateTransitions": [
+        {
+          "tick": 1331,
+          "from": {
+            "id": "away-8",
+            "side": "away"
+          },
+          "to": null,
+          "ballBefore": {
+            "x": -21.103859695,
+            "y": 0.11,
+            "z": -1.945139476
+          },
+          "ballAfter": {
+            "x": -21.074225497,
+            "y": 0.11,
+            "z": -1.870749169
+          },
+          "candidate": {
+            "x": -21.074225496630195,
+            "y": 0.11,
+            "z": -1.8707491690006894
+          },
+          "events": [
+            {
+              "tick": 1331,
+              "kind": "contact",
+              "playerId": "away-8",
+              "targetId": "away-1"
+            },
+            {
+              "tick": 1331,
+              "kind": "pass",
+              "playerId": "away-8",
+              "targetId": "away-1"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "away-8",
+              "side": "away",
+              "x": -21.118043271,
+              "z": -2.308219171,
+              "vx": 1.121093699,
+              "vz": 4.520936128,
+              "yaw": -2.741592654,
+              "distance": 0.4396589587396124
+            }
+          ]
+        },
+        {
+          "tick": 1535,
+          "from": null,
+          "to": null,
+          "ballBefore": {
+            "x": 33.804707656,
+            "y": 0.11,
+            "z": -34.270845041
+          },
+          "ballAfter": {
+            "x": 33.89,
+            "y": 0.11,
+            "z": -34.387202539
+          },
+          "candidate": {
+            "x": 33.89,
+            "y": 0.11,
+            "z": -34.387202539
+          },
+          "events": [
+            {
+              "tick": 1535,
+              "kind": "collision",
+              "playerId": null
+            }
+          ],
+          "nearby": []
+        },
+        {
+          "tick": 1763,
+          "from": null,
+          "to": {
+            "id": "away-1",
+            "side": "away"
+          },
+          "ballBefore": {
+            "x": 23.568469515,
+            "y": 0.11,
+            "z": -45.46675058
+          },
+          "ballAfter": {
+            "x": 23.568469515,
+            "y": 0.11,
+            "z": -45.46675058
+          },
+          "candidate": {
+            "x": 23.568469515,
+            "y": 0.11,
+            "z": -45.46675058
+          },
+          "events": [
+            {
+              "tick": 1763,
+              "kind": "possession",
+              "playerId": "away-1"
+            }
+          ],
+          "nearby": [
+            {
+              "id": "away-1",
+              "side": "away",
+              "x": 23.813422545,
+              "z": -44.937339785,
+              "vx": -0.815937781,
+              "vz": -1.763465714,
+              "yaw": 0.433356598,
+              "distance": 0.5833333324684248
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passing": [
+    {
+      "side": "home",
+      "clear": {
+        "cancelAt": null,
+        "cancelFeet": null,
+        "kind": "pass",
+        "playerId": "home-9",
+        "targetId": "home-7",
+        "start": 1,
+        "contact": 11,
+        "released": false
+      },
+      "marked": {
+        "cancelAt": null,
+        "cancelFeet": null,
+        "kind": "pass",
+        "playerId": "home-9",
+        "targetId": "home-7",
+        "start": 1,
+        "contact": 11,
+        "released": false
+      },
+      "selector": "teammates[(floor(tick/120)+seed)%teammates.length]; no geometry input"
+    },
+    {
+      "side": "away",
+      "clear": {
+        "cancelAt": null,
+        "cancelFeet": null,
+        "kind": "pass",
+        "playerId": "away-9",
+        "targetId": "away-7",
+        "start": 1,
+        "contact": 11,
+        "released": false
+      },
+      "marked": {
+        "cancelAt": null,
+        "cancelFeet": null,
+        "kind": "pass",
+        "playerId": "away-9",
+        "targetId": "away-7",
+        "start": 1,
+        "contact": 11,
+        "released": false
+      },
+      "selector": "teammates[(floor(tick/120)+seed)%teammates.length]; no geometry input"
+    }
+  ],
+  "dense": [
+    {
+      "tick": 1,
+      "overlaps": 65,
+      "min": 0.0027644020000000546
+    },
+    {
+      "tick": 2,
+      "overlaps": 23,
+      "min": 0.3986679979328613
+    },
+    {
+      "tick": 3,
+      "overlaps": 18,
+      "min": 0.5629140475505908
+    },
+    {
+      "tick": 4,
+      "overlaps": 16,
+      "min": 0.6059291726320132
+    },
+    {
+      "tick": 5,
+      "overlaps": 16,
+      "min": 0.6270166736571485
+    },
+    {
+      "tick": 6,
+      "overlaps": 13,
+      "min": 0.6358653733483262
+    },
+    {
+      "tick": 7,
+      "overlaps": 12,
+      "min": 0.6383746847315661
+    },
+    {
+      "tick": 8,
+      "overlaps": 9,
+      "min": 0.6393694023927282
+    },
+    {
+      "tick": 9,
+      "overlaps": 7,
+      "min": 0.6396497006037956
+    },
+    {
+      "tick": 10,
+      "overlaps": 9,
+      "min": 0.6397411215104518
+    }
+  ]
+}

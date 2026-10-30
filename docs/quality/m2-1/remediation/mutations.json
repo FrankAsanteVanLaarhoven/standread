@@ -1,0 +1,122 @@
+[
+  {
+    "name": "pursuit disabled",
+    "mutatedFile": "team.ts",
+    "test": "recovery acquires",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "recovery exceeded240"
+  },
+  {
+    "name": "eligibility disabled",
+    "mutatedFile": "interaction.ts",
+    "test": "possession eligibility",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "continuous-contest reclaim oscillation"
+  },
+  {
+    "name": "pressure choice disabled",
+    "mutatedFile": "tactics.ts",
+    "test": "pressure selection",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "marked receiver chosen over objectively safer"
+  },
+  {
+    "name": "separation capped at three",
+    "mutatedFile": "tactics.ts",
+    "test": "separation resolves dense22",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "dense overlap remains"
+  },
+  {
+    "name": "avoidance disabled",
+    "mutatedFile": "tactics.ts",
+    "test": "avoidance is applied",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "authority omitted avoidance"
+  },
+  {
+    "name": "lane origin blindspot",
+    "mutatedFile": "tactics.ts",
+    "test": "pressure lane rejects",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "near-passer obstructed lane"
+  },
+  {
+    "name": "corner lattice disabled",
+    "mutatedFile": "tactics.ts",
+    "test": "separation bounds full-squad",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "corner recovery exceeds4m"
+  },
+  {
+    "name": "render delta",
+    "mutatedFile": "team.ts",
+    "test": "30 60 144",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected values"
+  },
+  {
+    "name": "frozen away",
+    "mutatedFile": "team.ts",
+    "test": "clone immutability",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "seed removal",
+    "mutatedFile": "team.ts",
+    "test": "seed identity",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "ZodError"
+  },
+  {
+    "name": "axis reversal",
+    "mutatedFile": "team.ts",
+    "test": "axis orientation",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "assert.ok"
+  },
+  {
+    "name": "away pass relabel removed",
+    "mutatedFile": "team.ts",
+    "test": "both sides held pass",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "loose ball side priority",
+    "mutatedFile": "team.ts",
+    "test": "tied loose ball",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "double interaction",
+    "mutatedFile": "team.ts",
+    "test": "contacts rules authority",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Expected"
+  },
+  {
+    "name": "trajectory verification removed",
+    "mutatedFile": "team.ts",
+    "test": "seed identity",
+    "baselinePassed": true,
+    "detected": true,
+    "expectedReason": "Missing expected exception"
+  }
+]

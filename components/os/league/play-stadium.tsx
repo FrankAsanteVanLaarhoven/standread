@@ -5,7 +5,7 @@ import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from
 import { Group, Vector3 } from 'three'
 import { toStadiumWorld } from '@/lib/league/simulation-space'
 import { FrameProfile } from './play-profile'
-import { PlaySession } from '@/lib/league/play-session'
+import type { SimulationReader } from '@/lib/league/play-session'
 import { playerPose, RIG } from '@/lib/league/player-pose'
 import { PITCH_THEMES, DEFAULT_HOME_KIT, DEFAULT_AWAY_KIT } from '@/lib/tactical/fantasy'
 import { PitchMesh } from '../tactical-3d/pitch-mesh'
@@ -23,7 +23,7 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
 }
 
 /** Original articulated model: animation poses are derived from simulation ticks. */
-function Footballer({ session, id, home }: { session: PlaySession; id: string; home: boolean }) {
+function Footballer({ session, id, home }: { session: SimulationReader; id: string; home: boolean }) {
   const root = useRef<Group>(null), leftLeg = useRef<Group>(null), rightLeg = useRef<Group>(null)
   const leftKnee = useRef<Group>(null), rightKnee = useRef<Group>(null)
   const leftBoot = useRef<Group>(null), rightBoot = useRef<Group>(null), torso = useRef<Group>(null)
@@ -66,7 +66,7 @@ function Footballer({ session, id, home }: { session: PlaySession; id: string; h
   </group>
 }
 
-function Scene({ session, mode }: { session: PlaySession; mode: PlayCamera }) {
+function Scene({ session, mode }: { session: SimulationReader; mode: PlayCamera }) {
   const ball = useRef<Group>(null)
   const { camera } = useThree()
   const desired = useRef(new Vector3()), look = useRef(new Vector3())
@@ -100,7 +100,7 @@ function Scene({ session, mode }: { session: PlaySession; mode: PlayCamera }) {
   </>
 }
 
-export default function PlayStadium({ session, camera }: { session: PlaySession; camera: PlayCamera }) {
+export default function PlayStadium({ session, camera }: { session: SimulationReader; camera: PlayCamera }) {
   const [supported, setSupported] = useState<boolean | null>(null)
   const removeListener = useRef<(() => void) | null>(null)
   useEffect(() => {

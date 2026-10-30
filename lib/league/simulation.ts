@@ -1,7 +1,10 @@
 import { footContact, initialInteraction, stepInteraction, type Interaction } from './football-interaction.ts'
 import { z } from 'zod'
 import { queueMove, stepSquad } from './drive.ts'
-import { bodyForward } from './motor.ts'
+import {resolveTeamIntents} from './team-policy.ts'
+import {M21_RULES,teamConfigSchema,validateTeamSetup,validateIntents,type TeamConfig,type TeamState} from './team-contract.ts'
+export {M21_RULES} from './team-contract.ts'
+import { bodyForward,stepBody } from './motor.ts'
 import { BALL, HALF_LENGTH, HALF_WIDTH } from './laws.ts'
 import { passFlight } from './pass.ts'
 import { touchFlight } from './touch.ts'
@@ -10,7 +13,7 @@ import { takeBall } from './possession.ts'
 /** Metres, seconds, radians; +x right, +y up, home attacks −z. No ambient RNG. */
 export const SIMULATION_RULES = 'standread-football-m1.1-v1' as const
 export const M13_RULES = 'standread-football-m1.3-v2' as const
-export type RulesVersion = typeof SIMULATION_RULES | typeof M13_RULES
+export type RulesVersion = typeof SIMULATION_RULES | typeof M13_RULES | typeof M21_RULES
 export const TICK_HZ = 60
 export const TICK_SECONDS = 1 / TICK_HZ
 /** Versioned tick-boundary precision: nanometres / nanoseconds / nanoradians. */
@@ -50,7 +53,8 @@ const setupSchema = z.object({
     ctx.addIssue({ code: 'custom', message: 'Holder must belong to the declared side' })
   }
 })
-export type SimulationSetup = z.infer<typeof setupSchema>
+const teamSetupSchema=setupSchema.safeExtend({team:teamConfigSchema})
+export type SimulationSetup = z.infer<typeof setupSchema> & {team?:TeamConfig}
 
 const inputSchema = z.object({
   x: finite.min(-1).max(1), z: finite.min(-1).max(1), sprint: z.boolean(),
@@ -88,6 +92,7 @@ type Flight = {
 export type SimulationState = {
   rulesVersion: RulesVersion
   interaction?: Interaction
+  team?: TeamState
   provenance: 'synthetic-simulation'
   seed: number
   setup: SimulationSetup
@@ -108,7 +113,9 @@ export type SimulationState = {
 
 /** Seed is required even though v1 has no stochastic rules; it binds replay identity. */
 export function createSimulation(setup: SimulationSetup, seed: number, rulesVersion: RulesVersion = SIMULATION_RULES): SimulationState {
-  const parsed = setupSchema.parse(setup)
+  if (rulesVersion !== SIMULATION_RULES && rulesVersion !== M13_RULES && rulesVersion !== M21_RULES) throw new Error('Unsupported simulation rules')
+  const parsed:SimulationSetup = (rulesVersion===M21_RULES?teamSetupSchema:setupSchema).parse(setup)
+  const team=rulesVersion===M21_RULES?validateTeamSetup(parsed as SimulationSetup & {team:TeamConfig}):null
   const holderBody = parsed.players.find(player => player.id === parsed.holder?.id)?.body
   return {
     rulesVersion, provenance: 'synthetic-simulation', seed: seedSchema.parse(seed),
@@ -117,14 +124,18 @@ export function createSimulation(setup: SimulationSetup, seed: number, rulesVers
     holder: parsed.holder ? { ...parsed.holder } : null,
     ball: quantize(holderBody ? { x: holderBody.x, y: BALL.radius, z: holderBody.z } : parsed.ball),
     action: { move: 'idle', age: 0 }, movedId: null, possessionLock: 0,
-    ...(rulesVersion === M13_RULES ? { interaction: initialInteraction(parsed), ball: quantize(holderBody ? footContact(holderBody) : parsed.ball) } : {}),
+    ...(rulesVersion === M13_RULES || rulesVersion === M21_RULES ? { interaction: {...initialInteraction(parsed),...(rulesVersion===M21_RULES?{blockedClaims:[],receiving:null}:{})}, ball: quantize(holderBody ? footContact(holderBody) : parsed.ball) } : {}),
+    ...(team?{team:{...team,phase:parsed.holder?.side??'loose',previousActor:null,previousAction:{...NEUTRAL_INPUT}} as TeamState}:{}),
     flight: null, previousInput: { ...NEUTRAL_INPUT }, events: [],
   }
 }
 
 /** Exactly one tick. No renderer delta, browser API, clock, storage or global body cache. */
 export function stepSimulation(state: SimulationState, raw: SimulationInput): SimulationState {
-  if (state.rulesVersion !== SIMULATION_RULES && state.rulesVersion !== M13_RULES) throw new Error('Unsupported simulation rules')
+  if (state.rulesVersion !== SIMULATION_RULES && state.rulesVersion !== M13_RULES && state.rulesVersion !== M21_RULES) throw new Error('Unsupported simulation rules')
+  if (state.rulesVersion!==M21_RULES) {
+    if ('team' in state || (state.interaction && ('blockedClaims' in state.interaction || 'receiving' in state.interaction))) throw new Error('Foreign team state requires explicit team rules')
+  } else if (!state.team || state.team.revision!=='m21-policy-v1' || !state.interaction) throw new Error('Team rules require canonical team state')
   const input = normalizeInput(raw)
   const tick = state.tick + 1
   const emit = (kind: SimulationEvent['kind'], playerId: string | null, targetId?: string): SimulationEvent =>
@@ -138,6 +149,21 @@ export function stepSimulation(state: SimulationState, raw: SimulationInput): Si
 
   const controlledId = input.selectId && state.setup.players.some(player => player.id === input.selectId && player.side === 'home')
     ? input.selectId : state.controlledId
+  if(state.rulesVersion===M21_RULES){
+    const team=state.team!
+    const selecting=controlledId!==state.controlledId
+    const actorInput={...input,shoot:selecting?false:input.shoot,passTargetId:selecting||input.passTargetId===controlledId?null:input.passTargetId}
+    const intents=resolveTeamIntents({...state,controlledId},actorInput)
+    validateIntents(state.setup,intents)
+    const bodies=Object.fromEntries(intents.map(intent=>[intent.id,stepBody(state.bodies[intent.id],intent.x,intent.z,intent.sprint,TICK_SECONDS,team.roles[intent.id]!=='GK',.32)]))
+    const actorId=state.holder?.id??controlledId
+    const acting=intents.find(p=>p.id===actorId)!
+    const humanActor=team.control!=='automatic'&&actorId===controlledId
+    const action=humanActor?actorInput:{...NEUTRAL_INPUT,shoot:acting.shoot,passTargetId:acting.passTargetId}
+    const previousAction=humanActor?state.previousInput:team.previousActor===actorId?team.previousAction:{...NEUTRAL_INPUT}
+    const next=stepInteraction({previous:state.interaction!,setup:state.setup,bodies,before:state.bodies,holder:state.holder,ball:state.ball,controlledId,input,previousInput:state.previousInput,tick,playTick:state.playTicks+1,team:{actorId,input:action,previousInput:previousAction}})
+    return {...state,...next,controlledId,tick,playTicks:state.playTicks+1,paused,previousInput:input,events:[...events,...next.events],team:{...team,phase:next.holder?.side??'loose',previousActor:actorId,previousAction:action,intents}}
+  }
   const canTouch = state.holder?.id === controlledId && !state.flight
   const shooting = canTouch && input.shoot && !state.previousInput.shoot
   const realistic = state.rulesVersion === M13_RULES
@@ -255,8 +281,8 @@ export function advanceClock(
 }
 
 const replaySchema = z.object({
-  rulesVersion: z.enum([SIMULATION_RULES, M13_RULES]), provenance: z.literal('synthetic-simulation'),
-  seed: seedSchema, initialState: z.object({ setup: setupSchema }).passthrough(),
+  rulesVersion: z.enum([SIMULATION_RULES, M13_RULES, M21_RULES]), provenance: z.literal('synthetic-simulation'),
+  seed: seedSchema, initialState: z.object({ setup: z.union([setupSchema,teamSetupSchema]) }).passthrough(),
   initialStateHash: z.string().regex(/^[0-9a-f]{8}$/),
   inputs: z.array(inputSchema).max(216000), finalStateHash: z.string().regex(/^[0-9a-f]{8}$/),
   trajectoryHash: z.string().regex(/^[0-9a-f]{8}$/),
@@ -265,6 +291,7 @@ export type SimulationReplay = Omit<z.infer<typeof replaySchema>, 'initialState'
 
 /** Store the complete tick-zero state; verify it against the versioned initializer. */
 export function recordReplay(setup: SimulationSetup, seed: number, rawInputs: readonly SimulationInput[], rulesVersion: RulesVersion = SIMULATION_RULES): SimulationReplay {
+  if (rulesVersion===M21_RULES&&rawInputs.length>36000)throw new Error('Team replay exceeds36000ticks')
   if (rawInputs.length > 216000) throw new Error('Replay exceeds one hour')
   let state = createSimulation(setup, seed, rulesVersion)
   const initialState = state
@@ -281,6 +308,7 @@ export function recordReplay(setup: SimulationSetup, seed: number, rawInputs: re
 
 export function replaySimulation(raw: unknown): { state: SimulationState; events: SimulationEvent[] } {
   const replay = replaySchema.parse(raw)
+  if(replay.rulesVersion===M21_RULES&&replay.inputs.length>36000)throw new Error('Team replay exceeds36000ticks')
   let state = createSimulation(replay.initialState.setup, replay.seed, replay.rulesVersion)
   if (stateHash(state) !== replay.initialStateHash || stateHash(replay.initialState) !== replay.initialStateHash) {
     throw new Error('Replay initial state mismatch')

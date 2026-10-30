@@ -1,0 +1,150 @@
+{
+  "outerRules": "standread-experimental-m2.1-fixed60-v3",
+  "innerRules": "standread-football-m1.3-v2",
+  "productionStepAcceptsExperimentalInnerState": true,
+  "productionNextHash": "fb1890cf",
+  "experimentalNextHash": "6f179f04",
+  "differentNextStates": true,
+  "movingBodiesAfterOneNeutralTick": {
+    "production": 0,
+    "experimental": 22
+  },
+  "pausedExperimentalStep": {
+    "beforePlayTicks": 0,
+    "afterPlayTicks": 1,
+    "pausedStillTrue": true,
+    "bodyPositionsAdvanced": true
+  },
+  "productionReplayRejectsCompleteExperimentalEnvelope": true,
+  "replayRejectionIssues": [
+    {
+      "code": "invalid_value",
+      "values": [
+        "standread-football-m1.1-v1",
+        "standread-football-m1.3-v2"
+      ],
+      "path": [
+        "rulesVersion"
+      ],
+      "message": "Invalid option: expected one of \"standread-football-m1.1-v1\"|\"standread-football-m1.3-v2\""
+    },
+    {
+      "code": "invalid_value",
+      "values": [
+        "synthetic-simulation"
+      ],
+      "path": [
+        "provenance"
+      ],
+      "message": "Invalid input: expected \"synthetic-simulation\""
+    },
+    {
+      "expected": "object",
+      "code": "invalid_type",
+      "path": [
+        "initialState"
+      ],
+      "message": "Invalid input: expected object, received undefined"
+    },
+    {
+      "expected": "number",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "x"
+      ],
+      "message": "Invalid input: expected number, received undefined"
+    },
+    {
+      "expected": "number",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "z"
+      ],
+      "message": "Invalid input: expected number, received undefined"
+    },
+    {
+      "expected": "boolean",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "sprint"
+      ],
+      "message": "Invalid input: expected boolean, received undefined"
+    },
+    {
+      "expected": "boolean",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "shoot"
+      ],
+      "message": "Invalid input: expected boolean, received undefined"
+    },
+    {
+      "expected": "string",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "passTargetId"
+      ],
+      "message": "Invalid input: expected string, received undefined"
+    },
+    {
+      "expected": "string",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "selectId"
+      ],
+      "message": "Invalid input: expected string, received undefined"
+    },
+    {
+      "expected": "boolean",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "pause"
+      ],
+      "message": "Invalid input: expected boolean, received undefined"
+    },
+    {
+      "expected": "boolean",
+      "code": "invalid_type",
+      "path": [
+        "inputs",
+        0,
+        "reset"
+      ],
+      "message": "Invalid input: expected boolean, received undefined"
+    },
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "tick",
+        "mode"
+      ],
+      "path": [
+        "inputs",
+        0
+      ],
+      "message": "Unrecognized keys: \"tick\", \"mode\""
+    },
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "config"
+      ],
+      "path": [],
+      "message": "Unrecognized key: \"config\""
+    }
+  ]
+}

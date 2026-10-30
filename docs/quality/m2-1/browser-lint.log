@@ -1,0 +1,14 @@
+
+/Users/favl/workspace/standread-m21-benchmark/scripts/benchmark-m21-browser.mjs
+  34:97   error  'performance' is not defined       no-undef
+  40:13   error  'document' is not defined          no-undef
+  41:104  error  'devicePixelRatio' is not defined  no-undef
+  41:196  error  'navigator' is not defined         no-undef
+  44:71   error  'performance' is not defined       no-undef
+  46:56   error  'performance' is not defined       no-undef
+  53:51   error  'document' is not defined          no-undef
+  53:88   error  'innerWidth' is not defined        no-undef
+  53:111  error  'document' is not defined          no-undef
+
+✖ 9 problems (9 errors, 0 warnings)
+

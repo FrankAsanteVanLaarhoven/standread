@@ -1,0 +1,477 @@
+KILLED foreign state guard
+(node:52495) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-dNgrrD/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I1 refuses foreign interaction fields under legacy rules (5.554959ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.983417
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-dNgrrD/team-integration.test.ts:12:1
+✖ I1 refuses foreign interaction fields under legacy rules (5.554959ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-dNgrrD/team-integration.test.ts:15:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Foreign team state/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+KILLED role validation removed
+(node:52504) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-L3vpHx/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I2 explicit team version roles and same clock preserve manual pause reset replay (4.83325ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.435208
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-L3vpHx/team-integration.test.ts:20:1
+✖ I2 explicit team version roles and same clock preserve manual pause reset replay (4.83325ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-L3vpHx/team-integration.test.ts:24:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /22explicit/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+KILLED receiver braking removed
+(node:52509) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-bDySw7/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I3 original moving reception checkpoint is acquired by registered415 deadline (22.168167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.284667
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-bDySw7/team-integration.test.ts:37:1
+✖ I3 original moving reception checkpoint is acquired by registered415 deadline (22.168167ms)
+  AssertionError [ERR_ASSERTION]: moving receiver missed registered window: seed42, tick0
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-bDySw7/team-integration.test.ts:44:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+KILLED pressure choice removed
+(node:52515) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-zHQAI5/team-integrated-behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (5.049291ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.668834
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-zHQAI5/team-integrated-behavior.test.ts:77:1
+✖ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (5.049291ms)
+  AssertionError [ERR_ASSERTION]: marked receiver chosen over objectively safer viable receiver
+  + actual - expected
+  
+  + 'home-7'
+  - 'home-10'
+          ^
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-zHQAI5/team-integrated-behavior.test.ts:90:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'home-7',
+    expected: 'home-10',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED separation disabled
+(node:52519) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-6NBsvi/team-integrated-behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ separation resolves dense22 within one step and bounded correction (7.746541ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.609666
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-6NBsvi/team-integrated-behavior.test.ts:94:1
+✖ separation resolves dense22 within one step and bounded correction (7.746541ms)
+  AssertionError [ERR_ASSERTION]: dense overlap remains after one step
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-6NBsvi/team-integrated-behavior.test.ts:99:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+KILLED eligibility disabled
+(node:52523) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-U4JTbc/team-integrated-behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (8.119709ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.415541
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-U4JTbc/team-integrated-behavior.test.ts:44:1
+✖ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (8.119709ms)
+  AssertionError [ERR_ASSERTION]: continuous-contest reclaim oscillation
+  
+  'home-9' !== 'away-9'
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-U4JTbc/team-integrated-behavior.test.ts:53:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'home-9',
+    expected: 'away-9',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED pause guard removed
+(node:52527) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-4ojO53/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 manual controls held pass shooting pause reset and JSON replay use one session (92.00125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 286.957375
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-4ojO53/team-integration.test.ts:90:1
+✖ I6 manual controls held pass shooting pause reset and JSON replay use one session (92.00125ms)
+  AssertionError [ERR_ASSERTION]: paused playTicks advanced
+  
+  101 !== 91
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-4ojO53/team-integration.test.ts:96:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 101,
+    expected: 91,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED replay final verification removed
+(node:52531) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-TBOB7p/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 manual controls held pass shooting pause reset and JSON replay use one session (230.702875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.107417
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-TBOB7p/team-integration.test.ts:90:1
+✖ I6 manual controls held pass shooting pause reset and JSON replay use one session (230.702875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-TBOB7p/team-integration.test.ts:101:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /final state mismatch/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+KILLED record before commit
+(node:52535) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-Ilg5sm/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 selection while Pass is held cannot self-pass or poison recording (14.171459ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.928958
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-Ilg5sm/team-integration.test.ts:121:1
+✖ I6 selection while Pass is held cannot self-pass or poison recording (14.171459ms)
+  AssertionError [ERR_ASSERTION]: recording changed after rejected advance
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-Ilg5sm/team-integration.test.ts:128:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED expired receiving retained
+(node:52539) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-EMZzsn/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 receiving version expiry deflection and obstructed checkpoint negative controls (5.795292ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.306458
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-EMZzsn/team-integration.test.ts:138:1
+✖ I6 receiving version expiry deflection and obstructed checkpoint negative controls (5.795292ms)
+  AssertionError [ERR_ASSERTION]: expired receiving intent still applied
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-EMZzsn/team-integration.test.ts:144:105)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+KILLED deflection ignored
+(node:52543) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-er5R2u/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 receiving version expiry deflection and obstructed checkpoint negative controls (9.520083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.683917
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-er5R2u/team-integration.test.ts:138:1
+✖ I6 receiving version expiry deflection and obstructed checkpoint negative controls (9.520083ms)
+  AssertionError [ERR_ASSERTION]: deflection retained obsolete receiving plan
+  + actual - expected
+  
+  + {
+  +   id: 'home-10',
+  +   point: {
+  +     x: 9,
+  +     z: 3
+  +   },
+  +   until: 100
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-er5R2u/team-integration.test.ts:146:98)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'home-10', until: 100, point: { x: 9, z: 3 } },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED airborne claim allowed
+(node:52547) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-8LDoxy/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 receiving never overrides selected human and airborne eligibility remains physical (7.85275ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.585375
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-8LDoxy/team-integration.test.ts:114:1
+✖ I6 receiving never overrides selected human and airborne eligibility remains physical (7.85275ms)
+  AssertionError [ERR_ASSERTION]: airborne ball claimed outside eligibility height
+  + actual - expected
+  
+  + {
+  +   id: 'home-10',
+  +   side: 'home'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-8LDoxy/team-integration.test.ts:119:51)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { side: 'home', id: 'home-10' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+KILLED AI passing absent in manual mode
+(node:52551) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-vDArfg/team-integration.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ I6 manual route retains AI passing on both sides without taking human control (15.032833ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.748458
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-vDArfg/team-integration.test.ts:156:1
+✖ I6 manual route retains AI passing on both sides without taking human control (15.032833ms)
+  AssertionError [ERR_ASSERTION]: human mode disabled AI passing
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-vDArfg/team-integration.test.ts:161:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+

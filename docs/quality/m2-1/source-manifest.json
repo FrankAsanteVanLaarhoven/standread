@@ -1,0 +1,13 @@
+{
+  "base": "5a520b25a32373c17c19a928939974f2a65b2f1d",
+  "branch": "codex/standread-m21-benchmark",
+  "checkedAt": "2026-10-29T20:14:51.882430+00:00",
+  "files": {
+    "experiments/m21/team.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "experiments/m21/team.test.ts": "c9a17de53cdcb3d8420ad29f82ebc56f13cc3a4b53a3807975773601660a70ca",
+    "experiments/m21/benchmark.ts": "44e8f4a98948dd5aa4b1476e925e0db17e730319f54b079a80b0990cf75956f7",
+    "experiments/m21/browser.tsx": "4cb01a7f34832e5cc0ef19be36464662f788ffba17c9b638b6aab5ceaa6f8540",
+    "scripts/benchmark-m21-browser.mjs": "06abc907782edefd00d76fe786befc08c20971fc910fdf0e3c7b80b6fbc3ac71",
+    "scripts/test-m21-mutations.mjs": "d2532b60e34b59f062cec4225e118b10df39efc34edcb0946b20af0a3c278e0b"
+  }
+}

@@ -1,0 +1,2242 @@
+[
+  {
+    "seed": 4,
+    "transitions": [
+      {
+        "tick": 1,
+        "from": {
+          "side": "home",
+          "id": "home-9"
+        },
+        "to": {
+          "id": "home-9",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1,
+            "kind": "kick-start",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -8.808695744,
+          "y": 0.11,
+          "z": 2.60219866
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 11,
+        "from": {
+          "id": "home-9",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 11,
+            "kind": "contact",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          },
+          {
+            "tick": 11,
+            "kind": "pass",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -8.705100359,
+          "y": 0.11,
+          "z": 2.536344658
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 134,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 134,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": 33.89,
+          "y": 0.11,
+          "z": 3.348413433
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 241,
+        "from": null,
+        "to": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 241,
+            "kind": "possession",
+            "playerId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 21.223807119,
+          "y": 0.11,
+          "z": 3.786261611
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 361,
+        "from": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 361,
+            "kind": "kick-start",
+            "playerId": "away-9",
+            "targetId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": 20.384043134,
+          "y": 0.11,
+          "z": 12.028120056
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 371,
+        "from": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 371,
+            "kind": "contact",
+            "playerId": "away-9",
+            "targetId": "away-7"
+          },
+          {
+            "tick": 371,
+            "kind": "pass",
+            "playerId": "away-9",
+            "targetId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": 20.187412128,
+          "y": 0.11,
+          "z": 12.750434676
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 601,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 601,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": -33.89,
+          "y": 0.11,
+          "z": -30.945080785
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 777,
+        "from": null,
+        "to": {
+          "id": "away-4",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 777,
+            "kind": "possession",
+            "playerId": "away-4"
+          }
+        ],
+        "ball": {
+          "x": -25.570435834,
+          "y": 0.11,
+          "z": -43.140869775
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 841,
+        "from": {
+          "id": "away-4",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-4",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 841,
+            "kind": "kick-start",
+            "playerId": "away-4",
+            "targetId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -25.355938606,
+          "y": 0.11,
+          "z": -39.348983215
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 851,
+        "from": {
+          "id": "away-4",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 851,
+            "kind": "contact",
+            "playerId": "away-4",
+            "targetId": "away-8"
+          },
+          {
+            "tick": 851,
+            "kind": "pass",
+            "playerId": "away-4",
+            "targetId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -25.357122241,
+          "y": 0.11,
+          "z": -38.549329975
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 917,
+        "from": null,
+        "to": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 917,
+            "kind": "possession",
+            "playerId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -24.892600147,
+          "y": 0.11,
+          "z": -14.056847061
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 961,
+        "from": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 961,
+            "kind": "kick-start",
+            "playerId": "away-8",
+            "targetId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -24.734686462,
+          "y": 0.11,
+          "z": -10.284815137
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 971,
+        "from": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 971,
+            "kind": "contact",
+            "playerId": "away-8",
+            "targetId": "away-10"
+          },
+          {
+            "tick": 971,
+            "kind": "pass",
+            "playerId": "away-8",
+            "targetId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -24.520450835,
+          "y": 0.11,
+          "z": -9.500105663
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1014,
+        "from": null,
+        "to": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1014,
+            "kind": "possession",
+            "playerId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -10.921472288,
+          "y": 0.11,
+          "z": -0.374582738
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1081,
+        "from": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1081,
+            "kind": "kick-start",
+            "playerId": "away-10",
+            "targetId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": -9.736051172,
+          "y": 0.11,
+          "z": 4.295556619
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1091,
+        "from": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1091,
+            "kind": "contact",
+            "playerId": "away-10",
+            "targetId": "away-7"
+          },
+          {
+            "tick": 1091,
+            "kind": "pass",
+            "playerId": "away-10",
+            "targetId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": -9.521815545,
+          "y": 0.11,
+          "z": 5.080266093
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1132,
+        "from": null,
+        "to": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1132,
+            "kind": "possession",
+            "playerId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": -8.967494291,
+          "y": 0.11,
+          "z": -10.449883354
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1201,
+        "from": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1201,
+            "kind": "kick-start",
+            "playerId": "away-7",
+            "targetId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -9.142946593,
+          "y": 0.11,
+          "z": -7.274997386
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1211,
+        "from": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1211,
+            "kind": "contact",
+            "playerId": "away-7",
+            "targetId": "away-10"
+          },
+          {
+            "tick": 1211,
+            "kind": "pass",
+            "playerId": "away-7",
+            "targetId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -9.145094582,
+          "y": 0.11,
+          "z": -6.475808401
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1244,
+        "from": null,
+        "to": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1244,
+            "kind": "possession",
+            "playerId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -9.50066458,
+          "y": 0.11,
+          "z": 0.901114636
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1321,
+        "from": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1321,
+            "kind": "kick-start",
+            "playerId": "away-10",
+            "targetId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -10.421505649,
+          "y": 0.11,
+          "z": 6.280289268
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1331,
+        "from": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1331,
+            "kind": "contact",
+            "playerId": "away-10",
+            "targetId": "away-8"
+          },
+          {
+            "tick": 1331,
+            "kind": "pass",
+            "playerId": "away-10",
+            "targetId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -10.618136655,
+          "y": 0.11,
+          "z": 7.002603888
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1393,
+        "from": null,
+        "to": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1393,
+            "kind": "possession",
+            "playerId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -25.167708887,
+          "y": 0.11,
+          "z": -10.96064192
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1441,
+        "from": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1441,
+            "kind": "kick-start",
+            "playerId": "away-8",
+            "targetId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": -26.522318961,
+          "y": 0.11,
+          "z": -10.094731599
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1451,
+        "from": {
+          "id": "away-8",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1451,
+            "kind": "contact",
+            "playerId": "away-8",
+            "targetId": "away-7"
+          },
+          {
+            "tick": 1451,
+            "kind": "pass",
+            "playerId": "away-8",
+            "targetId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": -26.403458938,
+          "y": 0.11,
+          "z": -9.386932025
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1496,
+        "from": null,
+        "to": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1496,
+            "kind": "possession",
+            "playerId": "away-7"
+          }
+        ],
+        "ball": {
+          "x": -9.458949996,
+          "y": 0.11,
+          "z": -11.692263901
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1561,
+        "from": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1561,
+            "kind": "kick-start",
+            "playerId": "away-7",
+            "targetId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -8.119051248,
+          "y": 0.11,
+          "z": -8.445349996
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1571,
+        "from": {
+          "id": "away-7",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1571,
+            "kind": "contact",
+            "playerId": "away-7",
+            "targetId": "away-10"
+          },
+          {
+            "tick": 1571,
+            "kind": "pass",
+            "playerId": "away-7",
+            "targetId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -8.159070807,
+          "y": 0.11,
+          "z": -7.650659901
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1607,
+        "from": null,
+        "to": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1607,
+            "kind": "possession",
+            "playerId": "away-10"
+          }
+        ],
+        "ball": {
+          "x": -9.441170413,
+          "y": 0.11,
+          "z": 0.516962727
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1681,
+        "from": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1681,
+            "kind": "kick-start",
+            "playerId": "away-10",
+            "targetId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -10.291441681,
+          "y": 0.11,
+          "z": 5.695619048
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1691,
+        "from": {
+          "id": "away-10",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1691,
+            "kind": "contact",
+            "playerId": "away-10",
+            "targetId": "away-8"
+          },
+          {
+            "tick": 1691,
+            "kind": "pass",
+            "playerId": "away-10",
+            "targetId": "away-8"
+          }
+        ],
+        "ball": {
+          "x": -10.488072687,
+          "y": 0.11,
+          "z": 6.417933668
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1793,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 1793,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": -33.89,
+          "y": 0.11,
+          "z": -21.3091943
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      }
+    ]
+  },
+  {
+    "seed": 42,
+    "transitions": [
+      {
+        "tick": 1,
+        "from": {
+          "side": "home",
+          "id": "home-9"
+        },
+        "to": {
+          "id": "home-9",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1,
+            "kind": "kick-start",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -8.808695744,
+          "y": 0.11,
+          "z": 2.60219866
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 11,
+        "from": {
+          "id": "home-9",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 11,
+            "kind": "contact",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          },
+          {
+            "tick": 11,
+            "kind": "pass",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -8.705100359,
+          "y": 0.11,
+          "z": 2.536344658
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 134,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 134,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": 33.89,
+          "y": 0.11,
+          "z": 3.347866366
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 235,
+        "from": null,
+        "to": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 235,
+            "kind": "possession",
+            "playerId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 21.681711004,
+          "y": 0.11,
+          "z": 3.769601203
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 241,
+        "from": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 241,
+            "kind": "kick-start",
+            "playerId": "away-9",
+            "targetId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 21.2904999,
+          "y": 0.11,
+          "z": 4.01628227
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 251,
+        "from": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 251,
+            "kind": "contact",
+            "playerId": "away-9",
+            "targetId": "away-5"
+          },
+          {
+            "tick": 251,
+            "kind": "pass",
+            "playerId": "away-9",
+            "targetId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 21.531497477,
+          "y": 0.11,
+          "z": 4.411822761
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 300,
+        "from": null,
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 300,
+            "kind": "possession",
+            "playerId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 24.72631301,
+          "y": 0.11,
+          "z": -13.848563211
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 361,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 361,
+            "kind": "kick-start",
+            "playerId": "away-5",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 24.279972921,
+          "y": 0.11,
+          "z": -11.730187233
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 371,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 371,
+            "kind": "contact",
+            "playerId": "away-5",
+            "targetId": "away-9"
+          },
+          {
+            "tick": 371,
+            "kind": "pass",
+            "playerId": "away-5",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 24.083341915,
+          "y": 0.11,
+          "z": -11.007872613
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 634,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 634,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": -17.615500452,
+          "y": 0.11,
+          "z": 52.39
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 825,
+        "from": null,
+        "to": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 825,
+            "kind": "possession",
+            "playerId": "home-2"
+          }
+        ],
+        "ball": {
+          "x": -25.206533795,
+          "y": 0.11,
+          "z": 46.029776653
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 841,
+        "from": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 841,
+            "kind": "kick-start",
+            "playerId": "home-2",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -24.936989763,
+          "y": 0.11,
+          "z": 45.22563882
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 851,
+        "from": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 851,
+            "kind": "contact",
+            "playerId": "home-2",
+            "targetId": "home-5"
+          },
+          {
+            "tick": 851,
+            "kind": "pass",
+            "playerId": "home-2",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.156447328,
+          "y": 0.11,
+          "z": 44.819537528
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 880,
+        "from": null,
+        "to": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 880,
+            "kind": "possession",
+            "playerId": "home-1"
+          }
+        ],
+        "ball": {
+          "x": -25.117236024,
+          "y": 0.11,
+          "z": 33.600917909
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 961,
+        "from": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 961,
+            "kind": "kick-start",
+            "playerId": "home-1",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.252105024,
+          "y": 0.11,
+          "z": 27.138321579
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 971,
+        "from": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 971,
+            "kind": "contact",
+            "playerId": "home-1",
+            "targetId": "home-5"
+          },
+          {
+            "tick": 971,
+            "kind": "pass",
+            "playerId": "home-1",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.251141914,
+          "y": 0.11,
+          "z": 26.338632333
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1009,
+        "from": null,
+        "to": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1009,
+            "kind": "possession",
+            "playerId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.196455726,
+          "y": 0.11,
+          "z": 12.48140735
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1081,
+        "from": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1081,
+            "kind": "kick-start",
+            "playerId": "home-5",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -24.328288483,
+          "y": 0.11,
+          "z": 7.01268272
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1091,
+        "from": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1091,
+            "kind": "contact",
+            "playerId": "home-5",
+            "targetId": "home-10"
+          },
+          {
+            "tick": 1091,
+            "kind": "pass",
+            "playerId": "home-5",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -24.131657477,
+          "y": 0.11,
+          "z": 6.290368101
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1278,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 1278,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": 33.89,
+          "y": 0.11,
+          "z": -8.227707076
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1317,
+        "from": null,
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1317,
+            "kind": "possession",
+            "playerId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 29.411666002,
+          "y": 0.11,
+          "z": -10.259894152
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1321,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1321,
+            "kind": "kick-start",
+            "playerId": "away-5",
+            "targetId": "away-6"
+          }
+        ],
+        "ball": {
+          "x": 28.979059004,
+          "y": 0.11,
+          "z": -10.164541992
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1331,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1331,
+            "kind": "contact",
+            "playerId": "away-5",
+            "targetId": "away-6"
+          },
+          {
+            "tick": 1331,
+            "kind": "pass",
+            "playerId": "away-5",
+            "targetId": "away-6"
+          }
+        ],
+        "ball": {
+          "x": 28.959767663,
+          "y": 0.11,
+          "z": -9.856946325
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1385,
+        "from": null,
+        "to": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1385,
+            "kind": "possession",
+            "playerId": "away-6"
+          }
+        ],
+        "ball": {
+          "x": 9.143605151,
+          "y": 0.11,
+          "z": -14.333215905
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1441,
+        "from": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1441,
+            "kind": "kick-start",
+            "playerId": "away-6",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 7.295771998,
+          "y": 0.11,
+          "z": -11.716260883
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1451,
+        "from": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1451,
+            "kind": "contact",
+            "playerId": "away-6",
+            "targetId": "away-9"
+          },
+          {
+            "tick": 1451,
+            "kind": "pass",
+            "playerId": "away-6",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 7.128256938,
+          "y": 0.11,
+          "z": -10.972274469
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1668,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 1668,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": -13.817048211,
+          "y": 0.11,
+          "z": 52.39
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      }
+    ]
+  },
+  {
+    "seed": 43,
+    "transitions": [
+      {
+        "tick": 1,
+        "from": {
+          "side": "home",
+          "id": "home-9"
+        },
+        "to": {
+          "id": "home-9",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1,
+            "kind": "kick-start",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -8.808695744,
+          "y": 0.11,
+          "z": 2.60219866
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 11,
+        "from": {
+          "id": "home-9",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 11,
+            "kind": "contact",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          },
+          {
+            "tick": 11,
+            "kind": "pass",
+            "playerId": "home-9",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -8.705100359,
+          "y": 0.11,
+          "z": 2.536344658
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 134,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 134,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": 33.89,
+          "y": 0.11,
+          "z": 3.34779166
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 235,
+        "from": null,
+        "to": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 235,
+            "kind": "possession",
+            "playerId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 21.681710811,
+          "y": 0.11,
+          "z": 3.769487675
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 241,
+        "from": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 241,
+            "kind": "kick-start",
+            "playerId": "away-9",
+            "targetId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 21.295158822,
+          "y": 0.11,
+          "z": 4.015834352
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 251,
+        "from": {
+          "id": "away-9",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 251,
+            "kind": "contact",
+            "playerId": "away-9",
+            "targetId": "away-5"
+          },
+          {
+            "tick": 251,
+            "kind": "pass",
+            "playerId": "away-9",
+            "targetId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 21.534055283,
+          "y": 0.11,
+          "z": 4.410838025
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 300,
+        "from": null,
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 300,
+            "kind": "possession",
+            "playerId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 24.736631105,
+          "y": 0.11,
+          "z": -13.848188525
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 361,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 361,
+            "kind": "kick-start",
+            "playerId": "away-5",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 24.290690913,
+          "y": 0.11,
+          "z": -11.731503204
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 371,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 371,
+            "kind": "contact",
+            "playerId": "away-5",
+            "targetId": "away-9"
+          },
+          {
+            "tick": 371,
+            "kind": "pass",
+            "playerId": "away-5",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 24.094059907,
+          "y": 0.11,
+          "z": -11.009188584
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 634,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 634,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": -17.626078067,
+          "y": 0.11,
+          "z": 52.39
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 825,
+        "from": null,
+        "to": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 825,
+            "kind": "possession",
+            "playerId": "home-2"
+          }
+        ],
+        "ball": {
+          "x": -25.222563996,
+          "y": 0.11,
+          "z": 46.029857442
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 841,
+        "from": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 841,
+            "kind": "kick-start",
+            "playerId": "home-2",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -24.955923778,
+          "y": 0.11,
+          "z": 45.227704183
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 851,
+        "from": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 851,
+            "kind": "contact",
+            "playerId": "home-2",
+            "targetId": "home-5"
+          },
+          {
+            "tick": 851,
+            "kind": "pass",
+            "playerId": "home-2",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.175859928,
+          "y": 0.11,
+          "z": 44.822312459
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 880,
+        "from": null,
+        "to": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 880,
+            "kind": "possession",
+            "playerId": "home-1"
+          }
+        ],
+        "ball": {
+          "x": -25.125573654,
+          "y": 0.11,
+          "z": 33.603737017
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 961,
+        "from": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 961,
+            "kind": "kick-start",
+            "playerId": "home-1",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.244654808,
+          "y": 0.11,
+          "z": 27.137387792
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 971,
+        "from": {
+          "id": "home-1",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 971,
+            "kind": "contact",
+            "playerId": "home-1",
+            "targetId": "home-5"
+          },
+          {
+            "tick": 971,
+            "kind": "pass",
+            "playerId": "home-1",
+            "targetId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.243685565,
+          "y": 0.11,
+          "z": 26.337700738
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1009,
+        "from": null,
+        "to": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1009,
+            "kind": "possession",
+            "playerId": "home-5"
+          }
+        ],
+        "ball": {
+          "x": -25.186147296,
+          "y": 0.11,
+          "z": 12.481243175
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1081,
+        "from": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1081,
+            "kind": "kick-start",
+            "playerId": "home-5",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -24.317713565,
+          "y": 0.11,
+          "z": 7.013599852
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1091,
+        "from": {
+          "id": "home-5",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1091,
+            "kind": "contact",
+            "playerId": "home-5",
+            "targetId": "home-10"
+          },
+          {
+            "tick": 1091,
+            "kind": "pass",
+            "playerId": "home-5",
+            "targetId": "home-10"
+          }
+        ],
+        "ball": {
+          "x": -24.121082559,
+          "y": 0.11,
+          "z": 6.291285233
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1278,
+        "from": null,
+        "to": null,
+        "events": [
+          {
+            "tick": 1278,
+            "kind": "collision",
+            "playerId": null
+          }
+        ],
+        "ball": {
+          "x": 33.89,
+          "y": 0.11,
+          "z": -8.227934698
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1317,
+        "from": null,
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1317,
+            "kind": "possession",
+            "playerId": "away-5"
+          }
+        ],
+        "ball": {
+          "x": 29.411682689,
+          "y": 0.11,
+          "z": -10.260284429
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1321,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1321,
+            "kind": "kick-start",
+            "playerId": "away-5",
+            "targetId": "away-6"
+          }
+        ],
+        "ball": {
+          "x": 28.98686939,
+          "y": 0.11,
+          "z": -10.162885995
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1331,
+        "from": {
+          "id": "away-5",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1331,
+            "kind": "contact",
+            "playerId": "away-5",
+            "targetId": "away-6"
+          },
+          {
+            "tick": 1331,
+            "kind": "pass",
+            "playerId": "away-5",
+            "targetId": "away-6"
+          }
+        ],
+        "ball": {
+          "x": 28.966833897,
+          "y": 0.11,
+          "z": -9.854836256
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1385,
+        "from": null,
+        "to": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1385,
+            "kind": "possession",
+            "playerId": "away-6"
+          }
+        ],
+        "ball": {
+          "x": 9.151316468,
+          "y": 0.11,
+          "z": -14.333960567
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1441,
+        "from": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "to": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "events": [
+          {
+            "tick": 1441,
+            "kind": "kick-start",
+            "playerId": "away-6",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 7.306795816,
+          "y": 0.11,
+          "z": -11.71602283
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1451,
+        "from": {
+          "id": "away-6",
+          "side": "away"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1451,
+            "kind": "contact",
+            "playerId": "away-6",
+            "targetId": "away-9"
+          },
+          {
+            "tick": 1451,
+            "kind": "pass",
+            "playerId": "away-6",
+            "targetId": "away-9"
+          }
+        ],
+        "ball": {
+          "x": 7.139132105,
+          "y": 0.11,
+          "z": -10.972131622
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1590,
+        "from": null,
+        "to": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1590,
+            "kind": "possession",
+            "playerId": "home-2"
+          }
+        ],
+        "ball": {
+          "x": -7.707604982,
+          "y": 0.11,
+          "z": 33.988547855
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1681,
+        "from": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "to": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1681,
+            "kind": "kick-start",
+            "playerId": "home-2",
+            "targetId": "home-6"
+          }
+        ],
+        "ball": {
+          "x": -7.479977422,
+          "y": 0.11,
+          "z": 28.917884687
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1691,
+        "from": {
+          "id": "home-2",
+          "side": "home"
+        },
+        "to": null,
+        "events": [
+          {
+            "tick": 1691,
+            "kind": "contact",
+            "playerId": "home-2",
+            "targetId": "home-6"
+          },
+          {
+            "tick": 1691,
+            "kind": "pass",
+            "playerId": "home-2",
+            "targetId": "home-6"
+          }
+        ],
+        "ball": {
+          "x": -7.480941778,
+          "y": 0.11,
+          "z": 28.117644901
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      },
+      {
+        "tick": 1732,
+        "from": null,
+        "to": {
+          "id": "home-6",
+          "side": "home"
+        },
+        "events": [
+          {
+            "tick": 1732,
+            "kind": "possession",
+            "playerId": "home-6"
+          }
+        ],
+        "ball": {
+          "x": -8.508216488,
+          "y": 0.11,
+          "z": 12.501265247
+        },
+        "blockedBefore": [],
+        "blockedAfter": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,71 @@
+KILLED separation disabled
+(node:49226) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-9h9xWq/team-integrated-behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ separation resolves dense22 within one step and bounded correction (8.135625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.351416
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-9h9xWq/team-integrated-behavior.test.ts:94:1
+✖ separation resolves dense22 within one step and bounded correction (8.135625ms)
+  AssertionError [ERR_ASSERTION]: dense overlap remains after one step
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-9h9xWq/team-integrated-behavior.test.ts:99:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+KILLED eligibility disabled
+(node:49231) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-HAGl4O/team-integrated-behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (5.897834ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.431042
+
+✖ failing tests:
+
+test at lib/league/m21-mutant-HAGl4O/team-integrated-behavior.test.ts:44:1
+✖ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (5.897834ms)
+  AssertionError [ERR_ASSERTION]: continuous-contest reclaim oscillation
+  
+  'home-9' !== 'away-9'
+  
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/lib/league/m21-mutant-HAGl4O/team-integrated-behavior.test.ts:53:10)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.start (node:internal/test_runner/test:1006:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'home-9',
+    expected: 'away-9',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

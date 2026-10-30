@@ -1,0 +1,84 @@
+{
+  "scope": "Local experimental 22-player snapshot client using unchanged M1.3 PlayStadium; synthetic, not deployed. Fixed tick driver outside render callbacks. Not production gameplay acceptance.",
+  "sourceBase": "5a520b25a32373c17c19a928939974f2a65b2f1d",
+  "hardware": {
+    "cpu": "Apple M1 Max",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "browser": "156.0.8078.4",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "cssWidth": 1920,
+    "cssHeight": 1080
+  },
+  "dpr": 1,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "bundleBytes": 1701867,
+  "durationMs": 30004.30000001192,
+  "drawSubmissions": 3600,
+  "drawSubmissionsPerSecond": 119.98280246493235,
+  "measurement": "CPU first WebGL draw submission per RAF; not GPU completion, presentation or input-to-photon. Intervals include both measurement boundaries.",
+  "frameMs": {
+    "p50": 8.300000011920929,
+    "p95": 9.400000035762787,
+    "p99": 10.400000035762787
+  },
+  "simulation": {
+    "tick": 1982,
+    "players": 22,
+    "catchupDebtSeconds": 0.006766666690509054
+  },
+  "progress": {
+    "expectedTicks": 1800.2580000007151,
+    "actualTicks": 1801,
+    "movingBySide": {
+      "home": 10,
+      "away": 10
+    }
+  },
+  "negativeControls": [
+    {
+      "fault": "freeze",
+      "detected": true,
+      "ticks": 0,
+      "debtSeconds": 0.016633333345254842
+    },
+    {
+      "fault": "lag",
+      "detected": true,
+      "ticks": 32,
+      "debtSeconds": 0.5059000000357633
+    }
+  ],
+  "sourceHashes": {
+    "experiments/m21/team.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "experiments/m21/browser.tsx": "4cb01a7f34832e5cc0ef19be36464662f788ffba17c9b638b6aab5ceaa6f8540",
+    "scripts/benchmark-m21-browser.mjs": "06abc907782edefd00d76fe786befc08c20971fc910fdf0e3c7b80b6fbc3ac71"
+  },
+  "bundleSha256": "3326d0c35867a004b7cc879b5c82a5ac653d8c4e4efa048f14e601b3154894bd",
+  "replay": {
+    "ticks": 180,
+    "schedules": [
+      30,
+      60,
+      144
+    ],
+    "finalHash": "b695c3a6",
+    "trajectoryHash": "07818d06"
+  },
+  "mobile": {
+    "overflow": false,
+    "canvasWidth": 390
+  },
+  "errors": [],
+  "target": {
+    "drawSubmissionsPerSecond": 60,
+    "frameP95Ms": 16.7,
+    "maxDebtSeconds": 0.05
+  },
+  "latency": "Not measured: autonomous benchmark has no user input path.",
+  "targetMet": true
+}

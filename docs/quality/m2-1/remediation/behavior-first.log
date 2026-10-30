@@ -1,0 +1,41 @@
+(node:42016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/behavior.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recovery acquires mirrored edge and rolling balls within 240 ticks (59.368ms)
+✔ seed4 recovery has no loose episode exceeding 600 ticks (262.453417ms)
+✔ possession eligibility prevents continuous-contest reclaims and rearms on exit without timer (2.704792ms)
+✔ all original seeds require eligible possession transitions (750.675166ms)
+✔ pressure selection rejects dominated marked receiver and obstructed lane for mirrored teams (1.319458ms)
+✖ separation resolves dense22 within one step and bounded correction (4.767541ms)
+✔ separation maintains reachable non-overlap during headon and boundary play (70.203625ms)
+✔ avoidance reduces approaching wish while isolated wish remains unchanged (0.964708ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1333.900708
+
+✖ failing tests:
+
+test at experiments/m21/behavior.test.ts:89:1
+✖ separation resolves dense22 within one step and bounded correction (4.767541ms)
+  AssertionError [ERR_ASSERTION]: dense overlap remains after one step
+      at TestContext.<anonymous> (file:///Users/favl/workspace/standread-m21-benchmark/experiments/m21/behavior.test.ts:94:9)
+      at Test.runInAsyncScope (node:async_hooks:212:14)
+      at Test.run (node:internal/test_runner/test:1109:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:786:18)
+      at Test.postRun (node:internal/test_runner/test:1238:19)
+      at Test.run (node:internal/test_runner/test:1166:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:786:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

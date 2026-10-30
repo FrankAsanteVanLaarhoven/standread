@@ -1,5 +1,6 @@
 import { BALL, HALF_LENGTH, HALF_WIDTH, PITCH, goalFrame } from './laws.ts'
 import { bodyForward, turnTo, type Body } from './motor.ts'
+import {resolveSeparation} from './team-collision.ts'
 import { takeBall } from './possession.ts'
 import type { SimulationEvent, SimulationInput, SimulationSetup } from './simulation.ts'
 
@@ -10,6 +11,8 @@ export type Motion = { state: AnimationState; weights: number[]; phase: number; 
 export type Kick = { cancelAt: number | null; cancelFeet: FootGoals | null; kind: 'pass' | 'shoot'; playerId: string; targetId: string | null; start: number; contact: number; released: boolean }
 export type Interaction = {
   kick: Kick | null; recoveries: Record<string, Kick>; releaseOwner: string | null; releaseUntil: number; velocity: { x: number; y: number; z: number }; roll: number
+  blockedClaims?: string[]
+  receiving?: {id:string;until:number;point:{x:number;z:number}}|null
   motions: Record<string, Motion>; lastContact: { tick: number; playerId: string; kind: 'pass' | 'shoot' } | null
 }
 export const RIG = { hipY: 0.91, upper: 0.43, lower: 0.43, ankleY: 0.075, toeY: 0.035, toeForward: 0.19 } as const
@@ -116,16 +119,30 @@ export function stepInteraction(args: {
   previous: Interaction; setup: SimulationSetup; bodies: Record<string, Body>; before: Readonly<Record<string, Body>>
   holder: SimulationSetup['holder']; ball: SimulationSetup['ball']; controlledId: string
   input: SimulationInput; previousInput: SimulationInput; tick: number; playTick: number
+  team?: {actorId:string;input:SimulationInput;previousInput:SimulationInput}
 }) {
-  const { setup, bodies, before, input, previousInput, tick, playTick } = args
+  const { setup, bodies, before, tick, playTick } = args
+  const input=args.team?.input??args.input,previousInput=args.team?.previousInput??args.previousInput
+  let actorId=args.team?.actorId??args.controlledId
+  const actingSide=args.team?setup.players.find(p=>p.id===actorId)!.side:'home'
   const interaction = structuredClone(args.previous)
   let holder = args.holder ? { ...args.holder } : null, ball = { ...args.ball }, controlledId = args.controlledId
   const events: SimulationEvent[] = []
   const emit = (kind: SimulationEvent['kind'], playerId: string | null, targetId?: string) => events.push({ tick, kind, playerId, ...(targetId ? { targetId } : {}) })
-  separatePlayers(bodies, setup.players.map(p => p.id))
+  if(args.team)resolveSeparation(bodies,setup.players.map(p=>p.id));else separatePlayers(bodies, setup.players.map(p => p.id))
+  if(args.team){
+    interaction.blockedClaims=(interaction.blockedClaims??[]).filter(id=>Math.hypot(bodies[id].x-ball.x,bodies[id].z-ball.z)<=1.2)
+    if(holder||(interaction.receiving&&playTick>interaction.receiving.until))interaction.receiving=null
+  }
+  const blockContest=(point:{x:number;z:number},winner:string)=>{
+    if(!args.team)return
+    const blocked=new Set(interaction.blockedClaims)
+    for(const p of setup.players)if(p.id!==winner&&Math.hypot(bodies[p.id].x-point.x,bodies[p.id].z-point.z)<=1.2)blocked.add(p.id)
+    interaction.blockedClaims=setup.players.filter(p=>blocked.has(p.id)).map(p=>p.id)
+  }
   // Aim first: possession and release must adjudicate the identical foot point.
-  const requestedTarget = setup.players.find(p => p.id === input.passTargetId && p.side === 'home' && p.id !== controlledId)
-  const aimId = interaction.kick?.targetId ?? (!interaction.recoveries[controlledId] && holder?.id === controlledId && !(input.shoot && !previousInput.shoot) && input.passTargetId !== previousInput.passTargetId ? requestedTarget?.id : null)
+  const requestedTarget = setup.players.find(p => p.id === input.passTargetId && p.side === actingSide && p.id !== actorId)
+  const aimId = interaction.kick?.targetId ?? (!interaction.recoveries[actorId] && holder?.id === actorId && !(input.shoot && !previousInput.shoot) && input.passTargetId !== previousInput.passTargetId ? requestedTarget?.id : null)
   if (aimId && holder) {
     const body = bodies[holder.id], receiver = bodies[aimId]
     body.yaw = turnTo(body.yaw, Math.atan2(body.x-receiver.x,body.z-receiver.z),9,DT)
@@ -135,8 +152,8 @@ export function stepInteraction(args: {
     const desired = footContact(bodies[holder.id])
     const ownWindup = interaction.kick?.playerId === holder.id
     const candidate = ownWindup ? desired : { x: ball.x + (desired.x-ball.x)*0.65, y: BALL.radius, z: ball.z+(desired.z-ball.z)*0.65 }
-    const rival = setup.players.find(p => p.side !== holder?.side && Math.hypot(bodies[p.id].x-candidate.x,bodies[p.id].z-candidate.z)<0.60)
-    if (rival) { holder={id:rival.id,side:rival.side};ball=candidate;emit('possession',rival.id);if(rival.side==='home')controlledId=rival.id }
+    const rival = setup.players.find(p => p.side !== holder?.side && (!args.team||!interaction.blockedClaims!.includes(p.id)) && Math.hypot(bodies[p.id].x-candidate.x,bodies[p.id].z-candidate.z)<0.60)
+    if (rival) { blockContest(candidate,rival.id);holder={id:rival.id,side:rival.side};ball=candidate;emit('possession',rival.id);if(!args.team&&rival.side==='home'){controlledId=rival.id;actorId=rival.id} }
   }
   if (interaction.kick && holder?.id !== interaction.kick.playerId) {
     const cancelled = interaction.kick
@@ -144,15 +161,15 @@ export function stepInteraction(args: {
     cancelled.cancelFeet = footGoals(args.previous.motions[cancelled.playerId], cancelled, playTick-1)
     interaction.recoveries[cancelled.playerId] = cancelled; interaction.kick = null
   }
-  const target = setup.players.find(p => p.id === input.passTargetId && p.side === 'home' && p.id !== controlledId)
-  if (!interaction.kick && !interaction.recoveries[controlledId] && holder?.id === controlledId) {
+  const target = setup.players.find(p => p.id === input.passTargetId && p.side === actingSide && p.id !== actorId)
+  if (!interaction.kick && !interaction.recoveries[actorId] && holder?.id === actorId) {
     const shoot = input.shoot && !previousInput.shoot
     const pass = !shoot && target && input.passTargetId !== previousInput.passTargetId
     if (shoot || pass) {
       const kind = shoot ? 'shoot' : 'pass'
-      interaction.kick = { cancelAt: null, cancelFeet: null, kind, playerId: controlledId, targetId: pass ? target.id : null, start: playTick,
+      interaction.kick = { cancelAt: null, cancelFeet: null, kind, playerId: actorId, targetId: pass ? target.id : null, start: playTick,
         contact: playTick + (shoot ? CONTACT.shootTicks : CONTACT.passTicks), released: false }
-      emit('kick-start', controlledId, pass ? target.id : undefined)
+      emit('kick-start', actorId, pass ? target.id : undefined)
     }
   }
   const kick = interaction.kick
@@ -168,6 +185,7 @@ export function stepInteraction(args: {
         const dx = destination ? destination.x - ball.x : f.x, dz = destination ? destination.z - ball.z : f.z
         const distance = Math.hypot(dx, dz), pace = destination ? Math.min(24, Math.max(10, distance / 0.65 + 1)) : 22
         interaction.velocity = { x: dx / (distance || 1) * pace, y: destination ? 0.6 : 4.2, z: dz / (distance || 1) * pace }
+        if(args.team&&kick.targetId&&destination){const window=arrivalWindow(distance,pace);interaction.receiving={id:kick.targetId,until:playTick+window.exit,point:{x:destination.x,z:destination.z}}}
         kick.released = true; releasedNow = true; holder = null
         interaction.recoveries[kick.playerId] = kick; interaction.kick = null
         interaction.releaseOwner = kick.playerId; interaction.releaseUntil = playTick + 12
@@ -204,11 +222,11 @@ export function stepInteraction(args: {
     }
     const canReclaim = playTick > interaction.releaseUntil
     if (ball.y < 0.35) {
-      const candidates = setup.players.filter(p => canReclaim || p.id !== interaction.releaseOwner)
+      const candidates = setup.players.filter(p => (!args.team||!interaction.blockedClaims!.includes(p.id))&&(canReclaim || p.id !== interaction.releaseOwner))
       const claimed = takeBall(ball, null,
         candidates.filter(p => p.side === 'home').map(p => ({ id: p.id, ...bodies[p.id] })),
         candidates.filter(p => p.side === 'away').map(p => ({ id: p.id, ...bodies[p.id] })), 0, 0.6)
-      if (claimed.holder) { holder = claimed.holder; interaction.velocity = { x: 0, y: 0, z: 0 }; emit('possession', holder.id); if (holder.side === 'home') controlledId = holder.id }
+      if (claimed.holder) { blockContest(ball,claimed.holder.id);holder = claimed.holder; interaction.velocity = { x: 0, y: 0, z: 0 }; emit('possession', holder.id); if (!args.team&&holder.side === 'home') controlledId = holder.id }
     }
     if (!holder) for (const player of setup.players) {
       if (!canReclaim && player.id === interaction.releaseOwner) continue
@@ -225,6 +243,7 @@ export function stepInteraction(args: {
     }
     interaction.roll += Math.hypot(ball.x - old.x, ball.z - old.z) / BALL.radius
   }
+  if(args.team&&(holder||events.some(e=>e.kind==='collision')))interaction.receiving=null
   for (const p of setup.players) {
     const b = bodies[p.id], prior = before[p.id], speed = Math.hypot(b.vx, b.vz)
     const angular = Math.atan2(Math.sin(b.yaw - prior.yaw), Math.cos(b.yaw - prior.yaw)) / DT
@@ -236,4 +255,17 @@ export function stepInteraction(args: {
     interaction.motions[p.id] = { state, weights, phase: old.phase + Math.hypot(b.x - prior.x, b.z - prior.z) * 2.7, speed, turn: angular }
   }
   return precise({ interaction, bodies, holder, ball, controlledId, events })
+}
+
+/** Unimpeded receiving window from the same fixed-step gravity/drag/friction rules. */
+export function arrivalWindow(distance:number,speed:number){
+ let travelled=0,y=.11,vy=.6,enter=0
+ for(let tick=1;tick<=600;tick++){
+  travelled+=speed/60;y+=vy/60;vy-=9.81/60
+  if(y<=.11){y=.11;vy=Math.abs(vy)>.8?-vy*.42:0;speed=Math.max(0,speed-3/60)}else speed*=.9975
+  if(!enter&&travelled>=distance-.6)enter=tick
+  if(travelled>=distance+.6)return {enter,exit:tick+1}
+  if(speed===0)break
+ }
+ return {enter,exit:600}
 }

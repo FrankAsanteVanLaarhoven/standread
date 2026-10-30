@@ -1,0 +1,89 @@
+(node:48565) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/favl/workspace/standread-m21-benchmark/lib/league/simulation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/favl/workspace/standread-m21-benchmark/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "stage": "I3",
+  "timestamp": "2026-10-29T22:10:11.344Z",
+  "node": "v25.5.0",
+  "warmup": 2000,
+  "samplesPerBatch": 10000,
+  "batches": [
+    {
+      "baseline": {
+        "p50": 0.11079199999994671,
+        "p95": 0.12579199999981938,
+        "p99": 0.16795799999999872
+      },
+      "integrated": {
+        "p50": 0.09333300000002964,
+        "p95": 0.10312500000009095,
+        "p99": 0.14512500000000728
+      }
+    },
+    {
+      "integrated": {
+        "p50": 0.08970799999997325,
+        "p95": 0.09641700000020137,
+        "p99": 0.1367499999996653
+      },
+      "baseline": {
+        "p50": 0.10733299999992596,
+        "p95": 0.11670800000047166,
+        "p99": 0.1643340000000535
+      }
+    },
+    {
+      "baseline": {
+        "p50": 0.10875000000032742,
+        "p95": 0.11954200000036508,
+        "p99": 0.16587499999968713
+      },
+      "integrated": {
+        "p50": 0.08995899999990797,
+        "p95": 0.09962500000074215,
+        "p99": 0.12883400000009715
+      }
+    },
+    {
+      "integrated": {
+        "p50": 0.09012499999971624,
+        "p95": 0.09683299999960582,
+        "p99": 0.11666699999932462
+      },
+      "baseline": {
+        "p50": 0.10754099999940081,
+        "p95": 0.11579099999835307,
+        "p99": 0.1334999999999127
+      }
+    },
+    {
+      "baseline": {
+        "p50": 0.10666700000001583,
+        "p95": 0.11445900000035181,
+        "p99": 0.13154199999917182
+      },
+      "integrated": {
+        "p50": 0.09008300000095915,
+        "p95": 0.09729200000037963,
+        "p99": 0.11866700000064156
+      }
+    }
+  ],
+  "baselineMedianP95": 0.11670800000047166,
+  "integratedMedianP95": 0.09729200000037963,
+  "ratio": 0.8336360832161158,
+  "gate": {
+    "maxRatio": 1.25,
+    "maxP95Ms": 0.25
+  },
+  "passed": true,
+  "scope": "Integrated authoritative22player stepping; no rendering/replay hashing",
+  "sourceHashes": {
+    "lib/league/simulation.ts": "9b39ff92692135275a0ae494f02b2758edc75c75537544f541dab3a138da0db9",
+    "lib/league/motor.ts": "2ef280f50eeae039d6c19085d702fc16f3aaf29ed05870cf27a1df923c854f10",
+    "lib/league/football-interaction.ts": "b48638071e918e7e89cd7b4cccd5e566303ea5958a5b354e6f3a5f497c835e45",
+    "experiments/m21/team.baseline.ts": "ce915968300434338c3fc23b3ce1c6688b10092001f494236cabbc3ca3059614",
+    "lib/league/team-contract.ts": "e8a060c49c7081aa33e8decd9e97d79aa30eb61252976f038506f962a44fe7e1"
+  }
+}

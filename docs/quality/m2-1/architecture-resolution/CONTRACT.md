@@ -1,0 +1,13 @@
+# M2.1 authority contract and preregistration
+
+Authorized isolated implementation, no publication/merge/deploy or M2.2. Frozen source snapshots and exact V1/V2 600tick oracles were captured before core edits. The earlier experiment remains a historical differential oracle; production may not import its code.
+
+One authority: PlaySession.advance → advanceClock → stepSimulation. One fixed1/60 tick, one integration per actor, one interaction/ball adjudication. V1/V2 defaults and hashes remain unchanged. New team rules have their own explicit version and required role/config/eligibility state. A team state cannot masquerade as M1.3. Human commands take precedence over AI for the selected home actor; automatic seeded fixtures are an explicit setup mode, not a second clock. Both renderers read state only.
+
+Reconciled increments: I1 frozen legacy contracts/authority guards; I2 validated22player identities and neutral team dispatch; I3 common interaction eligibility and reception; I4 pure passing/pursuit policies; I5 common separation/formation and transition fixtures; I6 PlaySession/manual lifecycle/replay/UI/browser integration. Each stable increment records production tests, relevant fixtures, replay, performance and a designated mutation; failures remain evidence rather than being erased.
+
+Reception preregistration, before correction: seeds42/43 release away-5→away-9 at371 and first target-plane crossing412 (41flight ticks), receiver≈2.48m away after moving≈2.54m. Ground-ball0.6m claim geometry gives an unimpeded arrival band about39–43ticks after release. The checkpoint tests must give intended receiver possession no later than415, with no enlarged acquisition radius, teleport or opponent eligibility suppression. Receiver braking is an intent processed by the existing motor, not a position freeze. Independent negative controls disable receiving intent, use a marked/obstructed target, and keep an airborne ball outside claim height. Manual receiver input must never be overridden.
+
+Preserve all original seeded possession/passing/separation tests and12extended schedules. New role checks use explicit IDs, not suffix/index assumptions. Formation tests adopt the readiness report's isolated anchor recovery, line order and transition conditions; goalkeeper scope remains bounded tracking, not saves/catching.
+
+Performance gate remains five alternating paired10000step batches,2000warmup, same frozen experimental-v2 baseline, median-p95 ratio≤1.25 and absolute≤0.25ms. This is not zero slowdown. Browser render intervals and draw submissions are reported separately from step timing and GPU completion. UI scope is a loopback/noindex opt-in team practice mode; default5-player training and auth/deployment/ingestion remain unchanged.
