@@ -1,0 +1,94 @@
+{
+  "id": "passing-triangle-20261030-original",
+  "family": "passing-triangle",
+  "seed": 20261030,
+  "mirror": false,
+  "steps": 600,
+  "setupSHA256": "ecee9d92234332ae2effff75e32cf2e783c7a7656c8b07d2289c5f68b550884f",
+  "inputTapeSHA256": "b0e616ab34a9c864cda8ce2c70cb571e10968ab01269b6142e1f1b28d52d428a",
+  "initialSHA256": "402c8e3c31e9f81c7a6e9a9fe4582f35543ae46e38e614f03f2c8d284e9b812c",
+  "finalSHA256": "a10025366e6aff3dc632bacd3e5fbbe6f7682437eceef8d07f6076b6cb2800b8",
+  "trajectorySHA256": "e908767d095dbcde7a45d070c7d51c100fe387b6f000bed2208ad2df8acfd05c",
+  "repeatDeterminism": true,
+  "replay": true,
+  "metrics": {
+    "triggerStatus": "N/A",
+    "trigger": null,
+    "changes": [
+      {
+        "playTick": 134,
+        "tick": 134,
+        "from": "home",
+        "to": "away",
+        "actor": "away-6",
+        "legal": true
+      }
+    ],
+    "recovery": {
+      "status": "FAIL",
+      "recoveredAt": null,
+      "maxRms": 17.80918006473055,
+      "maxIndividualP95": 37.55411334981284,
+      "goalSide180": 7,
+      "episodeEnd": null
+    },
+    "formation": {
+      "status": "FAIL",
+      "maxSettledRms": 17.80918006473055,
+      "maxSettledIndividualP95": 37.55411334981284
+    },
+    "progress": null,
+    "pressInitial": null,
+    "pressDisengagement": null,
+    "coverage": {
+      "ticks": 351,
+      "status": "FAIL",
+      "maxDistance": 7.8820138574862035,
+      "maxWidth": 47.301083035000005,
+      "maxDepth": 0.048356019999999944,
+      "assignmentStatus": "UNSUPPORTED"
+    },
+    "keeper": null,
+    "triangle": {
+      "status": "FAIL",
+      "angle": 84.37016803207966,
+      "separation": 20.02865675604539,
+      "laneA": 1.588026542469709,
+      "laneB": 0.2187363036442581
+    },
+    "interception": null,
+    "initialViableReceivers": [
+      "home-5",
+      "home-7",
+      "home-8",
+      "home-9",
+      "home-10"
+    ],
+    "minSeparation": 0.6400001990632629,
+    "maxSpeed": 4.800000000649927,
+    "phaseLatency": "UNSUPPORTED: canonical possession phase is not a tactical assignment"
+  },
+  "repeats": [
+    {
+      "repeat": 1,
+      "p50": 0.11304099998960737,
+      "p95": 0.175333999999566,
+      "p99": 0.19195800001034513,
+      "trajectorySHA256": "e908767d095dbcde7a45d070c7d51c100fe387b6f000bed2208ad2df8acfd05c"
+    },
+    {
+      "repeat": 2,
+      "p50": 0.07791599999472965,
+      "p95": 0.08937499999592546,
+      "p99": 0.11812499999359716,
+      "trajectorySHA256": "e908767d095dbcde7a45d070c7d51c100fe387b6f000bed2208ad2df8acfd05c"
+    },
+    {
+      "repeat": 3,
+      "p50": 0.0782080000062706,
+      "p95": 0.09100000000034925,
+      "p99": 0.11708399999770336,
+      "trajectorySHA256": "e908767d095dbcde7a45d070c7d51c100fe387b6f000bed2208ad2df8acfd05c"
+    }
+  ]
+}

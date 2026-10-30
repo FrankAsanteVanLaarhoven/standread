@@ -1,0 +1,84 @@
+name: M2.2 native x64 determinism investigation
+on:
+  push:
+    branches: [codex/standread-m22-native-gates]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.22.1'
+      - name: Record native architecture and source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          node -e 'if (process.platform !== "linux" || process.arch !== "x64") process.exit(1)'
+          mkdir -p evidence
+          git merge-base --is-ancestor 716ce3edfeeb85220af6b8e9af9e6001ef9f2c9b HEAD
+          git diff --exit-code 716ce3edfeeb85220af6b8e9af9e6001ef9f2c9b -- lib components app pnpm-lock.yaml next.config.mjs
+          node -e 'const c=require("./vercel.json"); if(c.git.deploymentEnabled["codex/standread-m22-native-gates"]!==false) process.exit(1)'
+          git rev-parse HEAD HEAD^{tree} > evidence/commit-tree.txt
+          git diff --binary 716ce3edfeeb85220af6b8e9af9e6001ef9f2c9b > evidence/reviewed.patch
+          sha256sum evidence/reviewed.patch scripts/test-training-browser.mjs scripts/fallback-keyboard-check.mjs scripts/diagnose-fallback.mjs .github/workflows/m22-native-verification.yml > evidence/source-hashes.txt
+          node -e 'console.log(JSON.stringify({node:process.version,arch:process.arch,platform:process.platform,workflow:process.env.GITHUB_WORKFLOW,workflowRef:process.env.GITHUB_WORKFLOW_REF,workflowSHA:process.env.GITHUB_WORKFLOW_SHA,commit:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,runner:process.env.RUNNER_NAME,runnerOS:process.env.RUNNER_OS,runnerArch:process.env.RUNNER_ARCH,imageOS:process.env.ImageOS,imageVersion:process.env.ImageVersion},null,2))' > evidence/environment.json
+          uname -a > evidence/kernel.txt
+          cat /etc/os-release > evidence/os-release.txt
+      - name: Locked dependencies and browser
+        run: |
+          npm install --global pnpm@10.20.0
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          node --input-type=module -e 'import {chromium} from "@playwright/test";const b=await chromium.launch({headless:true});console.log(b.version());await b.close()' > evidence/chromium-version.txt
+      - name: Disposable fixture build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          VERCEL_ENV: preview
+          VERCEL_URL: pr-1.example.test
+          VERCEL_PROJECT_PRODUCTION_URL: production.example.test
+          PREVIEW_BETTER_AUTH_SECRET: preview-only-public-ci-fixture-never-deploy
+          PREVIEW_DATABASE_URL: postgresql://preview_fixture:fixture_password@preview-db.example.test/pr1?sslmode=verify-full
+      - name: Corrected browser regression with original assertion
+        run: node --experimental-strip-types scripts/test-training-browser.mjs
+        env:
+          STANDREAD_TEST_RESULTS_DIR: evidence/browser
+      - name: Actual disabled-movement negative controls
+        run: node scripts/diagnose-fallback.mjs
+        env:
+          STANDREAD_TEST_RESULTS_DIR: evidence/negative-controls
+      - name: Trace frozen numerical case without changing production rules
+        run: node experiments/m22-determinism-v3/investigate.mjs
+        env:
+          STANDREAD_DETERMINISM_ROOT: evidence/numerical
+          STANDREAD_DETERMINISM_FIXTURE: fixtures/m22-determinism/failing-case.json
+          STANDREAD_DETERMINISM_REFERENCE: fixtures/m22-determinism/node-reference.json
+      - name: Compare actual cross-runtime continuation through tick3600
+        run: node experiments/m22-determinism-v3/continuation.mjs
+        env:
+          STANDREAD_DETERMINISM_ROOT: evidence/numerical
+          STANDREAD_DETERMINISM_FIXTURE: fixtures/m22-determinism/failing-case.json
+      - name: Exact numerical parity verdict
+        run: |
+          node -e 'const fs=require("fs"),r=JSON.parse(fs.readFileSync("evidence/numerical/operation-report.json"));if(!r.nodeFrozenMatch||r.nodeInstrumentationFirstDifference!==-1||r.chromiumInstrumentationFirstDifference!==-1||r.firstCanonicalDifference!==-1)throw new Error("Exact canonical parity failed; numerical evidence retained")'
+      - name: Verify evidence completeness
+        run: |
+          node -e 'const fs=require("fs"); const b=JSON.parse(fs.readFileSync("evidence/browser/browser-results.json")); const n=JSON.parse(fs.readFileSync("evidence/negative-controls/diagnosis.json")); if(b.status!=="PASS"||n.cases.length!==2||n.cases.map(c=>c.width).sort((a,b)=>a-b).join(",")!=="390,1280"||!n.cases.every(c=>c.negativeControlDetected&&c.disabled.tick>0&&c.disabled.z===0))process.exit(1)'
+          find evidence -type f -print0 | sort -z | xargs -0 sha256sum > evidence.sha256
+      - name: Retain exact runner and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m22-native-x64-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            evidence.sha256
+          retention-days: 30

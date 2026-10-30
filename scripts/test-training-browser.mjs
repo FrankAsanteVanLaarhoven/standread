@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process'
 import { freePort, localProcessEnv } from './auth-test-fixture.mjs'
 import { monitorRuntime } from './browser-runtime-guard.mjs'
 import { replaySimulation } from '../lib/league/simulation.ts'
+import { checkFallbackKeyboardMovement } from './fallback-keyboard-check.mjs'
 
 let origin = process.env.STANDREAD_TEST_ORIGIN
 let server
@@ -233,12 +234,11 @@ try {
   await fallback.getByRole('img', { name: 'Shared simulation tactical pitch', exact: true }).waitFor()
   assert.equal(await fallback.getByTestId('training-renderer').getAttribute('data-state-hash'), initialHash)
   await fallback.getByRole('button', { name: 'Start training', exact: true }).click()
-  await fallback.getByLabel('Training controls', { exact: true }).focus()
-  await fallback.keyboard.down('KeyW'); await fallback.waitForTimeout(300); await fallback.keyboard.up('KeyW')
+  const fallbackMovement = await checkFallbackKeyboardMovement(fallback)
   assert.ok(Number(await fallback.getByTestId('training-renderer').getAttribute('data-player-z')) < 0)
   fallbackRuntime.assertClean()
   await fallback.screenshot({ path: `${output}/webgl-fallback.png`, fullPage: true })
-  report.webglFallback = { status: 'PASS', preservesState: true, twoDControlsWork: true, ...fallbackRuntime.evidence }
+  report.webglFallback = { status: 'PASS', preservesState: true, twoDControlsWork: true, movement: fallbackMovement, ...fallbackRuntime.evidence }
   report.status = 'PASS'
 } catch (e) { report.status = 'FAIL'; report.failure = e.message; throw e }
 finally {
