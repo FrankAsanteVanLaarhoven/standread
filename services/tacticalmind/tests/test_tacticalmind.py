@@ -303,3 +303,35 @@ def test_coach_opposition_briefing_strategy_setpieces_and_180s_script():
     cli_out = json.loads(proc.stdout)
     assert cli_out["selectedStrategy"] == "physical"
     assert cli_out["totalScriptDurationSec"] == 180
+
+    # A15 regression guards: injured/suspended/GK never appear in subTriggers;
+    # GK set-piece uses goalkeeping attr; home > neutral > away symmetrically.
+    gk_ids = {str(p["player_id"]) for p in squad_dicts if "GK" in p["positions"]}
+    for trig in res["subTriggers"]:
+        assert trig["playerInId"] not in {"cb_inj", "dm_susp"} | gk_ids
+        assert trig["playerOutId"] not in gk_ids
+
+    neutral_res = build_opposition_briefing(
+        opponent_id="opp-hp", opponent_name="Harbour City Lab", opponent_formation="4-3-3",
+        pressing_intensity=0.80, high_line_height=0.78, set_piece_threat=0.52,
+        venue="neutral", formation="4-3-3", squad_dicts=squad_dicts, seed=42,
+    )
+    away_res = build_opposition_briefing(
+        opponent_id="opp-hp", opponent_name="Harbour City Lab", opponent_formation="4-3-3",
+        pressing_intensity=0.80, high_line_height=0.78, set_piece_threat=0.52,
+        venue="away", formation="4-3-3", squad_dicts=squad_dicts, seed=42,
+    )
+    gk_home = next(sp for sp in res["setPiecePlan"] if sp["assignment"] == "Six-Yard Anchor")["aerialWinProb"]
+    gk_neutral = next(sp for sp in neutral_res["setPiecePlan"] if sp["assignment"] == "Six-Yard Anchor")["aerialWinProb"]
+    gk_away = next(sp for sp in away_res["setPiecePlan"] if sp["assignment"] == "Six-Yard Anchor")["aerialWinProb"]
+    assert gk_home > gk_neutral > gk_away
+
+    # Direct CLI malformed JSON missing squad returns exit 2 cleanly (not traceback exit 1)
+    bad_cli = subprocess.run(
+        [sys.executable, "services/tacticalmind/cli_coach.py"],
+        input=json.dumps({"opponentName": "Broken"}),
+        text=True,
+        capture_output=True,
+    )
+    assert bad_cli.returncode == 2
+    assert json.loads(bad_cli.stdout)["error"] == "COACH_BRIEFING_INVALID"

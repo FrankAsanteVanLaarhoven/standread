@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type Formation = '4-3-3' | '4-2-3-1' | '3-5-2' | '4-4-2'
 type Venue = 'home' | 'away' | 'neutral'
@@ -101,7 +101,7 @@ interface BriefingResponse {
   keyMatchups: Array<{
     kind: string
     homePlayerName: string
-    opponentPlayerId: string
+    opponentUnitId: string
     totalAdvantage: number
     uncertaintyCi95: number
     visualizationMode: string
@@ -153,45 +153,57 @@ export function CoachBriefingDesk() {
   const [data, setData] = useState<BriefingResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
-  const runBriefing = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await fetch('/api/v1/coach/briefing', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          opponentId: activePreset,
-          opponentName,
-          opponentFormation,
-          pressingIntensity,
-          highLineHeight,
-          setPieceThreat,
-          opponentStrength,
-          defensiveWeaknesses: weaknesses,
-          attackingStrengths: strengths,
-          formation,
-          venue,
-          seed: 42,
-        }),
-      })
-      const json = (await res.json()) as BriefingResponse & { error?: string }
-      if (!res.ok) {
-        setError(json.error ?? `HTTP ${res.status}`)
-        return
-      }
-      setData(json)
-    } catch {
-      setError('Failed to reach Coach Briefing API')
-    } finally {
-      setLoading(false)
-    }
-  }, [activePreset, opponentName, opponentFormation, pressingIntensity, highLineHeight, setPieceThreat, opponentStrength, weaknesses, strengths, formation, venue])
+  const requestIdRef = useRef(0)
 
   useEffect(() => {
-    void runBriefing()
-  }, [runBriefing])
+    const reqId = ++requestIdRef.current
+    const controller = new AbortController()
+    const timer = window.setTimeout(async () => {
+      setLoading(true)
+      setError(null)
+      try {
+        const res = await fetch('/api/v1/coach/briefing', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            opponentId: activePreset,
+            opponentName,
+            opponentFormation,
+            pressingIntensity,
+            highLineHeight,
+            setPieceThreat,
+            opponentStrength,
+            defensiveWeaknesses: weaknesses,
+            attackingStrengths: strengths,
+            formation,
+            venue,
+            seed: 42,
+          }),
+        })
+        const json = (await res.json()) as BriefingResponse & { error?: string }
+        if (reqId !== requestIdRef.current) return
+        if (!res.ok) {
+          setError(json.error ?? `HTTP ${res.status}`)
+          return
+        }
+        setData(json)
+      } catch (err) {
+        if ((err as { name?: string })?.name === 'AbortError') return
+        if (reqId !== requestIdRef.current) return
+        setError('Failed to reach Coach Briefing API')
+      } finally {
+        if (reqId === requestIdRef.current) {
+          setLoading(false)
+        }
+      }
+    }, 150)
+
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [activePreset, opponentName, opponentFormation, pressingIntensity, highLineHeight, setPieceThreat, opponentStrength, weaknesses, strengths, formation, venue])
 
   const applyPreset = (preset: OppositionPreset) => {
     setActivePreset(preset.id)

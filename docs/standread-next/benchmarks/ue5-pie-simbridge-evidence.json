@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "engine": "Unreal Engine 5.8.3",
+  "mode": "-game -NullRHI Automation RunTests Standread.Runtime",
+  "map": "/Game/Maps/L_VerticalSlice_Training",
+  "simHostUrl": "ws://127.0.0.1:8787/sim",
+  "connected": true,
+  "pingRttMs": 0.378,
+  "startTick": 540,
+  "endTick": 541,
+  "v3RulesVersion": "standread-football-m2.1-v3",
+  "v3SnapshotPlayerCount": 22,
+  "v3SpawnedActorCount": 22,
+  "v2SnapshotPlayerCountAfterPrune": 5,
+  "v2SpawnedActorCountAfterPrune": 5,
+  "authorityHash": "9cad4969",
+  "ballTransformErrorCm": 3.5354,
+  "passed": true
+}

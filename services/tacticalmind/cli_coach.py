@@ -35,7 +35,7 @@ def main() -> int:
             squad_dicts=list(payload["squad"]),
             seed=int(payload.get("seed", 42)),
         )
-    except ValueError as exc:
+    except (ValueError, KeyError, TypeError) as exc:
         code = 3 if "INFEASIBLE" in str(exc) or "EMPTY_SQUAD" in str(exc) else 2
         print(json.dumps({"error": "COACH_BRIEFING_INVALID", "detail": str(exc)}))
         return code

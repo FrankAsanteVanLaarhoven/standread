@@ -228,6 +228,8 @@ paths:
       responses:
         "201":
           description: Scenario saved
+        "400":
+          description: Invalid scenario payload or probability simplex violation
     delete:
       operationId: deleteV1Scenario
       summary: Delete a saved scenario by ID
@@ -334,6 +336,8 @@ paths:
       responses:
         "200":
           description: PyTorch contact p50/p95 and planted-foot skate evaluation
+        "400":
+          description: Invalid MotionField request payload
         "403":
           description: Missing commercial license or athlete consent
         "422":

@@ -22,7 +22,7 @@ void AStandreadGameMode::BeginPlay()
     Super::BeginPlay();
     if (UWorld* World = GetWorld())
     {
-        World->SpawnActor<AStandreadStadiumActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+        StadiumActor = World->SpawnActor<AStandreadStadiumActor>(FVector::ZeroVector, FRotator::ZeroRotator);
         BallActor = World->SpawnActor<AStandreadBallActor>(FVector::ZeroVector, FRotator::ZeroRotator);
     }
     if (UGameInstance* GI = GetGameInstance())
@@ -56,8 +56,11 @@ void AStandreadGameMode::Tick(float DeltaSeconds)
     UWorld* World = GetWorld();
     if (!World) return;
 
+    TSet<FString> ActiveIds;
+    ActiveIds.Reserve(Next.Players.Num());
     for (const FStandreadPlayerState& PState : Next.Players)
     {
+        ActiveIds.Add(PState.Id);
         TObjectPtr<AStandreadPlayerActor>* Found = PlayerActors.Find(PState.Id);
         AStandreadPlayerActor* Actor = Found ? Found->Get() : nullptr;
         if (!Actor)
@@ -66,6 +69,16 @@ void AStandreadGameMode::Tick(float DeltaSeconds)
             PlayerActors.Add(PState.Id, Actor);
         }
         if (Actor) Actor->ApplyAuthoritativeState(PState);
+    }
+
+    // Prune stale player actors when switching modes (e.g. V3 22-player -> V2/V1).
+    for (auto It = PlayerActors.CreateIterator(); It; ++It)
+    {
+        if (!ActiveIds.Contains(It.Key()))
+        {
+            if (It.Value()) It.Value()->Destroy();
+            It.RemoveCurrent();
+        }
     }
 
     // Measure live foot-to-ball contact error on authoritative contact events

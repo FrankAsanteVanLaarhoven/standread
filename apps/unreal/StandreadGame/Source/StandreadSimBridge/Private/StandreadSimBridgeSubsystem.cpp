@@ -37,7 +37,14 @@ void UStandreadSimBridgeSubsystem::Connect(const FString& Url)
     {
         FStandreadSnapshot Snap;
         FString Err;
-        if (SimProtoCodec::DecodeSnapshotJson(Message, Snap, Err))
+        double EchoMs = 0.0;
+        int32 PongTick = 0;
+        if (SimProtoCodec::DecodePongJson(Message, EchoMs, PongTick))
+        {
+            TransportRttMs = FMath::Max(0.0, FPlatformTime::Seconds() * 1000.0 - EchoMs);
+            ++PongCount;
+        }
+        else if (SimProtoCodec::DecodeSnapshotJson(Message, Snap, Err))
         {
             Snap.ReceivedTimeSeconds = FPlatformTime::Seconds();
             PreviousSnapshot = bHasSnapshot ? LatestSnapshot : Snap;
@@ -45,7 +52,7 @@ void UStandreadSimBridgeSubsystem::Connect(const FString& Url)
             bHasSnapshot = true;
             ++SnapshotCount;
         }
-        else if (!Message.Contains(TEXT("\"pong\"")))
+        else
         {
             LastError = Err;
         }
@@ -75,6 +82,34 @@ void UStandreadSimBridgeSubsystem::SendInputCommand(const FStandreadInputCommand
     else
     {
         LastError = Err;
+    }
+}
+
+bool UStandreadSimBridgeSubsystem::SendSessionMode(const FString& RulesVersion)
+{
+    FString Json;
+    FString Err;
+    if (!SimProtoCodec::EncodeSessionModeJson(RulesVersion, Json, Err))
+    {
+        LastError = Err;
+        return false;
+    }
+    if (!Socket.IsValid() || !bConnected)
+    {
+        LastError = TEXT("Socket not connected");
+        return false;
+    }
+    Socket->Send(Json);
+    return true;
+}
+
+void UStandreadSimBridgeSubsystem::SendPing()
+{
+    if (!Socket.IsValid() || !bConnected) return;
+    FString Json;
+    if (SimProtoCodec::EncodePingJson(FPlatformTime::Seconds() * 1000.0, Json))
+    {
+        Socket->Send(Json);
     }
 }
 

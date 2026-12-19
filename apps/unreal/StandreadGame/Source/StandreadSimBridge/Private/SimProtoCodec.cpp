@@ -138,9 +138,53 @@ namespace SimProtoCodec
         Input->SetBoolField(TEXT("reset"), Cmd.bReset);
 
         Root->SetObjectField(TEXT("input"), Input);
+        if (Cmd.bStepNow)
+        {
+            Root->SetBoolField(TEXT("stepNow"), true);
+        }
 
         const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&OutJson);
         return FJsonSerializer::Serialize(Root, Writer);
+    }
+
+    bool EncodeSessionModeJson(const FString& RulesVersion, FString& OutJson, FString& OutError)
+    {
+        if (!IsSupportedRulesVersion(RulesVersion))
+        {
+            OutError = TEXT("Unsupported rulesVersion");
+            return false;
+        }
+        TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
+        Root->SetStringField(TEXT("type"), TEXT("session_mode"));
+        Root->SetStringField(TEXT("proto"), TEXT("standread.simproto/1"));
+        Root->SetStringField(TEXT("rulesVersion"), RulesVersion);
+        const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&OutJson);
+        return FJsonSerializer::Serialize(Root, Writer);
+    }
+
+    bool EncodePingJson(double ClientTimeMs, FString& OutJson)
+    {
+        TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
+        Root->SetStringField(TEXT("type"), TEXT("ping"));
+        Root->SetStringField(TEXT("proto"), TEXT("standread.simproto/1"));
+        Root->SetNumberField(TEXT("t"), ClientTimeMs);
+        const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&OutJson);
+        return FJsonSerializer::Serialize(Root, Writer);
+    }
+
+    bool DecodePongJson(const FString& JsonText, double& OutClientTimeMs, int32& OutTick)
+    {
+        TSharedPtr<FJsonObject> Root;
+        const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonText);
+        if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid()) return false;
+        FString Proto, Type;
+        if (!Root->TryGetStringField(TEXT("proto"), Proto) || Proto != TEXT("standread.simproto/1")) return false;
+        if (!Root->TryGetStringField(TEXT("type"), Type) || Type != TEXT("pong")) return false;
+        double TickNum = 0.0;
+        if (!Root->TryGetNumberField(TEXT("t"), OutClientTimeMs)) return false;
+        Root->TryGetNumberField(TEXT("tick"), TickNum);
+        OutTick = static_cast<int32>(TickNum);
+        return true;
     }
 }
 

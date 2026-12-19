@@ -53,6 +53,7 @@ jobs:
           services/sim-host/sim-host.test.mjs
           services/media/media.test.mjs
           packages/provider-sdk/provider-sdk.test.ts
+          packages/provider-sdk/adapter-contracts.test.ts
 
       - name: Run Python intelligence/scouting/forecasting/vision tests
         run: python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/ services/vision/tests/

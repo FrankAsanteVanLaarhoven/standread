@@ -312,7 +312,8 @@ def main() -> None:
         "caveat": (
             "Measured via synchronous SceneCapture2D.capture_scene() + read_render_target_pixel() GPU "
             "flush/readback loop inside UnrealEditor-Cmd (includes single-pixel readback & editor overhead; "
-            "excludes swapchain presentation, Chaos Cloth, and Lumen hardware ray tracing)."
+            "excludes swapchain presentation, Chaos Cloth, and Lumen hardware ray tracing; static "
+            "bind-pose scene with stationary camera and zero skeletal animation or game-loop ticking)."
         ),
     }
     BENCH_JSON.write_text(json.dumps(bench_payload, indent=2) + "\n", encoding="utf-8")

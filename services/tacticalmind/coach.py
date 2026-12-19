@@ -140,11 +140,14 @@ def build_opposition_briefing(
         ("Man-Mark Aerial Threat #2", ("CB", "DM", "FB"), "Deny free run from penalty spot into central corridor."),
     ]
     set_piece_plan: list[dict[str, object]] = []
+    sp_venue_adj = 0.20 if venue == "home" else (-0.20 if venue == "away" else 0.0)
     for zone_label, pref_roles, instruction in roles_spec:
         p = _pick_xi_role(pref_roles, used_sp)
-        def_attr = float(p.get("defense", p.get("goalkeeping", 72.0)))
-        edge = (def_attr - (62.0 + set_piece_threat * 22.0)) / 18.0
-        aerial_win = _clamp01(_sigmoid(edge + (0.20 if venue == "home" else 0.0)))
+        pos_list = [str(x) for x in p.get("positions", [])]  # type: ignore[union-attr]
+        is_gk = "GK" in pos_list
+        sp_attr = float(p.get("goalkeeping", 78.0)) if is_gk else float(p.get("defense", 72.0))
+        edge = (sp_attr - (62.0 + set_piece_threat * 22.0)) / 18.0
+        aerial_win = _clamp01(_sigmoid(edge + sp_venue_adj))
         concede_risk = _clamp01(0.06 + set_piece_threat * 0.14 * (1.0 - aerial_win))
         set_piece_plan.append({
             "assignment": zone_label,
@@ -156,9 +159,15 @@ def build_opposition_briefing(
             "instruction": instruction,
         })
 
-    # 3 Conditional in-play substitution triggers mapped to unused bench players
+    # 3 Conditional in-play substitution triggers mapped ONLY to available, eligible outfield bench players
     xi_id_set = set(xi_ids)
-    bench = [p for p in squad_dicts if str(p["player_id"]) not in xi_id_set]
+    bench = [
+        p for p in squad_dicts
+        if str(p["player_id"]) not in xi_id_set
+        and bool(p.get("available", True))
+        and bool(p.get("eligible", True))
+        and "GK" not in [str(x) for x in p.get("positions", [])]  # type: ignore[union-attr]
+    ]
 
     def _find_sub(pref_roles: tuple[str, ...], used_sub: set[str]) -> dict[str, object] | None:
         for role in pref_roles:
@@ -176,7 +185,11 @@ def build_opposition_briefing(
         return None
 
     def _find_out(sort_key: str, used_out: set[str]) -> dict[str, object]:
-        pool = [p for p in xi_dicts if str(p["player_id"]) not in used_out] or xi_dicts
+        outfield = [
+            p for p in xi_dicts
+            if "GK" not in [str(x) for x in p.get("positions", [])]  # type: ignore[union-attr]
+        ]
+        pool = [p for p in outfield if str(p["player_id"]) not in used_out] or outfield
         chosen = max(pool, key=lambda x: float(x.get(sort_key, 0.0)))
         used_out.add(str(chosen["player_id"]))
         return chosen

@@ -21,12 +21,36 @@ export interface ProviderRecord<T> {
   payload: T
 }
 
+export interface ProviderCapabilities {
+  statsRead: boolean
+  liveEvents: boolean
+  spatialTracking: boolean
+  videoPlaybackRights: boolean
+  derivativeTrailerRights: boolean
+  redistributionRights: boolean
+  requiresSignedCommercialLicense: boolean
+}
+
 export interface FootballProvider {
   readonly id: string
   readonly tier: 'free' | 'commercial' | 'enterprise' | 'research'
   readonly configured: boolean
+  readonly capabilities: ProviderCapabilities
   healthCheck(): Promise<{ ok: boolean; configured: boolean; message: string }>
 }
+
+const DEFAULT_NO_VIDEO_CAPS = (overrides: Partial<ProviderCapabilities>): ProviderCapabilities => ({
+  statsRead: true,
+  liveEvents: false,
+  spatialTracking: false,
+  videoPlaybackRights: false,
+  derivativeTrailerRights: false,
+  redistributionRights: false,
+  requiresSignedCommercialLicense: true,
+  ...overrides,
+})
+
+const HEX_HASH_RE = /^[0-9a-f]{16,64}$/i
 
 export function computeIdempotenceKey(providerId: string, externalId: string, eventSeq: number, payload: unknown): string {
   const digest = createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 16)
@@ -39,12 +63,85 @@ export function assertNotSyntheticForProduction<T>(record: ProviderRecord<T>): v
   }
 }
 
-export function createUnconfiguredCommercialAdapter(id: string, envKey: string, tier: FootballProvider['tier']): FootballProvider {
+export interface RecordContractOptions {
+  nowIso?: string
+  allowSynthetic?: boolean
+  requireCommercialDisplay?: boolean
+}
+
+export function validateProviderRecordContract<T>(
+  record: ProviderRecord<T>,
+  opts: RecordContractOptions = {},
+): void {
+  if (!record.canonicalId?.trim() || !record.externalId?.trim()) {
+    throw new Error('INVALID_RECORD_IDENTITY: canonicalId and externalId must be non-empty')
+  }
+  if (!Number.isInteger(record.eventSeq) || record.eventSeq < 0) {
+    throw new Error('INVALID_EVENT_SEQ: eventSeq must be a non-negative integer')
+  }
+  if (!record.payloadHash?.trim() || (!HEX_HASH_RE.test(record.payloadHash) && !record.payloadHash.includes(':'))) {
+    throw new Error('INVALID_PAYLOAD_HASH: expected hex digest or provider idempotence key')
+  }
+  const prov = record.provenance
+  if (!prov || !prov.providerId?.trim() || !prov.sourceRef?.trim()) {
+    throw new Error('INVALID_PROVENANCE: providerId and sourceRef are required')
+  }
+  if (prov.licenseScope === 'unlicensed') {
+    throw new Error(`UNLICENSED_RECORD_REJECTED: ${record.canonicalId}`)
+  }
+  if (!opts.allowSynthetic) {
+    assertNotSyntheticForProduction(record)
+  }
+  if (opts.requireCommercialDisplay && (prov.licenseScope === 'free-intel-only' || prov.licenseScope === 'research-open')) {
+    throw new Error(`COMMERCIAL_DISPLAY_RIGHTS_REQUIRED: ${record.canonicalId} (${prov.licenseScope})`)
+  }
+  const observedMs = Date.parse(prov.observedAt)
+  const ingestedMs = Date.parse(prov.ingestedAt)
+  const nowMs = Date.parse(opts.nowIso ?? new Date().toISOString())
+  if (!Number.isFinite(observedMs) || !Number.isFinite(ingestedMs) || !Number.isFinite(nowMs)) {
+    throw new Error('INVALID_TIMESTAMP: observedAt, ingestedAt, and nowIso must be finite ISO timestamps')
+  }
+  if (!Number.isFinite(prov.ttlSeconds) || prov.ttlSeconds <= 0) {
+    throw new Error('INVALID_TTL: ttlSeconds must be positive')
+  }
+  if (nowMs - observedMs > prov.ttlSeconds * 1000) {
+    throw new Error(`STALE_RECORD: ${record.canonicalId} exceeded TTL (${prov.ttlSeconds}s)`)
+  }
+}
+
+export function validateCorrectionEvent<T>(
+  previous: ProviderRecord<T>,
+  correction: ProviderRecord<T> & { correctionReason?: string },
+  opts: RecordContractOptions = {},
+): void {
+  validateProviderRecordContract(correction, opts)
+  if (
+    previous.canonicalId !== correction.canonicalId
+    || previous.externalId !== correction.externalId
+    || previous.provenance.providerId !== correction.provenance.providerId
+  ) {
+    throw new Error('CORRECTION_IDENTITY_MISMATCH: canonicalId, externalId, and providerId must match')
+  }
+  if (correction.eventSeq <= previous.eventSeq) {
+    throw new Error('NON_MONOTONIC_CORRECTION_SEQ: correction eventSeq must exceed previous eventSeq')
+  }
+  if (!correction.correctionReason?.trim() && correction.payloadHash === previous.payloadHash) {
+    throw new Error('EMPTY_CORRECTION: provide correctionReason or updated payloadHash')
+  }
+}
+
+export function createUnconfiguredCommercialAdapter(
+  id: string,
+  envKey: string,
+  tier: FootballProvider['tier'],
+  capabilities: Partial<ProviderCapabilities> = {},
+): FootballProvider {
   const configured = Boolean(process.env[envKey]?.trim())
   return {
     id,
     tier,
     configured,
+    capabilities: DEFAULT_NO_VIDEO_CAPS(capabilities),
     async healthCheck() {
       if (!configured) {
         return {
@@ -64,6 +161,12 @@ export function createProviderRegistry(): FootballProvider[] {
       id: 'thesportsdb',
       tier: 'free',
       configured: true,
+      capabilities: DEFAULT_NO_VIDEO_CAPS({
+        statsRead: true,
+        liveEvents: false,
+        spatialTracking: false,
+        requiresSignedCommercialLicense: false,
+      }),
       async healthCheck() {
         const hasPaidKey = Boolean(process.env.THESPORTSDB_API_KEY?.trim())
         return {
@@ -75,14 +178,13 @@ export function createProviderRegistry(): FootballProvider[] {
         }
       },
     },
-    createUnconfiguredCommercialAdapter('sportmonks', 'SPORTMONKS_API_TOKEN', 'commercial'),
-    createUnconfiguredCommercialAdapter('statsbomb', 'STATSBOMB_API_KEY', 'research'),
-    createUnconfiguredCommercialAdapter('skillcorner', 'SKILLCORNER_API_TOKEN', 'enterprise'),
-    createUnconfiguredCommercialAdapter('opta', 'STATS_PERFORM_OPTA_KEY', 'enterprise'),
-    createUnconfiguredCommercialAdapter('football-data', 'FOOTBALL_DATA_API_KEY', 'commercial'),
-    createUnconfiguredCommercialAdapter('api-football', 'API_FOOTBALL_KEY', 'commercial'),
-    createUnconfiguredCommercialAdapter('wyscout', 'HUDL_WYSCOUT_API_KEY', 'enterprise'),
-    createUnconfiguredCommercialAdapter('soccernet', 'SOCCERNET_RESEARCH_TOKEN', 'research'),
+    createUnconfiguredCommercialAdapter('sportmonks', 'SPORTMONKS_API_TOKEN', 'commercial', { liveEvents: true }),
+    createUnconfiguredCommercialAdapter('statsbomb', 'STATSBOMB_API_KEY', 'research', { liveEvents: true }),
+    createUnconfiguredCommercialAdapter('skillcorner', 'SKILLCORNER_API_TOKEN', 'enterprise', { spatialTracking: true }),
+    createUnconfiguredCommercialAdapter('opta', 'STATS_PERFORM_OPTA_KEY', 'enterprise', { liveEvents: true, spatialTracking: true }),
+    createUnconfiguredCommercialAdapter('football-data', 'FOOTBALL_DATA_API_KEY', 'commercial', { liveEvents: true }),
+    createUnconfiguredCommercialAdapter('api-football', 'API_FOOTBALL_KEY', 'commercial', { liveEvents: true }),
+    createUnconfiguredCommercialAdapter('wyscout', 'HUDL_WYSCOUT_API_KEY', 'enterprise', { liveEvents: true }),
+    createUnconfiguredCommercialAdapter('soccernet', 'SOCCERNET_RESEARCH_TOKEN', 'research', { spatialTracking: true }),
   ]
 }
-

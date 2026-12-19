@@ -70,6 +70,7 @@ struct FStandreadInputCommand
     UPROPERTY(BlueprintReadWrite) FString SelectId;
     UPROPERTY(BlueprintReadWrite) bool bPause = false;
     UPROPERTY(BlueprintReadWrite) bool bReset = false;
+    UPROPERTY(BlueprintReadWrite) bool bStepNow = false;
 };
 
 namespace SimProtoCodec
@@ -77,5 +78,8 @@ namespace SimProtoCodec
     STANDREADSIMBRIDGE_API bool IsSupportedRulesVersion(const FString& RulesVersion);
     STANDREADSIMBRIDGE_API bool DecodeSnapshotJson(const FString& JsonText, FStandreadSnapshot& OutSnapshot, FString& OutError);
     STANDREADSIMBRIDGE_API bool EncodeInputCommandJson(const FStandreadInputCommand& Cmd, FString& OutJson, FString& OutError);
+    STANDREADSIMBRIDGE_API bool EncodeSessionModeJson(const FString& RulesVersion, FString& OutJson, FString& OutError);
+    STANDREADSIMBRIDGE_API bool EncodePingJson(double ClientTimeMs, FString& OutJson);
+    STANDREADSIMBRIDGE_API bool DecodePongJson(const FString& JsonText, double& OutClientTimeMs, int32& OutTick);
 }
 
