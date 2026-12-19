@@ -9,7 +9,11 @@ import { POST as postScoutingEvaluate } from '../app/api/v1/scouting/evaluate/ro
 import { POST as postTrailer } from '../app/api/v1/scouting/trailers/route.ts'
 import { GET as getTacticalMeta, POST as postTactical } from '../app/api/v1/tacticalmind/optimize/route.ts'
 import { POST as postTacticalSolve } from '../app/api/v1/tacticalmind/solve/route.ts'
+import { POST as postTacticalMatchups } from '../app/api/v1/tacticalmind/matchups/route.ts'
+import { GET as getSavedScenarios, POST as postSaveScenario, DELETE as deleteSavedScenario } from '../app/api/v1/tacticalmind/scenarios/route.ts'
 import { POST as postScenario } from '../app/api/v1/tacticalmind/scenario/route.ts'
+import { POST as postForecast } from '../app/api/v1/intelligence/forecast/route.ts'
+import { POST as postHypothesis } from '../app/api/v1/intelligence/hypothesis/route.ts'
 import { GET as getMedical } from '../app/api/v1/medical/restricted/route.ts'
 
 test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto v1 contract', async () => {
@@ -129,10 +133,10 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
   assert.equal(solveBody.solver, 'scipy-highs-milp')
   assert.equal(solveBody.dataProvenance, 'SYNTHETIC_LAB_FIXTURE')
   assert.equal(solveBody.solutions.length, 3)
-  const xiSigs = new Set(solveBody.solutions.map((sol: { assignments: Array<{ slotIndex: number; playerId: string }> }) =>
-    sol.assignments.map((a) => `${a.slotIndex}:${a.playerId}`).join('|'),
+  const xiPlayerSets = new Set(solveBody.solutions.map((sol: { assignments: Array<{ playerId: string }> }) =>
+    sol.assignments.map((a) => a.playerId).sort().join(','),
   ))
-  assert.equal(xiSigs.size, 3)
+  assert.equal(xiPlayerSets.size, 3, 'Top-3 MILP solutions must differ by >=1 distinct player (not slot permutations)')
   for (const sol of solveBody.solutions) {
     const sim = sol.simulation
     assert.ok(Math.abs(sim.winProb + sim.drawProb + sim.lossProb - 1.0) < 1e-4)
@@ -173,5 +177,64 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
     body: JSON.stringify({ position: 'SWEEPER' }),
   }))
   assert.equal(evalBad.status, 400)
+
+  // Live Python-backed PvP Matchups
+  const muRes = await postTacticalMatchups(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/matchups', {
+    method: 'POST',
+    body: JSON.stringify({
+      formation: '4-3-3', venue: 'home', opponentStrength: 70,
+      xiIds: solveBody.solutions[0].assignments.map((a: { playerId: string }) => a.playerId),
+    }),
+  }))
+  assert.equal(muRes.status, 200)
+  const muBody = await muRes.json()
+  assert.equal(muBody.matchups.length, 7)
+  assert.equal(muBody.playerDuels.length, 11)
+  for (const pd of muBody.playerDuels) {
+    assert.ok(pd.attacking.oneVOneDribble >= 0 && pd.attacking.oneVOneDribble <= 1)
+    assert.ok(pd.defensive.tackleSuccess >= 0 && pd.defensive.tackleSuccess <= 1)
+  }
+
+  // Scenario save / list / delete persistence
+  const saveRes = await postSaveScenario(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/scenarios', {
+    method: 'POST',
+    body: JSON.stringify({
+      label: 'Unit Test XI', formation: '4-3-3', venue: 'home', mode: 'pre_match',
+      activePlayersCount: 11, opponentStrength: 70,
+      xiIds: solveBody.solutions[0].assignments.map((a: { playerId: string }) => a.playerId),
+      winProb: 0.48, drawProb: 0.28, lossProb: 0.24, projectedXg: 1.5, projectedXga: 1.0,
+    }),
+  }))
+  assert.equal(saveRes.status, 201)
+  const saveBody = await saveRes.json()
+  const listRes = await getSavedScenarios()
+  assert.equal(listRes.status, 200)
+  const listBody = await listRes.json()
+  assert.ok(listBody.scenarios.some((s: { id: string }) => s.id === saveBody.scenario.id))
+  const delRes = await deleteSavedScenario(new Request(`http://127.0.0.1:3210/api/v1/tacticalmind/scenarios?id=${saveBody.scenario.id}`, { method: 'DELETE' }))
+  assert.equal(delRes.status, 200)
+
+  // Live Python-backed Elo & Dixon-Coles Forecast + zero-leakage holdout
+  const fcRes = await postForecast(new Request('http://127.0.0.1:3210/api/v1/intelligence/forecast', {
+    method: 'POST',
+    body: JSON.stringify({ homeTeam: 'Northbridge Lab', awayTeam: 'Harbour City Lab', venue: 'home', rho: -0.04 }),
+  }))
+  assert.equal(fcRes.status, 200)
+  const fcBody = await fcRes.json()
+  assert.equal(fcBody.calibrationHoldout.temporalLeakageVerified, true)
+  assert.equal(fcBody.dixonColesPrediction.scorelineMatrix.length, 5)
+  assert.ok(Math.abs(fcBody.eloPrediction.winProb + fcBody.eloPrediction.drawProb + fcBody.eloPrediction.lossProb - 1.0) < 1e-4)
+
+  // Live Python-backed Tactical Hypothesis Desk
+  const hypRes = await postHypothesis(new Request('http://127.0.0.1:3210/api/v1/intelligence/hypothesis', {
+    method: 'POST',
+    body: JSON.stringify({ questionType: 'formation_shift', fromFormation: '4-3-3', toFormation: '3-5-2', venue: 'away', opponentStrength: 78 }),
+  }))
+  assert.equal(hypRes.status, 200)
+  const hypBody = await hypRes.json()
+  assert.ok(hypBody.observations.length > 0)
+  assert.ok(hypBody.assumptions.length > 0)
+  assert.ok(hypBody.counterarguments.length > 0)
+  assert.equal(hypBody.simulationResults.visualizationMode, 'TACTICAL_SIMULATION')
 })
 

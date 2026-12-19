@@ -12,8 +12,73 @@ import unreal
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 EXPORTS_DIR = REPO_ROOT / "assets" / "exports"
+TEXTURES_DIR = REPO_ROOT / "assets" / "textures"
 DEST_CONTENT = "/Game/Standread"
+DEST_TEXTURES = "/Game/Standread/Textures"
 MAP_PATH = "/Game/Maps/L_VerticalSlice_Training"
+
+
+def import_texture(filename: str) -> str:
+    src = TEXTURES_DIR / filename
+    if not src.exists():
+        raise FileNotFoundError(f"Missing texture PNG: {src}")
+
+    task = unreal.AssetImportTask()
+    task.filename = str(src)
+    task.destination_path = DEST_TEXTURES
+    task.destination_name = src.stem
+    task.replace_existing = True
+    task.automated = True
+    task.save = True
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    asset_path = f"{DEST_TEXTURES}/{src.stem}"
+    unreal.log(f"STANDREAD_TEXTURE_IMPORTED: {asset_path} ({len(task.imported_object_paths)} object(s))")
+    return asset_path
+
+
+def bind_texture_to_material(material_path: str, texture_path: str) -> None:
+    mat = unreal.EditorAssetLibrary.load_asset(material_path)
+    tex = unreal.EditorAssetLibrary.load_asset(texture_path)
+    if not mat or not tex:
+        unreal.log_warning(f"Skipping material bind ({material_path} <- {texture_path}): asset missing")
+        return
+    mel = unreal.MaterialEditingLibrary
+
+    # UE 5.8 Interchange creates MaterialInstanceConstant assets; handle both MIC and base Material.
+    if isinstance(mat, unreal.MaterialInstanceConstant):
+        tex_params = list(mel.get_texture_parameter_names(mat))
+        if tex_params:
+            chosen = tex_params[0]
+            mel.set_material_instance_texture_parameter_value(mat, chosen, tex)
+            unreal.EditorAssetLibrary.save_asset(material_path)
+            unreal.log(f"STANDREAD_MIC_BOUND: {material_path}.{chosen} <- {texture_path}")
+            return
+        # Create a dedicated base Material alongside the MIC and reparent the MIC to it
+        mat_name = material_path.rsplit("/", 1)[-1] + "_Base"
+        base_pkg_path = f"{DEST_CONTENT}/{mat_name}"
+        base_mat = unreal.EditorAssetLibrary.load_asset(base_pkg_path)
+        if not base_mat:
+            factory = unreal.MaterialFactoryNew()
+            base_mat = unreal.AssetToolsHelpers.get_asset_tools().create_asset(mat_name, DEST_CONTENT, unreal.Material, factory)
+        if base_mat:
+            expr = mel.create_material_expression(base_mat, unreal.MaterialExpressionTextureSample, -380, 0)
+            expr.set_editor_property("texture", tex)
+            mel.connect_material_property(expr, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+            mel.recompile_material(base_mat)
+            unreal.EditorAssetLibrary.save_asset(base_pkg_path)
+            mel.set_material_instance_parent(mat, base_mat)
+            unreal.EditorAssetLibrary.save_asset(material_path)
+            unreal.log(f"STANDREAD_MIC_REPARENTED: {material_path} -> {base_pkg_path} <- {texture_path}")
+            return
+
+    expr = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, 0)
+    if expr is None:
+        raise RuntimeError(f"Failed to create TextureSample in {material_path}")
+    expr.set_editor_property("texture", tex)
+    mel.connect_material_property(expr, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_asset(material_path)
+    unreal.log(f"STANDREAD_MAT_BOUND: {material_path} <- {texture_path}")
 
 
 def import_fbx(filename: str, as_skeletal: bool = False) -> None:
@@ -107,8 +172,17 @@ def main() -> None:
     import_fbx("SM_StandreadBall.fbx", as_skeletal=False)
     import_fbx("SM_StandreadArenaOne.fbx", as_skeletal=False)
     import_fbx("SK_StandreadFootballer.fbx", as_skeletal=True)
+
+    # Import standalone procedural PNG PBR textures as UTexture2D and bind to base materials
+    tex_turf = import_texture("T_PitchTurf_Striped.png")
+    tex_ball = import_texture("T_StandreadBall_Panels.png")
+    tex_kit = import_texture("T_Kit_Home.png")
+    bind_texture_to_material(f"{DEST_CONTENT}/M_PitchTurf", tex_turf)
+    bind_texture_to_material(f"{DEST_CONTENT}/M_StandreadBall", tex_ball)
+    bind_texture_to_material(f"{DEST_CONTENT}/M_Kit_Home", tex_kit)
+
     build_training_map()
-    unreal.log("PASS: UE 5.8.3 Blender FBX import and L_VerticalSlice_Training map generation complete")
+    unreal.log("PASS: UE 5.8.3 Blender FBX import, UTexture2D bindings, and L_VerticalSlice_Training map generation complete")
 
 
 if __name__ == "__main__":

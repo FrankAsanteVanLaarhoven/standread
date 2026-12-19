@@ -44,15 +44,16 @@ def test_optimizer_enforces_100pct_constraints_generates_topk_and_runs_under_5s(
     assert len(sols) == 3
     assert latency_ms < 5000.0
 
-    seen = set()
+    seen_player_sets = set()
     for sol in sols:
         ids = [pid for _, _, pid in sol.assignments]
         assert len(ids) == 11 and len(set(ids)) == 11
         assert "cb_inj" not in ids, "Injured player MUST NEVER be selected"
         assert "dm_susp" not in ids, "Ineligible/suspended player MUST NEVER be selected"
-        sig = tuple(sol.assignments)
-        assert sig not in seen, "Top-K solutions must be distinct"
-        seen.add(sig)
+        pset = frozenset(ids)
+        assert pset not in seen_player_sets, "Top-K solutions must differ by >=1 distinct player (no slot permutations)"
+        seen_player_sets.add(pset)
+    assert len(seen_player_sets) == 3
 
 
 def test_monte_carlo_determinism_simplex_and_matchup_schema():
@@ -68,6 +69,23 @@ def test_monte_carlo_determinism_simplex_and_matchup_schema():
     assert m.total_advantage == 0.52
     d = OppositionDossier("opp-1", "fx-9", "4-2-3-1", ("high-line-space",), ("cutbacks",), 0.78, 0.82, 0.61, 0.74, ("src-1",))
     assert d.formation == "4-2-3-1"
+
+    from services.tacticalmind.matchups import evaluate_lineup_matchups
+    xi_dicts = [
+        {"player_id": f"p{i}", "name": f"Player {i}", "positions": [pos], "attack": 75, "defense": 74, "midfield": 73, "pressing": 72, "goalkeeping": 82 if pos == "GK" else 20, "matchup_advantage": 76, "collective_chemistry": 78}
+        for i, pos in enumerate(("GK", "FB", "CB", "CB", "FB", "DM", "CM", "CM", "WINGER", "STRIKER", "WINGER"))
+    ]
+    mu_res = evaluate_lineup_matchups(formation="4-3-3", xi_players=xi_dicts, opponent_strength=70.0, venue="home")
+    assert len(mu_res["matchups"]) == 7
+    assert len(mu_res["playerDuels"]) == 11
+    for pd in mu_res["playerDuels"]:
+        assert 0.0 <= pd["attacking"]["oneVOneDribble"] <= 1.0
+        assert 0.0 <= pd["attacking"]["aerialDuel"] <= 1.0
+        assert 0.0 <= pd["defensive"]["tackleSuccess"] <= 1.0
+        assert 0.0 <= pd["defensive"]["recoverySuccess"] <= 1.0
+        assert 0.0 <= pd["defensive"]["exposureRisk"] <= 1.0
+        if pd["isGoalkeeper"]:
+            assert 0.0 <= pd["goalkeeper"]["postShotSaveProb"] <= 1.0
 
 
 def test_temporal_leakage_negative_control():

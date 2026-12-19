@@ -52,7 +52,7 @@ try {
   })
 
   // 1. TacticalMind Command Centre
-  console.log('1/4 Testing /tacticalmind ...')
+  console.log('1/5 Testing /tacticalmind ...')
   await page.goto(`${BASE_URL}/tacticalmind`, { waitUntil: 'networkidle' })
   await page.waitForSelector('[data-testid="projected-xg"]')
   const initialXg = Number(await page.textContent('[data-testid="projected-xg"]'))
@@ -61,6 +61,7 @@ try {
 
   // Swap striker slot #9 with a bench player
   await page.click('[data-testid="pitch-slot-9"]')
+  await page.waitForSelector('[data-testid="pvp-matchup-inspector"]', { timeout: 8000 })
   await page.click('[data-testid="bench-sr-lab-st-2"]')
   await page.waitForTimeout(450)
   const diffTable = await page.textContent('[data-testid="baseline-diff-table"]')
@@ -76,20 +77,48 @@ try {
   const tenManXga = Number(await page.textContent('[data-testid="projected-xga"]'))
   assert.ok(tenManXga > initialXga, `10-man xGA (${tenManXga}) should exceed 11-man xGA (${initialXga})`)
 
-  // Restore 11-man for cleaner screenshot alongside HiGHS MILP Top-3
+  // Restore 11-man, re-select striker slot so PvP matchup inspector is visible, run HiGHS MILP Top-3, and save scenario
   await page.click('[data-testid="players-11"]')
+  await page.click('[data-testid="pitch-slot-9"]')
+  await page.waitForSelector('[data-testid="pvp-matchup-inspector"]', { timeout: 8000 })
   await page.click('[data-testid="run-milp-btn"]')
   await page.waitForSelector('[data-testid="milp-results"]', { timeout: 15000 })
   const milpText = await page.textContent('[data-testid="milp-results"]')
   assert.ok(milpText.includes('Rank #1') && milpText.includes('Rank #2') && milpText.includes('Rank #3'), 'Missing Top-3 MILP ranks')
   assert.ok(milpText.includes('scipy-highs-milp'), 'Missing scipy-highs-milp label')
+  const jMatches = [...milpText.matchAll(/J = ([0-9.]+)/g)].map((m) => m[1])
+  assert.ok(jMatches.length === 3 && new Set(jMatches).size >= 2, `Expected distinct MILP objective scores across player sets, got: ${jMatches.join(', ')}`)
+
+  await page.fill('[data-testid="scenario-label-input"]', 'E2E Lab Plan')
+  await page.click('[data-testid="save-scenario-btn"]')
+  await page.waitForSelector('[data-testid="saved-scenarios-list"]', { timeout: 5000 })
+  const savedText = await page.textContent('[data-testid="saved-scenarios-list"]')
+  assert.ok(savedText.includes('E2E Lab Plan'), 'Saved scenario missing from list')
+
   const tmShot = path.join(SHOT_DIR, 'tacticalmind-1280.png')
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: tmShot, fullPage: true })
   await assertNonEmptyPng(tmShot)
-  console.log('   PASS /tacticalmind (swap, 10-man xGA, HiGHS MILP Top-3)')
+  console.log('   PASS /tacticalmind (swap, 10-man xGA, PvP matchup, distinct HiGHS MILP Top-3, save scenario)')
 
-  // 2. Scouting & Trailer Workbench
-  console.log('2/4 Testing /scouting ...')
+  // 2. Intelligence & Hypothesis Desk
+  console.log('2/5 Testing /intelligence ...')
+  await page.goto(`${BASE_URL}/intelligence`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="forecast-results"]', { timeout: 10000 })
+  await page.waitForSelector('[data-testid="scoreline-matrix"]', { timeout: 10000 })
+  await page.waitForSelector('[data-testid="zero-leakage-badge"]', { timeout: 10000 })
+  await page.click('[data-testid="run-hypothesis-btn"]')
+  await page.waitForSelector('[data-testid="hypothesis-results"]', { timeout: 15000 })
+  const hypText = await page.textContent('[data-testid="hypothesis-results"]')
+  assert.ok(hypText.includes('Observations') && hypText.includes('Assumptions') && hypText.includes('Simulation Results') && hypText.includes('Counterarguments'), 'Missing hypothesis sections')
+  const intShot = path.join(SHOT_DIR, 'intelligence-1280.png')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: intShot, fullPage: true })
+  await assertNonEmptyPng(intShot)
+  console.log('   PASS /intelligence (Elo + Dixon-Coles 5x5, holdout calibration, hypothesis desk)')
+
+  // 3. Scouting & Trailer Workbench
+  console.log('3/5 Testing /scouting ...')
   await page.goto(`${BASE_URL}/scouting`, { waitUntil: 'networkidle' })
   await page.waitForSelector('[data-testid="scouting-results"]')
   await page.waitForSelector('[data-testid="insufficient-evidence-badge"]', { timeout: 10000 })
@@ -110,8 +139,8 @@ try {
   await assertNonEmptyPng(scShot)
   console.log('   PASS /scouting (formula eval, insufficient evidence, trailer 403, medical 403)')
 
-  // 3. Live Watch-Party Studio
-  console.log('3/4 Testing /live ...')
+  // 4. Live Watch-Party Studio
+  console.log('4/5 Testing /live ...')
   await page.goto(`${BASE_URL}/live`, { waitUntil: 'networkidle' })
   await page.waitForFunction(() => document.querySelector('[data-testid="ws-status"]')?.textContent?.trim() === 'connected', { timeout: 8000 })
   const clock1 = Number(await page.textContent('[data-testid="room-clock-ms"]'))
@@ -143,8 +172,8 @@ try {
   await assertNonEmptyPng(liveShot)
   console.log('   PASS /live (WS clock sync, chat, scam-link BLOCKED_CONTENT, poll, rights 403)')
 
-  // 4. Existing Play page
-  console.log('4/4 Testing /play ...')
+  // 5. Existing Play page
+  console.log('5/5 Testing /play ...')
   await page.goto(`${BASE_URL}/play`, { waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(1500)
   const playShot = path.join(SHOT_DIR, 'play-1280.png')
@@ -159,4 +188,4 @@ if (errors.length > 0) {
   console.error('BROWSER_E2E_ERRORS:\n' + errors.join('\n'))
   process.exit(1)
 }
-console.log('PASS: all 4 Standread Next workspaces verified via headless Playwright Chromium')
+console.log('PASS: all 5 Standread Next workspaces verified via headless Playwright Chromium')

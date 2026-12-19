@@ -178,6 +178,31 @@ export function CommandCentre() {
   const [solveError, setSolveError] = useState<string | null>(null)
   const [isSolving, setIsSolving] = useState(false)
 
+  const [matchupData, setMatchupData] = useState<{
+    playerDuels: Array<{
+      slotIndex: number
+      playerId: string
+      name: string
+      positions: string[]
+      isGoalkeeper: boolean
+      attacking: { oneVOneDribble: number; aerialDuel: number; shotGenerationPer90: number }
+      defensive: { tackleSuccess: number; recoverySuccess: number; exposureRisk: number }
+      goalkeeper: { postShotSaveProb: number | null }
+      eventContext: string
+    }>
+  } | null>(null)
+
+  const [saveLabel, setSaveLabel] = useState('Match Plan A')
+  const [savedScenarios, setSavedScenarios] = useState<Array<{
+    id: string
+    label: string
+    formation: string
+    venue: string
+    winProb: number
+    projectedXg: number
+    projectedXga: number
+  }>>([])
+
   const revisionRef = useRef(0)
   const latestAppliedRef = useRef(0)
   const baselineRef = useRef<{
@@ -246,7 +271,57 @@ export function CommandCentre() {
 
   useEffect(() => {
     void evaluateScenario(INITIAL_SNAPSHOT, true)
+    fetch('/api/v1/tacticalmind/scenarios')
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.scenarios)) setSavedScenarios(d.scenarios)
+      })
+      .catch(() => {})
   }, [evaluateScenario])
+
+  useEffect(() => {
+    fetch('/api/v1/tacticalmind/matchups', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        formation: state.formation,
+        venue: state.venue,
+        opponentStrength: state.opponentStrength,
+        xiIds: state.xiIds,
+      }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.playerDuels)) setMatchupData(d)
+      })
+      .catch(() => {})
+  }, [state.formation, state.venue, state.opponentStrength, state.xiIds])
+
+  const handleSaveScenario = async () => {
+    if (!prediction || !saveLabel.trim()) return
+    const res = await fetch('/api/v1/tacticalmind/scenarios', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        label: saveLabel.trim(),
+        formation: state.formation,
+        venue: state.venue,
+        mode: state.mode,
+        activePlayersCount: state.activePlayersCount,
+        opponentStrength: state.opponentStrength,
+        xiIds: state.xiIds,
+        winProb: prediction.winProb,
+        drawProb: prediction.drawProb,
+        lossProb: prediction.lossProb,
+        projectedXg: prediction.projectedXg,
+        projectedXga: prediction.projectedXga,
+      }),
+    })
+    const data = await res.json()
+    if (res.ok && Array.isArray(data.scenarios)) {
+      setSavedScenarios(data.scenarios)
+    }
+  }
 
   const commitChange = useCallback(
     (next: ScenarioSnapshot) => {
@@ -906,6 +981,88 @@ export function CommandCentre() {
                       L {fmtPct(sol.simulation.lossProb)} ·{' '}
                       xG {sol.simulation.expectedXg.toFixed(2)} / xGA {sol.simulation.expectedXga.toFixed(2)}
                     </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Click-Player PvP Matchup Inspector */}
+          {selectedSlot !== null && matchupData?.playerDuels[selectedSlot] && (
+            <div className="rounded-xl border border-indigo-500/40 bg-slate-900/70 p-4" data-testid="pvp-matchup-inspector">
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-slate-100">
+                  PvP Matchup: {matchupData.playerDuels[selectedSlot].name}
+                </h2>
+                <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-indigo-300">
+                  ESTIMATED_RECONSTRUCTION
+                </span>
+              </div>
+              <p className="mb-2 font-mono text-[10px] text-slate-400">
+                {matchupData.playerDuels[selectedSlot].eventContext}
+              </p>
+              <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                <div className="rounded bg-slate-950 p-2">
+                  <div className="text-[10px] text-slate-400">1v1 Dribble</div>
+                  <div className="text-cyan-300">{fmtPct(matchupData.playerDuels[selectedSlot].attacking.oneVOneDribble)}</div>
+                </div>
+                <div className="rounded bg-slate-950 p-2">
+                  <div className="text-[10px] text-slate-400">Aerial Duel</div>
+                  <div className="text-cyan-300">{fmtPct(matchupData.playerDuels[selectedSlot].attacking.aerialDuel)}</div>
+                </div>
+                <div className="rounded bg-slate-950 p-2">
+                  <div className="text-[10px] text-slate-400">Tackle Win</div>
+                  <div className="text-emerald-300">{fmtPct(matchupData.playerDuels[selectedSlot].defensive.tackleSuccess)}</div>
+                </div>
+                <div className="rounded bg-slate-950 p-2">
+                  <div className="text-[10px] text-slate-400">Recovery</div>
+                  <div className="text-emerald-300">{fmtPct(matchupData.playerDuels[selectedSlot].defensive.recoverySuccess)}</div>
+                </div>
+                <div className="rounded bg-slate-950 p-2">
+                  <div className="text-[10px] text-slate-400">Exposure</div>
+                  <div className="text-rose-300">{fmtPct(matchupData.playerDuels[selectedSlot].defensive.exposureRisk)}</div>
+                </div>
+                <div className="rounded bg-slate-950 p-2">
+                  <div className="text-[10px] text-slate-400">
+                    {matchupData.playerDuels[selectedSlot].isGoalkeeper ? 'Save Prob' : 'Shots/90'}
+                  </div>
+                  <div className="text-amber-300">
+                    {matchupData.playerDuels[selectedSlot].isGoalkeeper && matchupData.playerDuels[selectedSlot].goalkeeper.postShotSaveProb !== null
+                      ? fmtPct(matchupData.playerDuels[selectedSlot].goalkeeper.postShotSaveProb)
+                      : matchupData.playerDuels[selectedSlot].attacking.shotGenerationPer90.toFixed(2)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Save & Compare Scenarios */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+            <h2 className="mb-2 text-sm font-semibold text-slate-100">Save &amp; Compare Scenarios</h2>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                data-testid="scenario-label-input"
+                value={saveLabel}
+                onChange={(e) => setSaveLabel(e.target.value)}
+                placeholder="Scenario label…"
+                className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
+              />
+              <button
+                type="button"
+                data-testid="save-scenario-btn"
+                onClick={() => void handleSaveScenario()}
+                className="rounded border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
+              >
+                Save XI
+              </button>
+            </div>
+            {savedScenarios.length > 0 && (
+              <div className="mt-2.5 space-y-1.5" data-testid="saved-scenarios-list">
+                {savedScenarios.slice(0, 5).map((sc) => (
+                  <div key={sc.id} className="flex items-center justify-between rounded bg-slate-950 px-2.5 py-1.5 font-mono text-[11px]">
+                    <span className="truncate text-slate-200">{sc.label} ({sc.formation} {sc.venue})</span>
+                    <span className="ml-2 shrink-0 text-cyan-300">W {fmtPct(sc.winProb)} · {sc.projectedXg.toFixed(2)}/{sc.projectedXga.toFixed(2)}</span>
                   </div>
                 ))}
               </div>

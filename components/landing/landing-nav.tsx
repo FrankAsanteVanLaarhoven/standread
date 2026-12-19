@@ -21,6 +21,9 @@ export function LandingNav() {
           <Link href="/tacticalmind" className="transition-colors hover:text-foreground">
             TacticalMind
           </Link>
+          <Link href="/intelligence" className="transition-colors hover:text-foreground">
+            Intelligence
+          </Link>
           <Link href="/scouting" className="transition-colors hover:text-foreground">
             Scouting
           </Link>

@@ -70,4 +70,47 @@ public actor StandreadAPIClient {
     public func fetchPlayerRaw(id: String = "featured") async -> String { await getRawStatus("/api/entity/player/\(id)") }
     public func fetchStatusRaw() async -> String { await getRawStatus("/api/status") }
     public func fetchAuthSessionRaw() async -> String { await getRawStatus("/api/auth/get-session") }
+
+    private func postJsonRaw(_ path: String, payload: [String: Any]) async throws -> (Int, Data) {
+        guard let url = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)?.url else {
+            throw StandreadAPIError.invalidURL
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: payload)
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw StandreadAPIError.httpStatus(-1) }
+        return (http.statusCode, data)
+    }
+
+    public func solveStartingXI(formation: String, strategy: String, topK: Int = 3, opponentStrength: Double = 70) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/tacticalmind/solve", payload: [
+            "formation": formation, "strategy": strategy, "topK": topK, "opponentStrength": opponentStrength,
+        ])
+    }
+
+    public func evaluateScouting(position: String, preferredFoot: String? = nil, requireSufficientEvidence: Bool = false) async throws -> (Int, Data) {
+        var payload: [String: Any] = ["position": position, "requireSufficientEvidence": requireSufficientEvidence]
+        if let foot = preferredFoot { payload["preferredFoot"] = foot }
+        return try await postJsonRaw("/api/v1/scouting/evaluate", payload: payload)
+    }
+
+    public func evaluateMatchups(formation: String, venue: String, opponentStrength: Double, xiIds: [String]) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/tacticalmind/matchups", payload: [
+            "formation": formation, "venue": venue, "opponentStrength": opponentStrength, "xiIds": xiIds,
+        ])
+    }
+
+    public func runForecast(homeTeam: String, awayTeam: String, venue: String = "home", rho: Double = -0.04) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/intelligence/forecast", payload: [
+            "homeTeam": homeTeam, "awayTeam": awayTeam, "venue": venue, "rho": rho,
+        ])
+    }
+
+    public func runHypothesis(questionType: String, fromFormation: String, toFormation: String, venue: String = "away", opponentStrength: Double = 78) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/intelligence/hypothesis", payload: [
+            "questionType": questionType, "fromFormation": fromFormation, "toFormation": toFormation, "venue": venue, "opponentStrength": opponentStrength,
+        ])
+    }
 }

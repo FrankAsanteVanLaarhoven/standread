@@ -2,8 +2,12 @@ package com.standread.android.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
+import org.json.JSONObject
 
 /** Shared native Android API client bound to OpenAPI 3.1 (/api/v1/* & /api/*). */
 class StandreadApiClient(
@@ -47,5 +51,43 @@ class StandreadApiClient(
     suspend fun fetchEntitlements(): EntitlementsState {
         val (_, body) = getRaw("/api/v1/entitlements")
         return EntitlementsState.fromJson(body)
+    }
+
+    suspend fun postJson(path: String, jsonBody: String): Pair<Int, String> = withContext(Dispatchers.IO) {
+        try {
+            val body = jsonBody.toRequestBody("application/json; charset=utf-8".toMediaType())
+            val req = Request.Builder().url("$baseUrl$path").post(body).build()
+            http.newCall(req).execute().use { resp ->
+                resp.code to (resp.body?.string().orEmpty())
+            }
+        } catch (e: Exception) {
+            -1 to "Offline — connect backend at $baseUrl"
+        }
+    }
+
+    suspend fun solveStartingXI(formation: String, strategy: String, topK: Int = 3, opponentStrength: Double = 70.0): Pair<Int, String> {
+        val json = JSONObject().put("formation", formation).put("strategy", strategy).put("topK", topK).put("opponentStrength", opponentStrength)
+        return postJson("/api/v1/tacticalmind/solve", json.toString())
+    }
+
+    suspend fun evaluateScouting(position: String, preferredFoot: String? = null, requireSufficientEvidence: Boolean = false): Pair<Int, String> {
+        val json = JSONObject().put("position", position).put("requireSufficientEvidence", requireSufficientEvidence)
+        if (preferredFoot != null) json.put("preferredFoot", preferredFoot)
+        return postJson("/api/v1/scouting/evaluate", json.toString())
+    }
+
+    suspend fun evaluateMatchups(formation: String, venue: String, opponentStrength: Double, xiIds: List<String>): Pair<Int, String> {
+        val json = JSONObject().put("formation", formation).put("venue", venue).put("opponentStrength", opponentStrength).put("xiIds", JSONArray(xiIds))
+        return postJson("/api/v1/tacticalmind/matchups", json.toString())
+    }
+
+    suspend fun runForecast(homeTeam: String, awayTeam: String, venue: String = "home", rho: Double = -0.04): Pair<Int, String> {
+        val json = JSONObject().put("homeTeam", homeTeam).put("awayTeam", awayTeam).put("venue", venue).put("rho", rho)
+        return postJson("/api/v1/intelligence/forecast", json.toString())
+    }
+
+    suspend fun runHypothesis(questionType: String, fromFormation: String, toFormation: String, venue: String = "away", opponentStrength: Double = 78.0): Pair<Int, String> {
+        val json = JSONObject().put("questionType", questionType).put("fromFormation", fromFormation).put("toFormation", toFormation).put("venue", venue).put("opponentStrength", opponentStrength)
+        return postJson("/api/v1/intelligence/hypothesis", json.toString())
     }
 }

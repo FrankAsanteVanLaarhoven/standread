@@ -86,13 +86,19 @@ def optimize_starting_xi(
     slots = FORMATION_SLOTS[formation]
     n_p = len(squad)
     n_s = len(slots)
-    n_vars = n_p * n_s
+    n_x = n_p * n_s
+    # Auxiliary binary variables y_p indicate whether player p is in the starting XI
+    # (prevents symmetric-slot permutations such as LCB<->RCB from masquerading as distinct XIs).
+    n_vars = n_x + n_p
     w1, w2, w3, w4, w5 = weights_override if weights_override is not None else STRATEGY_WEIGHTS[strategy]
 
     def vid(p_idx: int, s_idx: int) -> int:
         return p_idx * n_s + s_idx
 
-    # Objective: minimize -J
+    def yid(p_idx: int) -> int:
+        return n_x + p_idx
+
+    # Objective: minimize -J (on x_{p,s} only; y_p has 0 objective coefficient)
     c = np.zeros(n_vars, dtype=float)
     lb = np.zeros(n_vars, dtype=float)
     ub = np.ones(n_vars, dtype=float)
@@ -116,12 +122,13 @@ def optimize_starting_xi(
             row[vid(p_idx, s_idx)] = 1.0
         rows_a.append(row); rows_lb.append(1.0); rows_ub.append(1.0)
 
-    # Constraint 2: each player fills at most 1 slot
+    # Constraint 2: link y_p = sum_s x_{p,s} (also enforces each player fills at most 1 slot since y_p in {0,1})
     for p_idx in range(n_p):
         row = np.zeros(n_vars, dtype=float)
         for s_idx in range(n_s):
             row[vid(p_idx, s_idx)] = 1.0
-        rows_a.append(row); rows_lb.append(0.0); rows_ub.append(1.0)
+        row[yid(p_idx)] = -1.0
+        rows_a.append(row); rows_lb.append(0.0); rows_ub.append(0.0)
 
     integrality = np.ones(n_vars, dtype=int)
     bounds = Bounds(lb, ub)
@@ -132,11 +139,13 @@ def optimize_starting_xi(
         res = milp(c=c, integrality=integrality, bounds=bounds, constraints=constraints)
         if not res.success or res.x is None:
             break
-        chosen_vars = [i for i in range(n_vars) if res.x[i] > 0.5]
+        chosen_x = [i for i in range(n_x) if res.x[i] > 0.5]
+        chosen_p: list[int] = []
         assignments = []
         tot = {"T": 0.0, "M": 0.0, "C": 0.0, "F": 0.0, "R": 0.0}
-        for i in chosen_vars:
+        for i in chosen_x:
             p_idx, s_idx = divmod(i, n_s)
+            chosen_p.append(p_idx)
             p = squad[p_idx]
             assignments.append((s_idx, slots[s_idx], p.player_id))
             tot["T"] += p.tactical_suitability
@@ -153,10 +162,10 @@ def optimize_starting_xi(
             objective_score=round(float(-res.fun), 4),
             breakdown={k: round(v / 11.0, 2) for k, v in tot.items()},
         ))
-        # Integer nogood cut: next lineup must differ in >=1 player-slot assignment
+        # Player-set integer nogood cut: next lineup must differ by >=1 distinct player in the XI
         cut = np.zeros(n_vars, dtype=float)
-        for i in chosen_vars:
-            cut[i] = 1.0
+        for p_idx in chosen_p:
+            cut[yid(p_idx)] = 1.0
         rows_a.append(cut); rows_lb.append(0.0); rows_ub.append(10.0)
 
     if not solutions:

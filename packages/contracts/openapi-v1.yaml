@@ -206,6 +206,48 @@ paths:
           description: Ranked candidates with per-attribute contributions, uncertainty, and insufficient_evidence flags
         "400":
           description: Invalid query or candidate schema
+  /api/v1/tacticalmind/matchups:
+    post:
+      operationId: evaluateV1TacticalMindMatchups
+      summary: Contextual PvP duel probabilities and 7-pair matchup evaluations
+      responses:
+        "200":
+          description: Matchup evaluations and per-player duel probabilities in [0,1]
+        "400":
+          description: Invalid matchup payload
+  /api/v1/tacticalmind/scenarios:
+    get:
+      operationId: listV1SavedScenarios
+      summary: List saved local synthetic lab scenarios
+      responses:
+        "200":
+          description: Saved scenario list
+    post:
+      operationId: saveV1Scenario
+      summary: Persist a named synthetic lab scenario snapshot (max 20)
+      responses:
+        "201":
+          description: Scenario saved
+    delete:
+      operationId: deleteV1Scenario
+      summary: Delete a saved scenario by ID
+      responses:
+        "200":
+          description: Scenario deleted
+  /api/v1/intelligence/forecast:
+    post:
+      operationId: runV1IntelligenceForecast
+      summary: Calibrated Elo & Dixon-Coles match forecast with temporal holdout calibration metrics
+      responses:
+        "200":
+          description: Forecasts, 5x5 scoreline probability matrix, and zero-leakage holdout metrics
+  /api/v1/intelligence/hypothesis:
+    post:
+      operationId: runV1TacticalHypothesis
+      summary: Context-bounded tactical hypothesis evaluator backed by HiGHS MILP + Monte Carlo
+      responses:
+        "200":
+          description: Structured observations, assumptions, simulation results, counterarguments, and uncertainty
   /api/v1/medical/restricted:
     get:
       operationId: getV1RestrictedMedical
