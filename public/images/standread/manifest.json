@@ -111,6 +111,54 @@
       "pillar": "Graphics & Animation Pipeline",
       "surfaces": ["web"],
       "description": "Motion capture studio pitch capture, real-time 3D skeletal pose estimation, and retargeting into the Blender character rig."
+    },
+    {
+      "id": "architecture-tacticalmind-ai",
+      "path": "/images/standread/architecture-tacticalmind-ai.png",
+      "category": "architecture",
+      "pillar": "TacticalMind AI",
+      "surfaces": ["web", "mobile", "backend"],
+      "description": "TacticalMind AI architecture flow: Match context -> Team tactical policy -> Role assignment, Spatial evaluation, and Opponent prediction -> Individual action selection -> Authoritative simulation -> Unreal presentation."
+    },
+    {
+      "id": "mobile-native-ios-android",
+      "path": "/images/standread/mobile-native-ios-android.jpg",
+      "category": "mobile-ui",
+      "pillar": "Fully Native Mobile Application",
+      "surfaces": ["mobile"],
+      "description": "Standread iOS (SwiftUI, AVPlayer, Metal, APNs, StoreKit) and Standread Android (Kotlin, Jetpack Compose, Media3, Vulkan, FCM) scores, live match cards, and head-to-head stats UI."
+    },
+    {
+      "id": "intelligence-pro-football-analytics",
+      "path": "/images/standread/intelligence-pro-football-analytics.jpg",
+      "category": "intelligence",
+      "pillar": "Standread Intelligence",
+      "surfaces": ["web", "mobile"],
+      "description": "Professional football analytics suite featuring per-90 KPI bars, KPI Z-score radar, touch heatmap, passing networks, defensive action heatmaps, xT momentum, progressive passes, and shot map."
+    },
+    {
+      "id": "live-twitch-style-broadcasting",
+      "path": "/images/standread/live-twitch-style-broadcasting.jpg",
+      "category": "live",
+      "pillar": "Standread Live",
+      "surfaces": ["web", "mobile"],
+      "description": "Twitch-style football broadcasting with multiview match feeds, live watch-party video tiles, room chat, and synchronized multi-device desktop/tablet/mobile stat overlays."
+    },
+    {
+      "id": "pipeline-realistic-football-players",
+      "path": "/images/standread/pipeline-realistic-football-players.jpg",
+      "category": "pipeline",
+      "pillar": "Unreal Engine & Blender Production Pipeline",
+      "surfaces": ["web"],
+      "description": "Governed player asset pipeline: clean quad topology character mesh, control-rigged footballer model, and LOD/collision proxy progression."
+    },
+    {
+      "id": "pipeline-stadium-pitch-realism",
+      "path": "/images/standread/pipeline-stadium-pitch-realism.jpg",
+      "category": "pipeline",
+      "pillar": "Stadium & Pitch Realism",
+      "surfaces": ["web"],
+      "description": "Modular environment system covering stadium architecture, pitch materials, grass deformation, weather, floodlights, crowd animation, dressing rooms, tunnels, advertising boards, and broadcast cameras."
     }
   ]
 }
