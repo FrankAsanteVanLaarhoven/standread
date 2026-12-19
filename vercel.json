@@ -7,7 +7,8 @@
       "codex/standread-m1-core": false,
       "codex/standread-m13-movement": false,
       "codex/standread-m21-benchmark": false,
-      "codex/standread-m22-native-gates": false
+      "codex/standread-m22-native-gates": false,
+      "standread-next/g1-g2-vertical-slice": false
     }
   }
 }
