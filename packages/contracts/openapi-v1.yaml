@@ -186,6 +186,26 @@ paths:
           description: Provisional or refined counterfactual prediction (W+D+L=1.0)
         "409":
           description: Stale scenario revision rejected
+  /api/v1/tacticalmind/solve:
+    post:
+      operationId: solveV1TacticalMindStartingXI
+      summary: Live SciPy HiGHS MILP Starting XI optimizer + 2,000-trial Monte Carlo simulator
+      responses:
+        "200":
+          description: Top-K distinct feasible starting XIs with solver latency and CI95 outcome probabilities
+        "400":
+          description: Invalid request schema or JSON
+        "422":
+          description: Infeasible squad constraints
+  /api/v1/scouting/evaluate:
+    post:
+      operationId: evaluateV1ScoutingCandidates
+      summary: Formula-traced cross-league 8-position player evaluator and shortlist ranker
+      responses:
+        "200":
+          description: Ranked candidates with per-attribute contributions, uncertainty, and insufficient_evidence flags
+        "400":
+          description: Invalid query or candidate schema
   /api/v1/medical/restricted:
     get:
       operationId: getV1RestrictedMedical

@@ -54,6 +54,83 @@ def make_pbr_material(name: str, base_color: tuple[float, float, float, float], 
     return mat
 
 
+def make_textured_pbr_material(
+    name: str,
+    image_name: str,
+    width: int,
+    height: int,
+    pixel_fn,
+    roughness: float = 0.55,
+    metallic: float = 0.0,
+) -> bpy.types.Material:
+    """Create a deterministic procedural RGBA PNG texture, save to assets/textures/, pack into .blend, and wire to Principled BSDF."""
+    tex_dir = ASSETS_DIR / "textures"
+    tex_dir.mkdir(parents=True, exist_ok=True)
+    img_path = tex_dir / f"{image_name}.png"
+
+    img = bpy.data.images.new(image_name, width=width, height=height, alpha=True)
+    pixels = [0.0] * (width * height * 4)
+    for y in range(height):
+        for x in range(width):
+            r, g, b, a = pixel_fn(x, y, width, height)
+            idx = (y * width + x) * 4
+            pixels[idx] = r
+            pixels[idx + 1] = g
+            pixels[idx + 2] = b
+            pixels[idx + 3] = a
+    img.pixels.foreach_set(pixels)
+    img.filepath_raw = str(img_path)
+    img.file_format = "PNG"
+    img.save()
+    img.pack()
+
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tex_node = nt.nodes.new(type="ShaderNodeTexImage")
+    tex_node.image = img
+    if bsdf:
+        nt.links.new(tex_node.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = roughness
+        bsdf.inputs["Metallic"].default_value = metallic
+    return mat
+
+
+def _turf_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float, float]:
+    # Mowed pitch stripes + subtle deterministic micro-grain
+    stripe = ((x // 32) % 2) == 0
+    grain = (((x * 37 + y * 17) ^ (x * 13 - y * 29)) & 31) / 31.0
+    delta = (grain - 0.5) * 0.045
+    if stripe:
+        return (0.08 + delta * 0.5, 0.37 + delta, 0.16 + delta * 0.5, 1.0)
+    return (0.06 + delta * 0.5, 0.30 + delta, 0.13 + delta * 0.5, 1.0)
+
+
+def _ball_panel_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float, float]:
+    # Clean geometric seam grid with cyan accent panels
+    u = x / float(w)
+    v = y / float(h)
+    gx = abs((u * 6.0) % 1.0 - 0.5)
+    gy = abs((v * 4.0) % 1.0 - 0.5)
+    if gx > 0.46 or gy > 0.46:
+        return (0.06, 0.10, 0.16, 1.0)
+    if ((int(u * 6.0) + int(v * 4.0)) % 3) == 0:
+        return (0.05, 0.65, 0.91, 1.0)
+    return (0.95, 0.96, 0.98, 1.0)
+
+
+def _kit_home_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float, float]:
+    # Standread cyan/navy diagonal pattern with subtle fabric weave
+    band = ((x + y) // 28) % 3
+    weave = 0.025 if ((x + y) % 2 == 0) else -0.025
+    if band == 0:
+        return (0.04, 0.56 + weave, 0.84 + weave, 1.0)
+    if band == 1:
+        return (0.03, 0.44 + weave, 0.70 + weave, 1.0)
+    return (0.03, 0.18 + weave, 0.32 + weave, 1.0)
+
+
 def ensure_box_uv(obj: bpy.types.Object) -> None:
     if obj.type != "MESH":
         return
@@ -104,6 +181,8 @@ def export_fbx_and_glb(base_name: str, objects: list[bpy.types.Object]) -> None:
         add_leaf_bones=False,
         bake_anim=False,
         mesh_smooth_type="FACE",
+        path_mode="COPY",
+        embed_textures=True,
     )
     glb_path = EXPORT_DIR / f"{base_name}.glb"
     bpy.ops.export_scene.gltf(
@@ -144,7 +223,7 @@ def add_box_part(name: str, center: tuple[float, float, float], size: tuple[floa
 
 def build_football() -> None:
     reset_scene()
-    mat_ball = make_pbr_material("M_StandreadBall", (0.95, 0.96, 0.98, 1.0), roughness=0.35, metallic=0.05)
+    mat_ball = make_textured_pbr_material("M_StandreadBall", "T_StandreadBall_Panels", 512, 512, _ball_panel_pixel, roughness=0.35, metallic=0.05)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=BALL_RADIUS, location=(0, 0, 0))
     ball = bpy.context.active_object
     ball.name = "SM_StandreadBall"
@@ -160,7 +239,7 @@ def build_football() -> None:
 
 def build_footballer() -> None:
     reset_scene()
-    mat_kit = make_pbr_material("M_Kit_Home", (0.05, 0.65, 0.91, 1.0), roughness=0.65)
+    mat_kit = make_textured_pbr_material("M_Kit_Home", "T_Kit_Home", 512, 512, _kit_home_pixel, roughness=0.62)
     mat_shorts = make_pbr_material("M_Shorts_Home", (0.04, 0.08, 0.14, 1.0), roughness=0.7)
     mat_skin = make_pbr_material("M_Skin_Base", (0.48, 0.30, 0.20, 1.0), roughness=0.48)
     mat_boots = make_pbr_material("M_Boots_Pro", (0.06, 0.72, 0.51, 1.0), roughness=0.32, metallic=0.15)
@@ -262,7 +341,7 @@ def build_footballer() -> None:
 
 def build_stadium_arena_one() -> None:
     reset_scene()
-    mat_turf = make_pbr_material("M_PitchTurf", (0.09, 0.36, 0.16, 1.0), roughness=0.88)
+    mat_turf = make_textured_pbr_material("M_PitchTurf", "T_PitchTurf_Striped", 512, 512, _turf_pixel, roughness=0.88)
     mat_line = make_pbr_material("M_PitchLine", (0.97, 0.98, 0.99, 1.0), roughness=0.6)
     mat_post = make_pbr_material("M_GoalPost", (0.96, 0.97, 0.98, 1.0), roughness=0.25, metallic=0.8)
     mat_stand = make_pbr_material("M_StandConcrete", (0.12, 0.16, 0.22, 1.0), roughness=0.78)

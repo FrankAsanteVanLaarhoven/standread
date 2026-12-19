@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict'
+import { mkdir, stat } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chromium } from '@playwright/test'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const SHOT_DIR = path.join(ROOT, 'docs', 'standread-next', 'screenshots')
+const BASE_URL = process.env.STANDREAD_BASE_URL ?? 'http://127.0.0.1:3210'
+
+await mkdir(SHOT_DIR, { recursive: true })
+
+async function launchBrowser() {
+  try {
+    return await chromium.launch({ headless: true })
+  } catch (err) {
+    console.warn('Default Playwright Chromium launch failed, trying /usr/bin/google-chrome:', err?.message ?? err)
+    return await chromium.launch({ headless: true, executablePath: '/usr/bin/google-chrome' })
+  }
+}
+
+async function assertNonEmptyPng(filePath) {
+  const s = await stat(filePath)
+  assert.ok(s.size > 1024, `Screenshot ${filePath} too small (${s.size} bytes)`)
+}
+
+const browser = await launchBrowser()
+const errors = []
+
+try {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+  const page = await context.newPage()
+  const failedResponses = []
+  page.on('response', (res) => {
+    if (res.status() === 404) {
+      failedResponses.push(`${res.status()} ${res.url()}`)
+    }
+  })
+  page.on('pageerror', (err) => errors.push(`pageerror(${page.url()}): ${err.message}`))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      const txt = msg.text()
+      // Intentional negative-control probes log expected HTTP 403/422 resource errors in Chromium console
+      if (txt.includes('Failed to load resource: the server responded with a status of 403') || txt.includes('status of 422')) {
+        return
+      }
+      if (txt.includes('status of 404') && failedResponses.every((u) => u.endsWith('/favicon.ico'))) {
+        return
+      }
+      errors.push(`console.error(${page.url()}): ${txt} ${failedResponses.join(', ')}`)
+    }
+  })
+
+  // 1. TacticalMind Command Centre
+  console.log('1/4 Testing /tacticalmind ...')
+  await page.goto(`${BASE_URL}/tacticalmind`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="projected-xg"]')
+  const initialXg = Number(await page.textContent('[data-testid="projected-xg"]'))
+  const initialXga = Number(await page.textContent('[data-testid="projected-xga"]'))
+  assert.ok(initialXg > 0 && initialXga > 0, `Invalid initial xG/xGA: ${initialXg}/${initialXga}`)
+
+  // Swap striker slot #9 with a bench player
+  await page.click('[data-testid="pitch-slot-9"]')
+  await page.click('[data-testid="bench-sr-lab-st-2"]')
+  await page.waitForTimeout(450)
+  const diffTable = await page.textContent('[data-testid="baseline-diff-table"]')
+  assert.ok(diffTable && (diffTable.includes('pp') || diffTable.includes('+')), 'Baseline diff table did not update')
+
+  // Toggle Red Card (10-man) and verify xGA rises
+  await page.click('[data-testid="players-10"]')
+  await page.waitForFunction(
+    (prevXga) => Number(document.querySelector('[data-testid="projected-xga"]')?.textContent ?? '0') > prevXga,
+    initialXga,
+    { timeout: 5000 },
+  )
+  const tenManXga = Number(await page.textContent('[data-testid="projected-xga"]'))
+  assert.ok(tenManXga > initialXga, `10-man xGA (${tenManXga}) should exceed 11-man xGA (${initialXga})`)
+
+  // Restore 11-man for cleaner screenshot alongside HiGHS MILP Top-3
+  await page.click('[data-testid="players-11"]')
+  await page.click('[data-testid="run-milp-btn"]')
+  await page.waitForSelector('[data-testid="milp-results"]', { timeout: 15000 })
+  const milpText = await page.textContent('[data-testid="milp-results"]')
+  assert.ok(milpText.includes('Rank #1') && milpText.includes('Rank #2') && milpText.includes('Rank #3'), 'Missing Top-3 MILP ranks')
+  assert.ok(milpText.includes('scipy-highs-milp'), 'Missing scipy-highs-milp label')
+  const tmShot = path.join(SHOT_DIR, 'tacticalmind-1280.png')
+  await page.screenshot({ path: tmShot, fullPage: true })
+  await assertNonEmptyPng(tmShot)
+  console.log('   PASS /tacticalmind (swap, 10-man xGA, HiGHS MILP Top-3)')
+
+  // 2. Scouting & Trailer Workbench
+  console.log('2/4 Testing /scouting ...')
+  await page.goto(`${BASE_URL}/scouting`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="scouting-results"]')
+  await page.waitForSelector('[data-testid="insufficient-evidence-badge"]', { timeout: 10000 })
+  const scText = await page.textContent('[data-testid="scouting-results"]')
+  assert.ok(scText.includes('standread-pos-eval-v1') || scText.includes('Composite'), 'Scouting evaluation missing')
+
+  // Uncheck derivative trailer rights -> expect HTTP 403
+  await page.click('[data-testid="clip-0-deriv"]')
+  await page.click('[data-testid="plan-trailer-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="trailer-result"]')?.textContent?.includes('HTTP 403'), { timeout: 5000 })
+
+  // Probe quarantined medical domain -> expect HTTP 403
+  await page.click('[data-testid="test-medical-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="medical-result"]')?.textContent?.includes('HTTP 403'), { timeout: 5000 })
+  const scShot = path.join(SHOT_DIR, 'scouting-1280.png')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: scShot, fullPage: true })
+  await assertNonEmptyPng(scShot)
+  console.log('   PASS /scouting (formula eval, insufficient evidence, trailer 403, medical 403)')
+
+  // 3. Live Watch-Party Studio
+  console.log('3/4 Testing /live ...')
+  await page.goto(`${BASE_URL}/live`, { waitUntil: 'networkidle' })
+  await page.waitForFunction(() => document.querySelector('[data-testid="ws-status"]')?.textContent?.trim() === 'connected', { timeout: 8000 })
+  const clock1 = Number(await page.textContent('[data-testid="room-clock-ms"]'))
+  await page.waitForTimeout(450)
+  const clock2 = Number(await page.textContent('[data-testid="room-clock-ms"]'))
+  assert.ok(clock2 > clock1, `roomClockMs did not advance: ${clock1} -> ${clock2}`)
+
+  // Send valid chat message
+  await page.fill('[data-testid="chat-input"]', 'Press trigger on fullback touchline pass')
+  await page.click('[data-testid="chat-send-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="chat-feed"]')?.textContent?.includes('Press trigger'), { timeout: 5000 })
+
+  // Wait >200ms to avoid rate limit and trigger blocked scam-link moderation
+  await page.waitForTimeout(250)
+  await page.click('[data-testid="chat-scam-test-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="moderation-badge"]')?.textContent?.includes('BLOCKED_CONTENT'), { timeout: 5000 })
+
+  // Vote on poll-1
+  const beforeVote = Number(await page.textContent('[data-testid="poll-count-a"]'))
+  await page.click('[data-testid="poll-opt-a"]')
+  await page.waitForFunction((prev) => Number(document.querySelector('[data-testid="poll-count-a"]')?.textContent ?? '0') > prev, beforeVote, { timeout: 5000 })
+
+  // Fail-closed rights gate check
+  await page.click('[data-testid="probe-rights-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="rights-decision"]')?.textContent?.includes('HTTP 403'), { timeout: 5000 })
+
+  const liveShot = path.join(SHOT_DIR, 'live-1280.png')
+  await page.screenshot({ path: liveShot, fullPage: true })
+  await assertNonEmptyPng(liveShot)
+  console.log('   PASS /live (WS clock sync, chat, scam-link BLOCKED_CONTENT, poll, rights 403)')
+
+  // 4. Existing Play page
+  console.log('4/4 Testing /play ...')
+  await page.goto(`${BASE_URL}/play`, { waitUntil: 'domcontentloaded' })
+  await page.waitForTimeout(1500)
+  const playShot = path.join(SHOT_DIR, 'play-1280.png')
+  await page.screenshot({ path: playShot, fullPage: true })
+  await assertNonEmptyPng(playShot)
+  console.log('   PASS /play (mounted cleanly)')
+} finally {
+  await browser.close()
+}
+
+if (errors.length > 0) {
+  console.error('BROWSER_E2E_ERRORS:\n' + errors.join('\n'))
+  process.exit(1)
+}
+console.log('PASS: all 4 Standread Next workspaces verified via headless Playwright Chromium')

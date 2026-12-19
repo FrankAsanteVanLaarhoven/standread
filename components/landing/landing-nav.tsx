@@ -8,7 +8,7 @@ export function LandingNav() {
           <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
           <span className="font-mono text-sm font-semibold tracking-tight text-foreground">Standread</span>
         </Link>
-        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-wide text-muted-foreground md:flex">
+        <nav className="hidden items-center gap-6 font-mono text-xs uppercase tracking-wide text-muted-foreground md:flex">
           <a href="#family" className="transition-colors hover:text-foreground">
             Family
           </a>
@@ -18,6 +18,18 @@ export function LandingNav() {
           <a href="#tiers" className="transition-colors hover:text-foreground">
             Access tiers
           </a>
+          <Link href="/tacticalmind" className="transition-colors hover:text-foreground">
+            TacticalMind
+          </Link>
+          <Link href="/scouting" className="transition-colors hover:text-foreground">
+            Scouting
+          </Link>
+          <Link href="/live" className="transition-colors hover:text-foreground">
+            Live
+          </Link>
+          <Link href="/play" className="transition-colors hover:text-foreground">
+            Play
+          </Link>
           <Link href="/app" className="transition-colors hover:text-foreground">
             God View
           </Link>

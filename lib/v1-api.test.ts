@@ -5,8 +5,10 @@ import { GET as getStreams } from '../app/api/v1/media/streams/route.ts'
 import { GET as getEntitlements, POST as postEntitlements } from '../app/api/v1/entitlements/route.ts'
 import { GET as getSimSession } from '../app/api/v1/sim/session/route.ts'
 import { GET as getShortlist } from '../app/api/v1/scouting/shortlist/route.ts'
+import { POST as postScoutingEvaluate } from '../app/api/v1/scouting/evaluate/route.ts'
 import { POST as postTrailer } from '../app/api/v1/scouting/trailers/route.ts'
 import { GET as getTacticalMeta, POST as postTactical } from '../app/api/v1/tacticalmind/optimize/route.ts'
+import { POST as postTacticalSolve } from '../app/api/v1/tacticalmind/solve/route.ts'
 import { POST as postScenario } from '../app/api/v1/tacticalmind/scenario/route.ts'
 import { GET as getMedical } from '../app/api/v1/medical/restricted/route.ts'
 
@@ -116,5 +118,60 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
     }),
   }))
   assert.equal(scStale.status, 409)
+
+  // Live Python-backed TacticalMind HiGHS MILP solver + Monte Carlo
+  const solveRes = await postTacticalSolve(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/solve', {
+    method: 'POST',
+    body: JSON.stringify({ formation: '4-3-3', strategy: 'high_pressing', topK: 3, opponentStrength: 70 }),
+  }))
+  assert.equal(solveRes.status, 200)
+  const solveBody = await solveRes.json()
+  assert.equal(solveBody.solver, 'scipy-highs-milp')
+  assert.equal(solveBody.dataProvenance, 'SYNTHETIC_LAB_FIXTURE')
+  assert.equal(solveBody.solutions.length, 3)
+  const xiSigs = new Set(solveBody.solutions.map((sol: { assignments: Array<{ slotIndex: number; playerId: string }> }) =>
+    sol.assignments.map((a) => `${a.slotIndex}:${a.playerId}`).join('|'),
+  ))
+  assert.equal(xiSigs.size, 3)
+  for (const sol of solveBody.solutions) {
+    const sim = sol.simulation
+    assert.ok(Math.abs(sim.winProb + sim.drawProb + sim.lossProb - 1.0) < 1e-4)
+  }
+
+  const solveBadSchema = await postTacticalSolve(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/solve', {
+    method: 'POST',
+    body: JSON.stringify({ formation: '1-1-8', strategy: 'high_pressing' }),
+  }))
+  assert.equal(solveBadSchema.status, 400)
+
+  const solveInfeasible = await postTacticalSolve(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/solve', {
+    method: 'POST',
+    body: JSON.stringify({
+      formation: '4-3-3', strategy: 'best_overall', topK: 3,
+      squad: [{ player_id: 'only-one', age: 22, positions: ['CM'], available: true, eligible: true }],
+    }),
+  }))
+  assert.equal(solveInfeasible.status, 422)
+
+  // Live Python-backed Scouting formula-traced evaluator
+  const evalRes = await postScoutingEvaluate(new Request('http://127.0.0.1:3210/api/v1/scouting/evaluate', {
+    method: 'POST',
+    body: JSON.stringify({ position: 'CB', preferredFoot: 'Left', requireSufficientEvidence: false }),
+  }))
+  assert.equal(evalRes.status, 200)
+  const evalBody = await evalRes.json()
+  assert.equal(evalBody.dataProvenance, 'SYNTHETIC_LAB_FIXTURE')
+  assert.equal(evalBody.formulaVersion, 'standread-pos-eval-v1')
+  assert.ok(evalBody.ranked.length >= 2)
+  assert.ok(evalBody.ranked.some((r: { insufficientEvidence: boolean }) => r.insufficientEvidence))
+  const first = evalBody.ranked[0]
+  const contribSum = Object.values(first.contributions as Record<string, number>).reduce((a, b) => a + b, 0)
+  assert.ok(Math.abs(contribSum - first.rating) < 0.05)
+
+  const evalBad = await postScoutingEvaluate(new Request('http://127.0.0.1:3210/api/v1/scouting/evaluate', {
+    method: 'POST',
+    body: JSON.stringify({ position: 'SWEEPER' }),
+  }))
+  assert.equal(evalBad.status, 400)
 })
 

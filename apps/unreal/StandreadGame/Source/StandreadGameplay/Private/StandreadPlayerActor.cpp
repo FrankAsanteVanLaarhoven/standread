@@ -44,6 +44,22 @@ void AStandreadPlayerActor::ApplyAuthoritativeState(const FStandreadPlayerState&
     const StandreadCoord::FVec3d P = StandreadCoord::SimToUEPosition(State.X, 0.0, State.Z);
     const double YawDeg = StandreadCoord::SimToUEYawDegrees(State.Yaw);
     SetActorLocationAndRotation(FVector(P.X, P.Y, P.Z), FRotator(0.0, YawDeg, 0.0), false, nullptr, ETeleportType::TeleportPhysics);
+
+    // Presentation-only velocity-driven locomotion lean & stride bob (physics remains disabled).
+    const double Speed = FMath::Sqrt(State.Vx * State.Vx + State.Vz * State.Vz);
+    const double SpeedRatio = FMath::Clamp(Speed / 8.5, 0.0, 1.0);
+    StridePhase += Speed * 0.14;
+    const double BobZ = FMath::Abs(FMath::Sin(StridePhase)) * SpeedRatio * 6.5;
+    const double LeanPitch = -SpeedRatio * 10.0;
+
+    if (SkeletalMesh)
+    {
+        SkeletalMesh->SetRelativeLocationAndRotation(FVector(0.0, 0.0, BobZ), FRotator(LeanPitch, 0.0, 0.0));
+    }
+    if (FallbackBodyMesh)
+    {
+        FallbackBodyMesh->SetRelativeLocationAndRotation(FVector(0.0, 0.0, 90.0 + BobZ), FRotator(LeanPitch, 0.0, 0.0));
+    }
 }
 
 FVector AStandreadPlayerActor::GetFootSocketWorldLocation() const

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-19  
 **Local Integration Branch:** `standread-next/g1-g2-vertical-slice` (branched from `origin/codex/standread-m22-native-gates` @ `334ddd2548` + merged `main` @ `4c1dd8ed47` asset commits = merge `aec3848`)  
-**Remote / Production Safety:** **`main` untouched**, **ZERO pushes**, **ZERO PR merges**, **ZERO Vercel deployments**, **ZERO paid resources provisioned**, **billing/payments frozen (`HTTP 501`)**, **legacy simulation arithmetic byte-identical (`0` diff bytes)**.
+**Remote / Production Safety:** **`main` untouched** (`4c1dd8ed479dc20a1e6195c14f54632511c2cf6a`), **`standread-next/g1-g2-vertical-slice` pushed to `origin` only** (excluded from Vercel Preview deployments via `vercel.json`), **ZERO PR merges**, **ZERO Vercel deployments**, **ZERO paid resources provisioned**, **billing/payments frozen (`HTTP 501`)**, **legacy simulation arithmetic byte-identical (`0` diff bytes)**.
 
 ---
 
@@ -30,6 +30,14 @@
 | **Scouting & TacticalMind Addendum (20 docs)** | `docs/standread-next/g0-scouting-tacticalmind/` (10) + `docs/standread-next/g0-dynamic-lineup/` (10) | **PASS** | Independently reviewed (`A15`); all doc-vs-code corrections applied (8 positions, 19-player MILP test, trailer sections). |
 | **Scouting, TacticalMind MILP & Dynamic Lineup** | `PYTHONPATH=. /home/favl/miniforge3/envs/ml-torch/bin/python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/ -q` | **PASS** | Exit `0`; 9/9 passed (passport, quarantined medical, 8-pos evaluator, recruitment, rights-gated trailer, 19-player HiGHS MILP top-3 `<5s`, exact simplex Monte Carlo, dynamic baseline diff, 10-man disadvantage, hierarchical venue shrinkage, undo/redo, stale-revision discard, temporal leakage). |
 | **New API v1 Routes (`scouting/*`, `tacticalmind/*`, `medical/restricted`)** | Bundled `lib/v1-api.test.ts` + `tsc --noEmit` + `next build --webpack` | **PASS** | Exit `0`; verified 9 providers (incl. fail-closed `wyscout`/`soccernet`), trailer `403`/`422`, medical `403`, optimize `422`, dynamic scenario baseline diff + 10-man penalty + stale `409`, Dixon-Coles `rho=-0.04` parity. |
+| **Next.js `16.5.3` security upgrade** | Applied `package.json` + `pnpm-lock.yaml` diff from `ae79b14`, `pnpm@10.30.1 install --frozen-lockfile` | **PASS** | Exit `0`; `next` and `@next/eslint-plugin-next` upgraded `16.4.3 -> 16.5.3`; `next build --webpack` exit `0` |
+| **Live Python-backed endpoints (`solve`, `evaluate`)** | `services/tacticalmind/cli_solve.py` + `app/api/v1/tacticalmind/solve/route.ts`, `services/scouting/cli_evaluate.py` + `app/api/v1/scouting/evaluate/route.ts` | **PASS** | Exit `0` via `lib/v1-api.test.ts` (`781.6 ms`); HiGHS MILP Top-3 distinct XIs + 2,000-trial Monte Carlo (`W+D+L=1.0`), infeasible `422`, 8-pos formula contributions + `insufficient_evidence` flags, invalid schema `400` |
+| **Interactive Web Workspaces (`/tacticalmind`, `/scouting`, `/live`)** | `app/{tacticalmind,scouting,live}/page.tsx`, `components/{tacticalmind,scouting,live,standread-next}/*`, `components/landing/landing-nav.tsx` | **PASS** | Built cleanly under Next.js `16.5.3`; explicitly labeled `SYNTHETIC LAB FIXTURE` / `TACTICAL_SIMULATION` / rights-gated |
+| **Headless Playwright E2E + Screenshots** | `node scripts/test-standread-next-browser.mjs` (via `/usr/bin/google-chrome` fallback) | **PASS** | Exit `0`; verified `/tacticalmind` (swap, 10-man xGA, HiGHS MILP Top-3), `/scouting` (formula eval, `INSUFFICIENT EVIDENCE`, trailer `403`, medical `403`), `/live` (WS `roomClockMs` sync, chat, `scam-link` `BLOCKED_CONTENT`, poll vote, rights `403`), `/play` (3D stadium mounted); saved 4 PNGs in `docs/standread-next/screenshots/` |
+| **G3 Blender `5.3.1` procedural textures & manifests** | `generate_assets.py` + `validate_and_export.py` + `--negative-test` | **PASS** | Exit `0` (negative control exit `2`); created `assets/textures/{T_PitchTurf_Striped,T_StandreadBall_Panels,T_Kit_Home}.png`, packed into `.blend`, embedded into `.fbx`/`.glb` |
+| **G3 UE `5.8.3` locomotion & floodlit map rebuild** | `StandreadPlayerActor.{h,cpp}`, `Build.sh`, `import_blender_assets.py` via `UnrealEditor-Cmd -NullRHI` | **PASS** | `Build.sh` exit `0` (`13.34 s`); `UnrealEditor-Cmd` exit `0`; updated `SM_StandreadBall`, `SM_StandreadArenaOne`, `SK_StandreadFootballer`, and `L_VerticalSlice_Training.umap` (`SkyAtmosphere`, `ExponentialHeightFog`, 4 corner `SpotLight`s). Note: UE 5.8 Interchange updated the 3 mesh `.uasset`s without emitting separate `T_*.uasset` texture packages. |
+| **Standalone Watch-Party WS CLI** | `node services/media/watch-party-server.mjs` | **PASS** | Listening on `ws://127.0.0.1:8788/watch-party`; `media.test.mjs` + live Playwright WS checks passed |
+| **Auth & Legacy Core Regression** | `lib/league/*.test.ts` (92/92), `lib/auth-{environment,factory}.test.ts` (14/14), `sim-host`/`media`/`provider-sdk` (5/5), `pytest` ML/Scouting/TacticalMind (9/9), `motionfield` (2/2) | **PASS** | Exit `0` across all suites (`git diff origin/codex/standread-m22-native-gates -- lib/league/` = `0` bytes) |
 
 ---
 
@@ -37,9 +45,9 @@
 
 | Asset ID | Triangles (LOD0) | FBX SHA-256 (prefix) | Manifest |
 | --- | --- | --- | --- |
-| `standread_ball_v1` | `320` | `8277aac3dfd2` | `assets/manifests/standread_ball_v1.json` |
-| `standread_footballer_v1` | `944` | `dfd697c56740` | `assets/manifests/standread_footballer_v1.json` |
-| `standread_arena_one_v1` | `1,538` | `13796498d475` | `assets/manifests/standread_arena_one_v1.json` |
+| `standread_ball_v1` | `320` | `f98370a861dc` | `assets/manifests/standread_ball_v1.json` |
+| `standread_footballer_v1` | `944` | `bb2c60fd259b` | `assets/manifests/standread_footballer_v1.json` |
+| `standread_arena_one_v1` | `1,538` | `64615cf0a772` | `assets/manifests/standread_arena_one_v1.json` |
 
 ---
 
@@ -50,7 +58,9 @@
 - **UE `5.8.3` interactive runtime & visual polish**: C++ modules compile/link cleanly, `AStandreadPlayerController` (WASD/Shift/Space/E/P/R/C 3 cameras) + `AStandreadStadiumActor` are compiled in, and all 3 Blender FBX assets are imported as `.uasset` files inside saved `Content/Maps/L_VerticalSlice_Training.umap`. Visual Lumen lighting tuning, Chaos Cloth, Pose Search DB population, and sustained 1080p/60 FPS GPU profiling remain next runtime steps.
 - **M2.2 numerical parity gate**: Remains **`UNRESOLVED`** (Node `v24.22.1` vs Chromium `156.0.8078.4` 1-ULP `Math.atan2` divergence at tick 1 → canonical diff at tick 336). No production math was altered.
 - **Commercial data / live media / billing**: Commercial adapters fail closed without keys/licenses; lawful stream catalog has zero fabricated video URLs; billing `POST /api/v1/entitlements` returns `501`.
-- **Next.js security advisory notice**: `next build` surfaced an advisory recommendation for upgrading Next.js (`next upgrade --agent=security --internal-nudge-id=0d5de9c4-715e-4f86-890f-787f4b1db21e`). **Not auto-applied** — pending explicit user decision.
+- **Next.js security advisory notice**: Resolved on `standread-next/g1-g2-vertical-slice` (`next` and `@next/eslint-plugin-next` upgraded from `16.4.3` to `16.5.3`, verified with `tsc --noEmit` and `next build --webpack`).
+- **UE 5.8 texture asset note**: Procedural PNG PBR textures (`T_PitchTurf_Striped.png`, `T_StandreadBall_Panels.png`, `T_Kit_Home.png`) are saved under `assets/textures/` and embedded in `.blend`/`.fbx`/`.glb`. Re-running `UnrealEditor-Cmd` updated the 3 mesh `.uasset` files and saved `L_VerticalSlice_Training.umap` with `SkyAtmosphere`, `ExponentialHeightFog`, and 4 corner floodlight `SpotLight`s, though UE 5.8 Interchange did not emit standalone `T_*.uasset` texture packages.
+- **Browser screenshots (`docs/standread-next/screenshots/`)**: `tacticalmind-1280.png`, `scouting-1280.png`, `live-1280.png`, `play-1280.png` (captured headless at `1280×800` via `/usr/bin/google-chrome`).
 - **Disk space after build**: **`144 GiB` free** on `/` (84% used — monitor closely before adding textures/DDC/Android SDK).
 - **Pre-existing external blockers still open**: MacBook unpublished feed/crawler branch (`GOV-01`), GitHub branch protection & Dependabot (`GOV-03`), expired local Vercel token / hosted Gate C (`GOV-04`), `ffmpeg` install (`GOV-05`).
 

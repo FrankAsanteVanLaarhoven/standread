@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
+import { pathToFileURL } from 'node:url'
 import { createWsParser, encodeWsFrame } from '../sim-host/server.mjs'
 
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
@@ -141,6 +142,24 @@ export function startWatchPartyServer(options = {}) {
         }),
       })
     })
+  })
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const port = Number(process.env.PORT ?? 8788)
+  const host = process.env.HOST ?? '127.0.0.1'
+  const roomId = process.env.ROOM_ID ?? 'room-tactical-1'
+  startWatchPartyServer({ port, host, roomId }).then((srv) => {
+    console.log(`Standread WatchPartyServer listening on ${srv.url} (room=${roomId})`)
+    const shutdown = async () => {
+      await srv.close()
+      process.exit(0)
+    }
+    process.on('SIGINT', shutdown)
+    process.on('SIGTERM', shutdown)
+  }).catch((err) => {
+    console.error('WatchPartyServer failed to start:', err)
+    process.exit(1)
   })
 }
 

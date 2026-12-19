@@ -31,5 +31,7 @@ private:
 
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UStaticMeshComponent> FallbackBodyMesh;
+
+    double StridePhase = 0.0;
 };
 
