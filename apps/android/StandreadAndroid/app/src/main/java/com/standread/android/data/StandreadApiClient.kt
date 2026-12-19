@@ -102,4 +102,15 @@ class StandreadApiClient(
         val json = JSONObject().put("provenance", provenance).put("commercialAnimationLicense", commercialAnimationLicense).put("athleteConsentRecorded", athleteConsentRecorded).put("split", split)
         return postJson("/api/v1/motionfield/evaluate", json.toString())
     }
+
+    suspend fun fetchPlayerDossier(playerId: String = "sr-sc-cb-1", compareWith: String? = null): String {
+        val q = if (compareWith != null) "&compareWith=$compareWith" else ""
+        return statusLine("/api/v1/players/dossier?playerId=$playerId$q")
+    }
+
+    suspend fun probeEnterpriseAudit(actorTenantId: String, resourceTenantId: String, role: String, resource: String, lawfulBasis: String? = null): Pair<Int, String> {
+        val json = JSONObject().put("actorTenantId", actorTenantId).put("resourceTenantId", resourceTenantId).put("role", role).put("resource", resource)
+        if (lawfulBasis != null) json.put("lawfulBasis", lawfulBasis)
+        return postJson("/api/v1/enterprise/audit", json.toString())
+    }
 }

@@ -129,4 +129,17 @@ public actor StandreadAPIClient {
             "provenance": provenance, "commercialAnimationLicense": commercialAnimationLicense, "athleteConsentRecorded": athleteConsentRecorded, "split": split,
         ])
     }
+
+    public func fetchPlayerDossier(playerId: String = "sr-sc-cb-1", compareWith: String? = nil) async -> String {
+        let q = compareWith.map { "&compareWith=\($0)" } ?? ""
+        return await getRawStatus("/api/v1/players/dossier?playerId=\(playerId)\(q)")
+    }
+
+    public func probeEnterpriseAudit(actorTenantId: String, resourceTenantId: String, role: String, resource: String, lawfulBasis: String? = nil) async throws -> (Int, Data) {
+        var payload: [String: Any] = [
+            "actorTenantId": actorTenantId, "resourceTenantId": resourceTenantId, "role": role, "resource": resource,
+        ]
+        if let basis = lawfulBasis { payload["lawfulBasis"] = basis }
+        return try await postJsonRaw("/api/v1/enterprise/audit", payload: payload)
+    }
 }

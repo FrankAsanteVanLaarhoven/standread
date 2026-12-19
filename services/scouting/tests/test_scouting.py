@@ -117,3 +117,34 @@ def test_director_valuation_uncertainty_amortization_and_shadow_squad():
     )
     assert over["acquisitionModel"]["withinBudget"] is False
 
+
+def test_player_passport_14_categories_and_dual_comparison():
+    from services.scouting.passport_engine import build_player_dossier
+
+    candidates = [
+        {
+            "player_id": "sr-sc-cb-1", "name": "Lab CB A", "club": "Club A", "position": "CB", "preferred_foot": "Left", "age": 21,
+            "league_code": "BEL-1", "league_strength_factor": 0.94, "minutes_played": 2400, "data_coverage": 0.92,
+            "estimated_value_gbp": 3_800_000, "tactical_fit": 0.89,
+            "raw_percentiles": {"defensive_positioning": 86, "aerial_ability": 84, "progressive_passing": 88, "recovery": 82, "tackling": 79},
+            "supporting_clip_ids": ["clip-a1"],
+        },
+        {
+            "player_id": "sr-sc-cb-2", "name": "Lab CB B", "club": "Club B", "position": "CB", "preferred_foot": "Right", "age": 24,
+            "league_code": "ESP-1", "league_strength_factor": 1.0, "minutes_played": 1800, "data_coverage": 0.85,
+            "estimated_value_gbp": 4_500_000, "tactical_fit": 0.80,
+            "raw_percentiles": {"defensive_positioning": 80, "aerial_ability": 74, "progressive_passing": 82, "recovery": 76, "tackling": 75},
+            "supporting_clip_ids": ["clip-b1"],
+        },
+    ]
+    res = build_player_dossier(candidates=candidates, player_id="sr-sc-cb-1", compare_with="sr-sc-cb-2")
+    assert res["passportCategoriesCount"] == 14
+    assert res["clinicalMedicalAccess"] == "QUARANTINED_HTTP_403"
+    pp = res["primary"]["passport"]
+    assert pp["player_id"] == "sr-plr-sc-cb-1"
+    assert pp["availability"]["status"] == "available"
+    assert pp["financial"]["valuationType"] == "MODEL_DERIVED_ESTIMATE_NOT_OBSERVED_MARKET_FACT"
+    assert set(res["primary"]["radarAxes"].keys()) == {"Technical", "Physical", "Defensive", "Tactical", "Attacking", "Consistency"}
+    assert res["comparison"] is not None
+    assert res["comparison"]["ageDelta"] == -3
+

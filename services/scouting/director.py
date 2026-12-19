@@ -173,3 +173,4 @@ def model_acquisition_and_shadow_squad(
         },
         "disclaimer": "Model-derived valuation bands and financial amortization are synthetic planning estimates — NOT observed transfer-market facts or club accounting advice.",
     }
+

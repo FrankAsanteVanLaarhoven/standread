@@ -74,3 +74,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'MOTIONFIELD_RUNTIME_ERROR', detail: err instanceof Error ? err.message : String(err) }, { status: 500 })
   }
 }
+

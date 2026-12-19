@@ -52,7 +52,7 @@ try {
   })
 
   // 1. TacticalMind Command Centre
-  console.log('1/7 Testing /tacticalmind ...')
+  console.log('1/9 Testing /tacticalmind ...')
   await page.goto(`${BASE_URL}/tacticalmind`, { waitUntil: 'networkidle' })
   await page.waitForSelector('[data-testid="projected-xg"]')
   const initialXg = Number(await page.textContent('[data-testid="projected-xg"]'))
@@ -102,7 +102,7 @@ try {
   console.log('   PASS /tacticalmind (swap, 10-man xGA, PvP matchup, distinct HiGHS MILP Top-3, save scenario)')
 
   // 2. Intelligence & Hypothesis Desk
-  console.log('2/7 Testing /intelligence ...')
+  console.log('2/9 Testing /intelligence ...')
   await page.goto(`${BASE_URL}/intelligence`, { waitUntil: 'networkidle' })
   await page.waitForSelector('[data-testid="forecast-results"]', { timeout: 10000 })
   await page.waitForSelector('[data-testid="scoreline-matrix"]', { timeout: 10000 })
@@ -118,7 +118,7 @@ try {
   console.log('   PASS /intelligence (Elo + Dixon-Coles 5x5, holdout calibration, hypothesis desk)')
 
   // 3. Scouting & Trailer Workbench
-  console.log('3/7 Testing /scouting ...')
+  console.log('3/9 Testing /scouting ...')
   await page.goto(`${BASE_URL}/scouting`, { waitUntil: 'networkidle' })
   await page.waitForSelector('[data-testid="scouting-results"]')
   await page.waitForSelector('[data-testid="insufficient-evidence-badge"]', { timeout: 10000 })
@@ -139,8 +139,22 @@ try {
   await assertNonEmptyPng(scShot)
   console.log('   PASS /scouting (formula eval, insufficient evidence, trailer 403, medical 403)')
 
-  // 4. Sporting Director Command Centre
-  console.log('4/7 Testing /director ...')
+  // 4. Global Player Passport & Radar
+  console.log('4/9 Testing /players ...')
+  await page.goto(`${BASE_URL}/players`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="radar-chart"]', { timeout: 10000 })
+  await page.waitForSelector('[data-testid="passport-grid"]', { timeout: 10000 })
+  await page.waitForSelector('[data-testid="comparison-delta-table"]', { timeout: 10000 })
+  const medBadge = await page.textContent('[data-testid="medical-quarantine-badge"]')
+  assert.ok(medBadge?.includes('403'), `Expected quarantined medical 403 badge, got: ${medBadge}`)
+  const plrShot = path.join(SHOT_DIR, 'players-1280.png')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: plrShot, fullPage: true })
+  await assertNonEmptyPng(plrShot)
+  console.log('   PASS /players (14-cat passport, 6-axis dual radar, medical quarantine)')
+
+  // 5. Sporting Director Command Centre
+  console.log('5/9 Testing /director ...')
   await page.goto(`${BASE_URL}/director`, { waitUntil: 'networkidle' })
   await page.waitForSelector('[data-testid="shadow-squad-table"]', { timeout: 10000 })
   await page.waitForSelector('[data-testid="acquisition-model"]', { timeout: 10000 })
@@ -154,8 +168,8 @@ try {
   await assertNonEmptyPng(dirShot)
   console.log('   PASS /director (8-role shadow squad, valuation band, committee queue)')
 
-  // 5. Simulation Telemetry & MotionField Studio
-  console.log('5/7 Testing /simulation ...')
+  // 6. Simulation Telemetry & MotionField Studio
+  console.log('6/9 Testing /simulation ...')
   await page.goto(`${BASE_URL}/simulation`, { waitUntil: 'networkidle' })
   await page.waitForFunction(() => document.querySelector('[data-testid="sim-ws-status"]')?.textContent?.trim() === 'connected', { timeout: 8000 })
   await page.click('[data-testid="mode-standread-football-m2.1-v3"]')
@@ -172,8 +186,22 @@ try {
   await assertNonEmptyPng(simShot)
   console.log('   PASS /simulation (WS live V3 22-player, FNV-1a hash, MotionField 200/403)')
 
-  // 6. Live Watch-Party Studio
-  console.log('6/7 Testing /live ...')
+  // 7. Enterprise Governance & Providers
+  console.log('7/9 Testing /enterprise ...')
+  await page.goto(`${BASE_URL}/enterprise`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('[data-testid="provider-registry"]', { timeout: 10000 })
+  await page.click('[data-testid="probe-cross-tenant-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="probe-result"]')?.textContent?.includes('TENANT_ISOLATION_VIOLATION'), { timeout: 5000 })
+  await page.click('[data-testid="probe-dir-ok-btn"]')
+  await page.waitForFunction(() => document.querySelector('[data-testid="probe-result"]')?.textContent?.includes('HTTP 200'), { timeout: 5000 })
+  const entShot = path.join(SHOT_DIR, 'enterprise-1280.png')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: entShot, fullPage: true })
+  await assertNonEmptyPng(entShot)
+  console.log('   PASS /enterprise (9 providers, cross-tenant 403, director 200, audit log)')
+
+  // 8. Live Watch-Party Studio
+  console.log('8/9 Testing /live ...')
   await page.goto(`${BASE_URL}/live`, { waitUntil: 'networkidle' })
   await page.waitForFunction(() => document.querySelector('[data-testid="ws-status"]')?.textContent?.trim() === 'connected', { timeout: 8000 })
   const clock1 = Number(await page.textContent('[data-testid="room-clock-ms"]'))
@@ -205,8 +233,8 @@ try {
   await assertNonEmptyPng(liveShot)
   console.log('   PASS /live (WS clock sync, chat, scam-link BLOCKED_CONTENT, poll, rights 403)')
 
-  // 7. Existing Play page
-  console.log('7/7 Testing /play ...')
+  // 9. Existing Play page
+  console.log('9/9 Testing /play ...')
   await page.goto(`${BASE_URL}/play`, { waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(1500)
   const playShot = path.join(SHOT_DIR, 'play-1280.png')
@@ -221,4 +249,4 @@ if (errors.length > 0) {
   console.error('BROWSER_E2E_ERRORS:\n' + errors.join('\n'))
   process.exit(1)
 }
-console.log('PASS: all 7 Standread Next workspaces verified via headless Playwright Chromium')
+console.log('PASS: all 9 Standread Next workspaces verified via headless Playwright Chromium')

@@ -291,6 +291,39 @@ paths:
           description: Missing commercial license or athlete consent
         "422":
           description: Synthetic dataset prohibited in ground-truth test split
+  /api/v1/players/dossier:
+    get:
+      operationId: getV1PlayerDossier
+      summary: 14-category Pydantic-validated PlayerPassport and 6-axis comparison radar
+      parameters:
+        - name: playerId
+          in: query
+          required: false
+          schema: { type: string }
+        - name: compareWith
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Full 14-category passport (clinical medical quarantined) and radar axes
+        "404":
+          description: Player not found
+  /api/v1/enterprise/audit:
+    get:
+      operationId: getV1EnterpriseAuditAndProviders
+      summary: 9-provider health registry, RBAC matrix, platform gates, and audit trail
+      responses:
+        "200":
+          description: Enterprise governance snapshot
+    post:
+      operationId: probeV1EnterprisePolicy
+      summary: Evaluate cross-tenant isolation and RBAC policy probe and append audit entry
+      responses:
+        "200":
+          description: Policy allow decision
+        "403":
+          description: Policy denied (tenant isolation, medical quarantine, or role restriction)
   /api/v1/medical/restricted:
     get:
       operationId: getV1RestrictedMedical

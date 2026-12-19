@@ -17,6 +17,8 @@ import { POST as postHypothesis } from '../app/api/v1/intelligence/hypothesis/ro
 import { POST as postDirectorModel } from '../app/api/v1/director/model/route.ts'
 import { GET as getDirectorDecisions, POST as postDirectorDecision, PATCH as patchDirectorDecision, DELETE as deleteDirectorDecision } from '../app/api/v1/director/decisions/route.ts'
 import { POST as postMotionField } from '../app/api/v1/motionfield/evaluate/route.ts'
+import { GET as getPlayerDossier } from '../app/api/v1/players/dossier/route.ts'
+import { GET as getEnterpriseAudit, POST as postEnterpriseAudit } from '../app/api/v1/enterprise/audit/route.ts'
 import { GET as getMedical } from '../app/api/v1/medical/restricted/route.ts'
 
 test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto v1 contract', async () => {
@@ -289,5 +291,38 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
     body: JSON.stringify({ provenance: 'SYNTHETIC', commercialAnimationLicense: false, athleteConsentRecorded: false, split: 'test' }),
   }))
   assert.equal(mfContam.status, 422)
+
+  // 14-category Player Passport & Comparison Radar
+  const dosOk = await getPlayerDossier(new Request('http://127.0.0.1:3210/api/v1/players/dossier?playerId=sr-sc-cb-1&compareWith=sr-sc-cb-2'))
+  assert.equal(dosOk.status, 200)
+  const dosBody = await dosOk.json()
+  assert.equal(dosBody.passportCategoriesCount, 14)
+  assert.equal(dosBody.clinicalMedicalAccess, 'QUARANTINED_HTTP_403')
+  assert.ok(dosBody.comparison && typeof dosBody.comparison.ratingDelta === 'number')
+  const dosMissing = await getPlayerDossier(new Request('http://127.0.0.1:3210/api/v1/players/dossier?playerId=does-not-exist'))
+  assert.equal(dosMissing.status, 404)
+
+  // Enterprise 9-provider registry, tenant isolation & RBAC audit log
+  const entGet = await getEnterpriseAudit()
+  assert.equal(entGet.status, 200)
+  const entGetBody = await entGet.json()
+  assert.equal(entGetBody.providers.length, 9)
+  assert.equal(entGetBody.platformGates.m22NativeParityGate, 'UNRESOLVED')
+
+  const entCross = await postEnterpriseAudit(new Request('http://127.0.0.1:3210/api/v1/enterprise/audit', {
+    method: 'POST',
+    body: JSON.stringify({ actorTenantId: 'club-a', resourceTenantId: 'club-b', role: 'sporting-director', resource: 'director_finance' }),
+  }))
+  assert.equal(entCross.status, 403)
+  const entMed = await postEnterpriseAudit(new Request('http://127.0.0.1:3210/api/v1/enterprise/audit', {
+    method: 'POST',
+    body: JSON.stringify({ actorTenantId: 'club-a', resourceTenantId: 'club-a', role: 'scout', resource: 'clinical_medical', lawfulBasis: 'explicit-consent' }),
+  }))
+  assert.equal(entMed.status, 403)
+  const entAllow = await postEnterpriseAudit(new Request('http://127.0.0.1:3210/api/v1/enterprise/audit', {
+    method: 'POST',
+    body: JSON.stringify({ actorTenantId: 'club-a', resourceTenantId: 'club-a', role: 'sporting-director', resource: 'director_finance' }),
+  }))
+  assert.equal(entAllow.status, 200)
 })
 

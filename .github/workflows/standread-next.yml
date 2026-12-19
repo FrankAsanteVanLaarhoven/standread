@@ -1,0 +1,68 @@
+name: Standread Next Verification
+
+on:
+  push:
+    branches:
+      - "standread-next/**"
+  pull_request:
+    branches:
+      - "standread-next/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node 22 and pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: npx --yes pnpm@10.30.1 install --frozen-lockfile
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test deps
+        run: pip install --quiet numpy scipy pydantic pytest
+
+      - name: Verify contracts and TypeScript
+        run: |
+          node packages/contracts/validate-contracts.mjs
+          ./node_modules/.bin/tsc --noEmit --incremental false
+
+      - name: Run Node/TS regression suites
+        run: >
+          node --experimental-strip-types --test
+          lib/league/*.test.ts
+          lib/auth-environment.test.ts
+          lib/auth-factory.test.ts
+          lib/enterprise-rbac.test.ts
+          services/sim-host/sim-host.test.mjs
+          services/media/media.test.mjs
+          packages/provider-sdk/provider-sdk.test.ts
+
+      - name: Run Python intelligence/scouting/forecasting tests
+        run: python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/
+
+      - name: Run disposable M1.1 Preview fixture build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          VERCEL_ENV: preview
+          VERCEL_URL: pr-1.example.test
+          VERCEL_PROJECT_PRODUCTION_URL: production.example.test
+          PREVIEW_BETTER_AUTH_SECRET: preview-only-public-ci-fixture-never-deploy
+          PREVIEW_DATABASE_URL: postgresql://preview_fixture:fixture_password@preview-db.example.test/pr1?sslmode=verify-full
+        run: ./node_modules/.bin/next build --webpack

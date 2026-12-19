@@ -27,11 +27,17 @@ export function LandingNav() {
           <Link href="/scouting" className="transition-colors hover:text-foreground">
             Scouting
           </Link>
+          <Link href="/players" className="transition-colors hover:text-foreground">
+            Players
+          </Link>
           <Link href="/director" className="transition-colors hover:text-foreground">
             Director
           </Link>
           <Link href="/simulation" className="transition-colors hover:text-foreground">
             Simulation
+          </Link>
+          <Link href="/enterprise" className="transition-colors hover:text-foreground">
+            Enterprise
           </Link>
           <Link href="/live" className="transition-colors hover:text-foreground">
             Live
