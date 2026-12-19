@@ -1,10 +1,8 @@
-import { execFile } from 'node:child_process'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { logPythonFailure, runPythonCli } from '@/lib/python-cli'
 
 export const dynamic = 'force-dynamic'
-
-const PYTHON_BIN = process.env.STANDREAD_PYTHON_BIN || '/home/favl/miniforge3/envs/ml-torch/bin/python'
 
 const forecastSchema = z.object({
   homeTeam: z.string().min(1).default('Northbridge Lab'),
@@ -16,32 +14,6 @@ const forecastSchema = z.object({
   awayDefense: z.number().min(0.3).max(3.5).default(1.15),
   rho: z.number().min(-0.25).max(0.25).default(-0.04),
 })
-
-function runPythonCli(scriptPath: string, inputObj: unknown): Promise<{ stdout: string; stderr: string; exitCode: number }> {
-  return new Promise((resolve, reject) => {
-    const child = execFile(
-      PYTHON_BIN,
-      [scriptPath],
-      { cwd: process.cwd(), timeout: 15_000, maxBuffer: 4 * 1024 * 1024 },
-      (error, stdout, stderr) => {
-        if (error) {
-          const code = typeof (error as NodeJS.ErrnoException).code === 'number'
-            ? Number((error as NodeJS.ErrnoException).code)
-            : (error as { code?: number | string }).code === 'ENOENT' ? -1 : 1
-          if (code === -1 || (error as { killed?: boolean }).killed) {
-            reject(error)
-            return
-          }
-          resolve({ stdout: String(stdout ?? ''), stderr: String(stderr ?? ''), exitCode: code })
-          return
-        }
-        resolve({ stdout: String(stdout ?? ''), stderr: String(stderr ?? ''), exitCode: 0 })
-      },
-    )
-    child.stdin?.write(JSON.stringify(inputObj))
-    child.stdin?.end()
-  })
-}
 
 export async function POST(request: Request) {
   let body: unknown
@@ -60,14 +32,16 @@ export async function POST(request: Request) {
     try {
       data = JSON.parse(stdout) as Record<string, unknown>
     } catch {
-      return NextResponse.json({ error: 'FORECAST_OUTPUT_PARSE_ERROR', stderr: stderr.slice(0, 400) }, { status: 500 })
+      logPythonFailure('intelligence/forecast', stderr || 'invalid json output')
+      return NextResponse.json({ error: 'FORECAST_OUTPUT_PARSE_ERROR' }, { status: 500 })
     }
     if (exitCode !== 0) {
       return NextResponse.json({ error: String(data.error ?? 'FORECAST_FAILED'), detail: data.detail }, { status: 400 })
     }
     return NextResponse.json(data)
   } catch (err) {
-    return NextResponse.json({ error: 'FORECAST_RUNTIME_ERROR', detail: err instanceof Error ? err.message : String(err) }, { status: 500 })
+    logPythonFailure('intelligence/forecast', err)
+    return NextResponse.json({ error: 'FORECAST_RUNTIME_ERROR' }, { status: 500 })
   }
 }
 

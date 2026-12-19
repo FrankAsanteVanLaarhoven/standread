@@ -231,16 +231,27 @@ paths:
     delete:
       operationId: deleteV1Scenario
       summary: Delete a saved scenario by ID
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: string }
       responses:
         "200":
           description: Scenario deleted
+        "400":
+          description: Missing or invalid scenario ID
+        "404":
+          description: Scenario not found
   /api/v1/intelligence/forecast:
     post:
       operationId: runV1IntelligenceForecast
       summary: Calibrated Elo & Dixon-Coles match forecast with temporal holdout calibration metrics
       responses:
         "200":
-          description: Forecasts, 5x5 scoreline probability matrix, and zero-leakage holdout metrics
+          description: Forecasts, 5x5 scoreline probability matrix, tail mass, and zero-leakage holdout metrics
+        "400":
+          description: Invalid forecast request
   /api/v1/intelligence/hypothesis:
     post:
       operationId: runV1TacticalHypothesis
@@ -248,6 +259,21 @@ paths:
       responses:
         "200":
           description: Structured observations, assumptions, simulation results, counterarguments, and uncertainty
+        "400":
+          description: Invalid hypothesis request
+        "422":
+          description: Infeasible squad constraints
+  /api/v1/coach/briefing:
+    post:
+      operationId: buildV1CoachBriefing
+      summary: Opposition preparation dossier, counter-XI, set-piece marking plan, sub triggers, and 180s tactical briefing script
+      responses:
+        "200":
+          description: Model-derived counterfactual opposition preparation briefing
+        "400":
+          description: Invalid coach briefing request
+        "422":
+          description: Infeasible squad constraints
   /api/v1/director/model:
     post:
       operationId: modelV1DirectorAcquisition
@@ -255,6 +281,10 @@ paths:
       responses:
         "200":
           description: Shadow squad (8 roles) and financial acquisition model
+        "400":
+          description: Invalid acquisition request
+        "404":
+          description: Target player not found
   /api/v1/director/decisions:
     get:
       operationId: listV1DirectorDecisions
@@ -268,18 +298,35 @@ paths:
       responses:
         "201":
           description: Decision created
+        "400":
+          description: Invalid decision payload
     patch:
       operationId: transitionV1DirectorDecision
-      summary: Transition recruitment committee decision status with immutable audit entry
+      summary: Transition recruitment committee decision status with bounded local audit entry
       responses:
         "200":
           description: Decision updated
+        "400":
+          description: Invalid transition payload
+        "404":
+          description: Decision not found
+        "409":
+          description: Invalid status transition from terminal REJECTED state
     delete:
       operationId: deleteV1DirectorDecision
       summary: Delete a synthetic lab decision record by ID
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: string }
       responses:
         "200":
           description: Decision deleted
+        "400":
+          description: Missing or invalid decision ID
+        "404":
+          description: Decision not found
   /api/v1/motionfield/evaluate:
     post:
       operationId: evaluateV1MotionFieldMetrics
@@ -307,23 +354,27 @@ paths:
       responses:
         "200":
           description: Full 14-category passport (clinical medical quarantined) and radar axes
+        "400":
+          description: Invalid dossier query parameters
         "404":
-          description: Player not found
+          description: Player or comparison player not found
   /api/v1/enterprise/audit:
     get:
       operationId: getV1EnterpriseAuditAndProviders
-      summary: 9-provider health registry, RBAC matrix, platform gates, and audit trail
+      summary: 9-provider health registry, RBAC matrix, platform gates, and bounded local audit trail
       responses:
         "200":
           description: Enterprise governance snapshot
     post:
       operationId: probeV1EnterprisePolicy
-      summary: Evaluate cross-tenant isolation and RBAC policy probe and append audit entry
+      summary: Evaluate cross-tenant isolation and RBAC policy probe and append bounded local audit entry
       responses:
         "200":
           description: Policy allow decision
+        "400":
+          description: Invalid policy probe payload
         "403":
-          description: Policy denied (tenant isolation, medical quarantine, or role restriction)
+          description: Policy denied (tenant isolation, blank identity, medical quarantine, or role restriction)
   /api/v1/vision/search:
     post:
       operationId: searchV1VisionActions
@@ -331,6 +382,8 @@ paths:
       responses:
         "200":
           description: Sync telemetry (p50/p95 <= 1.0s gate) and rights-cleared matched clips
+        "400":
+          description: Invalid vision search request
   /api/v1/medical/restricted:
     get:
       operationId: getV1RestrictedMedical

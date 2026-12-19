@@ -42,6 +42,10 @@ export function validateSimMessage(msg) {
     }
     return true
   }
+  if (msg.type === 'session_mode') {
+    if (!RULES.has(msg.rulesVersion)) throw new Error(`Unknown session_mode rulesVersion: ${msg.rulesVersion}`)
+    return true
+  }
   if (msg.type === 'telemetry_sample' || msg.type === 'error') return true
   throw new Error(`Unknown message type: ${msg.type}`)
 }
@@ -65,7 +69,18 @@ assert.ok(validateSimMessage({
   input: { x: 0.6, z: -0.8, sprint: true, shoot: false, passTargetId: null, selectId: null, pause: false, reset: false },
 }))
 
+assert.ok(validateSimMessage({
+  type: 'session_mode',
+  proto: 'standread.simproto/1',
+  rulesVersion: 'standread-football-m2.1-v3',
+}))
+
 // Negative controls
+assert.throws(() => validateSimMessage({
+  type: 'session_mode',
+  proto: 'standread.simproto/1',
+  rulesVersion: 'standread-invalid-v99',
+}), /Unknown session_mode rulesVersion/)
 assert.throws(() => validateSimMessage({
   type: 'state_snapshot', proto: 'standread.simproto/1', rulesVersion: 'standread-football-m1.3-v2',
   sessionId: 's', tick: 0, authorityHash: 'not-a-sha256-hash', provenance: 'synthetic-simulation',
@@ -85,16 +100,23 @@ assert.throws(() => validateSimMessage({
   input: { x: 1, z: 1, sprint: false, shoot: false, passTargetId: null, selectId: null, pause: false, reset: false },
 }), /unit idempotency band/)
 
-// OpenAPI & AsyncAPI completeness checks covering all 13 mobile screens
+// OpenAPI & AsyncAPI completeness checks covering all 13 mobile screens + all Standread Next v1 APIs
 const requiredPaths = [
   '/api/v1/home', '/api/fixtures', '/api/match/{id}', '/api/v1/forecasts',
   '/api/entity/{kind}/{id}', '/api/v1/media/streams', '/api/v1/rooms',
   '/api/v1/sim/session', '/api/v1/competitions', '/api/v1/notifications',
   '/api/auth/{all}', '/api/v1/entitlements', '/api/status',
-  '/api/v1/scouting/shortlist', '/api/v1/scouting/trailers',
-  '/api/v1/tacticalmind/optimize', '/api/v1/tacticalmind/scenario', '/api/v1/medical/restricted',
-  '/api/v1/scouting/shortlist', '/api/v1/scouting/trailers',
-  '/api/v1/tacticalmind/optimize', '/api/v1/tacticalmind/scenario', '/api/v1/medical/restricted',
+  '/api/v1/scouting/shortlist', '/api/v1/scouting/trailers', '/api/v1/scouting/evaluate',
+  '/api/v1/tacticalmind/optimize', '/api/v1/tacticalmind/scenario',
+  '/api/v1/tacticalmind/solve', '/api/v1/tacticalmind/matchups', '/api/v1/tacticalmind/scenarios',
+  '/api/v1/intelligence/forecast', '/api/v1/intelligence/hypothesis',
+  '/api/v1/coach/briefing',
+  '/api/v1/director/model', '/api/v1/director/decisions',
+  '/api/v1/motionfield/evaluate',
+  '/api/v1/players/dossier',
+  '/api/v1/enterprise/audit',
+  '/api/v1/vision/search',
+  '/api/v1/medical/restricted',
 ]
 for (const p of requiredPaths) assert.ok(openapi.includes(p), `Missing OpenAPI path: ${p}`)
 assert.ok(asyncapi.includes('simStream') && asyncapi.includes('watchPartyRoom'), 'Missing AsyncAPI channels')

@@ -118,4 +118,24 @@ class StandreadApiClient(
         val json = JSONObject().put("query", query).put("simulatedDriftMs", simulatedDriftMs)
         return postJson("/api/v1/vision/search", json.toString())
     }
+
+    suspend fun fetchCoachBriefing(
+        opponentName: String,
+        opponentFormation: String = "4-3-3",
+        pressingIntensity: Double = 0.72,
+        highLineHeight: Double = 0.70,
+        setPieceThreat: Double = 0.58,
+        formation: String = "4-3-3",
+        venue: String = "home",
+    ): Pair<Int, String> {
+        val json = JSONObject()
+            .put("opponentName", opponentName)
+            .put("opponentFormation", opponentFormation)
+            .put("pressingIntensity", pressingIntensity)
+            .put("highLineHeight", highLineHeight)
+            .put("setPieceThreat", setPieceThreat)
+            .put("formation", formation)
+            .put("venue", venue)
+        return postJson("/api/v1/coach/briefing", json.toString())
+    }
 }

@@ -71,5 +71,18 @@ test('enterprise RBAC enforces strict cross-tenant isolation, medical quarantine
     }).status,
     200,
   )
+
+  // Blank or whitespace-only identity/tenant fails closed
+  const blankTenant = evaluateAccessPolicy({
+    actorId: '   ',
+    actorTenantId: '   ',
+    resourceTenantId: '   ',
+    role: 'club-medical-officer',
+    resource: 'clinical_medical',
+    lawfulBasis: 'explicit-consent',
+  })
+  assert.equal(blankTenant.allowed, false)
+  assert.equal(blankTenant.status, 403)
+  assert.equal(blankTenant.reason, 'INVALID_TENANT_OR_ACTOR')
 })
 

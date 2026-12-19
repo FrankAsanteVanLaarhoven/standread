@@ -32,6 +32,9 @@ def main() -> int:
             annual_wage_cap_gbp=float(payload.get("annualWageCapGbp", 2_200_000.0)),
             contract_months_remaining=int(payload.get("contractMonthsRemaining", 24)),
         )
+    except KeyError as exc:
+        print(json.dumps({"error": "UNKNOWN_TARGET_PLAYER", "detail": str(exc)}))
+        return 4
     except Exception as exc:
         print(json.dumps({"error": "DIRECTOR_MODEL_FAILED", "detail": str(exc)}))
         return 2

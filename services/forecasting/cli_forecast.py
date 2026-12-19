@@ -63,22 +63,23 @@ def _outcome_index(hg: int, ag: int) -> int:
     return 0 if hg > ag else (1 if hg == ag else 2)
 
 
-def _scoreline_matrix(lam_h: float, lam_a: float, rho: float) -> tuple[list[list[float]], dict[str, object]]:
-    raw = [[0.0 for _ in range(5)] for _ in range(5)]
-    total = 0.0
+def _scoreline_matrix(lam_h: float, lam_a: float, rho: float) -> tuple[list[list[float]], dict[str, object], float]:
+    matrix: list[list[float]] = []
+    grid_sum = 0.0
     best = (0, 0, -1.0)
     for h in range(5):
         ph = _poisson_pmf(h, lam_h)
+        row: list[float] = []
         for a in range(5):
             pa = _poisson_pmf(a, lam_a)
             w = max(0.0, ph * pa * (_dixon_coles_tau(h, a, lam_h, lam_a, rho) if rho != 0.0 else 1.0))
-            raw[h][a] = w
-            total += w
+            row.append(round(w, 4))
+            grid_sum += w
             if w > best[2]:
                 best = (h, a, w)
-    norm = total if total > 0 else 1.0
-    matrix = [[round(v / norm, 4) for v in row] for row in raw]
-    return matrix, {"homeGoals": best[0], "awayGoals": best[1], "probability": round(best[2] / norm, 4)}
+        matrix.append(row)
+    tail_mass = round(max(0.0, 1.0 - grid_sum), 4)
+    return matrix, {"homeGoals": best[0], "awayGoals": best[1], "probability": round(best[2], 4)}, tail_mass
 
 
 def main() -> int:
@@ -116,6 +117,7 @@ def main() -> int:
     # Estimate simple attack/defense means strictly from train partition
     avg_hg = sum(m.home_goals for m in train) / max(1, len(train))
     avg_ag = sum(m.away_goals for m in train) / max(1, len(train))
+    avg_goals = max(0.25, 0.5 * (avg_hg + avg_ag))
     att: dict[str, list[float]] = {t: [] for t in SYNTHETIC_TEAMS}
     dfn: dict[str, list[float]] = {t: [] for t in SYNTHETIC_TEAMS}
     for m in train:
@@ -128,7 +130,7 @@ def main() -> int:
         vals = d.get(team, [])
         if not vals:
             return fallback
-        # Light shrinkage toward league mean
+        # Light shrinkage toward overall league goal mean
         return (sum(vals) + 2.0 * fallback) / (len(vals) + 2.0)
 
     for m in test:
@@ -138,8 +140,8 @@ def main() -> int:
         elo_ll.append(log_loss(pe, y))
         elo_rps.append(ranked_probability_score(pe, y))
 
-        lh = max(0.35, min(3.5, team_rate(att, m.home_team, avg_hg) * team_rate(dfn, m.away_team, avg_ag) / max(0.4, avg_ag) * 1.08))
-        la = max(0.35, min(3.5, team_rate(att, m.away_team, avg_ag) * team_rate(dfn, m.home_team, avg_hg) / max(0.4, avg_hg) * 0.92))
+        lh = max(0.25, min(3.5, (team_rate(att, m.home_team, avg_goals) * team_rate(dfn, m.away_team, avg_goals) / avg_goals) * 1.08))
+        la = max(0.25, min(3.5, (team_rate(att, m.away_team, avg_goals) * team_rate(dfn, m.home_team, avg_goals) / avg_goals) * 0.92))
         pd = predict_poisson_1x2(lh, la, rho=rho)
         dc_brier.append(brier_score(pd, y))
         dc_ll.append(log_loss(pd, y))
@@ -150,20 +152,20 @@ def main() -> int:
         uni_ll.append(log_loss(pu, y))
         uni_rps.append(ranked_probability_score(pu, y))
 
-    # Refit Elo on full 30-match history for the requested fixture preview
-    elo_full = EloModel()
+    # Refit Elo on full 30-match history BEFORE applying upcoming fixture venue adjustment
+    elo_full = EloModel(k_factor=24.0, home_advantage=65.0)
+    elo_full.fit(matches)
     if venue == "neutral":
         elo_full.home_advantage = 0.0
     elif venue == "away":
         elo_full.home_advantage = -65.0
-    elo_full.fit(matches)
     eh, ed, ea = elo_full.predict_probs(home_team, away_team)
 
     venue_mult = 1.12 if venue == "home" else (0.90 if venue == "away" else 1.00)
     lam_h = max(0.25, min(4.0, home_attack * (away_defense / 1.10) * venue_mult))
     lam_a = max(0.25, min(4.0, away_attack * (home_defense / 1.10) / max(0.80, venue_mult)))
     dh, dd, da = predict_poisson_1x2(lam_h, lam_a, rho=rho)
-    matrix, most_likely = _scoreline_matrix(lam_h, lam_a, rho)
+    matrix, most_likely, tail_mass_5plus = _scoreline_matrix(lam_h, lam_a, rho)
 
     def mean(xs: list[float]) -> float:
         return round(sum(xs) / max(1, len(xs)), 4)
@@ -188,6 +190,7 @@ def main() -> int:
             "lamAway": round(lam_a, 3),
             "rho": round(rho, 3),
             "scorelineMatrix": matrix,
+            "tailMass5Plus": tail_mass_5plus,
             "mostLikelyScoreline": most_likely,
         },
         "calibrationHoldout": {

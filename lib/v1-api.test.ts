@@ -14,6 +14,7 @@ import { GET as getSavedScenarios, POST as postSaveScenario, DELETE as deleteSav
 import { POST as postScenario } from '../app/api/v1/tacticalmind/scenario/route.ts'
 import { POST as postForecast } from '../app/api/v1/intelligence/forecast/route.ts'
 import { POST as postHypothesis } from '../app/api/v1/intelligence/hypothesis/route.ts'
+import { POST as postCoachBriefing } from '../app/api/v1/coach/briefing/route.ts'
 import { POST as postDirectorModel } from '../app/api/v1/director/model/route.ts'
 import { GET as getDirectorDecisions, POST as postDirectorDecision, PATCH as patchDirectorDecision, DELETE as deleteDirectorDecision } from '../app/api/v1/director/decisions/route.ts'
 import { POST as postMotionField } from '../app/api/v1/motionfield/evaluate/route.ts'
@@ -343,5 +344,82 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
   }))
   const visHighBody = await visHighJitter.json()
   assert.equal(visHighBody.syncTelemetry.passes1sP95Gate, false)
+
+  // STANDREAD Coach opposition briefing + A15 regression gates
+  const coachOk = await postCoachBriefing(new Request('http://127.0.0.1:3210/api/v1/coach/briefing', {
+    method: 'POST',
+    body: JSON.stringify({
+      opponentName: 'Harbour City Lab', opponentFormation: '4-3-3',
+      pressingIntensity: 0.80, highLineHeight: 0.78, setPieceThreat: 0.50,
+      formation: '4-3-3', venue: 'home',
+    }),
+  }))
+  assert.equal(coachOk.status, 200)
+  const coachBody = await coachOk.json()
+  assert.equal(coachBody.selectedStrategy, 'counterattacking')
+  assert.equal(coachBody.setPiecePlan.length, 6)
+  assert.equal(coachBody.briefingScript.length, 6)
+  assert.equal(coachBody.totalScriptDurationSec, 180)
+  const coachBad = await postCoachBriefing(new Request('http://127.0.0.1:3210/api/v1/coach/briefing', {
+    method: 'POST',
+    body: JSON.stringify({ highLineHeight: 2.5 }),
+  }))
+  assert.equal(coachBad.status, 400)
+
+  // A15 regression assertions
+  const dosBadCompare = await getPlayerDossier(new Request('http://127.0.0.1:3210/api/v1/players/dossier?playerId=sr-sc-cb-1&compareWith=does-not-exist'))
+  assert.equal(dosBadCompare.status, 404)
+  const dosEmptyId = await getPlayerDossier(new Request('http://127.0.0.1:3210/api/v1/players/dossier?playerId=%20%20'))
+  assert.equal(dosEmptyId.status, 400)
+
+  const muDup = await postTacticalMatchups(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/matchups', {
+    method: 'POST',
+    body: JSON.stringify({ formation: '4-3-3', venue: 'home', opponentStrength: 70, xiIds: Array(11).fill('sr-lab-gk-1') }),
+  }))
+  assert.equal(muDup.status, 400)
+  const muUnknown = await postTacticalMatchups(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/matchups', {
+    method: 'POST',
+    body: JSON.stringify({
+      formation: '4-3-3', venue: 'home', opponentStrength: 70,
+      xiIds: [...solveBody.solutions[0].assignments.slice(0, 10).map((a: { playerId: string }) => a.playerId), 'unknown-id-xyz'],
+    }),
+  }))
+  assert.equal(muUnknown.status, 400)
+
+  const dirUnknown = await postDirectorModel(new Request('http://127.0.0.1:3210/api/v1/director/model', {
+    method: 'POST',
+    body: JSON.stringify({ targetPlayerId: 'unknown-target-xyz' }),
+  }))
+  assert.equal(dirUnknown.status, 404)
+
+  const decRejCreate = await postDirectorDecision(new Request('http://127.0.0.1:3210/api/v1/director/decisions', {
+    method: 'POST',
+    body: JSON.stringify({ playerId: 'sr-sc-cb-1', name: 'Test Rej', position: 'CB', proposedFeeGbp: 2_000_000, annualBookCostGbp: 1_000_000 }),
+  }))
+  const decRejBody = await decRejCreate.json()
+  assert.equal((await patchDirectorDecision(new Request('http://127.0.0.1:3210/api/v1/director/decisions', {
+    method: 'PATCH', body: JSON.stringify({ id: decRejBody.decision.id, status: 'REJECTED' }),
+  }))).status, 200)
+  assert.equal((await patchDirectorDecision(new Request('http://127.0.0.1:3210/api/v1/director/decisions', {
+    method: 'PATCH', body: JSON.stringify({ id: decRejBody.decision.id, status: 'COMMITTEE_APPROVED' }),
+  }))).status, 409)
+  assert.equal((await deleteDirectorDecision(new Request(`http://127.0.0.1:3210/api/v1/director/decisions?id=${decRejBody.decision.id}`, { method: 'DELETE' }))).status, 200)
+
+  const entBlank = await postEnterpriseAudit(new Request('http://127.0.0.1:3210/api/v1/enterprise/audit', {
+    method: 'POST',
+    body: JSON.stringify({ actorId: '  ', actorTenantId: '  ', resourceTenantId: '  ', role: 'club-medical-officer', resource: 'clinical_medical', lawfulBasis: 'explicit-consent' }),
+  }))
+  assert.equal(entBlank.status, 400)
+
+  const scBadSimplex = await postSaveScenario(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/scenarios', {
+    method: 'POST',
+    body: JSON.stringify({
+      label: 'Bad Simplex', formation: '4-3-3', venue: 'home', mode: 'pre_match',
+      activePlayersCount: 11, opponentStrength: 70,
+      xiIds: solveBody.solutions[0].assignments.map((a: { playerId: string }) => a.playerId),
+      winProb: 1, drawProb: 1, lossProb: 1, projectedXg: 1.5, projectedXga: 1.0,
+    }),
+  }))
+  assert.equal(scBadSimplex.status, 400)
 })
 

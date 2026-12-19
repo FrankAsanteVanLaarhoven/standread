@@ -146,7 +146,9 @@ def build_player_dossier(
     primary = _build_single_dossier(by_id[player_id])
 
     comparison = None
-    if compare_with and compare_with in by_id:
+    if compare_with:
+        if compare_with not in by_id:
+            raise KeyError(f"UNKNOWN_COMPARE_PLAYER: {compare_with}")
         other = _build_single_dossier(by_id[compare_with])
         axis_deltas = {
             axis: round(float(primary["radarAxes"][axis]) - float(other["radarAxes"][axis]), 1)  # type: ignore[index]

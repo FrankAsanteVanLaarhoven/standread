@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "capturedAt": "2026-12-19T17:27:43Z",
+  "engine": "Unreal Engine 5.8.3",
+  "rhi": "Vulkan (-RenderOffScreen)",
+  "resolution": "1920x1080",
+  "renderTargetFormat": "RTF_RGBA8",
+  "warmupFrames": 5,
+  "measuredFrames": 60,
+  "playerCount": 22,
+  "actorCount": 46,
+  "gpu": {
+    "gpuName": "NVIDIA GeForce RTX 4080 SUPER",
+    "driverVersion": "580.178.04",
+    "vramTotal": "16376 MiB"
+  },
+  "timingsMs": {
+    "mean": 7.542,
+    "p50": 6.357,
+    "p95": 10.357,
+    "min": 5.26,
+    "max": 29.497
+  },
+  "impliedFpsFromMean": 132.59,
+  "passes60FpsBudget": true,
+  "caveat": "Measured via synchronous SceneCapture2D.capture_scene() + read_render_target_pixel() GPU flush/readback loop inside UnrealEditor-Cmd (includes single-pixel readback & editor overhead; excludes swapchain presentation, Chaos Cloth, and Lumen hardware ray tracing)."
+}

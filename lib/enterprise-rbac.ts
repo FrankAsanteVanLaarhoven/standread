@@ -60,6 +60,11 @@ export function evaluateAccessPolicy(req: AccessPolicyRequest): AccessDecisionRe
     resource: req.resource,
   }
 
+  // 0. Reject blank or whitespace-only identity/tenant identifiers.
+  if (!req.actorId?.trim() || !req.actorTenantId?.trim() || !req.resourceTenantId?.trim()) {
+    return { ...base, allowed: false, status: 403, reason: 'INVALID_TENANT_OR_ACTOR' }
+  }
+
   // 1. Strict multi-tenant isolation fails closed across ALL roles (including sporting-director).
   if (req.actorTenantId !== req.resourceTenantId) {
     return { ...base, allowed: false, status: 403, reason: 'TENANT_ISOLATION_VIOLATION' }

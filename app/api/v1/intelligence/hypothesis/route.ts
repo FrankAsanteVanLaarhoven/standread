@@ -1,11 +1,9 @@
-import { execFile } from 'node:child_process'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { logPythonFailure, runPythonCli } from '@/lib/python-cli'
 import { SYNTHETIC_LAB_SQUAD } from '@/lib/synthetic-lab'
 
 export const dynamic = 'force-dynamic'
-
-const PYTHON_BIN = process.env.STANDREAD_PYTHON_BIN || '/home/favl/miniforge3/envs/ml-torch/bin/python'
 
 const hypothesisSchema = z.object({
   questionType: z.enum(['formation_shift', 'venue_impact', 'high_line_vulnerability', 'striker_profile_swap']).default('formation_shift'),
@@ -28,32 +26,6 @@ const hypothesisSchema = z.object({
   seed: z.number().int().default(42),
 })
 
-function runPythonCli(scriptPath: string, inputObj: unknown): Promise<{ stdout: string; stderr: string; exitCode: number }> {
-  return new Promise((resolve, reject) => {
-    const child = execFile(
-      PYTHON_BIN,
-      [scriptPath],
-      { cwd: process.cwd(), timeout: 15_000, maxBuffer: 4 * 1024 * 1024 },
-      (error, stdout, stderr) => {
-        if (error) {
-          const code = typeof (error as NodeJS.ErrnoException).code === 'number'
-            ? Number((error as NodeJS.ErrnoException).code)
-            : (error as { code?: number | string }).code === 'ENOENT' ? -1 : 1
-          if (code === -1 || (error as { killed?: boolean }).killed) {
-            reject(error)
-            return
-          }
-          resolve({ stdout: String(stdout ?? ''), stderr: String(stderr ?? ''), exitCode: code })
-          return
-        }
-        resolve({ stdout: String(stdout ?? ''), stderr: String(stderr ?? ''), exitCode: 0 })
-      },
-    )
-    child.stdin?.write(JSON.stringify(inputObj))
-    child.stdin?.end()
-  })
-}
-
 export async function POST(request: Request) {
   let body: unknown
   try {
@@ -74,7 +46,8 @@ export async function POST(request: Request) {
     try {
       data = JSON.parse(stdout) as Record<string, unknown>
     } catch {
-      return NextResponse.json({ error: 'HYPOTHESIS_OUTPUT_PARSE_ERROR', stderr: stderr.slice(0, 400) }, { status: 500 })
+      logPythonFailure('intelligence/hypothesis', stderr || 'invalid json output')
+      return NextResponse.json({ error: 'HYPOTHESIS_OUTPUT_PARSE_ERROR' }, { status: 500 })
     }
     if (exitCode === 3) {
       return NextResponse.json({ error: 'INFEASIBLE_SQUAD_CONSTRAINTS', detail: data.detail }, { status: 422 })
@@ -84,7 +57,8 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(data)
   } catch (err) {
-    return NextResponse.json({ error: 'HYPOTHESIS_RUNTIME_ERROR', detail: err instanceof Error ? err.message : String(err) }, { status: 500 })
+    logPythonFailure('intelligence/hypothesis', err)
+    return NextResponse.json({ error: 'HYPOTHESIS_RUNTIME_ERROR' }, { status: 500 })
   }
 }
 

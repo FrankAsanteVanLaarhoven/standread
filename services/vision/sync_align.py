@@ -1,6 +1,7 @@
 """Linear offset + clock-drift video-event synchronization calibration and KPI gate."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -23,6 +24,17 @@ def calibrate_video_event_sync(
         raise ValueError("INSUFFICIENT_SYNC_ANCHORS: at least 2 monotonic anchors are required")
     if len(event_timestamps_s) != len(observed_video_timestamps_s) or len(event_timestamps_s) == 0:
         raise ValueError("INVALID_SYNC_SERIES: event and video timestamp lengths must match and be non-empty")
+
+    # Validate finite values before monotonicity check (NaN/Inf bypass <= comparisons)
+    for a in anchors:
+        if not (math.isfinite(a.event_ts_s) and math.isfinite(a.video_ts_s)):
+            raise ValueError("NON_FINITE_SYNC_ANCHOR")
+    for val in event_timestamps_s:
+        if not math.isfinite(val):
+            raise ValueError("NON_FINITE_EVENT_TIMESTAMP")
+    for val in observed_video_timestamps_s:
+        if not math.isfinite(val):
+            raise ValueError("NON_FINITE_VIDEO_TIMESTAMP")
 
     # Enforce strict monotonic anchor ordering
     for i in range(1, len(anchors)):
@@ -56,3 +68,4 @@ def calibrate_video_event_sync(
         "alignedVideoTimestampsS": [round(float(x), 3) for x in predicted_vid],
         "syncErrorsMs": [round(float(e * 1000.0), 1) for e in abs_err],
     }
+

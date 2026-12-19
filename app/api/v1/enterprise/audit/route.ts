@@ -14,12 +14,12 @@ const AUDIT_FILE = process.env.STANDREAD_ENTERPRISE_AUDIT_FILE || '/tmp/standrea
 const MAX_AUDIT = 40
 
 const probeSchema = z.object({
-  actorId: z.string().min(1).max(60).default('actor-lab-1'),
-  actorTenantId: z.string().min(1).max(60),
-  resourceTenantId: z.string().min(1).max(60),
+  actorId: z.string().trim().min(1).max(60).default('actor-lab-1'),
+  actorTenantId: z.string().trim().min(1).max(60),
+  resourceTenantId: z.string().trim().min(1).max(60),
   role: z.enum(['sporting-director', 'head-analyst', 'scout', 'club-medical-officer', 'creator-host', 'fan-free']),
   resource: z.enum(['tacticalmind', 'intelligence', 'scouting', 'director_finance', 'player_passport', 'clinical_medical', 'live_broadcast', 'enterprise_audit']),
-  lawfulBasis: z.string().nullable().optional(),
+  lawfulBasis: z.string().trim().max(60).nullable().optional(),
 })
 
 async function readAudit(): Promise<AccessDecisionRecord[]> {

@@ -35,8 +35,12 @@ public actor StandreadAPIClient {
         return try decoder.decode(T.self, from: data)
     }
 
-    private func getRawStatus(_ path: String) async -> String {
-        guard let url = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)?.url else {
+    private func getRawStatus(_ path: String, queryItems: [URLQueryItem] = []) async -> String {
+        guard var components = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false) else {
+            return "Invalid URL"
+        }
+        if !queryItems.isEmpty { components.queryItems = queryItems }
+        guard let url = components.url else {
             return "Invalid URL"
         }
         do {
@@ -131,8 +135,11 @@ public actor StandreadAPIClient {
     }
 
     public func fetchPlayerDossier(playerId: String = "sr-sc-cb-1", compareWith: String? = nil) async -> String {
-        let q = compareWith.map { "&compareWith=\($0)" } ?? ""
-        return await getRawStatus("/api/v1/players/dossier?playerId=\(playerId)\(q)")
+        var items = [URLQueryItem(name: "playerId", value: playerId)]
+        if let compareWith, !compareWith.isEmpty {
+            items.append(URLQueryItem(name: "compareWith", value: compareWith))
+        }
+        return await getRawStatus("/api/v1/players/dossier", queryItems: items)
     }
 
     public func probeEnterpriseAudit(actorTenantId: String, resourceTenantId: String, role: String, resource: String, lawfulBasis: String? = nil) async throws -> (Int, Data) {
@@ -146,6 +153,26 @@ public actor StandreadAPIClient {
     public func searchVisionActions(query: String, simulatedDriftMs: Double = 180.0) async throws -> (Int, Data) {
         try await postJsonRaw("/api/v1/vision/search", payload: [
             "query": query, "simulatedDriftMs": simulatedDriftMs,
+        ])
+    }
+
+    public func fetchCoachBriefing(
+        opponentName: String,
+        opponentFormation: String = "4-3-3",
+        pressingIntensity: Double = 0.72,
+        highLineHeight: Double = 0.70,
+        setPieceThreat: Double = 0.58,
+        formation: String = "4-3-3",
+        venue: String = "home"
+    ) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/coach/briefing", payload: [
+            "opponentName": opponentName,
+            "opponentFormation": opponentFormation,
+            "pressingIntensity": pressingIntensity,
+            "highLineHeight": highLineHeight,
+            "setPieceThreat": setPieceThreat,
+            "formation": formation,
+            "venue": venue,
         ])
     }
 }

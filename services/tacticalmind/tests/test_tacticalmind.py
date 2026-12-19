@@ -165,3 +165,141 @@ def test_dynamic_lineup_baseline_diff_red_card_venue_undo_redo_and_stale_guard()
     assert in_play.mode == "in_play"
     assert in_play.projected_xg < base_eval.projected_xg
     assert in_play.win_prob > in_play.loss_prob
+
+
+def test_optimizer_rejects_duplicate_ids_and_hypothesis_uses_venue_and_crn():
+    import json
+    import subprocess
+    import sys
+
+    squad = _sample_squad()
+    dup_squad = squad + [squad[0]]
+    with pytest.raises(ValueError, match="DUPLICATE_PLAYER_ID"):
+        optimize_starting_xi(squad=dup_squad, formation="4-3-3", strategy="best_overall", top_k=1)
+    with pytest.raises(ValueError, match="INFEASIBLE_SQUAD_CONSTRAINTS"):
+        optimize_starting_xi(squad=squad[:5], formation="4-3-3", strategy="best_overall", top_k=1)
+
+    squad_dicts = [
+        {
+            "player_id": p.player_id,
+            "age": p.age,
+            "positions": list(p.positions),
+            "available": p.available,
+            "eligible": p.eligible,
+            "tactical_suitability": p.tactical_suitability,
+            "matchup_advantage": p.matchup_advantage,
+            "collective_chemistry": p.collective_chemistry,
+            "form_readiness": p.form_readiness,
+            "workload_risk": p.workload_risk,
+        }
+        for p in squad
+    ]
+
+    def run_hyp(**kwargs) -> dict:
+        proc = subprocess.run(
+            [sys.executable, "services/tacticalmind/cli_hypothesis.py"],
+            input=json.dumps({**kwargs, "squad": squad_dicts}),
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        return json.loads(proc.stdout)
+
+    # Identical baseline and counterfactual MUST produce exact zero deltas via CRN
+    same = run_hyp(
+        questionType="formation_shift", fromFormation="4-3-3", toFormation="4-3-3",
+        venue="neutral", opponentStrength=72, strategy="best_overall", seed=42,
+    )
+    assert same["simulationResults"]["delta"]["deltaWinPp"] == 0.0
+    assert same["simulationResults"]["delta"]["deltaXg"] == 0.0
+    assert same["simulationResults"]["delta"]["deltaXga"] == 0.0
+
+    # Venue must affect formation_shift outcome consistently
+    h_res = run_hyp(
+        questionType="formation_shift", fromFormation="4-3-3", toFormation="3-5-2",
+        venue="home", opponentStrength=72, strategy="best_overall", seed=42,
+    )
+    a_res = run_hyp(
+        questionType="formation_shift", fromFormation="4-3-3", toFormation="3-5-2",
+        venue="away", opponentStrength=72, strategy="best_overall", seed=42,
+    )
+    assert h_res["simulationResults"]["baseline"]["winProb"] > a_res["simulationResults"]["baseline"]["winProb"]
+
+
+def test_coach_opposition_briefing_strategy_setpieces_and_180s_script():
+    import json
+    import subprocess
+    import sys
+
+    from services.tacticalmind.coach import build_opposition_briefing
+
+    squad_dicts = [
+        {
+            "player_id": p.player_id,
+            "name": f"Player {p.player_id}",
+            "shirt": idx + 1,
+            "age": p.age,
+            "positions": list(p.positions),
+            "available": p.available,
+            "eligible": p.eligible,
+            "tactical_suitability": p.tactical_suitability,
+            "matchup_advantage": p.matchup_advantage,
+            "collective_chemistry": p.collective_chemistry,
+            "form_readiness": p.form_readiness,
+            "workload_risk": p.workload_risk,
+            "attack": p.tactical_suitability,
+            "defense": p.collective_chemistry,
+            "midfield": p.tactical_suitability,
+            "pressing": p.form_readiness,
+            "goalkeeping": 82.0 if "GK" in p.positions else 20.0,
+        }
+        for idx, p in enumerate(_sample_squad())
+    ]
+
+    res = build_opposition_briefing(
+        opponent_id="opp-hp",
+        opponent_name="Harbour City Lab",
+        opponent_formation="4-3-3",
+        pressing_intensity=0.80,
+        high_line_height=0.78,
+        set_piece_threat=0.52,
+        venue="home",
+        formation="4-3-3",
+        squad_dicts=squad_dicts,
+        seed=42,
+    )
+    assert res["selectedStrategy"] == "counterattacking"
+    assert res["dataProvenance"] == "SYNTHETIC_LAB_FIXTURE"
+    assert res["epistemicClass"] == "MODEL_DERIVED_COUNTERFACTUAL"
+    xi_ids = [a["playerId"] for a in res["counterXI"]["assignments"]]
+    assert len(xi_ids) == 11 and len(set(xi_ids)) == 11
+    assert len(res["setPiecePlan"]) == 6
+    for sp in res["setPiecePlan"]:
+        assert 0.0 <= sp["aerialWinProb"] <= 1.0
+        assert 0.0 <= sp["concedeRiskProb"] <= 1.0
+    script = res["briefingScript"]
+    assert len(script) == 6
+    assert script[0]["startSec"] == 0 and script[-1]["endSec"] == 180
+    for i in range(1, len(script)):
+        assert script[i]["startSec"] == script[i - 1]["endSec"]
+
+    # CLI smoke test
+    proc = subprocess.run(
+        [sys.executable, "services/tacticalmind/cli_coach.py"],
+        input=json.dumps({
+            "opponentName": "Midlands Lab",
+            "opponentFormation": "4-4-2",
+            "pressingIntensity": 0.40,
+            "highLineHeight": 0.30,
+            "setPieceThreat": 0.85,
+            "formation": "4-3-3",
+            "venue": "away",
+            "squad": squad_dicts,
+        }),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    cli_out = json.loads(proc.stdout)
+    assert cli_out["selectedStrategy"] == "physical"
+    assert cli_out["totalScriptDurationSec"] == 180

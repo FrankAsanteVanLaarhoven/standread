@@ -7,12 +7,18 @@ from .evaluator import POSITION_WEIGHTS, evaluate_player_position
 
 
 def _age_multiplier(age: int) -> float:
-    # Smooth peak around 23-26 with youth upside and late-career taper
-    if age <= 21:
-        return 1.0 + (22 - age) * 0.04
-    if age <= 26:
+    # Monotonic peak curve: youth upside -> 22-26 peak -> late-career taper
+    if age <= 20:
+        return 1.08
+    if age == 21:
+        return 1.06
+    if age <= 25:
         return 1.05
-    return max(0.35, 1.05 - (age - 26) * 0.085)
+    if age <= 28:
+        return 1.00
+    if age <= 30:
+        return 0.88
+    return 0.72
 
 
 def _estimate_valuation_band(
@@ -58,6 +64,9 @@ def model_acquisition_and_shadow_squad(
         raise ValueError("contract_years must be between 1 and 7")
     if agent_fee_pct < 0.0 or agent_fee_pct > 25.0:
         raise ValueError("agent_fee_pct must be between 0 and 25")
+
+    if not candidates:
+        raise ValueError("EMPTY_CANDIDATES")
 
     # Evaluate every candidate using the canonical 8-role formula-traced evaluator
     evaluated: list[dict[str, object]] = []
@@ -132,8 +141,11 @@ def model_acquisition_and_shadow_squad(
         })
 
     # Select target for financial & valuation uncertainty modelling
-    target = next((e for e in evaluated if e["playerId"] == target_player_id), None)
-    if target is None:
+    if target_player_id is not None:
+        target = next((e for e in evaluated if e["playerId"] == target_player_id), None)
+        if target is None:
+            raise KeyError(f"UNKNOWN_TARGET_PLAYER: {target_player_id}")
+    else:
         target = evaluated[0]
 
     annual_wages_gbp = round(weekly_wage_gbp * 52.0, 0)

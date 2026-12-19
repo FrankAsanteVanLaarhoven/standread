@@ -117,6 +117,14 @@ def test_director_valuation_uncertainty_amortization_and_shadow_squad():
     )
     assert over["acquisitionModel"]["withinBudget"] is False
 
+    # A15 regression guards: empty pool, unknown target, monotonic age curve
+    from services.scouting.director import _age_multiplier
+    assert _age_multiplier(20) >= _age_multiplier(21) >= _age_multiplier(22) >= _age_multiplier(28) >= _age_multiplier(31)
+    with pytest.raises(ValueError, match="EMPTY_CANDIDATES"):
+        model_acquisition_and_shadow_squad(squad=squad, candidates=[])
+    with pytest.raises(KeyError, match="UNKNOWN_TARGET_PLAYER"):
+        model_acquisition_and_shadow_squad(squad=squad, candidates=candidates, target_player_id="missing-id")
+
 
 def test_player_passport_14_categories_and_dual_comparison():
     from services.scouting.passport_engine import build_player_dossier

@@ -1,6 +1,7 @@
 """Deterministic semantic football action index & fail-closed rights-aware retrieval."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -46,15 +47,15 @@ class IndexedActionClip:
 
 
 def encode_tactical_query(query_text: str, action_type: str | None = None) -> np.ndarray:
-    tokens = query_text.lower().replace("-", " ").replace("_", " ").split()
+    tokens = re.findall(r"[a-z0-9]+", query_text.lower())
     if action_type:
-        tokens.extend(action_type.lower().replace("-", " ").replace("_", " ").split())
+        tokens.extend(re.findall(r"[a-z0-9]+", action_type.lower()))
     vec = np.zeros(DIM, dtype=float)
     for i, term in enumerate(ACTION_VOCAB):
         for tok in tokens:
             if tok == term:
                 vec[i] += 2.0
-            elif term.startswith(tok) or tok.startswith(term):
+            elif len(tok) >= 3 and len(term) >= 3 and (term.startswith(tok) or tok.startswith(term)):
                 vec[i] += 1.0
     norm = float(np.linalg.norm(vec))
     if norm <= 1e-9:
@@ -79,6 +80,11 @@ def search_actions(
     aligned_timestamps_s: list[float] | None = None,
     sync_errors_ms: list[float] | None = None,
 ) -> dict[str, object]:
+    if aligned_timestamps_s is not None and len(aligned_timestamps_s) != len(clips):
+        raise ValueError("LENGTH_MISMATCH: aligned_timestamps_s must match len(clips)")
+    if sync_errors_ms is not None and len(sync_errors_ms) != len(clips):
+        raise ValueError("LENGTH_MISMATCH: sync_errors_ms must match len(clips)")
+
     q_vec = encode_tactical_query(query_text, action_type)
     results: list[dict[str, object]] = []
     rights_blocked_count = 0
@@ -126,3 +132,4 @@ def search_actions(
         "rightsBlockedCount": rights_blocked_count,
         "results": results,
     }
+

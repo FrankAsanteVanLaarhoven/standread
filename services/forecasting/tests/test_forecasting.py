@@ -42,3 +42,39 @@ def test_temporal_leakage_negative_control():
             [MatchRecord("dup", 20.0, "A", "B", 1, 0)],
         )
 
+
+def test_cli_forecast_elo_venue_isolation_and_scoreline_tail():
+    import json
+    import subprocess
+    import sys
+
+    def run(venue: str) -> dict:
+        proc = subprocess.run(
+            [sys.executable, "services/forecasting/cli_forecast.py"],
+            input=json.dumps({
+                "homeTeam": "Northbridge Lab",
+                "awayTeam": "Harbour City Lab",
+                "venue": venue,
+                "homeAttack": 1.6,
+                "homeDefense": 0.9,
+                "awayAttack": 1.3,
+                "awayDefense": 1.1,
+                "rho": -0.04,
+            }),
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        return json.loads(proc.stdout)
+
+    home_res = run("home")
+    away_res = run("away")
+    assert home_res["eloPrediction"]["homeRating"] == away_res["eloPrediction"]["homeRating"]
+    assert home_res["eloPrediction"]["awayRating"] == away_res["eloPrediction"]["awayRating"]
+    assert home_res["eloPrediction"]["winProb"] > away_res["eloPrediction"]["winProb"]
+
+    mat = home_res["dixonColesPrediction"]["scorelineMatrix"]
+    tail = home_res["dixonColesPrediction"]["tailMass5Plus"]
+    grid_sum = sum(sum(row) for row in mat)
+    assert abs((grid_sum + tail) - 1.0) < 0.01
+

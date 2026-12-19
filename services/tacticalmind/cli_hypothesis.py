@@ -45,11 +45,12 @@ def main() -> int:
     ]
 
     # Configure baseline vs counterfactual depending on questionType
+    venue_adj_map = {"home": -4.0, "neutral": 0.0, "away": 4.0}
+    venue_opp_adj = venue_adj_map.get(venue, 0.0)
     base_fmt, cf_fmt = from_fmt, to_fmt
-    base_opp, cf_opp = opp_strength, opp_strength
+    base_opp = max(20.0, min(100.0, opp_strength + venue_opp_adj))
+    cf_opp = max(20.0, min(100.0, opp_strength + venue_opp_adj))
     base_strat, cf_strat = "best_overall", strategy
-    venue_mult_base = 1.0
-    venue_mult_cf = 1.0
     prompt_text = ""
     hypothesis_text = ""
 
@@ -58,17 +59,16 @@ def main() -> int:
         hypothesis_text = f"Moving to {to_fmt} alters central density and striker pairing under the '{strategy}' objective."
     elif qtype == "venue_impact":
         cf_fmt = from_fmt
-        venue_mult_base = 1.08
-        venue_mult_cf = 0.92
-        base_opp = max(25.0, opp_strength - 5.0)
-        cf_opp = min(98.0, opp_strength + 5.0)
+        cf_strat = "best_overall"
+        base_opp = max(20.0, min(100.0, opp_strength + venue_adj_map["home"]))
+        cf_opp = max(20.0, min(100.0, opp_strength + venue_adj_map["away"]))
         prompt_text = f"How does switching from home to away affect our {from_fmt} against a {opp_strength:.0f}-rated opponent?"
         hypothesis_text = "Away travel/venue conditions compress attacking output and elevate defensive concession pressure."
     elif qtype == "high_line_vulnerability":
         base_strat = "possession"
         cf_strat = "counterattacking"
         cf_fmt = to_fmt
-        prompt_text = f"Which shape ({from_fmt} vs {to_fmt}) better mitigates high-line transition exposure against {opp_strength:.0f} strength?"
+        prompt_text = f"Which shape ({from_fmt} vs {to_fmt}) better mitigates high-line transition exposure ({venue}) against {opp_strength:.0f} strength?"
         hypothesis_text = "Prioritizing matchup advantage and transition speed improves expected xG without sacrificing defensive cover."
     else:  # striker_profile_swap
         base_strat = "best_overall"
@@ -84,12 +84,12 @@ def main() -> int:
         print(json.dumps({"error": "INFEASIBLE_SQUAD_CONSTRAINTS", "detail": str(exc)}))
         return 3
 
+    # Common Random Numbers (identical seed) ensures zero spurious variance for identical configs
     base_sim = simulate_match_monte_carlo(lineup=base_sols[0], opponent_strength=base_opp, n_trials=2000, seed=seed)
-    cf_sim = simulate_match_monte_carlo(lineup=cf_sols[0], opponent_strength=cf_opp, n_trials=2000, seed=seed + 7)
+    cf_sim = simulate_match_monte_carlo(lineup=cf_sols[0], opponent_strength=cf_opp, n_trials=2000, seed=seed)
 
-    # Apply explicit venue scaling solely when questionType == venue_impact so user sees honest effect
-    base_xg = round(float(base_sim["expected_xg"]) * venue_mult_base, 3)
-    cf_xg = round(float(cf_sim["expected_xg"]) * venue_mult_cf, 3)
+    base_xg = round(float(base_sim["expected_xg"]), 3)
+    cf_xg = round(float(cf_sim["expected_xg"]), 3)
     base_xga = round(float(base_sim["expected_xga"]), 3)
     cf_xga = round(float(cf_sim["expected_xga"]), 3)
 

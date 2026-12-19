@@ -8,20 +8,27 @@ export const dynamic = 'force-dynamic'
 const STORE_PATH = process.env.STANDREAD_SCENARIOS_FILE || '/tmp/standread-scenarios.json'
 const MAX_SCENARIOS = 20
 
-const savedScenarioSchema = z.object({
-  label: z.string().trim().min(1).max(80),
-  formation: z.enum(['4-3-3', '4-2-3-1', '3-5-2', '4-4-2']),
-  venue: z.enum(['home', 'away', 'neutral']),
-  mode: z.enum(['pre_match', 'in_play']).default('pre_match'),
-  activePlayersCount: z.number().int().min(7).max(11).default(11),
-  opponentStrength: z.number().min(20).max(100).default(70),
-  xiIds: z.array(z.string().min(1)).length(11),
-  winProb: z.number().min(0).max(1),
-  drawProb: z.number().min(0).max(1),
-  lossProb: z.number().min(0).max(1),
-  projectedXg: z.number().min(0),
-  projectedXga: z.number().min(0),
-})
+const savedScenarioSchema = z
+  .object({
+    label: z.string().trim().min(1).max(80),
+    formation: z.enum(['4-3-3', '4-2-3-1', '3-5-2', '4-4-2']),
+    venue: z.enum(['home', 'away', 'neutral']),
+    mode: z.enum(['pre_match', 'in_play']).default('pre_match'),
+    activePlayersCount: z.number().int().min(7).max(11).default(11),
+    opponentStrength: z.number().min(20).max(100).default(70),
+    xiIds: z.array(z.string().trim().min(1)).length(11),
+    winProb: z.number().min(0).max(1),
+    drawProb: z.number().min(0).max(1),
+    lossProb: z.number().min(0).max(1),
+    projectedXg: z.number().min(0),
+    projectedXga: z.number().min(0),
+  })
+  .refine(
+    (d) => Math.abs(d.winProb + d.drawProb + d.lossProb - 1) <= 1e-3,
+    { message: 'outcome probabilities must sum to 1' },
+  )
+
+const idQuerySchema = z.string().trim().min(1).max(80)
 
 export interface StoredScenario {
   id: string
@@ -91,10 +98,11 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request) {
   const url = new URL(request.url)
-  const id = url.searchParams.get('id')
-  if (!id) {
-    return NextResponse.json({ error: 'MISSING_SCENARIO_ID' }, { status: 400 })
+  const idParsed = idQuerySchema.safeParse(url.searchParams.get('id'))
+  if (!idParsed.success) {
+    return NextResponse.json({ error: 'INVALID_SCENARIO_ID' }, { status: 400 })
   }
+  const id = idParsed.data
   const current = await readStore()
   const updated = current.filter((s) => s.id !== id)
   if (updated.length === current.length) {

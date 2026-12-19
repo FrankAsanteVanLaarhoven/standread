@@ -21,11 +21,13 @@ const createSchema = z.object({
 })
 
 const patchSchema = z.object({
-  id: z.string().min(1),
+  id: z.string().trim().min(1).max(80),
   status: statusEnum,
   note: z.string().max(280).optional(),
-  actor: z.string().min(1).max(60).default('sporting-director-lab'),
+  actor: z.string().trim().min(1).max(60).default('sporting-director-lab'),
 })
+
+const idQuerySchema = z.string().trim().min(1).max(80)
 
 export interface AuditEntry {
   at: string
@@ -122,6 +124,12 @@ export async function PATCH(request: Request) {
   }
   const now = new Date().toISOString()
   const target = current[idx]
+  if (target.status === 'REJECTED' && parsed.data.status !== 'REJECTED') {
+    return NextResponse.json(
+      { error: 'INVALID_STATUS_TRANSITION', from: target.status, to: parsed.data.status },
+      { status: 409 },
+    )
+  }
   const updatedItem: CommitteeDecision = {
     ...target,
     status: parsed.data.status,
@@ -138,8 +146,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const id = new URL(request.url).searchParams.get('id')
-  if (!id) return NextResponse.json({ error: 'MISSING_DECISION_ID' }, { status: 400 })
+  const idParsed = idQuerySchema.safeParse(new URL(request.url).searchParams.get('id'))
+  if (!idParsed.success) return NextResponse.json({ error: 'INVALID_DECISION_ID' }, { status: 400 })
+  const id = idParsed.data
   const current = await readStore()
   const updated = current.filter((d) => d.id !== id)
   if (updated.length === current.length) return NextResponse.json({ error: 'DECISION_NOT_FOUND', id }, { status: 404 })

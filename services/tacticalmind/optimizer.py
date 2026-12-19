@@ -84,6 +84,10 @@ def optimize_starting_xi(
 
     t0 = time.perf_counter()
     slots = FORMATION_SLOTS[formation]
+    if len({p.player_id for p in squad}) != len(squad):
+        raise ValueError("DUPLICATE_PLAYER_ID")
+    if len(squad) < len(slots):
+        raise ValueError("INFEASIBLE_SQUAD_CONSTRAINTS")
     n_p = len(squad)
     n_s = len(slots)
     n_x = n_p * n_s
