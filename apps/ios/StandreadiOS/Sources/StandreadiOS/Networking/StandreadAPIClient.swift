@@ -35,6 +35,19 @@ public actor StandreadAPIClient {
         return try decoder.decode(T.self, from: data)
     }
 
+    private func getRawStatus(_ path: String) async -> String {
+        guard let url = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)?.url else {
+            return "Invalid URL"
+        }
+        do {
+            let (data, response) = try await session.data(from: url)
+            let code = (response as? HTTPURLResponse)?.statusCode ?? -1
+            return "HTTP \(code) (\(data.count) bytes)"
+        } catch {
+            return "Offline — connect backend at 127.0.0.1:3210"
+        }
+    }
+
     public func fetchHome() async throws -> HomePayload { try await get("/api/v1/home") }
     public func fetchForecasts(fixtureId: String? = nil) async throws -> ForecastPayload {
         let q = fixtureId.map { [URLQueryItem(name: "fixtureId", value: $0)] } ?? []
@@ -52,5 +65,9 @@ public actor StandreadAPIClient {
     public func fetchNotifications() async throws -> NotificationsPayload { try await get("/api/v1/notifications") }
     public func fetchEntitlements() async throws -> EntitlementsPayload { try await get("/api/v1/entitlements") }
     public func fetchSimSession() async throws -> SimSessionPayload { try await get("/api/v1/sim/session") }
+    public func fetchFixturesRaw() async -> String { await getRawStatus("/api/fixtures") }
+    public func fetchMatchRaw(id: String = "latest") async -> String { await getRawStatus("/api/match/\(id)") }
+    public func fetchPlayerRaw(id: String = "featured") async -> String { await getRawStatus("/api/entity/player/\(id)") }
+    public func fetchStatusRaw() async -> String { await getRawStatus("/api/status") }
+    public func fetchAuthSessionRaw() async -> String { await getRawStatus("/api/auth/get-session") }
 }
-

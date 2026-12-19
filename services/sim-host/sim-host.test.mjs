@@ -5,9 +5,11 @@ import {
   M13_RULES,
   M21_RULES,
   NEUTRAL_INPUT,
+  createSimulation,
+  normalizeInput,
   recordReplay,
-  replaySimulation,
   stateHash,
+  stepSimulation,
 } from '../../lib/league/simulation.ts'
 import { TRAINING_SETUP } from '../../lib/league/play-session.ts'
 import { createTeamSetup } from '../../lib/league/team-contract.ts'
@@ -38,31 +40,49 @@ async function connectWs(url) {
   }
 }
 
-test('SimHost streams V1 (m11-v1-replay.json), V2, and V3 with 100% FNV-1a parity over real WebSocket', async () => {
+function expectedTickHashes(replay) {
+  let s = createSimulation(replay.initialState.setup, replay.seed, replay.rulesVersion)
+  const hashes = [stateHash(s)]
+  for (const inp of replay.inputs) {
+    s = stepSimulation(s, normalizeInput(inp))
+    hashes.push(stateHash(s))
+  }
+  return hashes
+}
+
+async function assertReplayPerTickParity(client, replay, expectedPlayers) {
+  const expected = expectedTickHashes(replay)
+  client.send({ type: 'replay_load', proto: 'standread.simproto/1', replay })
+  let received = 0
+  let complete = null
+  while (!complete) {
+    const msg = await client.next()
+    if (msg.type === 'state_snapshot') {
+      assert.equal(msg.tick, received, `Tick mismatch at ${received}`)
+      assert.equal(msg.authorityHash, expected[received], `FNV-1a hash mismatch at tick ${received} for ${replay.rulesVersion}`)
+      assert.equal(msg.players.length, expectedPlayers)
+      received += 1
+    }
+    if (msg.type === 'replay_complete') complete = msg
+  }
+  assert.equal(received, expected.length)
+  assert.equal(complete.finalStateHash, expected[expected.length - 1])
+}
+
+test('SimHost streams V1 (m11-v1-replay.json), V2, and V3 with exact per-tick FNV-1a parity over real WebSocket', async () => {
   const srv = await startSimHost({ port: 0, enableLiveTick: false })
   const client = await connectWs(srv.url)
   try {
-    // Drain initial snapshot
     const init = await client.next()
     assert.equal(init.type, 'state_snapshot')
     assert.match(init.authorityHash, /^[0-9a-f]{8}$/)
 
-    // 1. V1 frozen 600-tick replay (fixture wraps { sourceCommit, replay })
+    // 1. V1 frozen 600-tick replay — EVERY tick verified (601 frames)
     const v1Fixture = JSON.parse(await readFile(new URL('../../lib/league/fixtures/m11-v1-replay.json', import.meta.url), 'utf8'))
     const v1 = v1Fixture.replay ?? v1Fixture
-    const expectedV1 = stateHash(replaySimulation(v1).state)
-    client.send({ type: 'replay_load', proto: 'standread.simproto/1', replay: v1 })
-    let v1Count = 0
-    let v1Complete = null
-    while (!v1Complete) {
-      const msg = await client.next()
-      if (msg.type === 'state_snapshot') v1Count += 1
-      if (msg.type === 'replay_complete') v1Complete = msg
-    }
-    assert.equal(v1Count, v1.inputs.length + 1)
-    assert.equal(v1Complete.finalStateHash, expectedV1)
+    await assertReplayPerTickParity(client, v1, v1.initialState.setup.players.length)
 
-    // 2. V2 (M1.3 5-player) 600-tick replay
+    // 2. V2 (M1.3 5-player) 600-tick replay — EVERY tick verified (601 frames)
     const v2Inputs = Array.from({ length: 600 }, (_, i) => ({
       ...NEUTRAL_INPUT,
       z: i < 180 ? -1 : 0,
@@ -70,27 +90,12 @@ test('SimHost streams V1 (m11-v1-replay.json), V2, and V3 with 100% FNV-1a parit
       passTargetId: i === 200 ? 'wing' : null,
     }))
     const v2 = recordReplay(TRAINING_SETUP, 334461, v2Inputs, M13_RULES)
-    client.send({ type: 'replay_load', proto: 'standread.simproto/1', replay: v2 })
-    let v2Complete = null
-    while (!v2Complete) {
-      const msg = await client.next()
-      if (msg.type === 'replay_complete') v2Complete = msg
-    }
-    assert.equal(v2Complete.finalStateHash, v2.finalStateHash)
+    await assertReplayPerTickParity(client, v2, 5)
 
-    // 3. V3 (M2.1 22-player) 120-tick replay
+    // 3. V3 (M2.1 22-player) 120-tick replay — EVERY tick verified (121 frames)
     const v3Inputs = Array.from({ length: 120 }, () => ({ ...NEUTRAL_INPUT, z: -0.5 }))
     const v3 = recordReplay(createTeamSetup('human'), 4242, v3Inputs, M21_RULES)
-    client.send({ type: 'replay_load', proto: 'standread.simproto/1', replay: v3 })
-    let v3Complete = null
-    let lastV3Snap = null
-    while (!v3Complete) {
-      const msg = await client.next()
-      if (msg.type === 'state_snapshot') lastV3Snap = msg
-      if (msg.type === 'replay_complete') v3Complete = msg
-    }
-    assert.equal(lastV3Snap.players.length, 22)
-    assert.equal(v3Complete.finalStateHash, v3.finalStateHash)
+    await assertReplayPerTickParity(client, v3, 22)
 
     // Negative controls
     client.send({ type: 'input_command', proto: 'standread.simproto/1', clientSeq: 1, input: { ...NEUTRAL_INPUT, x: 1, z: 1 } })

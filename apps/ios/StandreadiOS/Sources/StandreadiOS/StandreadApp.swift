@@ -8,20 +8,20 @@ public struct StandreadRootView: View {
     public var body: some View {
         TabView {
             HomeView(client: client).tabItem { Label("Home", systemImage: "house") }
-            MatchesView().tabItem { Label("Matches", systemImage: "sportscourt") }
+            MatchesView(client: client).tabItem { Label("Matches", systemImage: "sportscourt") }
             IntelligenceView(client: client).tabItem { Label("Intel", systemImage: "chart.xyaxis.line") }
             WatchView(client: client).tabItem { Label("Watch", systemImage: "play.tv") }
             NavigationStack {
                 List {
-                    NavigationLink("Match Centre") { MatchCentreView() }
-                    NavigationLink("Players") { PlayersView() }
+                    NavigationLink("Match Centre") { MatchCentreView(client: client) }
+                    NavigationLink("Players") { PlayersView(client: client) }
                     NavigationLink("Community") { CommunityView(client: client) }
                     NavigationLink("Play") { PlayView(client: client) }
-                    NavigationLink("Competitions") { CompetitionsView() }
-                    NavigationLink("Notifications") { NotificationsView() }
-                    NavigationLink("Profile") { ProfileView() }
+                    NavigationLink("Competitions") { CompetitionsView(client: client) }
+                    NavigationLink("Notifications") { NotificationsView(client: client) }
+                    NavigationLink("Profile") { ProfileView(client: client) }
                     NavigationLink("Membership") { MembershipView(client: client) }
-                    NavigationLink("Settings") { SettingsView() }
+                    NavigationLink("Settings") { SettingsView(client: client) }
                 }
                 .navigationTitle("Standread")
             }

@@ -24,6 +24,12 @@ public:
 
 private:
     UPROPERTY(VisibleAnywhere)
-    TObjectPtr<UStaticMeshComponent> BodyMesh;
+    TObjectPtr<USceneComponent> ActorRoot;
+
+    UPROPERTY(VisibleAnywhere)
+    TObjectPtr<USkeletalMeshComponent> SkeletalMesh;
+
+    UPROPERTY(VisibleAnywhere)
+    TObjectPtr<UStaticMeshComponent> FallbackBodyMesh;
 };
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// All 13 operational Standread Next screens bound to StandreadAPIClient contracts.
+/// All 13 operational Standread Next SwiftUI screens wired to StandreadAPIClient via live .task calls.
 public struct StandreadScreenCard: View {
     let title: String
     let subtitle: String
@@ -44,13 +44,25 @@ public struct HomeView: View {
 }
 
 public struct MatchesView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Matches", subtitle: "Bound to /api/fixtures (TheSportsDB/FPL)", badge: "Live Fixtures").padding() }
+    let client: StandreadAPIClient
+    @State private var status = "Loading /api/fixtures..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Matches", subtitle: status, badge: "Live Fixtures")
+            .padding()
+            .task { status = await client.fetchFixturesRaw() }
+    }
 }
 
 public struct MatchCentreView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Match Centre", subtitle: "Bound to /api/match/{id} & /api/tactical/{fixtureId}", badge: "Lineups & Events").padding() }
+    let client: StandreadAPIClient
+    @State private var status = "Loading /api/match/latest..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Match Centre", subtitle: status, badge: "Lineups & Events")
+            .padding()
+            .task { status = await client.fetchMatchRaw() }
+    }
 }
 
 public struct IntelligenceView: View {
@@ -65,8 +77,14 @@ public struct IntelligenceView: View {
 }
 
 public struct PlayersView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Players", subtitle: "Bound to /api/entity/player/{id} (5-layer dossier)", badge: "Scouting & DNA").padding() }
+    let client: StandreadAPIClient
+    @State private var status = "Loading /api/entity/player/featured..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Players", subtitle: status, badge: "Scouting & DNA")
+            .padding()
+            .task { status = await client.fetchPlayerRaw() }
+    }
 }
 
 public struct WatchView: View {
@@ -106,18 +124,36 @@ public struct PlayView: View {
 }
 
 public struct CompetitionsView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Competitions", subtitle: "Bound to /api/v1/competitions (Standread Arena)", badge: "G9 Planned").padding() }
+    let client: StandreadAPIClient
+    @State private var info = "Loading /api/v1/competitions..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Competitions", subtitle: info, badge: "Standread Arena")
+            .padding()
+            .task { info = (try? await client.fetchCompetitions()).map { "\($0.pillar): \($0.status)" } ?? "Unavailable" }
+    }
 }
 
 public struct NotificationsView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Notifications", subtitle: "APNs token registration & /api/v1/notifications", badge: "Alerts").padding() }
+    let client: StandreadAPIClient
+    @State private var info = "Loading /api/v1/notifications..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Notifications", subtitle: info, badge: "APNs Alerts")
+            .padding()
+            .task { info = (try? await client.fetchNotifications()).map { "Channels: \($0.channels.joined(separator: ", "))" } ?? "Unavailable" }
+    }
 }
 
 public struct ProfileView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Profile", subtitle: "Bound to /api/auth/* (Better Auth Keychain session)", badge: "Identity").padding() }
+    let client: StandreadAPIClient
+    @State private var info = "Loading /api/auth/get-session..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Profile", subtitle: info, badge: "Better Auth Identity")
+            .padding()
+            .task { info = await client.fetchAuthSessionRaw() }
+    }
 }
 
 public struct MembershipView: View {
@@ -132,7 +168,12 @@ public struct MembershipView: View {
 }
 
 public struct SettingsView: View {
-    public init() {}
-    public var body: some View { StandreadScreenCard(title: "Settings", subtitle: "Privacy, VoiceOver accessibility, Dynamic Type, GDPR controls", badge: "Security").padding() }
+    let client: StandreadAPIClient
+    @State private var info = "Checking /api/status..."
+    public init(client: StandreadAPIClient) { self.client = client }
+    public var body: some View {
+        StandreadScreenCard(title: "Settings", subtitle: info, badge: "Privacy & Security")
+            .padding()
+            .task { info = await client.fetchStatusRaw() }
+    }
 }
-

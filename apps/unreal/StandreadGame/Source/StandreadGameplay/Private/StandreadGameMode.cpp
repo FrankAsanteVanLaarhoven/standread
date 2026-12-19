@@ -1,6 +1,8 @@
 #include "StandreadGameMode.h"
 #include "StandreadBallActor.h"
 #include "StandreadPlayerActor.h"
+#include "StandreadPlayerController.h"
+#include "StandreadStadiumActor.h"
 #include "StandreadHUD.h"
 #include "StandreadSimBridgeSubsystem.h"
 #include "StandreadCoordTransform.h"
@@ -12,6 +14,7 @@ AStandreadGameMode::AStandreadGameMode()
 {
     PrimaryActorTick.bCanEverTick = true;
     HUDClass = AStandreadHUD::StaticClass();
+    PlayerControllerClass = AStandreadPlayerController::StaticClass();
 }
 
 void AStandreadGameMode::BeginPlay()
@@ -19,6 +22,7 @@ void AStandreadGameMode::BeginPlay()
     Super::BeginPlay();
     if (UWorld* World = GetWorld())
     {
+        World->SpawnActor<AStandreadStadiumActor>(FVector::ZeroVector, FRotator::ZeroRotator);
         BallActor = World->SpawnActor<AStandreadBallActor>(FVector::ZeroVector, FRotator::ZeroRotator);
     }
     if (UGameInstance* GI = GetGameInstance())

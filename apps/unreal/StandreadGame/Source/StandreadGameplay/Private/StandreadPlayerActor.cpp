@@ -1,21 +1,39 @@
 #include "StandreadPlayerActor.h"
 #include "StandreadCoordTransform.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "UObject/ConstructorHelpers.h"
 
 AStandreadPlayerActor::AStandreadPlayerActor()
 {
     PrimaryActorTick.bCanEverTick = false;
-    BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
-    RootComponent = BodyMesh;
-    BodyMesh->SetSimulatePhysics(false);
-    BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> CylObj(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-    if (CylObj.Succeeded())
+    ActorRoot = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+    RootComponent = ActorRoot;
+
+    SkeletalMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("SkeletalMesh"));
+    SkeletalMesh->SetupAttachment(ActorRoot);
+    SkeletalMesh->SetSimulatePhysics(false);
+    SkeletalMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+    static ConstructorHelpers::FObjectFinder<USkeletalMesh> SkelObj(TEXT("/Game/Standread/SK_StandreadFootballer.SK_StandreadFootballer"));
+    if (SkelObj.Succeeded())
     {
-        BodyMesh->SetStaticMesh(CylObj.Object);
-        BodyMesh->SetRelativeScale3D(FVector(0.55f, 0.55f, 1.80f));
-        BodyMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 90.0f));
+        SkeletalMesh->SetSkeletalMeshAsset(SkelObj.Object);
+    }
+    else
+    {
+        FallbackBodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FallbackBodyMesh"));
+        FallbackBodyMesh->SetupAttachment(ActorRoot);
+        FallbackBodyMesh->SetSimulatePhysics(false);
+        FallbackBodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        static ConstructorHelpers::FObjectFinder<UStaticMesh> CylObj(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+        if (CylObj.Succeeded())
+        {
+            FallbackBodyMesh->SetStaticMesh(CylObj.Object);
+            FallbackBodyMesh->SetRelativeScale3D(FVector(0.55f, 0.55f, 1.80f));
+            FallbackBodyMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 90.0f));
+        }
     }
 }
 
