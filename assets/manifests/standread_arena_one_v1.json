@@ -1,0 +1,26 @@
+{
+  "assetId": "standread_arena_one_v1",
+  "version": "1.0.0",
+  "author": "Frank Asante Van Laarhoven / Standread",
+  "sourceType": "original",
+  "license": "Standread Proprietary Original IP \u2014 All Rights Reserved",
+  "rightsScope": [
+    "desktop-game",
+    "mobile-game",
+    "web-viewer",
+    "broadcast-graphics"
+  ],
+  "exportToolVersion": "Blender 5.3.1",
+  "blendFile": "assets/blender/stadium_01/standread_arena_one_v1.blend",
+  "blendSha256": "44d5c7df2e5729ddf4b90969d63e72c4bd87a15a2b5aa67d9e0ede12d5d6b122",
+  "fbxFile": "assets/exports/SM_StandreadArenaOne.fbx",
+  "fbxSha256": "13796498d4753379ee4a0882c63edae39871d90de225f254fa1a18b752a7e8dd",
+  "glbFile": "assets/exports/SM_StandreadArenaOne.glb",
+  "glbSha256": "8c3aadf6c25584eeadfb017e4b568a29897cf70bf3e38f4ce31224e2794bdf5b",
+  "triangleCountLod0": 1538,
+  "triangleBudgetMax": 150000,
+  "collisionVerified": true,
+  "transformsApplied": true,
+  "uvVerified": true,
+  "reviewerApproval": "pending-human-art-review"
+}

@@ -2,7 +2,7 @@
   "platform": "One Standread Platform",
   "tagline": "Shared data and authority, platform-specific experiences",
   "surfaces": {
-    "mobile": "Expo · React Native · iOS & Android",
+    "mobile": "Native iOS (Swift · SwiftUI) & Native Android (Kotlin · Jetpack Compose)",
     "web": "Existing Next.js · React · Three.js",
     "contracts": "Shared Standread Domain Contracts (Fixture IDs · Player identity · Simulation replay · Evidence status · Entitlements)",
     "backend": "Authoritative Standread Backend (FastAPI · PostgreSQL · Licensed data ingestion · Match intelligence · Authentication)"

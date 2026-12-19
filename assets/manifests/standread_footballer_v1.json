@@ -1,0 +1,26 @@
+{
+  "assetId": "standread_footballer_v1",
+  "version": "1.0.0",
+  "author": "Frank Asante Van Laarhoven / Standread",
+  "sourceType": "original",
+  "license": "Standread Proprietary Original IP \u2014 All Rights Reserved",
+  "rightsScope": [
+    "desktop-game",
+    "mobile-game",
+    "web-viewer",
+    "broadcast-graphics"
+  ],
+  "exportToolVersion": "Blender 5.3.1",
+  "blendFile": "assets/blender/characters/standread_footballer_v1.blend",
+  "blendSha256": "d10b4da3d87a29552448ff762c3526fedacd59807df9f7df5cc3810871543f9f",
+  "fbxFile": "assets/exports/SK_StandreadFootballer.fbx",
+  "fbxSha256": "dfd697c567409f47610ae690161088a4d690c835dcf3d64591190134766d4b1f",
+  "glbFile": "assets/exports/SK_StandreadFootballer.glb",
+  "glbSha256": "7cf1ccfa7b54fbc0bec862d99c0091609e60ead241d4a7da133c97361a087264",
+  "triangleCountLod0": 944,
+  "triangleBudgetMax": 55000,
+  "collisionVerified": true,
+  "transformsApplied": true,
+  "uvVerified": true,
+  "reviewerApproval": "pending-human-art-review"
+}

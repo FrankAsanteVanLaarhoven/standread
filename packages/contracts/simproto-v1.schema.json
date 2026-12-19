@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standread.com/contracts/simproto-v1.schema.json",
+  "title": "Standread SimProto v1",
+  "description": "Versioned presentation-bridge protocol between the authoritative Standread 60 Hz deterministic simulation and Unreal Engine 5.8.3 (or companion visualizers). Renderers never adjudicate physics or rules.",
+  "oneOf": [
+    { "$ref": "#/$defs/stateSnapshot" },
+    { "$ref": "#/$defs/inputCommand" },
+    { "$ref": "#/$defs/replayLoad" },
+    { "$ref": "#/$defs/replayComplete" },
+    { "$ref": "#/$defs/ping" },
+    { "$ref": "#/$defs/pong" },
+    { "$ref": "#/$defs/telemetrySample" },
+    { "$ref": "#/$defs/errorFrame" }
+  ],
+  "$defs": {
+    "rulesVersion": {
+      "type": "string",
+      "enum": [
+        "standread-football-m1.1-v1",
+        "standread-football-m1.3-v2",
+        "standread-football-m2.1-v3"
+      ]
+    },
+    "fnv1aHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}$",
+      "description": "32-bit FNV-1a canonical JSON fingerprint emitted by lib/league/simulation.ts stateHash()"
+    },
+    "stateSnapshot": {
+      "type": "object",
+      "required": ["type", "proto", "rulesVersion", "sessionId", "tick", "authorityHash", "provenance", "ball", "players"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "state_snapshot" },
+        "proto": { "const": "standread.simproto/1" },
+        "rulesVersion": { "$ref": "#/$defs/rulesVersion" },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "tick": { "type": "integer", "minimum": 0 },
+        "authorityHash": { "$ref": "#/$defs/fnv1aHash" },
+        "provenance": { "const": "synthetic-simulation" },
+        "paused": { "type": "boolean" },
+        "holder": {
+          "type": ["object", "null"],
+          "required": ["side", "id"],
+          "additionalProperties": false,
+          "properties": {
+            "side": { "enum": ["home", "away"] },
+            "id": { "type": "string", "minLength": 1, "maxLength": 128 }
+          }
+        },
+        "ball": {
+          "type": "object",
+          "required": ["x", "y", "z"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number", "minimum": 0 },
+            "z": { "type": "number" },
+            "vx": { "type": "number" },
+            "vy": { "type": "number" },
+            "vz": { "type": "number" },
+            "spinX": { "type": "number" },
+            "spinY": { "type": "number" },
+            "spinZ": { "type": "number" }
+          }
+        },
+        "players": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 22,
+          "items": {
+            "type": "object",
+            "required": ["id", "side", "x", "z", "vx", "vz", "yaw"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+              "side": { "enum": ["home", "away"] },
+              "role": { "enum": ["GK", "D", "M", "F"] },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "vx": { "type": "number" },
+              "vz": { "type": "number" },
+              "yaw": { "type": "number" },
+              "actionState": { "type": "string" },
+              "kickPhase": { "type": "number", "minimum": 0, "maximum": 1 },
+              "stamina": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tick", "kind", "playerId"],
+            "additionalProperties": false,
+            "properties": {
+              "tick": { "type": "integer", "minimum": 0 },
+              "kind": { "enum": ["pass", "shoot", "possession", "pause", "resume", "reset", "kick-start", "contact", "collision"] },
+              "playerId": { "type": ["string", "null"] },
+              "targetId": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "inputCommand": {
+      "type": "object",
+      "required": ["type", "proto", "clientSeq", "input"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "input_command" },
+        "proto": { "const": "standread.simproto/1" },
+        "clientSeq": { "type": "integer", "minimum": 0 },
+        "targetTick": { "type": "integer", "minimum": 0 },
+        "stepNow": { "type": "boolean" },
+        "input": {
+          "type": "object",
+          "required": ["x", "z", "sprint", "shoot", "passTargetId", "selectId", "pause", "reset"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number", "minimum": -1, "maximum": 1 },
+            "z": { "type": "number", "minimum": -1, "maximum": 1 },
+            "sprint": { "type": "boolean" },
+            "shoot": { "type": "boolean" },
+            "passTargetId": { "type": ["string", "null"] },
+            "selectId": { "type": ["string", "null"] },
+            "pause": { "type": "boolean" },
+            "reset": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "replayLoad": {
+      "type": "object",
+      "required": ["type", "proto", "replay"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "replay_load" },
+        "proto": { "const": "standread.simproto/1" },
+        "replay": {
+          "type": "object",
+          "required": ["rulesVersion", "provenance", "seed", "initialState", "initialStateHash", "inputs", "finalStateHash", "trajectoryHash"],
+          "properties": {
+            "rulesVersion": { "$ref": "#/$defs/rulesVersion" },
+            "provenance": { "const": "synthetic-simulation" },
+            "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+            "initialStateHash": { "$ref": "#/$defs/fnv1aHash" },
+            "finalStateHash": { "$ref": "#/$defs/fnv1aHash" },
+            "trajectoryHash": { "$ref": "#/$defs/fnv1aHash" }
+          }
+        }
+      }
+    },
+    "replayComplete": {
+      "type": "object",
+      "required": ["type", "proto", "sessionId", "ticks", "finalStateHash"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "replay_complete" },
+        "proto": { "const": "standread.simproto/1" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "ticks": { "type": "integer", "minimum": 0 },
+        "finalStateHash": { "$ref": "#/$defs/fnv1aHash" }
+      }
+    },
+    "ping": {
+      "type": "object",
+      "required": ["type", "proto"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "ping" },
+        "proto": { "const": "standread.simproto/1" },
+        "t": { "type": "number" }
+      }
+    },
+    "pong": {
+      "type": "object",
+      "required": ["type", "proto", "t", "tick"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "pong" },
+        "proto": { "const": "standread.simproto/1" },
+        "t": { "type": "number" },
+        "tick": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "telemetrySample": {
+      "type": "object",
+      "required": ["type", "proto", "sessionId", "tick", "simStepMs", "renderFrameMs"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "telemetry_sample" },
+        "proto": { "const": "standread.simproto/1" },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "tick": { "type": "integer", "minimum": 0 },
+        "simStepMs": { "type": "number", "minimum": 0 },
+        "transportRttMs": { "type": "number", "minimum": 0 },
+        "renderFrameMs": { "type": "number", "minimum": 0 },
+        "interpolationAlpha": { "type": "number", "minimum": 0, "maximum": 1 },
+        "footToBallErrorCm": { "type": "number", "minimum": 0 },
+        "droppedSnapshots": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "errorFrame": {
+      "type": "object",
+      "required": ["type", "proto", "code", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "error" },
+        "proto": { "const": "standread.simproto/1" },
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
+

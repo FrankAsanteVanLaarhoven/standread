@@ -27,3 +27,26 @@ node_modules
 .next/
 .DS_Store
 tsconfig.tsbuildinfo
+
+# Unreal Engine 5 build outputs & caches
+apps/unreal/**/Binaries/
+apps/unreal/**/Intermediate/
+apps/unreal/**/Saved/
+apps/unreal/**/DerivedDataCache/
+apps/unreal/**/*.sln
+apps/unreal/**/*.xcworkspace
+
+# Python & ML artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+motionfield/datasets/raw/
+motionfield/checkpoints/
+assets/blender/**/*.blend1
+
+# Mobile build outputs
+apps/android/.gradle/
+apps/android/**/build/
+apps/android/local.properties
+apps/ios/**/.build/
+apps/ios/**/DerivedData/

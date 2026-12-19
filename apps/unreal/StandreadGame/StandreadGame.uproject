@@ -1,0 +1,31 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "Standread Next — Unreal Engine 5.8.3 presentation vertical slice driven by authoritative SimProto v1",
+  "Modules": [
+    {
+      "Name": "StandreadSimBridge",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "StandreadUI",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "StandreadGameplay",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "ControlRig", "Enabled": true },
+    { "Name": "IKRig", "Enabled": true },
+    { "Name": "PoseSearch", "Enabled": true },
+    { "Name": "MotionWarping", "Enabled": true }
+  ]
+}
+

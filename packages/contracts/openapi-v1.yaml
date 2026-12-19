@@ -1,0 +1,168 @@
+openapi: 3.1.0
+info:
+  title: Standread Next Platform API
+  version: 1.0.0
+  description: >
+    Canonical contract shared by Web (Next.js), Native iOS (SwiftUI),
+    Native Android (Kotlin/Jetpack Compose), and Unreal Engine 5.8.3 clients.
+    Every intelligence payload carries explicit provenance (OBSERVED | DERIVED | MODELLED | HYPOTHESIS | SYNTHETIC).
+servers:
+  - url: http://127.0.0.1:3210
+    description: Local development
+  - url: https://standread.com
+    description: Production (read-only contract reference)
+paths:
+  /api/status:
+    get:
+      operationId: getPlatformStatus
+      summary: Service & provider health status
+      responses:
+        "200":
+          description: Health payload
+  /api/fixtures:
+    get:
+      operationId: listFixtures
+      summary: Fixtures and live scores
+      responses:
+        "200":
+          description: Fixture list
+  /api/match/{id}:
+    get:
+      operationId: getMatchDetail
+      summary: Match centre dossier, timeline, stats
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Match detail
+  /api/entity/{kind}/{id}:
+    get:
+      operationId: getEntityDossier
+      summary: Player/club/official dossier with provenance
+      parameters:
+        - name: kind
+          in: path
+          required: true
+          schema: { type: string }
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Entity dossier
+  /api/tactical/{fixtureId}:
+    get:
+      operationId: getTacticalView
+      summary: Tactical board state for fixture
+      parameters:
+        - name: fixtureId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Tactical state
+  /api/v1/home:
+    get:
+      operationId: getV1Home
+      summary: Personalized dashboard aggregating live fixtures, news, and platform status
+      responses:
+        "200":
+          description: Home feed with explicit provenance metadata
+  /api/v1/forecasts:
+    get:
+      operationId: getV1Forecasts
+      summary: Calibrated match forecasts (MODELLED with uncertainty)
+      parameters:
+        - name: fixtureId
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Forecast list or fixture forecast
+  /api/v1/media/streams:
+    get:
+      operationId: listV1MediaStreams
+      summary: Lawful creator streams & authorized content (fail-closed rights enforcement)
+      parameters:
+        - name: territory
+          in: query
+          required: false
+          schema: { type: string }
+        - name: streamId
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Authorized stream descriptors only (no unauthorized match video)
+        "403":
+          description: Fail-closed rights/territory/entitlement denial (zero playback URL returned)
+  /api/v1/rooms:
+    get:
+      operationId: listV1WatchPartyRooms
+      summary: Public and authorized synchronized watch-party rooms
+      responses:
+        "200":
+          description: Room directory and WebSocket endpoint metadata
+  /api/v1/competitions:
+    get:
+      operationId: listV1Competitions
+      summary: Standread Arena competitions and tournaments
+      responses:
+        "200":
+          description: Competition metadata
+  /api/v1/notifications:
+    get:
+      operationId: listV1Notifications
+      summary: Authenticated notification preferences and feed metadata
+      responses:
+        "200":
+          description: Notification state
+  /api/v1/entitlements:
+    get:
+      operationId: getV1Entitlements
+      summary: Current user tier entitlements (read-only)
+      responses:
+        "200":
+          description: Entitlement state; billing remains disabled until G10/G11 gate
+    post:
+      operationId: createV1Purchase
+      summary: Payment/subscription checkout (explicitly gated)
+      responses:
+        "501":
+          description: Billing disabled pending separate G10/G11 security and compliance approval
+  /api/v1/sim/session:
+    get:
+      operationId: getV1SimSessionContract
+      summary: SimProto v1 WebSocket connection metadata and supported rules versions
+      responses:
+        "200":
+          description: Simulation session contract
+  /api/auth/{all}:
+    get:
+      operationId: authGet
+      parameters:
+        - name: all
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Better Auth handler
+    post:
+      operationId: authPost
+      parameters:
+        - name: all
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Better Auth handler
+

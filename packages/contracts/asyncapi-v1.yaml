@@ -1,0 +1,48 @@
+asyncapi: 3.0.0
+info:
+  title: Standread Next Real-Time Event Contracts
+  version: 1.0.0
+  description: >
+    Real-time WebSocket channels for SimProto v1 (UE5 / Web authoritative simulation bridge)
+    and Standread Live (synchronized watch-party clock, moderated chat, polls, kill-switch).
+servers:
+  simHostLocal:
+    host: 127.0.0.1:8787
+    pathname: /sim
+    protocol: ws
+  watchPartyLocal:
+    host: 127.0.0.1:8788
+    pathname: /watch-party
+    protocol: ws
+channels:
+  simStream:
+    address: /sim
+    messages:
+      stateSnapshot:
+        description: 60 Hz authoritative state snapshot with 8-char FNV-1a authorityHash
+      inputCommand:
+        description: Quantized client input command matching SimulationInput
+      replayLoad:
+        description: Verified canonical JSON replay request
+      replayComplete:
+        description: Terminal replay confirmation carrying tick count and finalStateHash
+      ping:
+        description: Client latency probe
+      pong:
+        description: Server latency probe echo with current authoritative tick
+      telemetrySample:
+        description: Client latency, frame-time, and foot-to-ball contact telemetry
+      errorFrame:
+        description: Explicit validation or disconnect error frame
+  watchPartyRoom:
+    address: /watch-party
+    messages:
+      clockSync:
+        description: Authoritative roomClockMs, mediaTimeMs, and eventSeq (p95 <= 500 ms target)
+      chatMessage:
+        description: Moderated, rate-limited fan chat message
+      pollVote:
+        description: Match-related interactive poll vote
+      rightsRevoked:
+        description: Fail-closed instant kill-switch disconnecting unauthorized sessions
+

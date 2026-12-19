@@ -1,0 +1,26 @@
+{
+  "assetId": "standread_ball_v1",
+  "version": "1.0.0",
+  "author": "Frank Asante Van Laarhoven / Standread",
+  "sourceType": "original",
+  "license": "Standread Proprietary Original IP \u2014 All Rights Reserved",
+  "rightsScope": [
+    "desktop-game",
+    "mobile-game",
+    "web-viewer",
+    "broadcast-graphics"
+  ],
+  "exportToolVersion": "Blender 5.3.1",
+  "blendFile": "assets/blender/props/standread_ball_v1.blend",
+  "blendSha256": "2101696a828b0c91fb51c497412dcc71b7efebd89bb6c043b3e3fc803c282d00",
+  "fbxFile": "assets/exports/SM_StandreadBall.fbx",
+  "fbxSha256": "8277aac3dfd2d701401f52a0cf66ee752021e612cfcd132bc722c12892d8e3bf",
+  "glbFile": "assets/exports/SM_StandreadBall.glb",
+  "glbSha256": "e26bb802a0df4594a763556944d25ecaa372cf251024e4ae3ecd66454e17229f",
+  "triangleCountLod0": 320,
+  "triangleBudgetMax": 4000,
+  "collisionVerified": true,
+  "transformsApplied": true,
+  "uvVerified": true,
+  "reviewerApproval": "pending-human-art-review"
+}

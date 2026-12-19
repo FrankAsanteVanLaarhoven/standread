@@ -1,0 +1,90 @@
+#include "StandreadGameMode.h"
+#include "StandreadBallActor.h"
+#include "StandreadPlayerActor.h"
+#include "StandreadHUD.h"
+#include "StandreadSimBridgeSubsystem.h"
+#include "StandreadCoordTransform.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+
+AStandreadGameMode::AStandreadGameMode()
+{
+    PrimaryActorTick.bCanEverTick = true;
+    HUDClass = AStandreadHUD::StaticClass();
+}
+
+void AStandreadGameMode::BeginPlay()
+{
+    Super::BeginPlay();
+    if (UWorld* World = GetWorld())
+    {
+        BallActor = World->SpawnActor<AStandreadBallActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+    }
+    if (UGameInstance* GI = GetGameInstance())
+    {
+        if (UStandreadSimBridgeSubsystem* Bridge = GI->GetSubsystem<UStandreadSimBridgeSubsystem>())
+        {
+            Bridge->Connect(TEXT("ws://127.0.0.1:8787/sim"));
+        }
+    }
+}
+
+void AStandreadGameMode::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    UGameInstance* GI = GetGameInstance();
+    UStandreadSimBridgeSubsystem* Bridge = GI ? GI->GetSubsystem<UStandreadSimBridgeSubsystem>() : nullptr;
+    if (!Bridge) return;
+
+    FStandreadSnapshot Prev, Next;
+    float Alpha = 1.0f;
+    if (!Bridge->GetInterpolatedSnapshot(1.0 / 60.0, Prev, Next, Alpha)) return;
+
+    if (BallActor)
+    {
+        const double BX = FMath::Lerp(Prev.Ball.X, Next.Ball.X, Alpha);
+        const double BY = FMath::Lerp(Prev.Ball.Y, Next.Ball.Y, Alpha);
+        const double BZ = FMath::Lerp(Prev.Ball.Z, Next.Ball.Z, Alpha);
+        BallActor->ApplyAuthoritativeState(BX, BY, BZ);
+    }
+
+    UWorld* World = GetWorld();
+    if (!World) return;
+
+    for (const FStandreadPlayerState& PState : Next.Players)
+    {
+        TObjectPtr<AStandreadPlayerActor>* Found = PlayerActors.Find(PState.Id);
+        AStandreadPlayerActor* Actor = Found ? Found->Get() : nullptr;
+        if (!Actor)
+        {
+            Actor = World->SpawnActor<AStandreadPlayerActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+            PlayerActors.Add(PState.Id, Actor);
+        }
+        if (Actor) Actor->ApplyAuthoritativeState(PState);
+    }
+
+    // Measure live foot-to-ball contact error on authoritative contact events
+    if (BallActor && Next.Events.Num() > 0)
+    {
+        for (const FStandreadSimEvent& Ev : Next.Events)
+        {
+            if (Ev.Kind == TEXT("contact"))
+            {
+                if (TObjectPtr<AStandreadPlayerActor>* Found = PlayerActors.Find(Ev.PlayerId))
+                {
+                    const double DistCm = FVector::Dist((*Found)->GetFootSocketWorldLocation(), BallActor->GetActorLocation());
+                    const double ErrorCm = FMath::Abs(DistCm - StandreadCoord::BallRadiusCm);
+                    if (APlayerController* PC = World->GetFirstPlayerController())
+                    {
+                        if (AStandreadHUD* HUD = Cast<AStandreadHUD>(PC->GetHUD()))
+                        {
+                            HUD->LastFootToBallErrorCm = ErrorCm;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
