@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "provenance": "original-standread-blender-5.3.1",
+  "sourceBlend": "assets/blender/characters/standread_footballer_v1.blend",
+  "armatureName": "SK_StandreadFootballer_Armature",
+  "skeletonBones": 23,
+  "fps": 30,
+  "clipCount": 4,
+  "clips": [
+    {
+      "name": "AS_Standread_Idle",
+      "file": "assets/exports/animations/AS_Standread_Idle.fbx",
+      "sha256": "1d07cf48445bfa5267c560a463960148a154b0b5bfb2885ef7c14123f790d7f2",
+      "sizeBytes": 151164,
+      "frames": 60,
+      "durationSec": 2.0,
+      "category": "idle"
+    },
+    {
+      "name": "AS_Standread_Jog",
+      "file": "assets/exports/animations/AS_Standread_Jog.fbx",
+      "sha256": "a7636161c40d31cb7d4586a9e31a4781a5305cea1f0ada0936d029e261e5da1c",
+      "sizeBytes": 147964,
+      "frames": 30,
+      "durationSec": 1.0,
+      "category": "locomotion_jog"
+    },
+    {
+      "name": "AS_Standread_Sprint",
+      "file": "assets/exports/animations/AS_Standread_Sprint.fbx",
+      "sha256": "3df8de10ef1a42d798e3fdf143902ff853685bd855aa5d1e9bcc3d06bfc46718",
+      "sizeBytes": 147452,
+      "frames": 24,
+      "durationSec": 0.8,
+      "category": "locomotion_sprint"
+    },
+    {
+      "name": "AS_Standread_Kick",
+      "file": "assets/exports/animations/AS_Standread_Kick.fbx",
+      "sha256": "e8b763d7409eef21cf4249e406aecdbd1a7113c3b05e1c3ddc0e3ae90eeb2c9a",
+      "sizeBytes": 148636,
+      "frames": 30,
+      "durationSec": 1.0,
+      "category": "action_kick"
+    }
+  ]
+}

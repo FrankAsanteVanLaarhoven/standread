@@ -5,6 +5,8 @@
 #include "SimProtoTypes.h"
 #include "StandreadPlayerActor.generated.h"
 
+class UAnimSequence;
+
 /**
  * Presentation-only footballer actor driven solely by SimProto v1 snapshots.
  * Uses verified handedness-inverted yaw: UE.Yaw = -RadiansToDegrees(Sim.yaw).
@@ -17,6 +19,7 @@ class STANDREADGAMEPLAY_API AStandreadPlayerActor : public AActor
 public:
     AStandreadPlayerActor();
     void ApplyAuthoritativeState(const FStandreadPlayerState& State);
+    void TriggerKickPresentation();
     FVector GetFootSocketWorldLocation() const;
 
     UPROPERTY(BlueprintReadOnly) FString ActorId;
@@ -31,6 +34,12 @@ private:
 
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UStaticMeshComponent> FallbackBodyMesh;
+
+    UPROPERTY() TObjectPtr<UAnimSequence> AnimIdle;
+    UPROPERTY() TObjectPtr<UAnimSequence> AnimJog;
+    UPROPERTY() TObjectPtr<UAnimSequence> AnimSprint;
+    UPROPERTY() TObjectPtr<UAnimSequence> AnimKick;
+    UPROPERTY() TObjectPtr<UAnimSequence> ActiveAnim;
 
     double StridePhase = 0.0;
 };

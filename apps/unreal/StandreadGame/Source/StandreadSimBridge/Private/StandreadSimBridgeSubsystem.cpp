@@ -47,7 +47,11 @@ void UStandreadSimBridgeSubsystem::Connect(const FString& Url)
         else if (SimProtoCodec::DecodeSnapshotJson(Message, Snap, Err))
         {
             Snap.ReceivedTimeSeconds = FPlatformTime::Seconds();
-            PreviousSnapshot = bHasSnapshot ? LatestSnapshot : Snap;
+            // Never interpolate across rules-version switches or backward tick resets.
+            const bool bResetHistory = !bHasSnapshot
+                || Snap.RulesVersion != LatestSnapshot.RulesVersion
+                || Snap.Tick < LatestSnapshot.Tick;
+            PreviousSnapshot = bResetHistory ? Snap : LatestSnapshot;
             LatestSnapshot = MoveTemp(Snap);
             bHasSnapshot = true;
             ++SnapshotCount;

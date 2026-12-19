@@ -188,3 +188,11 @@ export function createProviderRegistry(): FootballProvider[] {
     createUnconfiguredCommercialAdapter('soccernet', 'SOCCERNET_RESEARCH_TOKEN', 'research', { spatialTracking: true }),
   ]
 }
+
+export {
+  createCommercialAdapters,
+  type CommercialFootballAdapter,
+  type NormalizedFixture,
+  type NormalizedPlayerStat,
+  type NormalizeOptions,
+} from './adapters/commercial-adapters.ts'

@@ -10,6 +10,7 @@ public class StandreadGameplay : ModuleRules
             "CoreUObject",
             "Engine",
             "InputCore",
+            "PoseSearch",
             "StandreadSimBridge",
             "StandreadUI"
         });

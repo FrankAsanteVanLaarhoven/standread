@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "capturedAt": "2026-12-19T17:55:05Z",
+  "engine": "Unreal Engine 5.8.3",
+  "rhi": "Vulkan (-RenderOffScreen)",
+  "resolution": "1920x1080",
+  "renderTargetFormat": "RTF_RGBA8",
+  "mode": "live-simhost-v3-22-player-animated",
+  "simHostUrl": "ws://127.0.0.1:8787/sim",
+  "rulesVersion": "standread-football-m2.1-v3",
+  "startTick": 0,
+  "endTick": 59,
+  "startAuthorityHash": "5c3ab0cc",
+  "endAuthorityHash": "01362b99",
+  "playerCount": 22,
+  "ballDisplacementMeters": 2.927,
+  "maxPlayerDisplacementMeters": 3.113,
+  "warmupFrames": 5,
+  "measuredFrames": 60,
+  "gpu": {
+    "gpuName": "NVIDIA GeForce RTX 4080 SUPER",
+    "driverVersion": "580.178.04",
+    "vramTotal": "16376 MiB"
+  },
+  "timingsMs": {
+    "mean": 8.702,
+    "p50": 6.711,
+    "p95": 27.655,
+    "min": 5.603,
+    "max": 29.259
+  },
+  "impliedFpsFromMean": 114.92,
+  "passes60FpsBudget": false,
+  "caveat": "Measured with live 22-player SimHost trajectory updates and per-frame UAnimSequence pose evaluation via synchronous SceneCapture2D.capture_scene() + read_render_target_pixel() inside UnrealEditor-Cmd (includes single-pixel readback & editor overhead; excludes swapchain presentation, Chaos Cloth, and Lumen hardware ray tracing)."
+}

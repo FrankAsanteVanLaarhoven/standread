@@ -90,6 +90,7 @@ void AStandreadGameMode::Tick(float DeltaSeconds)
             {
                 if (TObjectPtr<AStandreadPlayerActor>* Found = PlayerActors.Find(Ev.PlayerId))
                 {
+                    (*Found)->TriggerKickPresentation();
                     const double DistCm = FVector::Dist((*Found)->GetFootSocketWorldLocation(), BallActor->GetActorLocation());
                     const double ErrorCm = FMath::Abs(DistCm - StandreadCoord::BallRadiusCm);
                     if (APlayerController* PC = World->GetFirstPlayerController())

@@ -11,6 +11,8 @@
 #include "StandreadSimBridgeSubsystem.h"
 #include "StandreadCoordTransform.h"
 #include "SimProtoTypes.h"
+#include "PoseSearch/PoseSearchDatabase.h"
+#include "PoseSearch/PoseSearchSchema.h"
 #include <cmath>
 
 #if WITH_AUTOMATION_TESTS
@@ -78,6 +80,15 @@ bool FStandreadCodecAndContractsTest::RunTest(const FString& /*Parameters*/)
 
     const FString BadRules = GoodSnap.Replace(TEXT("standread-football-m1.3-v2"), TEXT("standread-invalid-v99"));
     TestFalse(TEXT("Unsupported snapshot rulesVersion rejected"), SimProtoCodec::DecodeSnapshotJson(BadRules, Snap, Err));
+
+    // 6. Verify built Pose Search (Motion Matching) database asset holds all 4 clips
+    UPoseSearchDatabase* Db = LoadObject<UPoseSearchDatabase>(nullptr, TEXT("/Game/Standread/MotionMatching/PSD_StandreadLocomotion.PSD_StandreadLocomotion"));
+    TestNotNull(TEXT("PSD_StandreadLocomotion loads"), Db);
+    if (Db)
+    {
+        TestNotNull(TEXT("PoseSearchDatabase has valid Schema"), Db->Schema.Get());
+        TestEqual(TEXT("PoseSearchDatabase contains 4 locomotion/action clips"), Db->GetNumAnimationAssets(), 4);
+    }
 
     return true;
 }
