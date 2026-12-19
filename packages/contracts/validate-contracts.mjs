@@ -112,6 +112,7 @@ const requiredPaths = [
   '/api/v1/intelligence/forecast', '/api/v1/intelligence/hypothesis',
   '/api/v1/coach/briefing',
   '/api/v1/academy/development',
+  '/api/v1/studio/compose', '/api/v1/studio/replay',
   '/api/v1/director/model', '/api/v1/director/decisions',
   '/api/v1/motionfield/evaluate',
   '/api/v1/players/dossier',

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-type WorkspaceKey = 'tacticalmind' | 'intelligence' | 'coach' | 'scouting' | 'academy' | 'players' | 'director' | 'simulation' | 'enterprise' | 'live' | 'play'
+type WorkspaceKey = 'tacticalmind' | 'intelligence' | 'coach' | 'scouting' | 'academy' | 'studio' | 'players' | 'director' | 'simulation' | 'enterprise' | 'live' | 'play'
 
 const NAV_ITEMS: Array<{ key: WorkspaceKey | 'home' | 'app'; href: string; label: string }> = [
   { key: 'home', href: '/', label: 'Home' },
@@ -9,6 +9,7 @@ const NAV_ITEMS: Array<{ key: WorkspaceKey | 'home' | 'app'; href: string; label
   { key: 'coach', href: '/coach', label: 'Coach' },
   { key: 'scouting', href: '/scouting', label: 'Scouting' },
   { key: 'academy', href: '/academy', label: 'Academy' },
+  { key: 'studio', href: '/studio', label: 'Studio' },
   { key: 'players', href: '/players', label: 'Players' },
   { key: 'director', href: '/director', label: 'Director' },
   { key: 'simulation', href: '/simulation', label: 'Simulation' },

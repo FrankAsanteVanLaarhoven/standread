@@ -144,4 +144,22 @@ class StandreadApiClient(
         if (position != null) json.put("position", position)
         return postJson("/api/v1/academy/development", json.toString())
     }
+
+    suspend fun composeStudioTrailer(
+        playerId: String? = null,
+        product: String = "BALANCED_SCOUTING_REEL",
+        visualizationMode: String = "ORIGINAL_FOOTAGE",
+        includeUnrightedProbe: Boolean = false
+    ): Pair<Int, String> {
+        val json = JSONObject()
+            .put("product", product)
+            .put("visualizationMode", visualizationMode)
+            .put("includeUnrightedProbe", includeUnrightedProbe)
+        if (playerId != null) json.put("playerId", playerId)
+        return postJson("/api/v1/studio/compose", json.toString())
+    }
+
+    suspend fun fetchStudioReplay(mode: String = "v1"): Pair<Int, String> {
+        return getRaw("/api/v1/studio/replay?mode=${java.net.URLEncoder.encode(mode, "UTF-8")}")
+    }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "capturedAt": "2026-12-19T22:07:44Z",
+  "capturedAt": "2026-12-19T22:23:51Z",
   "engine": "Unreal Engine 5.8.3",
   "rhi": "Vulkan (-RenderOffScreen)",
   "resolution": "1920x1080",
@@ -11,11 +11,20 @@
   "startTick": 0,
   "endTick": 59,
   "startAuthorityHash": "5c3ab0cc",
-  "endAuthorityHash": "62d061b7",
+  "endAuthorityHash": "210df891",
   "playerCount": 22,
-  "ballDisplacementMeters": 2.915,
+  "ballDisplacementMeters": 2.933,
   "maxPlayerDisplacementMeters": 3.113,
   "warmupFrames": 5,
+  "warmupClipsPrewarmed": true,
+  "clipSwitchCount": 118,
+  "top5SlowestFramesMs": [
+    31.585,
+    26.603,
+    26.258,
+    25.535,
+    24.215
+  ],
   "measuredFrames": 60,
   "gpu": {
     "gpuName": "NVIDIA GeForce RTX 4080 SUPER",
@@ -23,13 +32,13 @@
     "vramTotal": "16376 MiB"
   },
   "timingsMs": {
-    "mean": 8.782,
-    "p50": 6.672,
-    "p95": 27.683,
-    "min": 5.483,
-    "max": 28.947
+    "mean": 9.294,
+    "p50": 7.073,
+    "p95": 25.572,
+    "min": 5.884,
+    "max": 31.585
   },
-  "impliedFpsFromMean": 113.87,
+  "impliedFpsFromMean": 107.6,
   "passes60FpsBudget": false,
   "caveat": "Measured with live 22-player SimHost trajectory updates and per-frame UAnimSequence pose evaluation via synchronous SceneCapture2D.capture_scene() + read_render_target_pixel() inside UnrealEditor-Cmd (includes single-pixel readback & editor overhead; excludes swapchain presentation, Chaos Cloth, and Lumen hardware ray tracing)."
 }

@@ -285,6 +285,37 @@ paths:
           description: Academy cohort development telemetry with clinical medical quarantined (HTTP 403)
         "400":
           description: Invalid academy cohort filter payload
+  /api/v1/studio/compose:
+    post:
+      operationId: composeV1StudioTrailer
+      summary: Position-adaptive 120-180s player trailer timeline and FFmpeg EDL manifest with fail-closed rights gating
+      responses:
+        "200":
+          description: Rights-cleared trailer plan and FFmpeg EDL manifest (EDL_READY_FFMPEG_NOT_INSTALLED, zero video URLs)
+        "400":
+          description: Invalid studio compose request payload
+        "403":
+          description: Missing footage, derivative-trailer, or tracking rights
+        "404":
+          description: Requested player not found in synthetic lab pool
+        "422":
+          description: Editorial product or duration constraint rejected
+  /api/v1/studio/replay:
+    get:
+      operationId: getV1StudioReplay
+      summary: Deterministic historical match replay keyframes (V1 frozen M1.1, V2 M1.3, V3 M2.1 22-player) with FNV-1a parity verification
+      parameters:
+        - name: mode
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [v1, v2, v3]
+      responses:
+        "200":
+          description: Sampled replay frames with exact FNV-1a authority hashes and M2.2 unresolved gate label
+        "400":
+          description: Invalid replay mode parameter
   /api/v1/director/model:
     post:
       operationId: modelV1DirectorAcquisition

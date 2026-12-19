@@ -248,7 +248,7 @@ def _apply_snapshot_frame(
     anim_idle,
     anim_jog,
     anim_sprint,
-) -> None:
+) -> int:
     b = snap["ball"]
     if ball_actor:
         ball_actor.set_actor_location(
@@ -257,6 +257,7 @@ def _apply_snapshot_frame(
             False,
         )
 
+    switches = 0
     t_sec = frame_idx / 60.0
     for p in snap["players"]:
         pid = str(p["id"])
@@ -277,8 +278,10 @@ def _apply_snapshot_frame(
             if active_clip.get(pid) is not clip:
                 skc.set_animation(clip)
                 active_clip[pid] = clip
+                switches += 1
             clip_len = max(0.1, float(clip.get_play_length()))
             skc.set_position(math.fmod(t_sec * (1.2 if speed > 4.8 else 1.0), clip_len), False)
+    return switches
 
 
 def main() -> None:
@@ -389,19 +392,30 @@ def main() -> None:
     comp.set_editor_property("capture_every_frame", False)
     comp.set_editor_property("capture_on_movement", False)
 
-    # Warmup 5 frames at 1920x1080 (ensures shaders compiled before timing)
+    # Warmup 5 frames at 1920x1080: pre-warm all 3 locomotion clips across all 22 actors,
+    # then restore snaps[0] for 2 additional steady-state warmup captures.
     rt_1080 = unreal.RenderingLibrary.create_render_target2d(world, 1920, 1080, unreal.TextureRenderTargetFormat.RTF_RGBA8)
     comp.set_editor_property("texture_target", rt_1080)
-    for _ in range(5):
+    for w_clip in (anim_idle, anim_jog, anim_sprint):
+        if w_clip is not None:
+            for pid, pa in player_actors.items():
+                skc = pa.skeletal_mesh_component
+                skc.set_animation(w_clip)
+                skc.set_position(0.1, False)
+                active_clip[pid] = w_clip
+        comp.capture_scene()
+        unreal.RenderingLibrary.read_render_target_pixel(world, rt_1080, 960, 540)
+    for _ in range(2):
         _apply_snapshot_frame(snaps[0], 0, ball_actor, player_actors, active_clip, anim_idle, anim_jog, anim_sprint)
         comp.capture_scene()
         unreal.RenderingLibrary.read_render_target_pixel(world, rt_1080, 960, 540)
 
     # 60-frame live animated SimHost benchmark (cached set_animation only on clip change)
     frame_times_ms: list[float] = []
+    clip_switch_count = 0
     for f_idx, snap in enumerate(snaps[:60]):
         t0 = time.perf_counter()
-        _apply_snapshot_frame(snap, f_idx, ball_actor, player_actors, active_clip, anim_idle, anim_jog, anim_sprint)
+        clip_switch_count += _apply_snapshot_frame(snap, f_idx, ball_actor, player_actors, active_clip, anim_idle, anim_jog, anim_sprint)
         comp.capture_scene()
         unreal.RenderingLibrary.read_render_target_pixel(world, rt_1080, 960, 540)
         frame_times_ms.append((time.perf_counter() - t0) * 1000.0)
@@ -439,6 +453,9 @@ def main() -> None:
         "ballDisplacementMeters": round(ball_disp_m, 3),
         "maxPlayerDisplacementMeters": round(max_player_disp_m, 3),
         "warmupFrames": 5,
+        "warmupClipsPrewarmed": True,
+        "clipSwitchCount": clip_switch_count,
+        "top5SlowestFramesMs": [round(x, 3) for x in sorted(frame_times_ms, reverse=True)[:5]],
         "measuredFrames": len(frame_times_ms),
         "gpu": _query_gpu_metadata(),
         "timingsMs": {

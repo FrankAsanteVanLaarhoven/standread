@@ -181,4 +181,30 @@ public actor StandreadAPIClient {
         if let position { payload["position"] = position }
         return try await postJsonRaw("/api/v1/academy/development", payload: payload)
     }
+
+    public func composeStudioTrailer(
+        playerId: String? = nil,
+        product: String = "BALANCED_SCOUTING_REEL",
+        visualizationMode: String = "ORIGINAL_FOOTAGE",
+        includeUnrightedProbe: Bool = false
+    ) async throws -> (Int, Data) {
+        var payload: [String: Any] = [
+            "product": product,
+            "visualizationMode": visualizationMode,
+            "includeUnrightedProbe": includeUnrightedProbe,
+        ]
+        if let playerId { payload["playerId"] = playerId }
+        return try await postJsonRaw("/api/v1/studio/compose", payload: payload)
+    }
+
+    public func fetchStudioReplay(mode: String = "v1") async throws -> (Int, Data) {
+        var components = URLComponents(url: baseURL.appendingPathComponent("api/v1/studio/replay"), resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "mode", value: mode)]
+        guard let url = components?.url else { throw URLError(.badURL) }
+        var req = URLRequest(url: url)
+        req.httpMethod = "GET"
+        let (data, response) = try await session.data(for: req)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        return (status, data)
+    }
 }

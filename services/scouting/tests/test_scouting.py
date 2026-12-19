@@ -218,3 +218,60 @@ def test_academy_longitudinal_trajectories_and_evidence_gating():
     )
     assert cli_bad.returncode == 2
 
+
+def test_studio_composer_templates_products_rights_and_edl():
+    import json
+    import subprocess
+    import sys
+
+    from services.scouting.studio import POSITION_CHAPTER_TEMPLATES, compose_player_studio_package
+
+    assert set(POSITION_CHAPTER_TEMPLATES.keys()) == {"GK", "CB", "FB", "DM", "CM", "AM", "WINGER", "STRIKER"}
+    for pos, chs in POSITION_CHAPTER_TEMPLATES.items():
+        assert len(chs) == 8, f"{pos} must have 8 chapters"
+        assert sum(int(c["targetS"]) for c in chs) == 180, f"{pos} template must sum to 180s"
+    assert POSITION_CHAPTER_TEMPLATES["GK"][1]["key"] == "shot_stopping"
+    assert POSITION_CHAPTER_TEMPLATES["STRIKER"][1]["key"] == "finishing"
+
+    cb = {"player_id": "sr-sc-cb-1", "name": "Lab CB", "club": "Lab FC", "position": "CB", "age": 21, "league_code": "BEL-1"}
+    balanced = compose_player_studio_package(player=cb, product="BALANCED_SCOUTING_REEL", visualization_mode="ORIGINAL_FOOTAGE")
+    assert balanced["includesLimitations"] is True
+    assert 120.0 <= balanced["totalDurationS"] <= 180.0
+    assert balanced["ffmpegEdl"]["renderStatus"] == "EDL_READY_FFMPEG_NOT_INSTALLED"
+    assert balanced["ffmpegEdl"]["videoOutputUrl"] is None
+
+    showcase = compose_player_studio_package(player=cb, product="SHOWCASE_REEL", visualization_mode="ORIGINAL_FOOTAGE")
+    assert showcase["includesLimitations"] is False
+    assert showcase["productNotice"] == "PROMOTIONAL_SHOWCASE_NOT_OBJECTIVE_SCOUTING"
+    assert 120.0 <= showcase["totalDurationS"] <= 180.0
+
+    complete = compose_player_studio_package(player=cb, product="COMPLETE_ACTION_REEL", visualization_mode="TACTICAL_SIMULATION")
+    assert complete["clipCount"] == balanced["clipCount"]
+    assert complete["epistemicClass"] == "COUNTERFACTUAL_TACTICAL_SIMULATION"
+
+    # Zero .mp4 or http video URLs emitted anywhere in serialized output
+    serialized = json.dumps(balanced)
+    assert ".mp4" not in serialized and "http://" not in serialized and "https://" not in serialized
+
+    # Fail-closed rights checks for ORIGINAL_FOOTAGE and OBSERVED_RECONSTRUCTION
+    with pytest.raises(PermissionError, match="FOOTAGE_RIGHTS_REQUIRED"):
+        compose_player_studio_package(player=cb, product="BALANCED_SCOUTING_REEL", visualization_mode="ORIGINAL_FOOTAGE", include_unrighted_probe=True)
+    with pytest.raises(PermissionError, match="TRACKING_RIGHTS_REQUIRED"):
+        compose_player_studio_package(player=cb, product="BALANCED_SCOUTING_REEL", visualization_mode="OBSERVED_RECONSTRUCTION", include_unrighted_probe=True)
+
+    # CLI exit code mapping: 0 ok, 3 rights denied, 2 invalid
+    cli_ok = subprocess.run(
+        [sys.executable, "services/scouting/cli_studio.py"],
+        input=json.dumps({"player": cb, "product": "BALANCED_SCOUTING_REEL", "visualizationMode": "ORIGINAL_FOOTAGE"}),
+        text=True, capture_output=True, check=True,
+    )
+    assert json.loads(cli_ok.stdout)["ffmpegEdl"]["renderStatus"] == "EDL_READY_FFMPEG_NOT_INSTALLED"
+    cli_denied = subprocess.run(
+        [sys.executable, "services/scouting/cli_studio.py"],
+        input=json.dumps({"player": cb, "product": "BALANCED_SCOUTING_REEL", "visualizationMode": "ORIGINAL_FOOTAGE", "includeUnrightedProbe": True}),
+        text=True, capture_output=True,
+    )
+    assert cli_denied.returncode == 3
+    assert json.loads(cli_denied.stdout)["error"] == "RIGHTS_DENIED"
+
+

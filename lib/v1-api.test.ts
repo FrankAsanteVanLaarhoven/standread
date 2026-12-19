@@ -16,6 +16,8 @@ import { POST as postForecast } from '../app/api/v1/intelligence/forecast/route.
 import { POST as postHypothesis } from '../app/api/v1/intelligence/hypothesis/route.ts'
 import { POST as postCoachBriefing } from '../app/api/v1/coach/briefing/route.ts'
 import { POST as postAcademy } from '../app/api/v1/academy/development/route.ts'
+import { POST as postStudioCompose } from '../app/api/v1/studio/compose/route.ts'
+import { GET as getStudioReplay } from '../app/api/v1/studio/replay/route.ts'
 import { POST as postDirectorModel } from '../app/api/v1/director/model/route.ts'
 import { GET as getDirectorDecisions, POST as postDirectorDecision, PATCH as patchDirectorDecision, DELETE as deleteDirectorDecision } from '../app/api/v1/director/decisions/route.ts'
 import { POST as postMotionField } from '../app/api/v1/motionfield/evaluate/route.ts'
@@ -438,5 +440,48 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
     body: JSON.stringify({ maxAge: 40 }),
   }))
   assert.equal(acadBad.status, 400)
+
+  // STANDREAD Studio trailer composer (EDL + fail-closed 403) and Replay inspector (V1/V3 parity)
+  const studioOk = await postStudioCompose(new Request('http://127.0.0.1:3210/api/v1/studio/compose', {
+    method: 'POST',
+    body: JSON.stringify({ playerId: 'sr-sc-cb-1', product: 'BALANCED_SCOUTING_REEL', visualizationMode: 'ORIGINAL_FOOTAGE' }),
+  }))
+  assert.equal(studioOk.status, 200)
+  const studioBody = await studioOk.json()
+  assert.equal(studioBody.allowed, true)
+  assert.equal(studioBody.ffmpegEdl.renderStatus, 'EDL_READY_FFMPEG_NOT_INSTALLED')
+  assert.equal(studioBody.ffmpegEdl.videoOutputUrl, null)
+  assert.equal(studioBody.includesLimitations, true)
+
+  const studioDenied = await postStudioCompose(new Request('http://127.0.0.1:3210/api/v1/studio/compose', {
+    method: 'POST',
+    body: JSON.stringify({ playerId: 'sr-sc-cb-1', product: 'BALANCED_SCOUTING_REEL', visualizationMode: 'ORIGINAL_FOOTAGE', includeUnrightedProbe: true }),
+  }))
+  assert.equal(studioDenied.status, 403)
+  const studioDeniedBody = await studioDenied.json()
+  assert.equal(studioDeniedBody.allowed, false)
+  assert.equal(studioDeniedBody.videoOutputUrl, null)
+
+  const studioBad = await postStudioCompose(new Request('http://127.0.0.1:3210/api/v1/studio/compose', {
+    method: 'POST',
+    body: JSON.stringify({ product: 'INVALID_REEL' }),
+  }))
+  assert.equal(studioBad.status, 400)
+
+  const repV1 = await getStudioReplay(new Request('http://127.0.0.1:3210/api/v1/studio/replay?mode=v1'))
+  assert.equal(repV1.status, 200)
+  const repV1Body = await repV1.json()
+  assert.equal(repV1Body.parityVerified, true)
+  assert.equal(repV1Body.m22GateStatus, 'UNRESOLVED_PRESERVED')
+  assert.match(repV1Body.finalStateHash, /^[0-9a-f]{8}$/)
+
+  const repV3 = await getStudioReplay(new Request('http://127.0.0.1:3210/api/v1/studio/replay?mode=v3'))
+  assert.equal(repV3.status, 200)
+  const repV3Body = await repV3.json()
+  assert.equal(repV3Body.playerCount, 22)
+  assert.equal(repV3Body.parityVerified, true)
+
+  const repBad = await getStudioReplay(new Request('http://127.0.0.1:3210/api/v1/studio/replay?mode=invalid'))
+  assert.equal(repBad.status, 400)
 })
 
