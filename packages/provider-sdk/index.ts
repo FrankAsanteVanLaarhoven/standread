@@ -81,6 +81,8 @@ export function createProviderRegistry(): FootballProvider[] {
     createUnconfiguredCommercialAdapter('opta', 'STATS_PERFORM_OPTA_KEY', 'enterprise'),
     createUnconfiguredCommercialAdapter('football-data', 'FOOTBALL_DATA_API_KEY', 'commercial'),
     createUnconfiguredCommercialAdapter('api-football', 'API_FOOTBALL_KEY', 'commercial'),
+    createUnconfiguredCommercialAdapter('wyscout', 'HUDL_WYSCOUT_API_KEY', 'enterprise'),
+    createUnconfiguredCommercialAdapter('soccernet', 'SOCCERNET_RESEARCH_TOKEN', 'research'),
   ]
 }
 

@@ -1,0 +1,79 @@
+import pytest
+
+from services.scouting.evaluator import evaluate_player_position
+from services.scouting.passport import RestrictedMedicalRecord, authorize_medical_access
+from services.scouting.recruitment import CandidateRecord, RecruitmentQuery, shortlist_candidates
+from services.scouting.trailer_engine import VideoClip, build_trailer_plan
+
+
+def test_restricted_medical_access_fails_closed():
+    rec = RestrictedMedicalRecord(
+        player_id="sr-plr-001",
+        clinical_summary="Restricted clinical data",
+        restricted_notes="Internal only",
+        recorded_at="2026-12-19T00:00:00Z",
+    )
+    with pytest.raises(PermissionError, match="MEDICAL_LAWFUL_BASIS_REQUIRED"):
+        authorize_medical_access(rec, lawful_basis=None, actor_role="club-medical-officer", audit_actor_id="dr-1")
+    with pytest.raises(PermissionError, match="MEDICAL_ROLE_RESTRICTED"):
+        authorize_medical_access(rec, lawful_basis="explicit-consent", actor_role="scout", audit_actor_id="sc-1")
+    ok = authorize_medical_access(rec, lawful_basis="club-medical-duty", actor_role="club-medical-officer", audit_actor_id="dr-1")
+    assert ok["audit"]["player_id"] == "sr-plr-001"
+
+
+def test_evaluator_cross_league_and_shortlist_evidence_guard():
+    strong_cb = evaluate_player_position(
+        player_id="sr-plr-cb1",
+        position="CB",
+        raw_percentiles={"defensive_positioning": 85, "aerial_ability": 80, "progressive_passing": 88, "recovery": 82, "tackling": 78},
+        minutes_played=2400,
+        data_coverage=0.95,
+        league_strength_factor=0.92,
+        supporting_clip_ids=("clip-1",),
+    )
+    low_sample_cb = evaluate_player_position(
+        player_id="sr-plr-cb2",
+        position="CB",
+        raw_percentiles={"defensive_positioning": 95, "aerial_ability": 95, "progressive_passing": 95, "recovery": 95, "tackling": 95},
+        minutes_played=180,
+        data_coverage=0.9,
+    )
+    assert not strong_cb.insufficient_evidence
+    assert low_sample_cb.insufficient_evidence
+    assert low_sample_cb.uncertainty_half_width > strong_cb.uncertainty_half_width
+
+    res = shortlist_candidates(
+        [
+            CandidateRecord("sr-plr-cb1", "CB", "left", 22, 4_000_000, "ENG-2", strong_cb, 0.9),
+            CandidateRecord("sr-plr-cb2", "CB", "left", 21, 3_000_000, "ENG-2", low_sample_cb, 0.95),
+        ],
+        RecruitmentQuery(position="CB", preferred_foot="left", age_min=19, age_max=24, max_value_gbp=5_000_000),
+    )
+    assert [r["player_id"] for r in res] == ["sr-plr-cb1"]
+
+
+def test_trailer_engine_enforces_rights_duration_and_balanced_limitations():
+    good_clips = [
+        VideoClip(f"c{i}", "fx-1", "sr-plr-gk1", "shot_stopping", 0, 30_000, "wyscout", True, True, is_unsuccessful=(i == 4))
+        for i in range(5)
+    ]
+    balanced = build_trailer_plan(player_id="sr-plr-gk1", position="GK", product="BALANCED_SCOUTING_REEL", clips=good_clips)
+    assert balanced["total_duration_s"] == 150.0
+    assert balanced["includes_limitations"] is True
+    assert "shot_stopping" in balanced["template_sections"]
+
+    # Negative control: balanced reel with zero unsuccessful clips rejected
+    no_lim = [VideoClip(f"p{i}", "fx-1", "sr-plr-gk1", "shot_stopping", 0, 30_000, "wyscout", True, True, is_unsuccessful=False) for i in range(5)]
+    with pytest.raises(ValueError, match="BALANCED_REEL_REQUIRES_LIMITATION_CLIPS"):
+        build_trailer_plan(player_id="sr-plr-gk1", position="GK", product="BALANCED_SCOUTING_REEL", clips=no_lim)
+
+    # Negative control: missing derivative-trailer rights fails closed
+    no_deriv = [VideoClip("x1", "fx-1", "sr-plr-gk1", "shot_stopping", 0, 130_000, "wyscout", True, False)]
+    with pytest.raises(PermissionError, match="DERIVATIVE_TRAILER_RIGHTS_REQUIRED"):
+        build_trailer_plan(player_id="sr-plr-gk1", position="GK", product="SHOWCASE_REEL", clips=no_deriv)
+
+    # Negative control: wrong duration rejected
+    too_short = [VideoClip("s1", "fx-1", "sr-plr-gk1", "shot_stopping", 0, 45_000, "wyscout", True, True)]
+    with pytest.raises(ValueError, match="TRAILER_DURATION_OUT_OF_RANGE"):
+        build_trailer_plan(player_id="sr-plr-gk1", position="GK", product="SHOWCASE_REEL", clips=too_short)
+

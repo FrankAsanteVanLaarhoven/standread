@@ -6,13 +6,17 @@ import {
   createProviderRegistry,
 } from './index.ts'
 
-test('provider registry registers all 7 providers and commercial adapters fail closed without keys', async () => {
+test('provider registry registers all 9 providers and commercial adapters fail closed without keys', async () => {
   const providers = createProviderRegistry()
-  assert.equal(providers.length, 7)
+  assert.equal(providers.length, 9)
   const ids = providers.map((p) => p.id)
-  for (const expected of ['thesportsdb', 'sportmonks', 'statsbomb', 'skillcorner', 'opta', 'football-data', 'api-football']) {
+  for (const expected of ['thesportsdb', 'sportmonks', 'statsbomb', 'skillcorner', 'opta', 'football-data', 'api-football', 'wyscout', 'soccernet']) {
     assert.ok(ids.includes(expected), `missing ${expected}`)
   }
+  const wyscout = providers.find((p) => p.id === 'wyscout')!
+  const wyscoutHealth = await wyscout.healthCheck()
+  assert.equal(wyscoutHealth.ok, false)
+  assert.match(wyscoutHealth.message, /Fail-closed/)
   const opta = providers.find((p) => p.id === 'opta')!
   const optaHealth = await opta.healthCheck()
   assert.equal(optaHealth.ok, false)

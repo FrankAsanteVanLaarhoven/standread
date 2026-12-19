@@ -91,6 +91,10 @@ const requiredPaths = [
   '/api/entity/{kind}/{id}', '/api/v1/media/streams', '/api/v1/rooms',
   '/api/v1/sim/session', '/api/v1/competitions', '/api/v1/notifications',
   '/api/auth/{all}', '/api/v1/entitlements', '/api/status',
+  '/api/v1/scouting/shortlist', '/api/v1/scouting/trailers',
+  '/api/v1/tacticalmind/optimize', '/api/v1/tacticalmind/scenario', '/api/v1/medical/restricted',
+  '/api/v1/scouting/shortlist', '/api/v1/scouting/trailers',
+  '/api/v1/tacticalmind/optimize', '/api/v1/tacticalmind/scenario', '/api/v1/medical/restricted',
 ]
 for (const p of requiredPaths) assert.ok(openapi.includes(p), `Missing OpenAPI path: ${p}`)
 assert.ok(asyncapi.includes('simStream') && asyncapi.includes('watchPartyRoom'), 'Missing AsyncAPI channels')

@@ -4,13 +4,18 @@ import { GET as getHome } from '../app/api/v1/home/route.ts'
 import { GET as getStreams } from '../app/api/v1/media/streams/route.ts'
 import { GET as getEntitlements, POST as postEntitlements } from '../app/api/v1/entitlements/route.ts'
 import { GET as getSimSession } from '../app/api/v1/sim/session/route.ts'
+import { GET as getShortlist } from '../app/api/v1/scouting/shortlist/route.ts'
+import { POST as postTrailer } from '../app/api/v1/scouting/trailers/route.ts'
+import { GET as getTacticalMeta, POST as postTactical } from '../app/api/v1/tacticalmind/optimize/route.ts'
+import { POST as postScenario } from '../app/api/v1/tacticalmind/scenario/route.ts'
+import { GET as getMedical } from '../app/api/v1/medical/restricted/route.ts'
 
 test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto v1 contract', async () => {
   const home = await getHome().then((r) => r.json())
   assert.equal(home.navigation.length, 13)
-  assert.equal(home.providers.length, 7)
+  assert.equal(home.providers.length, 9)
 
-  // Media fail-closed negative control (missing ingest / unauthorized)
+  // Media fail-closed negative control
   const denied = await getStreams(new Request('http://127.0.0.1:3210/api/v1/media/streams?streamId=unknown-pirated'))
   assert.equal(denied.status, 403)
   const deniedBody = await denied.json()
@@ -30,5 +35,86 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
   assert.equal(sim.unrealClient.version, '5.8.3')
   assert.equal(sim.m22NativeParityGate, 'UNRESOLVED')
   assert.equal(sim.supportedRulesVersions.length, 3)
+
+  // Scouting shortlist & trailer fail-closed rights
+  const shortlist = await getShortlist().then((r) => r.json())
+  assert.equal(shortlist.medicalDomainIncluded, false)
+  assert.equal(shortlist.passportCategories, 14)
+
+  const noDeriv = await postTrailer(new Request('http://127.0.0.1:3210/api/v1/scouting/trailers', {
+    method: 'POST',
+    body: JSON.stringify({
+      playerId: 'sr-plr-1', position: 'GK', product: 'SHOWCASE_REEL',
+      clips: [{ clipId: 'c1', rightsGranted: true, derivativeTrailerAllowed: false, durationS: 140 }],
+    }),
+  }))
+  assert.equal(noDeriv.status, 403)
+
+  const balancedNoLim = await postTrailer(new Request('http://127.0.0.1:3210/api/v1/scouting/trailers', {
+    method: 'POST',
+    body: JSON.stringify({
+      playerId: 'sr-plr-1', position: 'CB', product: 'BALANCED_SCOUTING_REEL',
+      clips: [{ clipId: 'c1', rightsGranted: true, derivativeTrailerAllowed: true, durationS: 140, isUnsuccessful: false }],
+    }),
+  }))
+  assert.equal(balancedNoLim.status, 422)
+
+  // TacticalMind metadata & infeasible squad check
+  const tMeta = await getTacticalMeta().then((r) => r.json())
+  assert.equal(tMeta.strategies.length, 10)
+  assert.equal(tMeta.m22NativeParityGate, 'UNRESOLVED')
+
+  const badSquad = await postTactical(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/optimize', {
+    method: 'POST',
+    body: JSON.stringify({
+      formation: '4-3-3', strategy: 'opposition_specific', topK: 3,
+      squad: Array.from({ length: 11 }, (_, i) => ({ playerId: `p${i}`, available: i !== 0, eligible: true, positions: ['CM'] })),
+    }),
+  }))
+  assert.equal(badSquad.status, 422)
+
+  // Restricted medical domain fails closed
+  const medNoBasis = await getMedical(new Request('http://127.0.0.1:3210/api/v1/medical/restricted'))
+  assert.equal(medNoBasis.status, 403)
+  const medWrongRole = await getMedical(new Request('http://127.0.0.1:3210/api/v1/medical/restricted', {
+    headers: { 'x-standread-lawful-basis': 'explicit-consent', 'x-standread-role': 'scout' },
+  }))
+  assert.equal(medWrongRole.status, 403)
+
+  // Dynamic predictive scenario: baseline diff, 10-man disadvantage, stale 409 guard
+  const scOk = await postScenario(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/scenario', {
+    method: 'POST',
+    body: JSON.stringify({
+      scenarioId: 'scn-1', revision: 2, latestAppliedRevision: 1, stage: 'provisional', venue: 'home',
+      lineupIndices: { attack: 85, defense: 80, midfield: 77, pressing: 78, matchupEdge: 70 },
+      baseline: { winProb: 0.42, drawProb: 0.30, lossProb: 0.28, projectedXg: 1.42, projectedXga: 1.21 },
+    }),
+  }))
+  assert.equal(scOk.status, 200)
+  const scBody = await scOk.json()
+  assert.ok(Math.abs(scBody.winProb + scBody.drawProb + scBody.lossProb - 1.0) < 1e-5)
+  assert.equal(scBody.visualizationMode, 'TACTICAL_SIMULATION')
+  assert.ok(scBody.baselineDiff && typeof scBody.baselineDiff.deltaWinPp === 'number')
+
+  const scTen = await postScenario(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/scenario', {
+    method: 'POST',
+    body: JSON.stringify({
+      scenarioId: 'scn-1', revision: 3, latestAppliedRevision: 2, stage: 'provisional', venue: 'home',
+      activePlayersCount: 10,
+      lineupIndices: { attack: 85, defense: 80, midfield: 77, pressing: 78, matchupEdge: 70 },
+    }),
+  }))
+  const scTenBody = await scTen.json()
+  assert.ok(scTenBody.projectedXga > scBody.projectedXga)
+  assert.ok(scTenBody.winProb < scBody.winProb)
+
+  const scStale = await postScenario(new Request('http://127.0.0.1:3210/api/v1/tacticalmind/scenario', {
+    method: 'POST',
+    body: JSON.stringify({
+      scenarioId: 'scn-1', revision: 1, latestAppliedRevision: 3, stage: 'provisional', venue: 'away',
+      lineupIndices: { attack: 75, defense: 75, midfield: 75, pressing: 75 },
+    }),
+  }))
+  assert.equal(scStale.status, 409)
 })
 

@@ -144,6 +144,55 @@ paths:
       responses:
         "200":
           description: Simulation session contract
+  /api/v1/scouting/shortlist:
+    get:
+      operationId: getV1ScoutingShortlist
+      summary: Evidence-linked recruitment shortlist (zero fabricated evaluations)
+      responses:
+        "200":
+          description: Shortlist contract response
+  /api/v1/scouting/trailers:
+    post:
+      operationId: planV1PlayerTrailer
+      summary: Position-adaptive 120-180s trailer planner (fail-closed derivative rights)
+      responses:
+        "200":
+          description: Validated trailer plan
+        "403":
+          description: Missing footage or derivative-trailer rights
+        "422":
+          description: Missing limitation clips for balanced reel or duration out of bounds
+  /api/v1/tacticalmind/optimize:
+    get:
+      operationId: getV1TacticalMindMetadata
+      summary: Supported formations, 10 strategies, and MILP objective contract
+      responses:
+        "200":
+          description: Optimization contract metadata
+    post:
+      operationId: submitV1TacticalMindOptimize
+      summary: Validate opposition-aware Starting XI optimization request
+      responses:
+        "200":
+          description: Validated optimization request
+        "422":
+          description: Infeasible squad availability/eligibility constraints
+  /api/v1/tacticalmind/scenario:
+    post:
+      operationId: evaluateV1TacticalMindScenario
+      summary: Dynamic predictive lineup recalculation with stale-revision guard (409) and baseline diff
+      responses:
+        "200":
+          description: Provisional or refined counterfactual prediction (W+D+L=1.0)
+        "409":
+          description: Stale scenario revision rejected
+  /api/v1/medical/restricted:
+    get:
+      operationId: getV1RestrictedMedical
+      summary: Separate quarantined clinical medical domain (fail-closed)
+      responses:
+        "403":
+          description: Denied without explicit lawful basis and restricted club-medical-officer role
   /api/auth/{all}:
     get:
       operationId: authGet
