@@ -128,8 +128,8 @@ def _record_live_simhost_snapshots(n_frames: int = 60) -> list[dict]:
             angle = (seq / float(n_frames)) * 1.4
             x = round(math.cos(angle) * 0.92, 4)
             z = round(math.sin(angle) * 0.35, 4)
-            # Trigger pass mid-sequence to create visible ball travel across pitch
-            pass_target = "right-wing" if seq == 20 else None
+            # Trigger valid V3 same-side pass mid-sequence to create visible ball travel across pitch
+            pass_target = "home-10" if seq == 20 else None
             ws.send_json({
                 "type": "input_command",
                 "proto": "standread.simproto/1",

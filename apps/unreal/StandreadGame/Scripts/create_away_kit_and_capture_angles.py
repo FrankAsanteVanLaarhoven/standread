@@ -43,12 +43,18 @@ def _create_persistent_away_kit() -> None:
         raise RuntimeError(f"Failed to create {full}")
 
     mel = unreal.MaterialEditingLibrary
-    base = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, 0)
-    base.set_editor_property("constant", unreal.LinearColor(0.86, 0.14, 0.24, 1.0))
-    mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    away_tex = unreal.EditorAssetLibrary.load_asset("/Game/Standread/Textures/T_Kit_Away")
+    if away_tex is not None:
+        ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -380, 0)
+        ts.set_editor_property("texture", away_tex)
+        mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    else:
+        base = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, 0)
+        base.set_editor_property("constant", unreal.LinearColor(0.32, 0.015, 0.03, 1.0))
+        mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
 
     rough = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 140)
-    rough.set_editor_property("r", 0.58)
+    rough.set_editor_property("r", 0.62)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
 
     mat.set_editor_property("used_with_skeletal_mesh", True)
@@ -104,17 +110,21 @@ def main() -> None:
         if lbl.startswith("Standread_Floodlight_N") or lbl.startswith("Standread_Floodlight_S"):
             sc = actor.get_component_by_class(unreal.SpotLightComponent)
             if sc:
-                sc.set_editor_property("intensity", 48000.0)
+                sc.set_editor_property("intensity", 24000.0)
         elif lbl == "Standread_Floodlight_Key":
             dc = actor.get_component_by_class(unreal.DirectionalLightComponent)
             if dc:
-                dc.set_editor_property("intensity", 2.4)
+                dc.set_editor_property("intensity", 1.7)
 
     m_turf = _make_runtime_material("PM_Turf", (0.07, 0.32, 0.14), 0.85, "/Game/Standread/Textures/T_PitchTurf_Striped")
     m_line = _make_runtime_material("PM_Line", (0.92, 0.94, 0.96), 0.6)
     m_stand = _make_runtime_material("PM_Stand", (0.08, 0.11, 0.16), 0.8)
     m_roof = _make_runtime_material("PM_Roof", (0.14, 0.19, 0.26), 0.45)
     m_dugout = _make_runtime_material("PM_Dugout", (0.04, 0.16, 0.26), 0.35)
+    m_led = _make_runtime_material("PM_LedBoard", (0.03, 0.45, 0.65), 0.25, "/Game/Standread/Textures/T_LedBoard_Standread")
+    m_crowd = _make_runtime_material("PM_Crowd", (0.08, 0.12, 0.20), 0.82, "/Game/Standread/Textures/T_Crowd_Tiers")
+    m_net = _make_runtime_material("PM_GoalNet", (0.86, 0.90, 0.94), 0.75)
+    m_flag = _make_runtime_material("PM_CornerFlag", (0.04, 0.72, 0.92), 0.45)
     m_ball = _make_runtime_material("PM_Ball", (0.95, 0.96, 0.98), 0.35, "/Game/Standread/Textures/T_StandreadBall_Panels")
 
     m_kit_home = _make_runtime_material("PM_KitHome", (0.04, 0.56, 0.84), 0.6, "/Game/Standread/Textures/T_Kit_Home", skeletal=True)
@@ -137,6 +147,8 @@ def main() -> None:
         smc.set_static_mesh(stadium_mesh)
         _assign_materials_by_slot(smc, {
             "Turf": m_turf, "PitchLine": m_line, "Line": m_line, "GoalPost": m_line, "Post": m_line,
+            "GoalNet": m_net, "Net": m_net, "CornerFlag": m_flag, "Flag": m_flag,
+            "LedBoard": m_led, "Led": m_led, "Crowd": m_crowd,
             "StandConcrete": m_stand, "Concrete": m_stand, "RoofSteel": m_roof, "Roof": m_roof,
             "Dugout": m_dugout, "Bench": m_dugout, "Floodlight": m_line,
         }, m_stand)

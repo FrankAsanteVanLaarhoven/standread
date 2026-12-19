@@ -131,6 +131,51 @@ def _kit_home_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float
     return (0.03, 0.18 + weave, 0.32 + weave, 1.0)
 
 
+def _kit_away_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float, float]:
+    # Rich deep crimson & obsidian chevron pattern tuned for night floodlight exposure
+    cx = abs(x - w // 2)
+    band = ((cx + y) // 24) % 3
+    weave = 0.012 if ((x + y) % 2 == 0) else -0.012
+    if band == 0:
+        return (max(0.0, 0.36 + weave), max(0.0, 0.015), max(0.0, 0.03), 1.0)
+    if band == 1:
+        return (max(0.0, 0.24 + weave), max(0.0, 0.01), max(0.0, 0.02), 1.0)
+    return (max(0.0, 0.05 + weave * 0.5), 0.02, 0.03, 1.0)
+
+
+def _led_board_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float, float]:
+    # Original geometric Standread Arena One LED perimeter band (zero third-party logos)
+    ny = y / float(h)
+    if ny < 0.08 or ny > 0.92:
+        return (0.04, 0.65, 0.90, 1.0)
+    stripe = ((x + y // 2) // 32) % 4
+    if stripe == 0 and 0.30 <= ny <= 0.70:
+        return (0.04, 0.72, 0.88, 1.0)
+    if stripe == 2 and 0.36 <= ny <= 0.64:
+        return (0.08, 0.76, 0.54, 1.0)
+    return (0.02, 0.05, 0.10, 1.0)
+
+
+def _crowd_tier_pixel(x: int, y: int, w: int, h: int) -> tuple[float, float, float, float]:
+    # Deterministic multi-row stadium seating & spectator mosaic
+    row = y // 16
+    seat = x // 10
+    if (y % 16) < 4:
+        return (0.03, 0.05, 0.09, 1.0)
+    hval = ((seat * 73856093) ^ (row * 19349663)) & 255
+    if hval < 95:
+        return (0.05, 0.09, 0.16, 1.0)
+    if hval < 150:
+        return (0.10, 0.16, 0.26, 1.0)
+    if hval < 192:
+        return (0.03, 0.42, 0.66, 1.0)
+    if hval < 224:
+        return (0.34, 0.05, 0.08, 1.0)
+    if hval < 244:
+        return (0.62, 0.68, 0.76, 1.0)
+    return (0.82, 0.66, 0.48, 1.0)
+
+
 def ensure_box_uv(obj: bpy.types.Object) -> None:
     if obj.type != "MESH":
         return
@@ -240,6 +285,8 @@ def build_football() -> None:
 def build_footballer() -> None:
     reset_scene()
     mat_kit = make_textured_pbr_material("M_Kit_Home", "T_Kit_Home", 512, 512, _kit_home_pixel, roughness=0.62)
+    # Also emit deterministic deep-crimson Away kit texture for UE5 persistent M_Kit_Away
+    make_textured_pbr_material("M_Kit_Away_Ref", "T_Kit_Away", 256, 256, _kit_away_pixel, roughness=0.62)
     mat_shorts = make_pbr_material("M_Shorts_Home", (0.04, 0.08, 0.14, 1.0), roughness=0.7)
     mat_skin = make_pbr_material("M_Skin_Base", (0.48, 0.30, 0.20, 1.0), roughness=0.48)
     mat_boots = make_pbr_material("M_Boots_Pro", (0.06, 0.72, 0.51, 1.0), roughness=0.32, metallic=0.15)
@@ -348,6 +395,10 @@ def build_stadium_arena_one() -> None:
     mat_roof = make_pbr_material("M_RoofSteel", (0.20, 0.25, 0.32, 1.0), roughness=0.42, metallic=0.7)
     mat_light = make_pbr_material("M_Floodlight", (1.0, 0.98, 0.92, 1.0), roughness=0.1)
     mat_dugout = make_pbr_material("M_Dugout", (0.06, 0.12, 0.19, 1.0), roughness=0.35, metallic=0.3)
+    mat_led = make_textured_pbr_material("M_LedBoard", "T_LedBoard_Standread", 512, 64, _led_board_pixel, roughness=0.25, metallic=0.1)
+    mat_crowd = make_textured_pbr_material("M_CrowdTier", "T_Crowd_Tiers", 512, 256, _crowd_tier_pixel, roughness=0.82)
+    mat_net = make_pbr_material("M_GoalNet", (0.86, 0.90, 0.94, 1.0), roughness=0.75)
+    mat_flag = make_pbr_material("M_CornerFlag", (0.04, 0.72, 0.92, 1.0), roughness=0.45)
 
     objs: list[bpy.types.Object] = []
 
@@ -409,8 +460,39 @@ def build_stadium_arena_one() -> None:
         objs.append(add_cylinder_part(f"Goal_{tag}_BackL", (back_x, post_y, 0), (back_x, post_y, bar_z), 0.03, mat_roof, 8))
         objs.append(add_cylinder_part(f"Goal_{tag}_BackR", (back_x, -post_y, 0), (back_x, -post_y, bar_z), 0.03, mat_roof, 8))
         objs.append(add_cylinder_part(f"Goal_{tag}_BackBar", (back_x, -post_y, bar_z), (back_x, post_y, bar_z), 0.03, mat_roof, 8))
+        # Net mesh slats (back + top)
+        for ni in range(5):
+            nz = 0.4 + ni * 0.48
+            objs.append(add_cylinder_part(f"Goal_{tag}_NetH_{ni}", (back_x, -post_y, nz), (back_x, post_y, nz), 0.015, mat_net, 6))
+        for nj in range(7):
+            ny = -post_y + nj * (GOAL_WIDTH / 6.0)
+            objs.append(add_cylinder_part(f"Goal_{tag}_NetV_{nj}", (back_x, ny, 0), (back_x, ny, bar_z), 0.015, mat_net, 6))
+            objs.append(add_cylinder_part(f"Goal_{tag}_NetTop_{nj}", (gx, ny, bar_z), (back_x, ny, bar_z), 0.015, mat_net, 6))
 
-    # 4 tiered stadium stands + roof canopies (Standread Arena One)
+    # Penalty spots (11.0 m from each goal line)
+    for tag, px in (("East", HALF_LENGTH - 11.0), ("West", -(HALF_LENGTH - 11.0))):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.18, depth=0.012, location=(px, 0.0, z_line))
+        spot = bpy.context.active_object
+        spot.name = f"PenaltySpot_{tag}"
+        spot.data.materials.append(mat_line)
+        apply_all_transforms(spot)
+        ensure_box_uv(spot)
+        objs.append(spot)
+
+    # 4 FIFA Law 1 corner flags
+    for ix, sx in enumerate((-1.0, 1.0)):
+        for iy, sy in enumerate((-1.0, 1.0)):
+            fx, fy = sx * HALF_LENGTH, sy * HALF_WIDTH
+            objs.append(add_cylinder_part(f"CornerFlagPole_{ix}_{iy}", (fx, fy, 0.0), (fx, fy, 1.55), 0.025, mat_post, 8))
+            objs.append(add_box_part(f"CornerFlagPennant_{ix}_{iy}", (fx - sx * 0.22, fy, 1.38), (0.45, 0.02, 0.30), mat_flag))
+
+    # 4 Perimeter LED advertising boards (original geometric Standread bands)
+    objs.append(add_box_part("LedBoard_N", (0.0, HALF_WIDTH + 2.4, 0.525), (PITCH_LENGTH - 1.0, 0.22, 1.05), mat_led))
+    objs.append(add_box_part("LedBoard_S", (0.0, -(HALF_WIDTH + 2.4), 0.525), (PITCH_LENGTH - 1.0, 0.22, 1.05), mat_led))
+    objs.append(add_box_part("LedBoard_E", (HALF_LENGTH + 4.5, 0.0, 0.525), (0.22, PITCH_WIDTH - 2.0, 1.05), mat_led))
+    objs.append(add_box_part("LedBoard_W", (-(HALF_LENGTH + 4.5), 0.0, 0.525), (0.22, PITCH_WIDTH - 2.0, 1.05), mat_led))
+
+    # 4 tiered stadium stands + spectator crowd fascia overlays + roof canopies (Standread Arena One)
     for tier in range(3):
         h = 3.2 + tier * 2.8
         d = 6.0
@@ -420,6 +502,11 @@ def build_stadium_arena_one() -> None:
         objs.append(add_box_part(f"Stand_S_T{tier}", (0, -off_y, h / 2), (PITCH_LENGTH + 12.0, d, h), mat_stand))
         objs.append(add_box_part(f"Stand_E_T{tier}", (off_x, 0, h / 2), (d, PITCH_WIDTH + 10.0, h), mat_stand))
         objs.append(add_box_part(f"Stand_W_T{tier}", (-off_x, 0, h / 2), (d, PITCH_WIDTH + 10.0, h), mat_stand))
+        # Inner front-face crowd seating mosaic overlays
+        objs.append(add_box_part(f"Crowd_N_T{tier}", (0, off_y - d / 2 - 0.06, h / 2 + 0.1), (PITCH_LENGTH + 11.6, 0.08, h - 0.4), mat_crowd))
+        objs.append(add_box_part(f"Crowd_S_T{tier}", (0, -(off_y - d / 2 - 0.06), h / 2 + 0.1), (PITCH_LENGTH + 11.6, 0.08, h - 0.4), mat_crowd))
+        objs.append(add_box_part(f"Crowd_E_T{tier}", (off_x - d / 2 - 0.06, 0, h / 2 + 0.1), (0.08, PITCH_WIDTH + 9.6, h - 0.4), mat_crowd))
+        objs.append(add_box_part(f"Crowd_W_T{tier}", (-(off_x - d / 2 - 0.06), 0, h / 2 + 0.1), (0.08, PITCH_WIDTH + 9.6, h - 0.4), mat_crowd))
 
     objs.append(add_box_part("Roof_N", (0, HALF_WIDTH + 17.0, 15.5), (PITCH_LENGTH + 16.0, 20.0, 0.8), mat_roof))
     objs.append(add_box_part("Roof_S", (0, -(HALF_WIDTH + 17.0), 15.5), (PITCH_LENGTH + 16.0, 20.0, 0.8), mat_roof))

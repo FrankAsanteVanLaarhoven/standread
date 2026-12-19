@@ -163,7 +163,11 @@ export function startSimHost(options = {}) {
         if (Math.hypot(rawInput.x, rawInput.z) > 1 + 1 / STATE_PRECISION) {
           throw new Error('Input vector exceeds unit idempotency band')
         }
-        latestInput = normalizeInput(rawInput)
+        const candidate = normalizeInput(rawInput)
+        if (candidate.passTargetId !== null && !state.setup.players.some((p) => p.id === candidate.passTargetId)) {
+          throw new Error(`Unknown passTargetId for rules ${state.rulesVersion}: ${candidate.passTargetId}`)
+        }
+        latestInput = candidate
         if (msg.stepNow === true) {
           state = stepSimulation(state, latestInput)
           send(sock, buildStateSnapshot(sessionId, state))
@@ -278,8 +282,12 @@ export function startSimHost(options = {}) {
   if (enableLiveTick) {
     interval = setInterval(() => {
       if (sockets.size === 0) return
-      state = stepSimulation(state, latestInput)
-      broadcast(buildStateSnapshot(sessionId, state))
+      try {
+        state = stepSimulation(state, latestInput)
+        broadcast(buildStateSnapshot(sessionId, state))
+      } catch {
+        latestInput = { ...NEUTRAL_INPUT }
+      }
     }, Math.round(TICK_SECONDS * 1000))
     interval.unref?.()
   }
