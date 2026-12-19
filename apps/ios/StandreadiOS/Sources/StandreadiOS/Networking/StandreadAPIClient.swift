@@ -142,4 +142,10 @@ public actor StandreadAPIClient {
         if let basis = lawfulBasis { payload["lawfulBasis"] = basis }
         return try await postJsonRaw("/api/v1/enterprise/audit", payload: payload)
     }
+
+    public func searchVisionActions(query: String, simulatedDriftMs: Double = 180.0) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/vision/search", payload: [
+            "query": query, "simulatedDriftMs": simulatedDriftMs,
+        ])
+    }
 }

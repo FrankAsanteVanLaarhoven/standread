@@ -182,3 +182,4 @@ def build_player_dossier(
         "catalog": catalog,
         "notice": "14-category Pydantic-validated PlayerPassport over synthetic lab data. Clinical medical records remain strictly quarantined (HTTP 403).",
     }
+

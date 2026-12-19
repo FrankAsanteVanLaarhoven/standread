@@ -60,3 +60,4 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'PASSPORT_RUNTIME_ERROR', detail: err instanceof Error ? err.message : String(err) }, { status: 500 })
   }
 }
+

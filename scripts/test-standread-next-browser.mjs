@@ -133,6 +133,15 @@ try {
   // Probe quarantined medical domain -> expect HTTP 403
   await page.click('[data-testid="test-medical-btn"]')
   await page.waitForFunction(() => document.querySelector('[data-testid="medical-result"]')?.textContent?.includes('HTTP 403'), { timeout: 5000 })
+
+  // Semantic video-event search & sync KPI gate
+  await page.click('[data-testid="vision-search-btn"]')
+  await page.waitForSelector('[data-testid="vision-results"]', { timeout: 8000 })
+  const syncBadge = await page.textContent('[data-testid="sync-kpi-badge"]')
+  assert.ok(syncBadge?.includes('PASS'), `Expected SYNC p95 PASS badge, got: ${syncBadge}`)
+  const blockedText = await page.textContent('[data-testid="vision-rights-blocked"]')
+  assert.ok(blockedText && !blockedText.endsWith('0'), `Expected rights-blocked > 0, got: ${blockedText}`)
+
   const scShot = path.join(SHOT_DIR, 'scouting-1280.png')
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: scShot, fullPage: true })

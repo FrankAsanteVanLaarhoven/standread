@@ -324,6 +324,13 @@ paths:
           description: Policy allow decision
         "403":
           description: Policy denied (tenant isolation, medical quarantine, or role restriction)
+  /api/v1/vision/search:
+    post:
+      operationId: searchV1VisionActions
+      summary: Clock-drift calibrated video-event sync KPIs and fail-closed semantic action retrieval
+      responses:
+        "200":
+          description: Sync telemetry (p50/p95 <= 1.0s gate) and rights-cleared matched clips
   /api/v1/medical/restricted:
     get:
       operationId: getV1RestrictedMedical

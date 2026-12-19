@@ -54,8 +54,8 @@ jobs:
           services/media/media.test.mjs
           packages/provider-sdk/provider-sdk.test.ts
 
-      - name: Run Python intelligence/scouting/forecasting tests
-        run: python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/
+      - name: Run Python intelligence/scouting/forecasting/vision tests
+        run: python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/ services/vision/tests/
 
       - name: Run disposable M1.1 Preview fixture build
         env:
@@ -66,3 +66,4 @@ jobs:
           PREVIEW_BETTER_AUTH_SECRET: preview-only-public-ci-fixture-never-deploy
           PREVIEW_DATABASE_URL: postgresql://preview_fixture:fixture_password@preview-db.example.test/pr1?sslmode=verify-full
         run: ./node_modules/.bin/next build --webpack
+

@@ -113,4 +113,9 @@ class StandreadApiClient(
         if (lawfulBasis != null) json.put("lawfulBasis", lawfulBasis)
         return postJson("/api/v1/enterprise/audit", json.toString())
     }
+
+    suspend fun searchVisionActions(query: String, simulatedDriftMs: Double = 180.0): Pair<Int, String> {
+        val json = JSONObject().put("query", query).put("simulatedDriftMs", simulatedDriftMs)
+        return postJson("/api/v1/vision/search", json.toString())
+    }
 }

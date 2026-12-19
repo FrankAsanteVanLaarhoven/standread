@@ -71,6 +71,25 @@ export function ScoutingWorkbench() {
 
   const [medicalResult, setMedicalResult] = useState<{ status: number; body: Record<string, unknown> } | null>(null)
 
+  const [visionQuery, setVisionQuery] = useState('progressive pass')
+  const [driftMs, setDriftMs] = useState(180)
+  const [visionResult, setVisionResult] = useState<{
+    syncTelemetry: { driftPpm: number; p50S: number; p95S: number; passes1sP95Gate: boolean }
+    rightsBlockedCount: number
+    results: Array<{ clipId: string; playerName: string; position: string; actionType: string; videoTsS: number; syncErrorMs: number; similarityScore: number; isUnsuccessful: boolean }>
+  } | null>(null)
+
+  const runVisionSearch = async () => {
+    const res = await fetch('/api/v1/vision/search', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ query: visionQuery, simulatedDriftMs: driftMs }),
+    })
+    if (res.ok) {
+      setVisionResult(await res.json())
+    }
+  }
+
   const runEvaluate = useCallback(async () => {
     setIsLoading(true)
     setEvalError(null)
@@ -314,8 +333,67 @@ export function ScoutingWorkbench() {
           </div>
         </section>
 
-        {/* Right: Trailer Planner + Quarantined Medical */}
+        {/* Right: Trailer Planner + Semantic Video Search + Quarantined Medical */}
         <section className="space-y-4 lg:col-span-5">
+          {/* Semantic Video-Event Search & Sync KPI Panel */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-slate-100">Video-Event Sync &amp; Semantic Search</h2>
+              {visionResult && (
+                <span
+                  data-testid="sync-kpi-badge"
+                  className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase ${
+                    visionResult.syncTelemetry.passes1sP95Gate
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : 'bg-rose-500/20 text-rose-300'
+                  }`}
+                >
+                  SYNC p95 {visionResult.syncTelemetry.p95S.toFixed(2)}s {visionResult.syncTelemetry.passes1sP95Gate ? 'PASS' : 'FAIL'}
+                </span>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                data-testid="vision-query-input"
+                value={visionQuery}
+                onChange={(e) => setVisionQuery(e.target.value)}
+                placeholder="Search e.g. progressive pass, save, shot…"
+                className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
+              />
+              <button
+                type="button"
+                data-testid="vision-search-btn"
+                onClick={() => void runVisionSearch()}
+                className="rounded bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950"
+              >
+                Search
+              </button>
+            </div>
+            <label className="mt-2 block space-y-1 text-[11px]">
+              <span className="flex justify-between font-mono text-slate-400">
+                <span>Simulated Sync Jitter</span>
+                <span className="text-slate-100">{driftMs} ms</span>
+              </span>
+              <input type="range" min={0} max={2000} step={20} value={driftMs} onChange={(e) => setDriftMs(Number(e.target.value))} className="w-full accent-cyan-400" />
+            </label>
+            {visionResult && (
+              <div className="mt-2.5 space-y-1.5" data-testid="vision-results">
+                <div className="flex justify-between font-mono text-[10px] text-slate-400">
+                  <span>drift {visionResult.syncTelemetry.driftPpm} ppm</span>
+                  <span className="text-amber-300" data-testid="vision-rights-blocked">
+                    rights-blocked: {visionResult.rightsBlockedCount}
+                  </span>
+                </div>
+                {visionResult.results.slice(0, 4).map((r) => (
+                  <div key={r.clipId} className="flex items-center justify-between rounded bg-slate-950 px-2.5 py-1.5 font-mono text-[10px]">
+                    <span className="truncate text-slate-200">{r.playerName} · {r.actionType}</span>
+                    <span className="ml-2 shrink-0 text-cyan-300">t={r.videoTsS.toFixed(1)}s · sim {r.similarityScore.toFixed(2)}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
             <div className="mb-1 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-100">Automated 120–180s Trailer Planner</h2>

@@ -19,6 +19,7 @@ import { GET as getDirectorDecisions, POST as postDirectorDecision, PATCH as pat
 import { POST as postMotionField } from '../app/api/v1/motionfield/evaluate/route.ts'
 import { GET as getPlayerDossier } from '../app/api/v1/players/dossier/route.ts'
 import { GET as getEnterpriseAudit, POST as postEnterpriseAudit } from '../app/api/v1/enterprise/audit/route.ts'
+import { POST as postVisionSearch } from '../app/api/v1/vision/search/route.ts'
 import { GET as getMedical } from '../app/api/v1/medical/restricted/route.ts'
 
 test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto v1 contract', async () => {
@@ -324,5 +325,23 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
     body: JSON.stringify({ actorTenantId: 'club-a', resourceTenantId: 'club-a', role: 'sporting-director', resource: 'director_finance' }),
   }))
   assert.equal(entAllow.status, 200)
+
+  // Video-event sync alignment & fail-closed semantic action search
+  const visOk = await postVisionSearch(new Request('http://127.0.0.1:3210/api/v1/vision/search', {
+    method: 'POST',
+    body: JSON.stringify({ query: 'progressive pass', simulatedDriftMs: 180 }),
+  }))
+  assert.equal(visOk.status, 200)
+  const visBody = await visOk.json()
+  assert.equal(visBody.syncTelemetry.passes1sP95Gate, true)
+  assert.ok(visBody.rightsBlockedCount >= 2)
+  assert.ok(visBody.results.every((r: { rightsGranted: boolean }) => r.rightsGranted === true))
+
+  const visHighJitter = await postVisionSearch(new Request('http://127.0.0.1:3210/api/v1/vision/search', {
+    method: 'POST',
+    body: JSON.stringify({ query: 'progressive pass', simulatedDriftMs: 1800 }),
+  }))
+  const visHighBody = await visHighJitter.json()
+  assert.equal(visHighBody.syncTelemetry.passes1sP95Gate, false)
 })
 
