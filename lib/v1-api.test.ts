@@ -15,6 +15,7 @@ import { POST as postScenario } from '../app/api/v1/tacticalmind/scenario/route.
 import { POST as postForecast } from '../app/api/v1/intelligence/forecast/route.ts'
 import { POST as postHypothesis } from '../app/api/v1/intelligence/hypothesis/route.ts'
 import { POST as postCoachBriefing } from '../app/api/v1/coach/briefing/route.ts'
+import { POST as postAcademy } from '../app/api/v1/academy/development/route.ts'
 import { POST as postDirectorModel } from '../app/api/v1/director/model/route.ts'
 import { GET as getDirectorDecisions, POST as postDirectorDecision, PATCH as patchDirectorDecision, DELETE as deleteDirectorDecision } from '../app/api/v1/director/decisions/route.ts'
 import { POST as postMotionField } from '../app/api/v1/motionfield/evaluate/route.ts'
@@ -421,5 +422,21 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
     }),
   }))
   assert.equal(scBadSimplex.status, 400)
+
+  // STANDREAD Academy longitudinal development API
+  const acadOk = await postAcademy(new Request('http://127.0.0.1:3210/api/v1/academy/development', {
+    method: 'POST',
+    body: JSON.stringify({ maxAge: 23, horizonSeasons: 3 }),
+  }))
+  assert.equal(acadOk.status, 200)
+  const acadBody = await acadOk.json()
+  assert.equal(acadBody.clinicalMedicalAccess, 'QUARANTINED_HTTP_403')
+  assert.ok(acadBody.summary.totalProspects >= 5)
+  assert.ok(acadBody.prospects.every((p: { age: number }) => p.age <= 23))
+  const acadBad = await postAcademy(new Request('http://127.0.0.1:3210/api/v1/academy/development', {
+    method: 'POST',
+    body: JSON.stringify({ maxAge: 40 }),
+  }))
+  assert.equal(acadBad.status, 400)
 })
 

@@ -175,4 +175,10 @@ public actor StandreadAPIClient {
             "venue": venue,
         ])
     }
+
+    public func fetchAcademyDevelopment(maxAge: Int = 23, position: String? = nil, horizonSeasons: Int = 3) async throws -> (Int, Data) {
+        var payload: [String: Any] = ["maxAge": maxAge, "horizonSeasons": horizonSeasons]
+        if let position { payload["position"] = position }
+        return try await postJsonRaw("/api/v1/academy/development", payload: payload)
+    }
 }

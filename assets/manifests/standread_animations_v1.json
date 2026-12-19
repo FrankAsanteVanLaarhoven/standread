@@ -10,8 +10,8 @@
     {
       "name": "AS_Standread_Idle",
       "file": "assets/exports/animations/AS_Standread_Idle.fbx",
-      "sha256": "1d07cf48445bfa5267c560a463960148a154b0b5bfb2885ef7c14123f790d7f2",
-      "sizeBytes": 151164,
+      "sha256": "cfe59646c00bbe66f71ef1fb8c6bf0cd3c9dc2cf9ae772a8530f1941f5888dde",
+      "sizeBytes": 150620,
       "frames": 60,
       "durationSec": 2.0,
       "category": "idle"
@@ -19,7 +19,7 @@
     {
       "name": "AS_Standread_Jog",
       "file": "assets/exports/animations/AS_Standread_Jog.fbx",
-      "sha256": "a7636161c40d31cb7d4586a9e31a4781a5305cea1f0ada0936d029e261e5da1c",
+      "sha256": "a13675110d801aae0f1597600e391403c6dcda614da7581bb5c4378b7509e7b9",
       "sizeBytes": 147964,
       "frames": 30,
       "durationSec": 1.0,
@@ -28,8 +28,8 @@
     {
       "name": "AS_Standread_Sprint",
       "file": "assets/exports/animations/AS_Standread_Sprint.fbx",
-      "sha256": "3df8de10ef1a42d798e3fdf143902ff853685bd855aa5d1e9bcc3d06bfc46718",
-      "sizeBytes": 147452,
+      "sha256": "fc0db6b145c8ef3e051135f23e693b94c025564ac24c3348ba52de4cd8d68138",
+      "sizeBytes": 147420,
       "frames": 24,
       "durationSec": 0.8,
       "category": "locomotion_sprint"
@@ -37,7 +37,7 @@
     {
       "name": "AS_Standread_Kick",
       "file": "assets/exports/animations/AS_Standread_Kick.fbx",
-      "sha256": "e8b763d7409eef21cf4249e406aecdbd1a7113c3b05e1c3ddc0e3ae90eeb2c9a",
+      "sha256": "f3a8f2b974fa8a3818e0be59394b952ca54fa4dd9102aa05d0cc74e11d20864c",
       "sizeBytes": 148636,
       "frames": 30,
       "durationSec": 1.0,

@@ -56,6 +56,13 @@ void AStandreadGameMode::Tick(float DeltaSeconds)
     UWorld* World = GetWorld();
     if (!World) return;
 
+    TMap<FString, const FStandreadPlayerState*> PrevPlayerMap;
+    PrevPlayerMap.Reserve(Prev.Players.Num());
+    for (const FStandreadPlayerState& PrevP : Prev.Players)
+    {
+        PrevPlayerMap.Add(PrevP.Id, &PrevP);
+    }
+
     TSet<FString> ActiveIds;
     ActiveIds.Reserve(Next.Players.Num());
     for (const FStandreadPlayerState& PState : Next.Players)
@@ -68,7 +75,21 @@ void AStandreadGameMode::Tick(float DeltaSeconds)
             Actor = World->SpawnActor<AStandreadPlayerActor>(FVector::ZeroVector, FRotator::ZeroRotator);
             PlayerActors.Add(PState.Id, Actor);
         }
-        if (Actor) Actor->ApplyAuthoritativeState(PState);
+        if (Actor)
+        {
+            FStandreadPlayerState Interp = PState;
+            if (const FStandreadPlayerState* const* PrevPtr = PrevPlayerMap.Find(PState.Id))
+            {
+                const FStandreadPlayerState& PP = **PrevPtr;
+                Interp.X = FMath::Lerp(PP.X, PState.X, Alpha);
+                Interp.Z = FMath::Lerp(PP.Z, PState.Z, Alpha);
+                Interp.Vx = FMath::Lerp(PP.Vx, PState.Vx, Alpha);
+                Interp.Vz = FMath::Lerp(PP.Vz, PState.Vz, Alpha);
+                const double DYaw = FMath::Atan2(FMath::Sin(PState.Yaw - PP.Yaw), FMath::Cos(PState.Yaw - PP.Yaw));
+                Interp.Yaw = PP.Yaw + DYaw * Alpha;
+            }
+            Actor->ApplyAuthoritativeState(Interp);
+        }
     }
 
     // Prune stale player actors when switching modes (e.g. V3 22-player -> V2/V1).

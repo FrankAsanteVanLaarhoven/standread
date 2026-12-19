@@ -276,6 +276,15 @@ paths:
           description: Invalid coach briefing request
         "422":
           description: Infeasible squad constraints
+  /api/v1/academy/development:
+    post:
+      operationId: analyzeV1AcademyDevelopment
+      summary: Longitudinal U18-U24 academy progression curves, [p10, p50, p90] projection bands, and pathway decisions
+      responses:
+        "200":
+          description: Academy cohort development telemetry with clinical medical quarantined (HTTP 403)
+        "400":
+          description: Invalid academy cohort filter payload
   /api/v1/director/model:
     post:
       operationId: modelV1DirectorAcquisition

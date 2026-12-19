@@ -138,4 +138,10 @@ class StandreadApiClient(
             .put("venue", venue)
         return postJson("/api/v1/coach/briefing", json.toString())
     }
+
+    suspend fun fetchAcademyDevelopment(maxAge: Int = 23, position: String? = null, horizonSeasons: Int = 3): Pair<Int, String> {
+        val json = JSONObject().put("maxAge", maxAge).put("horizonSeasons", horizonSeasons)
+        if (position != null) json.put("position", position)
+        return postJson("/api/v1/academy/development", json.toString())
+    }
 }

@@ -4,6 +4,7 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#include <cmath>
 
 namespace SimProtoCodec
 {
@@ -67,9 +68,16 @@ namespace SimProtoCodec
             OutError = TEXT("Missing ball object");
             return false;
         }
-        (*BallObj)->TryGetNumberField(TEXT("x"), OutSnapshot.Ball.X);
-        (*BallObj)->TryGetNumberField(TEXT("y"), OutSnapshot.Ball.Y);
-        (*BallObj)->TryGetNumberField(TEXT("z"), OutSnapshot.Ball.Z);
+        if (!(*BallObj)->TryGetNumberField(TEXT("x"), OutSnapshot.Ball.X)
+            || !(*BallObj)->TryGetNumberField(TEXT("y"), OutSnapshot.Ball.Y)
+            || !(*BallObj)->TryGetNumberField(TEXT("z"), OutSnapshot.Ball.Z)
+            || !std::isfinite(OutSnapshot.Ball.X)
+            || !std::isfinite(OutSnapshot.Ball.Y)
+            || !std::isfinite(OutSnapshot.Ball.Z))
+        {
+            OutError = TEXT("Ball coordinates missing or non-finite");
+            return false;
+        }
 
         const TArray<TSharedPtr<FJsonValue>>* PlayersArr = nullptr;
         if (!Root->TryGetArrayField(TEXT("players"), PlayersArr) || !PlayersArr || PlayersArr->Num() < 1 || PlayersArr->Num() > 22)
@@ -81,16 +89,33 @@ namespace SimProtoCodec
         for (const TSharedPtr<FJsonValue>& Val : *PlayersArr)
         {
             const TSharedPtr<FJsonObject> PObj = Val->AsObject();
-            if (!PObj.IsValid()) continue;
+            if (!PObj.IsValid())
+            {
+                OutError = TEXT("Invalid player entry");
+                return false;
+            }
             FStandreadPlayerState P;
-            PObj->TryGetStringField(TEXT("id"), P.Id);
+            if (!PObj->TryGetStringField(TEXT("id"), P.Id) || P.Id.IsEmpty())
+            {
+                OutError = TEXT("Player id missing or empty");
+                return false;
+            }
             PObj->TryGetStringField(TEXT("side"), P.Side);
             PObj->TryGetStringField(TEXT("role"), P.Role);
-            PObj->TryGetNumberField(TEXT("x"), P.X);
-            PObj->TryGetNumberField(TEXT("z"), P.Z);
-            PObj->TryGetNumberField(TEXT("vx"), P.Vx);
-            PObj->TryGetNumberField(TEXT("vz"), P.Vz);
-            PObj->TryGetNumberField(TEXT("yaw"), P.Yaw);
+            if (!PObj->TryGetNumberField(TEXT("x"), P.X)
+                || !PObj->TryGetNumberField(TEXT("z"), P.Z)
+                || !PObj->TryGetNumberField(TEXT("vx"), P.Vx)
+                || !PObj->TryGetNumberField(TEXT("vz"), P.Vz)
+                || !PObj->TryGetNumberField(TEXT("yaw"), P.Yaw)
+                || !std::isfinite(P.X)
+                || !std::isfinite(P.Z)
+                || !std::isfinite(P.Vx)
+                || !std::isfinite(P.Vz)
+                || !std::isfinite(P.Yaw))
+            {
+                OutError = TEXT("Player state numeric field missing or non-finite");
+                return false;
+            }
             OutSnapshot.Players.Add(MoveTemp(P));
         }
 

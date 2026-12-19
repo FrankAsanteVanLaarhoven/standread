@@ -66,18 +66,25 @@ function reqStr(obj: Record<string, unknown>, key: string, ctx: string): string 
 function optNum(obj: Record<string, unknown>, key: string, fallback = 0): number {
   const v = obj[key]
   if (v === undefined || v === null) return fallback
+  if (typeof v === 'boolean' || Array.isArray(v) || (typeof v === 'string' && !v.trim())) {
+    throw new Error(`INVALID_NUMERIC_FIELD: ${key}`)
+  }
   const n = Number(v)
-  if (!Number.isFinite(n)) {
+  if (!Number.isFinite(n) || n < 0) {
     throw new Error(`INVALID_NUMERIC_FIELD: ${key}`)
   }
   return n
 }
 
+const FINISHED_STATUSES = new Set(['ft', 'finished', 'complete', 'completed', 'full_time', 'fulltime', 'aet', 'pen'])
+const LIVE_STATUSES = new Set(['live', 'in_play', 'inplay', 'ht', 'half_time', 'halftime', '1h', '2h', 'et'])
+const POSTPONED_STATUSES = new Set(['postponed', 'postponement', 'cancelled', 'canceled', 'suspended', 'abandoned'])
+
 function normalizeStatus(rawStatus: unknown): NormalizedFixture['status'] {
-  const s = String(rawStatus ?? 'scheduled').toLowerCase()
-  if (s.includes('ft') || s.includes('finish') || s.includes('complete')) return 'finished'
-  if (s.includes('live') || s.includes('in_play') || s.includes('ht')) return 'live'
-  if (s.includes('postpon')) return 'postponed'
+  const token = String(rawStatus ?? 'scheduled').trim().toLowerCase().replace(/[\s-]+/g, '_')
+  if (FINISHED_STATUSES.has(token)) return 'finished'
+  if (LIVE_STATUSES.has(token)) return 'live'
+  if (POSTPONED_STATUSES.has(token)) return 'postponed'
   return 'scheduled'
 }
 
@@ -113,7 +120,7 @@ function buildAdapter(spec: AdapterSpec): CommercialFootballAdapter {
     mapped: { externalId: string; eventSeq: number; observedAt: string; sourceRef: string; payload: T },
     opts?: NormalizeOptions,
   ): ProviderRecord<T> {
-    const ingestedAt = opts?.ingestedAt ?? mapped.observedAt
+    const ingestedAt = opts?.ingestedAt ?? new Date().toISOString()
     const ttlSeconds = opts?.ttlSeconds ?? 300
     const record: ProviderRecord<T> = {
       canonicalId: `sr-${kind}-${spec.id}-${mapped.externalId}`,
@@ -139,7 +146,35 @@ function buildAdapter(spec: AdapterSpec): CommercialFootballAdapter {
   }
 
   return {
-    ...baseProvider,
+    id: spec.id,
+    tier: spec.tier,
+    capabilities: baseProvider.capabilities,
+    get configured(): boolean {
+      return Boolean(process.env[spec.envKey]?.trim()) && process.env[spec.licenseAttestationEnvKey] === 'true'
+    },
+    async healthCheck() {
+      const hasKey = Boolean(process.env[spec.envKey]?.trim())
+      const hasLicense = process.env[spec.licenseAttestationEnvKey] === 'true'
+      if (!hasKey) {
+        return {
+          ok: false,
+          configured: false,
+          message: `Fail-closed: ${spec.id} requires commercial API key (${spec.envKey}) and signed license verification.`,
+        }
+      }
+      if (!hasLicense) {
+        return {
+          ok: false,
+          configured: false,
+          message: `Fail-closed: ${spec.id} credentials present but missing signed license attestation (${spec.licenseAttestationEnvKey}=true).`,
+        }
+      }
+      return {
+        ok: true,
+        configured: true,
+        message: `${spec.id} credentials and signed license attestation present (stats-only, zero broadcast rights).`,
+      }
+    },
     envKey: spec.envKey,
     licenseAttestationEnvKey: spec.licenseAttestationEnvKey,
     baseUrl: spec.baseUrl,

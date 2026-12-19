@@ -39,7 +39,11 @@ int32 UStandreadPoseSearchLibrary::BuildLocomotionPoseSearchAssets(
     FSavePackageArgs SaveArgs;
     SaveArgs.TopLevelFlags = RF_Public | RF_Standalone;
     const FString SchemaFilename = FPackageName::LongPackageNameToFilename(SchemaPackagePath, FPackageName::GetAssetPackageExtension());
-    UPackage::SavePackage(SchemaPkg, Schema, *SchemaFilename, SaveArgs);
+    if (!UPackage::SavePackage(SchemaPkg, Schema, *SchemaFilename, SaveArgs))
+    {
+        UE_LOG(LogTemp, Error, TEXT("STANDREAD_POSESEARCH_ERROR: failed to save schema %s"), *SchemaFilename);
+        return 0;
+    }
 
     UPackage* DbPkg = CreatePackage(*DatabasePackagePath);
     if (!DbPkg) return 0;
@@ -61,7 +65,11 @@ int32 UStandreadPoseSearchLibrary::BuildLocomotionPoseSearchAssets(
     Db->MarkPackageDirty();
     FAssetRegistryModule::AssetCreated(Db);
     const FString DbFilename = FPackageName::LongPackageNameToFilename(DatabasePackagePath, FPackageName::GetAssetPackageExtension());
-    UPackage::SavePackage(DbPkg, Db, *DbFilename, SaveArgs);
+    if (!UPackage::SavePackage(DbPkg, Db, *DbFilename, SaveArgs))
+    {
+        UE_LOG(LogTemp, Error, TEXT("STANDREAD_POSESEARCH_ERROR: failed to save database %s"), *DbFilename);
+        return 0;
+    }
 
     UE_LOG(LogTemp, Log, TEXT("STANDREAD_POSESEARCH_BUILT: schema=%s db=%s assets=%d"),
         *SchemaPackagePath, *DatabasePackagePath, Db->GetNumAnimationAssets());

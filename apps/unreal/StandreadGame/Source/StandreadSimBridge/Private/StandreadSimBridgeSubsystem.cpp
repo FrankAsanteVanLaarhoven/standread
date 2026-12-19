@@ -18,47 +18,60 @@ void UStandreadSimBridgeSubsystem::Connect(const FString& Url)
 {
     Disconnect();
     Socket = FWebSocketsModule::Get().CreateWebSocket(Url);
-    Socket->OnConnected().AddLambda([this]()
+    TWeakObjectPtr<UStandreadSimBridgeSubsystem> WeakThis(this);
+    Socket->OnConnected().AddLambda([WeakThis]()
     {
-        bConnected = true;
-        LastError.Empty();
+        if (!WeakThis.IsValid()) return;
+        WeakThis->bConnected = true;
+        WeakThis->LastError.Empty();
     });
-    Socket->OnConnectionError().AddLambda([this](const FString& Error)
+    Socket->OnConnectionError().AddLambda([WeakThis](const FString& Error)
     {
-        bConnected = false;
-        LastError = Error;
+        if (!WeakThis.IsValid()) return;
+        WeakThis->bConnected = false;
+        WeakThis->LastError = Error;
     });
-    Socket->OnClosed().AddLambda([this](int32 /*StatusCode*/, const FString& Reason, bool /*bWasClean*/)
+    Socket->OnClosed().AddLambda([WeakThis](int32 /*StatusCode*/, const FString& Reason, bool /*bWasClean*/)
     {
-        bConnected = false;
-        LastError = Reason;
+        if (!WeakThis.IsValid()) return;
+        WeakThis->bConnected = false;
+        WeakThis->LastError = Reason;
     });
-    Socket->OnMessage().AddLambda([this](const FString& Message)
+    Socket->OnMessage().AddLambda([WeakThis](const FString& Message)
     {
+        if (!WeakThis.IsValid()) return;
         FStandreadSnapshot Snap;
         FString Err;
         double EchoMs = 0.0;
         int32 PongTick = 0;
         if (SimProtoCodec::DecodePongJson(Message, EchoMs, PongTick))
         {
-            TransportRttMs = FMath::Max(0.0, FPlatformTime::Seconds() * 1000.0 - EchoMs);
-            ++PongCount;
+            WeakThis->TransportRttMs = FMath::Max(0.0, FPlatformTime::Seconds() * 1000.0 - EchoMs);
+            ++WeakThis->PongCount;
+        }
+        else if (Message.Contains(TEXT("\"replay_complete\"")))
+        {
+            // Expected control acknowledgment; preserve LastError.
+        }
+        else if (Message.Contains(TEXT("\"type\":\"error\"")) || Message.Contains(TEXT("\"type\": \"error\"")))
+        {
+            WeakThis->LastError = Message.Left(256);
         }
         else if (SimProtoCodec::DecodeSnapshotJson(Message, Snap, Err))
         {
             Snap.ReceivedTimeSeconds = FPlatformTime::Seconds();
             // Never interpolate across rules-version switches or backward tick resets.
-            const bool bResetHistory = !bHasSnapshot
-                || Snap.RulesVersion != LatestSnapshot.RulesVersion
-                || Snap.Tick < LatestSnapshot.Tick;
-            PreviousSnapshot = bResetHistory ? Snap : LatestSnapshot;
-            LatestSnapshot = MoveTemp(Snap);
-            bHasSnapshot = true;
-            ++SnapshotCount;
+            const bool bResetHistory = !WeakThis->bHasSnapshot
+                || Snap.RulesVersion != WeakThis->LatestSnapshot.RulesVersion
+                || Snap.Tick < WeakThis->LatestSnapshot.Tick;
+            WeakThis->PreviousSnapshot = bResetHistory ? Snap : WeakThis->LatestSnapshot;
+            WeakThis->LatestSnapshot = MoveTemp(Snap);
+            WeakThis->bHasSnapshot = true;
+            ++WeakThis->SnapshotCount;
         }
         else
         {
-            LastError = Err;
+            WeakThis->LastError = Err;
         }
     });
     Socket->Connect();
@@ -68,6 +81,10 @@ void UStandreadSimBridgeSubsystem::Disconnect()
 {
     if (Socket.IsValid())
     {
+        Socket->OnConnected().Clear();
+        Socket->OnConnectionError().Clear();
+        Socket->OnClosed().Clear();
+        Socket->OnMessage().Clear();
         if (Socket->IsConnected()) Socket->Close();
         Socket.Reset();
     }

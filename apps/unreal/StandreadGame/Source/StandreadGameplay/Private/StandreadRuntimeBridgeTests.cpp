@@ -81,6 +81,12 @@ bool FStandreadCodecAndContractsTest::RunTest(const FString& /*Parameters*/)
     const FString BadRules = GoodSnap.Replace(TEXT("standread-football-m1.3-v2"), TEXT("standread-invalid-v99"));
     TestFalse(TEXT("Unsupported snapshot rulesVersion rejected"), SimProtoCodec::DecodeSnapshotJson(BadRules, Snap, Err));
 
+    const FString MissingBallZ = GoodSnap.Replace(TEXT(",\"z\":-2.0"), TEXT(""));
+    TestFalse(TEXT("Missing ball.z rejected"), SimProtoCodec::DecodeSnapshotJson(MissingBallZ, Snap, Err));
+
+    const FString EmptyPlayerId = GoodSnap.Replace(TEXT("\"id\":\"captain\""), TEXT("\"id\":\"\""));
+    TestFalse(TEXT("Empty player.id rejected"), SimProtoCodec::DecodeSnapshotJson(EmptyPlayerId, Snap, Err));
+
     // 6. Verify built Pose Search (Motion Matching) database asset holds all 4 clips
     UPoseSearchDatabase* Db = LoadObject<UPoseSearchDatabase>(nullptr, TEXT("/Game/Standread/MotionMatching/PSD_StandreadLocomotion.PSD_StandreadLocomotion"));
     TestNotNull(TEXT("PSD_StandreadLocomotion loads"), Db);
@@ -272,7 +278,7 @@ public:
             const bool bWrote = StandreadRuntimeTestHelpers::WriteEvidenceJson(
                 V3RulesVersion, V3SnapPlayers, V3SpawnedActors,
                 V2SnapCount, V2Spawned, PingRttMs, InitialTick, EndTick,
-                Hash, BallErrorCm, true
+                Hash, BallErrorCm, !Test->HasAnyErrors()
             );
             Test->TestTrue(TEXT("Evidence JSON written"), bWrote);
             return true;

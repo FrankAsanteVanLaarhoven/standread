@@ -71,9 +71,10 @@ def _build_idle(arm_obj: bpy.types.Object) -> tuple[bpy.types.Action, int, str]:
     frames = 60
     action = _make_action(arm_obj, "AS_Standread_Idle", frames)
     for f in range(1, frames + 1):
-        t = (f - 1) / (frames - 1) * 2.0 * math.pi
+        # Use /frames (not /(frames-1)) so loop wraps seamlessly with zero duplicate pose
+        t = (f - 1) / float(frames) * 2.0 * math.pi
         breath = math.sin(t)
-        shift = math.sin(t * 0.5)
+        shift = math.sin(t)
         _key_bone_loc(arm_obj, "pelvis", f, 0.0, shift * 0.015, breath * 0.012)
         _key_bone_rot(arm_obj, "spine_01", f, 0.0, 2.0 + breath * 2.5, shift * 1.5)
         _key_bone_rot(arm_obj, "spine_02", f, 0.0, breath * 1.8, -shift * 1.2)
@@ -93,7 +94,7 @@ def _build_jog(arm_obj: bpy.types.Object) -> tuple[bpy.types.Action, int, str]:
     frames = 30
     action = _make_action(arm_obj, "AS_Standread_Jog", frames)
     for f in range(1, frames + 1):
-        phase = (f - 1) / (frames - 1) * 2.0 * math.pi
+        phase = (f - 1) / float(frames) * 2.0 * math.pi
         s = math.sin(phase)
         bob = abs(math.cos(phase)) * 0.045
         _key_bone_loc(arm_obj, "pelvis", f, 0.0, 0.0, bob)
@@ -114,7 +115,7 @@ def _build_sprint(arm_obj: bpy.types.Object) -> tuple[bpy.types.Action, int, str
     frames = 24
     action = _make_action(arm_obj, "AS_Standread_Sprint", frames)
     for f in range(1, frames + 1):
-        phase = (f - 1) / (frames - 1) * 2.0 * math.pi
+        phase = (f - 1) / float(frames) * 2.0 * math.pi
         s = math.sin(phase)
         bob = abs(math.cos(phase)) * 0.075
         _key_bone_loc(arm_obj, "pelvis", f, 0.0, 0.0, bob)

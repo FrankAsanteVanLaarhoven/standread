@@ -234,18 +234,28 @@ def _percentile(sorted_vals: list[float], pct: float) -> float:
     return sorted_vals[f] if f == c else sorted_vals[f] + (sorted_vals[c] - sorted_vals[f]) * (k - f)
 
 
+def _sim_to_ue_pos(sim_x: float, sim_y: float, sim_z: float) -> unreal.Vector:
+    # Matches StandreadCoordTransform.h: UE.X = -Sim.z*100, UE.Y = Sim.x*100, UE.Z = Sim.y*100
+    return unreal.Vector(-sim_z * 100.0, sim_x * 100.0, sim_y * 100.0)
+
+
 def _apply_snapshot_frame(
     snap: dict,
     frame_idx: int,
     ball_actor,
     player_actors: dict[str, object],
+    active_clip: dict[str, object],
     anim_idle,
     anim_jog,
     anim_sprint,
 ) -> None:
     b = snap["ball"]
     if ball_actor:
-        ball_actor.set_actor_location(unreal.Vector(b["x"] * 100.0, b["z"] * 100.0, max(11.0, b["y"] * 100.0)), False, False)
+        ball_actor.set_actor_location(
+            _sim_to_ue_pos(float(b["x"]), max(0.11, float(b["y"])), float(b["z"])),
+            False,
+            False,
+        )
 
     t_sec = frame_idx / 60.0
     for p in snap["players"]:
@@ -255,7 +265,7 @@ def _apply_snapshot_frame(
             continue
         yaw_deg = -math.degrees(float(p["yaw"]))
         actor.set_actor_location_and_rotation(
-            unreal.Vector(float(p["x"]) * 100.0, float(p["z"]) * 100.0, 0.0),
+            _sim_to_ue_pos(float(p["x"]), 0.0, float(p["z"])),
             unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw_deg),
             False,
             False,
@@ -264,8 +274,10 @@ def _apply_snapshot_frame(
         clip = anim_idle if speed < 0.6 else (anim_jog if speed <= 4.8 else anim_sprint)
         if clip is not None:
             skc = actor.skeletal_mesh_component
+            if active_clip.get(pid) is not clip:
+                skc.set_animation(clip)
+                active_clip[pid] = clip
             clip_len = max(0.1, float(clip.get_play_length()))
-            skc.set_animation(clip)
             skc.set_position(math.fmod(t_sec * (1.2 if speed > 4.8 else 1.0), clip_len), False)
 
 
@@ -343,12 +355,13 @@ def main() -> None:
         bmc.set_material(0, m_ball)
 
     player_actors: dict[str, object] = {}
+    active_clip: dict[str, object] = {}
     for p in snaps[0]["players"]:
         pid = str(p["id"])
         is_home = str(p.get("side", "home")) == "home"
         pa = editor_actors.spawn_actor_from_class(
             unreal.SkeletalMeshActor,
-            unreal.Vector(float(p["x"]) * 100.0, float(p["z"]) * 100.0, 0.0),
+            _sim_to_ue_pos(float(p["x"]), 0.0, float(p["z"])),
             unreal.Rotator(roll=0.0, pitch=0.0, yaw=-math.degrees(float(p["yaw"]))),
         )
         if pa and player_mesh:
@@ -357,6 +370,7 @@ def main() -> None:
             skc.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
             if anim_idle:
                 skc.set_animation(anim_idle)
+                active_clip[pid] = anim_idle
             _assign_materials_by_slot(skc, {
                 "Kit": m_kit_home if is_home else m_kit_away,
                 "Shorts": m_shorts, "Skin": m_skin, "Socks": m_socks, "Boots": m_boots,
@@ -375,19 +389,19 @@ def main() -> None:
     comp.set_editor_property("capture_every_frame", False)
     comp.set_editor_property("capture_on_movement", False)
 
-    # Warmup 5 frames at 1920x1080
+    # Warmup 5 frames at 1920x1080 (ensures shaders compiled before timing)
     rt_1080 = unreal.RenderingLibrary.create_render_target2d(world, 1920, 1080, unreal.TextureRenderTargetFormat.RTF_RGBA8)
     comp.set_editor_property("texture_target", rt_1080)
     for _ in range(5):
-        _apply_snapshot_frame(snaps[0], 0, ball_actor, player_actors, anim_idle, anim_jog, anim_sprint)
+        _apply_snapshot_frame(snaps[0], 0, ball_actor, player_actors, active_clip, anim_idle, anim_jog, anim_sprint)
         comp.capture_scene()
         unreal.RenderingLibrary.read_render_target_pixel(world, rt_1080, 960, 540)
 
-    # 60-frame live animated SimHost benchmark
+    # 60-frame live animated SimHost benchmark (cached set_animation only on clip change)
     frame_times_ms: list[float] = []
     for f_idx, snap in enumerate(snaps[:60]):
         t0 = time.perf_counter()
-        _apply_snapshot_frame(snap, f_idx, ball_actor, player_actors, anim_idle, anim_jog, anim_sprint)
+        _apply_snapshot_frame(snap, f_idx, ball_actor, player_actors, active_clip, anim_idle, anim_jog, anim_sprint)
         comp.capture_scene()
         unreal.RenderingLibrary.read_render_target_pixel(world, rt_1080, 960, 540)
         frame_times_ms.append((time.perf_counter() - t0) * 1000.0)
@@ -395,7 +409,7 @@ def main() -> None:
     # Capture peak mid-play animated preview PNG (frame 45)
     rt_preview = unreal.RenderingLibrary.create_render_target2d(world, 1280, 720, unreal.TextureRenderTargetFormat.RTF_RGBA8)
     comp.set_editor_property("texture_target", rt_preview)
-    _apply_snapshot_frame(snaps[45], 45, ball_actor, player_actors, anim_idle, anim_jog, anim_sprint)
+    _apply_snapshot_frame(snaps[45], 45, ball_actor, player_actors, active_clip, anim_idle, anim_jog, anim_sprint)
     for _ in range(2):
         comp.capture_scene()
         unreal.RenderingLibrary.read_render_target_pixel(world, rt_preview, 640, 360)

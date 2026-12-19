@@ -21,7 +21,7 @@ const RAW_STATS: Record<string, Record<string, unknown>> = {
   wyscout: { wyId: 'wy-p1', observedAt: '2026-12-19T17:28:00Z', shortName: 'Player One', currentTeamName: 'Club A', minutesOnField: 90, goals: 1, progressivePasses: 7, xg: 0.42 },
 }
 
-test('commercial adapters fail closed on missing credentials and unsigned licenses', () => {
+test('commercial adapters fail closed on missing credentials and unsigned licenses', async () => {
   const adapters = createCommercialAdapters()
   assert.equal(adapters.length, 5)
   assert.deepEqual(adapters.map((a) => a.id), ['sportmonks', 'opta', 'statsbomb', 'skillcorner', 'wyscout'])
@@ -37,12 +37,18 @@ test('commercial adapters fail closed on missing credentials and unsigned licens
       delete process.env[a.envKey]
       delete process.env[a.licenseAttestationEnvKey]
       assert.throws(() => a.assertAuthorizedForLiveFetch(), /FAIL_CLOSED_MISSING_CREDENTIALS/)
+      assert.equal(a.configured, false)
+      assert.equal((await a.healthCheck()).ok, false)
 
       process.env[a.envKey] = 'test-key-present'
       assert.throws(() => a.assertAuthorizedForLiveFetch(), /FAIL_CLOSED_UNSIGNED_LICENSE/)
+      assert.equal(a.configured, false)
+      assert.equal((await a.healthCheck()).ok, false)
 
       process.env[a.licenseAttestationEnvKey] = 'true'
       assert.doesNotThrow(() => a.assertAuthorizedForLiveFetch())
+      assert.equal(a.configured, true)
+      assert.equal((await a.healthCheck()).ok, true)
     } finally {
       if (prevKey === undefined) delete process.env[a.envKey]
       else process.env[a.envKey] = prevKey
@@ -73,6 +79,22 @@ test('all 5 commercial adapters normalize fixtures and player stats into contrac
     assert.throws(() => a.normalizeFixture(null), /MALFORMED_PROVIDER_PAYLOAD/)
     assert.throws(() => a.normalizeFixture({}), /MISSING_REQUIRED_FIELD/)
     assert.throws(() => a.normalizePlayerStats({}), /MISSING_REQUIRED_FIELD/)
+  }
+
+  // A15 regression guards: default ingestedAt enforces TTL; normalizeStatus exact tokens; optNum rejects junk
+  const sm = adapters[0]
+  assert.throws(
+    () => sm.normalizeFixture({ id: 'old-1', starting_at: '2020-01-01T00:00:00Z', home_name: 'A', away_name: 'B' }),
+    /STALE_RECORD/,
+  )
+  assert.equal(sm.normalizeFixture({ ...RAW_FIXTURES.sportmonks, state: 'half_time' }, { ingestedAt: NOW_ISO, ttlSeconds: 600 }).payload.status, 'live')
+  assert.equal(sm.normalizeFixture({ ...RAW_FIXTURES.sportmonks, state: 'draft' }, { ingestedAt: NOW_ISO, ttlSeconds: 600 }).payload.status, 'scheduled')
+  assert.equal(sm.normalizeFixture({ ...RAW_FIXTURES.sportmonks, state: 'night' }, { ingestedAt: NOW_ISO, ttlSeconds: 600 }).payload.status, 'scheduled')
+  for (const badVal of [true, '', [], -3]) {
+    assert.throws(
+      () => sm.normalizePlayerStats({ ...RAW_STATS.sportmonks, goals: badVal }, { ingestedAt: NOW_ISO, ttlSeconds: 600 }),
+      /INVALID_NUMERIC_FIELD/,
+    )
   }
 })
 

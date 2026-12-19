@@ -149,7 +149,7 @@ test('provider ingestion contract enforces provenance, license, TTL freshness, a
     eventSeq: 2,
     payloadHash: computeIdempotenceKey('sportmonks', 'ext-1001', 2, corrPayload),
     payload: corrPayload,
-    provenance: { ...base.provenance, observedAt: '2026-12-19T17:01:30Z' },
+    provenance: { ...base.provenance, observedAt: '2026-12-19T17:01:30Z', ingestedAt: '2026-12-19T17:01:35Z' },
   })
   validateCorrectionEvent(base, { ...validCorrection, correctionReason: 'VAR goal awarded' }, { nowIso })
 
@@ -167,6 +167,28 @@ test('provider ingestion contract enforces provenance, license, TTL freshness, a
       correctionReason: 'wrong provider',
     }, { nowIso }),
     /CORRECTION_IDENTITY_MISMATCH/,
+  )
+
+  // A15 regression guards: bogus colon payloadHash, future observedAt, ingestedAt < observedAt
+  assert.throws(
+    () => validateProviderRecordContract(makeValidRecord({ payloadHash: ':' }), { nowIso }),
+    /INVALID_PAYLOAD_HASH/,
+  )
+  assert.throws(
+    () => validateProviderRecordContract(makeValidRecord({ payloadHash: 'bad:value' }), { nowIso }),
+    /INVALID_PAYLOAD_HASH/,
+  )
+  assert.throws(
+    () => validateProviderRecordContract(makeValidRecord({
+      provenance: { ...base.provenance, observedAt: '2099-01-01T00:00:00Z' },
+    }), { nowIso }),
+    /FUTURE_TIMESTAMP_REJECTED/,
+  )
+  assert.throws(
+    () => validateProviderRecordContract(makeValidRecord({
+      provenance: { ...base.provenance, observedAt: '2026-12-19T17:01:00Z', ingestedAt: '2026-12-19T17:00:00Z' },
+    }), { nowIso }),
+    /INGESTED_BEFORE_OBSERVED/,
   )
 })
 

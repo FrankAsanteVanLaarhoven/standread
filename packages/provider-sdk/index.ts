@@ -51,6 +51,7 @@ const DEFAULT_NO_VIDEO_CAPS = (overrides: Partial<ProviderCapabilities>): Provid
 })
 
 const HEX_HASH_RE = /^[0-9a-f]{16,64}$/i
+const IDEMPOTENCE_KEY_RE = /^[^:\s]+:[^:\s]+:\d+:[0-9a-f]{16}$/i
 
 export function computeIdempotenceKey(providerId: string, externalId: string, eventSeq: number, payload: unknown): string {
   const digest = createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 16)
@@ -79,7 +80,7 @@ export function validateProviderRecordContract<T>(
   if (!Number.isInteger(record.eventSeq) || record.eventSeq < 0) {
     throw new Error('INVALID_EVENT_SEQ: eventSeq must be a non-negative integer')
   }
-  if (!record.payloadHash?.trim() || (!HEX_HASH_RE.test(record.payloadHash) && !record.payloadHash.includes(':'))) {
+  if (!record.payloadHash?.trim() || (!HEX_HASH_RE.test(record.payloadHash) && !IDEMPOTENCE_KEY_RE.test(record.payloadHash))) {
     throw new Error('INVALID_PAYLOAD_HASH: expected hex digest or provider idempotence key')
   }
   const prov = record.provenance
@@ -103,6 +104,12 @@ export function validateProviderRecordContract<T>(
   }
   if (!Number.isFinite(prov.ttlSeconds) || prov.ttlSeconds <= 0) {
     throw new Error('INVALID_TTL: ttlSeconds must be positive')
+  }
+  if (observedMs > nowMs + 60_000) {
+    throw new Error(`FUTURE_TIMESTAMP_REJECTED: ${record.canonicalId} observedAt exceeds clock skew band`)
+  }
+  if (ingestedMs < observedMs) {
+    throw new Error(`INGESTED_BEFORE_OBSERVED: ${record.canonicalId} ingestedAt precedes observedAt`)
   }
   if (nowMs - observedMs > prov.ttlSeconds * 1000) {
     throw new Error(`STALE_RECORD: ${record.canonicalId} exceeded TTL (${prov.ttlSeconds}s)`)

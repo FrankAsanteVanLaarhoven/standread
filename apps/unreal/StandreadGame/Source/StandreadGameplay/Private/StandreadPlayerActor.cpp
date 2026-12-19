@@ -64,16 +64,21 @@ void AStandreadPlayerActor::ApplyAuthoritativeState(const FStandreadPlayerState&
     if (SkeletalMesh)
     {
         SkeletalMesh->SetRelativeLocationAndRotation(FVector(0.0, 0.0, BobZ), FRotator(LeanPitch, 0.0, 0.0));
-        UAnimSequence* TargetAnim = Speed < 0.6 ? AnimIdle.Get() : (Speed <= 4.8 ? AnimJog.Get() : AnimSprint.Get());
-        if (TargetAnim && ActiveAnim != TargetAnim)
+        // Preserve active one-shot kick animation until it completes playback.
+        const bool bKickPlaying = (ActiveAnim == AnimKick) && (AnimKick != nullptr) && SkeletalMesh->IsPlaying();
+        if (!bKickPlaying)
         {
-            SkeletalMesh->PlayAnimation(TargetAnim, true);
-            ActiveAnim = TargetAnim;
-        }
-        if (TargetAnim)
-        {
-            const float Rate = Speed < 0.6 ? 1.0f : FMath::Clamp(static_cast<float>(Speed / 4.0), 0.75f, 1.5f);
-            SkeletalMesh->SetPlayRate(Rate);
+            UAnimSequence* TargetAnim = Speed < 0.6 ? AnimIdle.Get() : (Speed <= 4.8 ? AnimJog.Get() : AnimSprint.Get());
+            if (TargetAnim && ActiveAnim != TargetAnim)
+            {
+                SkeletalMesh->PlayAnimation(TargetAnim, true);
+                ActiveAnim = TargetAnim;
+            }
+            if (TargetAnim)
+            {
+                const float Rate = Speed < 0.6 ? 1.0f : FMath::Clamp(static_cast<float>(Speed / 4.0), 0.75f, 1.5f);
+                SkeletalMesh->SetPlayRate(Rate);
+            }
         }
     }
     if (FallbackBodyMesh)

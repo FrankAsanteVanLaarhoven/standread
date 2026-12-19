@@ -156,3 +156,65 @@ def test_player_passport_14_categories_and_dual_comparison():
     assert res["comparison"] is not None
     assert res["comparison"]["ageDelta"] == -3
 
+
+def test_academy_longitudinal_trajectories_and_evidence_gating():
+    import json
+    import subprocess
+    import sys
+
+    from services.scouting.academy import analyze_academy_cohort
+
+    squad = [
+        {"player_id": "ft-cb-1", "age": 28, "positions": ["CB"]},
+        {"player_id": "ft-cb-2", "age": 24, "positions": ["CB"]},
+    ]
+    candidates = [
+        {
+            "player_id": "ac-cb-hi", "name": "Ready CB", "club": "Lab U21", "position": "CB", "preferred_foot": "Left",
+            "age": 21, "league_code": "BEL-1", "league_strength_factor": 0.96, "minutes_played": 2400, "data_coverage": 0.92,
+            "raw_percentiles": {"defensive_positioning": 86, "aerial_ability": 84, "progressive_passing": 88, "recovery": 82, "tackling": 80},
+        },
+        {
+            "player_id": "ac-cb-low", "name": "Raw CB", "club": "Lab U19", "position": "CB", "preferred_foot": "Left",
+            "age": 19, "league_code": "NGA-1", "league_strength_factor": 0.78, "minutes_played": 220, "data_coverage": 0.50,
+            "raw_percentiles": {"defensive_positioning": 84, "aerial_ability": 85, "progressive_passing": 79, "recovery": 88, "tackling": 80},
+        },
+        {
+            "player_id": "ac-cb-old", "name": "Senior CB", "club": "Lab Senior", "position": "CB", "preferred_foot": "Right",
+            "age": 27, "league_code": "ESP-1", "league_strength_factor": 1.0, "minutes_played": 2600, "data_coverage": 0.95,
+            "raw_percentiles": {"defensive_positioning": 85, "aerial_ability": 82, "progressive_passing": 80, "recovery": 78, "tackling": 84},
+        },
+    ]
+
+    res = analyze_academy_cohort(candidates=candidates, squad=squad, max_age=23, horizon_seasons=3)
+    assert res["summary"]["totalProspects"] == 2
+    assert res["clinicalMedicalAccess"] == "QUARANTINED_HTTP_403"
+    by_id = {p["playerId"]: p for p in res["prospects"]}
+    assert "ac-cb-old" not in by_id
+    hi, low = by_id["ac-cb-hi"], by_id["ac-cb-low"]
+    assert hi["pathway"] == "FIRST_TEAM_PROMOTION"
+    assert low["pathway"] == "INSUFFICIENT_EVIDENCE_MONITOR"
+
+    for p in (hi, low):
+        assert len(p["history"]) == 3 and len(p["projections"]) == 3
+        for pt in p["projections"]:
+            assert pt["p10"] < pt["p50"] < pt["p90"]
+
+    hi_spread = hi["projections"][-1]["p90"] - hi["projections"][-1]["p10"]
+    low_spread = low["projections"][-1]["p90"] - low["projections"][-1]["p10"]
+    assert low_spread > hi_spread, "Low-evidence prospect must have wider uncertainty fan"
+
+    # CLI smoke test + malformed input exit 2
+    cli_ok = subprocess.run(
+        [sys.executable, "services/scouting/cli_academy.py"],
+        input=json.dumps({"candidates": candidates, "squad": squad, "maxAge": 23, "horizonSeasons": 3}),
+        text=True, capture_output=True, check=True,
+    )
+    assert json.loads(cli_ok.stdout)["summary"]["totalProspects"] == 2
+    cli_bad = subprocess.run(
+        [sys.executable, "services/scouting/cli_academy.py"],
+        input=json.dumps({"maxAge": 23}),
+        text=True, capture_output=True,
+    )
+    assert cli_bad.returncode == 2
+
