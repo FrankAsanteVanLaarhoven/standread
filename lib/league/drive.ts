@@ -20,6 +20,25 @@ export function advanceSquad(
   movedId: string | null,
   extras: readonly ExtraWish[] = [],
 ): { act: LiveAct; movedId: string | null; commit: { id: string; x: number; z: number } | null } {
+  const result = stepSquad(anchors, bodies, wish, act, dt, movedId, extras)
+  for (const [id, body] of Object.entries(result.bodies)) {
+    bodies[id] = body
+  }
+  for (const anchor of anchors) rememberBody(anchor.id, result.bodies[anchor.id])
+  return { act: result.act, movedId: result.movedId, commit: result.commit }
+}
+
+/** Pure transition shared by deterministic gameplay and the legacy board adapter. */
+export function stepSquad(
+  anchors: readonly Anchor[],
+  previousBodies: Readonly<Record<string, Body>>,
+  wish: Wish,
+  act: LiveAct,
+  dt: number,
+  movedId: string | null,
+  extras: readonly ExtraWish[] = [],
+): { bodies: Record<string, Body>; act: LiveAct; movedId: string | null; commit: { id: string; x: number; z: number } | null } {
+  const bodies = { ...previousBodies }
   let moved = movedId
   let commit: { id: string; x: number; z: number } | null = null
   if (moved && moved !== wish.id) {
@@ -60,11 +79,10 @@ export function advanceSquad(
       body = { x: anchor.x, z: anchor.z, vx: 0, vz: 0, yaw: previous.yaw }
     }
     bodies[anchor.id] = body
-    rememberBody(anchor.id, body)
   }
   const driven = wish.id ? bodies[wish.id] : undefined
   const speed = driven ? Math.hypot(driven.vx, driven.vz) : 0
-  return { act: stepMove(act, speed, wish.sprint, dt), movedId: moved, commit }
+  return { bodies, act: stepMove(act, speed, wish.sprint, dt), movedId: moved, commit }
 }
 
 export function queueMove(current: LiveAct, move: Move): LiveAct | null {

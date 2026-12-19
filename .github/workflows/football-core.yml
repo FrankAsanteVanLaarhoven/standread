@@ -1,0 +1,62 @@
+name: Football core quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: football-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Historical auth compatibility reads a reviewed pre-remediation commit.
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Install pinned package manager
+        run: npm install --global pnpm@10.20.0
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm run lint
+      - name: Typecheck separately from Next build
+        run: pnpm run typecheck
+      - name: Unit and determinism tests
+        run: pnpm test
+      - name: Adversarial mutations
+        run: pnpm run test:simulation:mutations
+      - name: Authentication policy mutations
+        run: pnpm run test:auth:mutations
+      - name: Install test browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser and Node replay parity
+        run: pnpm run test:simulation:browser
+        env:
+          STANDREAD_TEST_RESULTS_DIR: /tmp/standread-m1-ci
+      - name: Production compilation with disposable CI-only configuration
+        run: pnpm build
+        env:
+          # Public synthetic fixtures for compilation, never deploy this build output.
+          VERCEL_ENV: preview
+          VERCEL_URL: pr-1.example.test
+          VERCEL_PROJECT_PRODUCTION_URL: production.example.test
+          PREVIEW_BETTER_AUTH_SECRET: preview-only-public-ci-fixture-never-deploy
+          PREVIEW_DATABASE_URL: postgresql://preview_fixture:fixture_password@preview-db.example.test/pr1?sslmode=verify-full
+      - name: Local synthetic authentication integration and browser tests
+        run: pnpm run test:auth:integration
+        env:
+          STANDREAD_AUTH_TEST_RESULTS_DIR: /tmp/standread-auth-ci
+      - name: Whitespace check
+        run: git diff --check

@@ -1,0 +1,192 @@
+{
+  "classification": "Gate A local synthetic fixtures only; no hosted production or preview accessed",
+  "node": "v25.5.0",
+  "results": [
+    {
+      "name": "preview uses its own database and role over certificate-verified TLS",
+      "status": "PASS"
+    },
+    {
+      "name": "production uses its own database and role over certificate-verified TLS",
+      "status": "PASS"
+    },
+    {
+      "name": "untrusted database certificate is rejected by a real TLS handshake",
+      "status": "PASS"
+    },
+    {
+      "name": "trusted CA with a wrong database hostname is rejected by a real TLS handshake",
+      "status": "PASS"
+    },
+    {
+      "name": "Preview fixture role cannot connect to the Production fixture database",
+      "status": "PASS"
+    },
+    {
+      "name": "real Set-Cookie is Secure, HttpOnly, SameSite=Lax, host-only and separately named",
+      "status": "PASS"
+    },
+    {
+      "name": "same synthetic email can independently register and authenticate in both databases",
+      "status": "PASS"
+    },
+    {
+      "name": "production sessions are rejected in preview, including forced cookie-name substitution",
+      "status": "PASS"
+    },
+    {
+      "name": "preview sessions are rejected in production, including forced cookie-name substitution",
+      "status": "PASS"
+    },
+    {
+      "name": "actual handlers reject cross-environment Origin and callback URLs in both directions",
+      "status": "PASS"
+    },
+    {
+      "name": "spoofed proxy headers cannot select the Production origin",
+      "status": "PASS"
+    },
+    {
+      "name": "OAuth remains disabled without external callback redirects",
+      "status": "PASS"
+    },
+    {
+      "name": "sessions issued by the exact pre-change Production config remain valid after remediation",
+      "status": "PASS"
+    },
+    {
+      "name": "old Production sessions signed by short legacy keys remain valid without rotating credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "pre-change Production rotation configuration and its issued session remain compatible",
+      "status": "PASS"
+    },
+    {
+      "name": "actual Preview SDK ignores ambient Production rotation keys",
+      "status": "PASS"
+    },
+    {
+      "name": "server logs contain only expected negative errors and legacy-key warnings, without credentials",
+      "status": "PASS",
+      "expectedNegativeLogs": 5,
+      "expectedLegacyKeyWarnings": 4
+    },
+    {
+      "name": "actual Next handler rejects a forced Production fixture session",
+      "status": "PASS"
+    },
+    {
+      "name": "actual Preview app auth flow at 390px",
+      "status": "PASS",
+      "width": 390,
+      "overflow": 0,
+      "pageErrors": [],
+      "failedResponses": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/api/auth/sign-in/email",
+          "status": 401
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "cookieFlagsVerified": true,
+      "previewCookieNotSentToProductionHost": true,
+      "productionCookieNotSentToPreviewHost": true,
+      "logoutVerified": true,
+      "protectedRouteRedirectVerified": true,
+      "transport": "local browser route relay; no external Preview/Production host contacted"
+    },
+    {
+      "name": "actual Preview app auth flow at 768px",
+      "status": "PASS",
+      "width": 768,
+      "overflow": 0,
+      "pageErrors": [],
+      "failedResponses": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/api/auth/sign-in/email",
+          "status": 401
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "cookieFlagsVerified": true,
+      "previewCookieNotSentToProductionHost": true,
+      "productionCookieNotSentToPreviewHost": true,
+      "logoutVerified": true,
+      "protectedRouteRedirectVerified": true,
+      "transport": "local browser route relay; no external Preview/Production host contacted"
+    },
+    {
+      "name": "actual Preview app auth flow at 1280px",
+      "status": "PASS",
+      "width": 1280,
+      "overflow": 0,
+      "pageErrors": [],
+      "failedResponses": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/api/auth/sign-in/email",
+          "status": 401
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "status": 404
+        }
+      ],
+      "cookieFlagsVerified": true,
+      "previewCookieNotSentToProductionHost": true,
+      "productionCookieNotSentToPreviewHost": true,
+      "logoutVerified": true,
+      "protectedRouteRedirectVerified": true,
+      "transport": "local browser route relay; no external Preview/Production host contacted"
+    },
+    {
+      "name": "actual Next server logs do not disclose fixture credentials",
+      "status": "PASS"
+    }
+  ],
+  "browser": "executed",
+  "hostedProvisioning": "NOT RUN / NOT AUTHORIZED",
+  "hostedDeployment": "NOT RUN / NOT AUTHORIZED"
+}
