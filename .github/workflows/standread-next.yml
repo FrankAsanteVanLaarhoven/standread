@@ -36,12 +36,25 @@ jobs:
           python-version: "3.11"
 
       - name: Install Python test deps
-        run: pip install --quiet numpy scipy pydantic pytest
+        run: |
+          pip install --quiet numpy scipy pydantic pytest
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
 
-      - name: Verify contracts and TypeScript
+      - name: Verify contracts, TypeScript, and legacy sim immutability
         run: |
           node packages/contracts/validate-contracts.mjs
           ./node_modules/.bin/tsc --noEmit --incremental false
+          if git rev-parse --verify origin/codex/standread-m22-native-gates >/dev/null 2>&1; then
+            test -z "$(git diff origin/codex/standread-m22-native-gates -- lib/league/)"
+          fi
+
+      - name: Run standalone C++20 UE5 coordinate and locomotion tests
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Werror -Iapps/unreal/StandreadGame/Source/StandreadSimBridge/Public apps/unreal/StandreadGame/Tests/coord_test.cpp -o /tmp/standread_coord_test
+          /tmp/standread_coord_test
+          g++ -std=c++20 -Wall -Wextra -Werror -Iapps/unreal/StandreadGame/Source/StandreadSimBridge/Public apps/unreal/StandreadGame/Tests/simproto_locomotion_test.cpp -o /tmp/standread_locomotion_test
+          /tmp/standread_locomotion_test
+          rm -f /tmp/standread_coord_test /tmp/standread_locomotion_test
 
       - name: Run Node/TS regression suites
         run: >
@@ -56,8 +69,19 @@ jobs:
           packages/provider-sdk/adapter-contracts.test.ts
           packages/provider-sdk/commercial-adapters.test.ts
 
-      - name: Run Python intelligence/scouting/forecasting/vision tests
-        run: python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/ services/vision/tests/
+      - name: Run Python intelligence/scouting/forecasting/vision/motionfield tests
+        run: |
+          python -m pytest services/scouting/tests/ services/tacticalmind/tests/ services/forecasting/tests/ services/vision/tests/
+          python -m pytest motionfield/tests/
+
+      - name: Run bundled /api/v1 runtime contract tests
+        env:
+          STANDREAD_PYTHON_BIN: python
+          STANDREAD_TORCH_PYTHON_BIN: python
+        run: |
+          ./node_modules/.bin/esbuild lib/v1-api.test.ts --bundle --platform=node --format=cjs --outfile=/tmp/standread-v1-api.test.cjs --alias:@=. --external:node:*
+          node --test /tmp/standread-v1-api.test.cjs
+          rm -f /tmp/standread-v1-api.test.cjs
 
       - name: Run disposable M1.1 Preview fixture build
         env:

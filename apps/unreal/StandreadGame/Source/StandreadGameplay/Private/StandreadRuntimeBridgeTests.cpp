@@ -13,6 +13,7 @@
 #include "SimProtoTypes.h"
 #include "PoseSearch/PoseSearchDatabase.h"
 #include "PoseSearch/PoseSearchSchema.h"
+#include "Materials/MaterialInterface.h"
 #include "RHI.h"
 #include <cmath>
 
@@ -95,6 +96,16 @@ bool FStandreadCodecAndContractsTest::RunTest(const FString& /*Parameters*/)
     {
         TestNotNull(TEXT("PoseSearchDatabase has valid Schema"), Db->Schema.Get());
         TestEqual(TEXT("PoseSearchDatabase contains 4 locomotion/action clips"), Db->GetNumAnimationAssets(), 4);
+    }
+
+    // 7. Verify persistent Home and Away kit material assets load cleanly
+    UMaterialInterface* HomeKit = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Standread/M_Kit_Home.M_Kit_Home"));
+    UMaterialInterface* AwayKit = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Standread/M_Kit_Away.M_Kit_Away"));
+    TestNotNull(TEXT("M_Kit_Home loads"), HomeKit);
+    TestNotNull(TEXT("M_Kit_Away loads"), AwayKit);
+    if (HomeKit && AwayKit)
+    {
+        TestTrue(TEXT("M_Kit_Home and M_Kit_Away are distinct assets"), HomeKit != AwayKit);
     }
 
     return true;
@@ -254,6 +265,19 @@ public:
                 BallErrorCm = FVector::Dist(Ball->GetActorLocation(), FVector(ExpectedBall.X, ExpectedBall.Y, ExpectedBall.Z));
             }
             Test->TestTrue(TEXT("Ball actor matches SimToUEPosition within 25 cm (interp lag)"), BallErrorCm < 25.0);
+
+            AStandreadPlayerActor* HomeActor = GM->GetPlayerActor(TEXT("home-9"));
+            AStandreadPlayerActor* AwayActor = GM->GetPlayerActor(TEXT("away-9"));
+            Test->TestNotNull(TEXT("V3 home-9 actor exists"), HomeActor);
+            Test->TestNotNull(TEXT("V3 away-9 actor exists"), AwayActor);
+            if (HomeActor && AwayActor)
+            {
+                UMaterialInterface* HomeMat = HomeActor->GetAppliedKitMaterial();
+                UMaterialInterface* AwayMat = AwayActor->GetAppliedKitMaterial();
+                Test->TestNotNull(TEXT("home-9 kit material assigned"), HomeMat);
+                Test->TestNotNull(TEXT("away-9 kit material assigned"), AwayMat);
+                Test->TestTrue(TEXT("home-9 and away-9 use distinct kit materials"), HomeMat != AwayMat);
+            }
 
             if (!Bridge->SendSessionMode(TEXT("standread-football-m1.3-v2")))
             {

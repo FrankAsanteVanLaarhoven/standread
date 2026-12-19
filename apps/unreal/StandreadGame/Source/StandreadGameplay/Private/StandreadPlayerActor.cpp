@@ -4,6 +4,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
+#include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
 
 AStandreadPlayerActor::AStandreadPlayerActor()
@@ -29,6 +30,25 @@ AStandreadPlayerActor::AStandreadPlayerActor()
         if (JogObj.Succeeded()) AnimJog = JogObj.Object;
         if (SprintObj.Succeeded()) AnimSprint = SprintObj.Object;
         if (KickObj.Succeeded()) AnimKick = KickObj.Object;
+
+        static ConstructorHelpers::FObjectFinder<UMaterialInterface> HomeKitObj(TEXT("/Game/Standread/M_Kit_Home.M_Kit_Home"));
+        static ConstructorHelpers::FObjectFinder<UMaterialInterface> AwayKitObj(TEXT("/Game/Standread/M_Kit_Away.M_Kit_Away"));
+        if (HomeKitObj.Succeeded()) KitHomeMat = HomeKitObj.Object;
+        if (AwayKitObj.Succeeded()) KitAwayMat = AwayKitObj.Object;
+
+        const TArray<FName> SlotNames = SkeletalMesh->GetMaterialSlotNames();
+        for (int32 Idx = 0; Idx < SlotNames.Num(); ++Idx)
+        {
+            if (SlotNames[Idx].ToString().Contains(TEXT("Kit"), ESearchCase::IgnoreCase))
+            {
+                KitMaterialSlotIndex = Idx;
+                break;
+            }
+        }
+        if (KitMaterialSlotIndex == INDEX_NONE && SlotNames.Num() > 0)
+        {
+            KitMaterialSlotIndex = 0;
+        }
     }
     else
     {
@@ -63,6 +83,15 @@ void AStandreadPlayerActor::ApplyAuthoritativeState(const FStandreadPlayerState&
 
     if (SkeletalMesh)
     {
+        if (KitMaterialSlotIndex != INDEX_NONE && AppliedKitSide != State.Side)
+        {
+            UMaterialInterface* DesiredKit = (State.Side == TEXT("away")) ? KitAwayMat.Get() : KitHomeMat.Get();
+            if (DesiredKit)
+            {
+                SkeletalMesh->SetMaterial(KitMaterialSlotIndex, DesiredKit);
+                AppliedKitSide = State.Side;
+            }
+        }
         SkeletalMesh->SetRelativeLocationAndRotation(FVector(0.0, 0.0, BobZ), FRotator(LeanPitch, 0.0, 0.0));
         // Preserve active one-shot kick animation until it completes playback.
         const bool bKickPlaying = (ActiveAnim == AnimKick) && (AnimKick != nullptr) && SkeletalMesh->IsPlaying();
@@ -100,5 +129,11 @@ void AStandreadPlayerActor::TriggerKickPresentation()
 FVector AStandreadPlayerActor::GetFootSocketWorldLocation() const
 {
     return GetActorLocation() + GetActorForwardVector() * 14.0 + FVector(0.0, 0.0, 11.0);
+}
+
+UMaterialInterface* AStandreadPlayerActor::GetAppliedKitMaterial() const
+{
+    if (!SkeletalMesh || KitMaterialSlotIndex == INDEX_NONE) return nullptr;
+    return SkeletalMesh->GetMaterial(KitMaterialSlotIndex);
 }
 

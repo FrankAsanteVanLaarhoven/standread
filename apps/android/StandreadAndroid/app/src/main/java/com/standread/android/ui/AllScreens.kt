@@ -48,18 +48,34 @@ private fun LiveScreen(title: String, badge: String, initial: String, loader: su
 @Composable fun HomeScreen(client: StandreadApiClient) = LiveScreen("Home", "Dashboard", "Loading /api/v1/home...") { client.fetchHome() }
 @Composable fun MatchesScreen(client: StandreadApiClient) = LiveScreen("Matches", "Live Fixtures", "Loading /api/fixtures...") { client.fetchFixtures() }
 @Composable fun MatchCentreScreen(client: StandreadApiClient) = LiveScreen("Match Centre", "Lineups & Events", "Loading /api/match/latest...") { client.fetchMatch() }
-@Composable fun IntelligenceScreen(client: StandreadApiClient) = LiveScreen("Intelligence", "MODELLED", "Loading /api/v1/forecasts...") { client.fetchForecasts() }
-@Composable fun PlayersScreen(client: StandreadApiClient) = LiveScreen("Players", "Scouting & DNA", "Loading /api/entity/player/featured...") { client.fetchPlayer() }
+@Composable fun IntelligenceScreen(client: StandreadApiClient) = LiveScreen("Intelligence", "MODELLED / Coach Prep", "Loading /api/v1/forecasts + /api/v1/coach/briefing...") {
+    val fc = client.fetchForecasts()
+    val (code, _) = client.fetchCoachBriefing("Harbour City Lab")
+    "$fc | Coach HTTP $code"
+}
+@Composable fun PlayersScreen(client: StandreadApiClient) = LiveScreen("Players", "Passport & Academy", "Loading /api/v1/players/dossier + /api/v1/academy/development...") {
+    val dossier = client.fetchPlayerDossier()
+    val (code, _) = client.fetchAcademyDevelopment()
+    "$dossier | Academy HTTP $code"
+}
 @Composable fun WatchScreen(client: StandreadApiClient) {
-    var status by remember { mutableStateOf("Loading /api/v1/media/streams...") }
-    LaunchedEffect("watch") { status = client.fetchStreams() }
+    var status by remember { mutableStateOf("Loading /api/v1/media/streams + /api/v1/studio/compose...") }
+    LaunchedEffect("watch") {
+        val live = client.fetchStreams()
+        val (code, _) = client.composeStudioTrailer()
+        status = "$live | Studio EDL HTTP $code"
+    }
     Column(modifier = Modifier.padding(StandreadTokens.Spacing.Md), verticalArrangement = Arrangement.spacedBy(StandreadTokens.Spacing.Md)) {
         StandreadMedia3Player(null)
-        ScreenCard("Watch", "Fail-Closed Live", status)
+        ScreenCard("Watch", "Fail-Closed Live & Studio", status)
     }
 }
 @Composable fun CommunityScreen(client: StandreadApiClient) = LiveScreen("Community", "Watch Parties", "Loading /api/v1/rooms...") { client.fetchRooms() }
-@Composable fun PlayScreen(client: StandreadApiClient) = LiveScreen("Play", "UE 5.8.3 / SimProto v1", "Loading /api/v1/sim/session...") { client.fetchSimSession() }
+@Composable fun PlayScreen(client: StandreadApiClient) = LiveScreen("Play", "UE 5.8.3 / Replay Parity", "Loading /api/v1/sim/session + /api/v1/studio/replay...") {
+    val sim = client.fetchSimSession()
+    val (code, _) = client.fetchStudioReplay("v1")
+    "$sim | Replay v1 HTTP $code"
+}
 @Composable fun CompetitionsScreen(client: StandreadApiClient) = LiveScreen("Competitions", "Standread Arena", "Loading /api/v1/competitions...") { client.fetchCompetitions() }
 @Composable fun NotificationsScreen(client: StandreadApiClient) = LiveScreen("Notifications", "FCM Alerts", "Loading /api/v1/notifications...") { client.fetchNotifications() }
 @Composable fun ProfileScreen(client: StandreadApiClient) = LiveScreen("Profile", "Better Auth Identity", "Loading /api/auth/get-session...") { client.fetchAuthSession() }

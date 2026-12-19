@@ -6,6 +6,7 @@
 #include "StandreadPlayerActor.generated.h"
 
 class UAnimSequence;
+class UMaterialInterface;
 
 /**
  * Presentation-only footballer actor driven solely by SimProto v1 snapshots.
@@ -21,6 +22,7 @@ public:
     void ApplyAuthoritativeState(const FStandreadPlayerState& State);
     void TriggerKickPresentation();
     FVector GetFootSocketWorldLocation() const;
+    UMaterialInterface* GetAppliedKitMaterial() const;
 
     UPROPERTY(BlueprintReadOnly) FString ActorId;
     UPROPERTY(BlueprintReadOnly) FString Side;
@@ -40,6 +42,10 @@ private:
     UPROPERTY() TObjectPtr<UAnimSequence> AnimSprint;
     UPROPERTY() TObjectPtr<UAnimSequence> AnimKick;
     UPROPERTY() TObjectPtr<UAnimSequence> ActiveAnim;
+    UPROPERTY() TObjectPtr<UMaterialInterface> KitHomeMat;
+    UPROPERTY() TObjectPtr<UMaterialInterface> KitAwayMat;
+    FString AppliedKitSide;
+    int32 KitMaterialSlotIndex = INDEX_NONE;
 
     double StridePhase = 0.0;
 };

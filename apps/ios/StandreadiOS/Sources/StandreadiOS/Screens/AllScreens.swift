@@ -67,37 +67,49 @@ public struct MatchCentreView: View {
 
 public struct IntelligenceView: View {
     let client: StandreadAPIClient
-    @State private var summary = "Loading /api/v1/forecasts..."
+    @State private var summary = "Loading /api/v1/forecasts + /api/v1/coach/briefing..."
     public init(client: StandreadAPIClient) { self.client = client }
     public var body: some View {
-        StandreadScreenCard(title: "Intelligence", subtitle: summary, badge: "MODELLED / Uncertainty")
+        StandreadScreenCard(title: "Intelligence", subtitle: summary, badge: "MODELLED / Coach Prep")
             .padding()
-            .task { summary = (try? await client.fetchForecasts()).map { "Models: \($0.modelsAvailable.joined(separator: ", "))" } ?? "Unavailable" }
+            .task {
+                let fc = (try? await client.fetchForecasts()).map { "Models: \($0.modelsAvailable.joined(separator: ", "))" } ?? "Forecasts unavailable"
+                let coach = (try? await client.fetchCoachBriefing(opponentName: "Harbour City Lab")).map { "Coach HTTP \($0.0)" } ?? "Coach unavailable"
+                summary = "\(fc) | \(coach)"
+            }
     }
 }
 
 public struct PlayersView: View {
     let client: StandreadAPIClient
-    @State private var status = "Loading /api/entity/player/featured..."
+    @State private var status = "Loading /api/v1/players/dossier + /api/v1/academy/development..."
     public init(client: StandreadAPIClient) { self.client = client }
     public var body: some View {
-        StandreadScreenCard(title: "Players", subtitle: status, badge: "Scouting & DNA")
+        StandreadScreenCard(title: "Players", subtitle: status, badge: "Passport & Academy")
             .padding()
-            .task { status = await client.fetchPlayerRaw() }
+            .task {
+                let dossier = await client.fetchPlayerDossier()
+                let academy = (try? await client.fetchAcademyDevelopment()).map { "Academy HTTP \($0.0)" } ?? "Academy unavailable"
+                status = "\(dossier) | \(academy)"
+            }
     }
 }
 
 public struct WatchView: View {
     let client: StandreadAPIClient
-    @State private var notice = "Loading /api/v1/media/streams..."
+    @State private var notice = "Loading /api/v1/media/streams + /api/v1/studio/compose..."
     public init(client: StandreadAPIClient) { self.client = client }
     public var body: some View {
         VStack(spacing: StandreadTokens.Spacing.md) {
             StandreadAVPlayerView(decision: nil)
-            StandreadScreenCard(title: "Watch", subtitle: notice, badge: "Fail-Closed Live")
+            StandreadScreenCard(title: "Watch", subtitle: notice, badge: "Fail-Closed Live & Studio")
         }
         .padding()
-        .task { notice = (try? await client.fetchStreams()).map { "\($0.policy): \($0.streams.count) lawful streams" } ?? "Unavailable" }
+        .task {
+            let live = (try? await client.fetchStreams()).map { "\($0.policy): \($0.streams.count) lawful streams" } ?? "Streams unavailable"
+            let studio = (try? await client.composeStudioTrailer()).map { "Studio EDL HTTP \($0.0)" } ?? "Studio unavailable"
+            notice = "\(live) | \(studio)"
+        }
     }
 }
 
@@ -114,12 +126,16 @@ public struct CommunityView: View {
 
 public struct PlayView: View {
     let client: StandreadAPIClient
-    @State private var info = "Loading /api/v1/sim/session..."
+    @State private var info = "Loading /api/v1/sim/session + /api/v1/studio/replay..."
     public init(client: StandreadAPIClient) { self.client = client }
     public var body: some View {
-        StandreadScreenCard(title: "Play", subtitle: info, badge: "UE 5.8.3 / SimProto v1")
+        StandreadScreenCard(title: "Play", subtitle: info, badge: "UE 5.8.3 / Replay Parity")
             .padding()
-            .task { info = (try? await client.fetchSimSession()).map { "\($0.proto) @ \($0.tickHz)Hz (M2.2: \($0.m22NativeParityGate))" } ?? "Unavailable" }
+            .task {
+                let sim = (try? await client.fetchSimSession()).map { "\($0.proto) @ \($0.tickHz)Hz (M2.2: \($0.m22NativeParityGate))" } ?? "Sim unavailable"
+                let rep = (try? await client.fetchStudioReplay(mode: "v1")).map { "Replay v1 HTTP \($0.0)" } ?? "Replay unavailable"
+                info = "\(sim) | \(rep)"
+            }
     }
 }
 
