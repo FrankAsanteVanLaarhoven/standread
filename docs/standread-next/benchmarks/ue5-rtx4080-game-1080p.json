@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "engine": "Unreal Engine 5.8.3",
+  "mode": "-game -RenderOffScreen -ResX=1920 -ResY=1080 Vulkan runtime (no SceneCapture2D readback)",
+  "rhi": "Vulkan",
+  "map": "/Game/Maps/L_VerticalSlice_Training",
+  "simHostUrl": "ws://127.0.0.1:8787/sim",
+  "rulesVersion": "standread-football-m2.1-v3",
+  "playerCount": 22,
+  "warmupFrames": 20,
+  "measuredFrames": 120,
+  "startTick": 881,
+  "endTick": 1045,
+  "startAuthorityHash": "306527dd",
+  "endAuthorityHash": "34338970",
+  "ballDisplacementCm": 1320.41,
+  "timingsMs": {
+    "mean": 3.082,
+    "p50": 2.942,
+    "p95": 5.152,
+    "p99": 5.499,
+    "min": 1.087,
+    "max": 5.636
+  },
+  "top5SlowestFramesMs": [5.636, 5.518, 5.421, 5.216, 5.180],
+  "impliedFpsFromMean": 324.43,
+  "passes60FpsBudget": true,
+  "passed": true,
+  "caveat": "Measured live AStandreadGameMode + UStandreadSimBridgeSubsystem frame delta in -game -RenderOffScreen 1920x1080 (no SceneCapture2D pixel readback; excludes interactive window swapchain present, Chaos Cloth, and Lumen hardware ray tracing)."
+}

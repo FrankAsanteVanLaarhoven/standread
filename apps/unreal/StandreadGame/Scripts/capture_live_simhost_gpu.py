@@ -225,6 +225,15 @@ def _assign_materials_by_slot(comp, slot_map: dict[str, unreal.Material], fallba
         comp.set_material(idx, chosen)
 
 
+def _flush_shaders() -> None:
+    try:
+        acm = unreal.AssetCompilingManager.get_asset_compiling_manager()
+        if acm is not None:
+            acm.finish_all_compilation()
+    except Exception:
+        pass
+
+
 def _percentile(sorted_vals: list[float], pct: float) -> float:
     if not sorted_vals:
         return 0.0
@@ -391,6 +400,9 @@ def main() -> None:
     comp.set_editor_property("capture_source", unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR)
     comp.set_editor_property("capture_every_frame", False)
     comp.set_editor_property("capture_on_movement", False)
+
+    # Flush any pending shader/asset compilation before timing warmup
+    _flush_shaders()
 
     # Warmup 5 frames at 1920x1080: pre-warm all 3 locomotion clips across all 22 actors,
     # then restore snaps[0] for 2 additional steady-state warmup captures.

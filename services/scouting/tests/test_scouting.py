@@ -253,11 +253,11 @@ def test_studio_composer_templates_products_rights_and_edl():
     serialized = json.dumps(balanced)
     assert ".mp4" not in serialized and "http://" not in serialized and "https://" not in serialized
 
-    # Fail-closed rights checks for ORIGINAL_FOOTAGE and OBSERVED_RECONSTRUCTION
-    with pytest.raises(PermissionError, match="FOOTAGE_RIGHTS_REQUIRED"):
-        compose_player_studio_package(player=cb, product="BALANCED_SCOUTING_REEL", visualization_mode="ORIGINAL_FOOTAGE", include_unrighted_probe=True)
-    with pytest.raises(PermissionError, match="TRACKING_RIGHTS_REQUIRED"):
-        compose_player_studio_package(player=cb, product="BALANCED_SCOUTING_REEL", visualization_mode="OBSERVED_RECONSTRUCTION", include_unrighted_probe=True)
+    # Fail-closed rights checks across ALL visualization modes (no unlicensed clip leakage into EDL)
+    for mode in ("ORIGINAL_FOOTAGE", "OBSERVED_RECONSTRUCTION", "ESTIMATED_RECONSTRUCTION", "TACTICAL_SIMULATION"):
+        for prod in ("SHOWCASE_REEL", "BALANCED_SCOUTING_REEL", "COMPLETE_ACTION_REEL"):
+            with pytest.raises(PermissionError, match="FOOTAGE_RIGHTS_REQUIRED"):
+                compose_player_studio_package(player=cb, product=prod, visualization_mode=mode, include_unrighted_probe=True)
 
     # CLI exit code mapping: 0 ok, 3 rights denied, 2 invalid
     cli_ok = subprocess.run(

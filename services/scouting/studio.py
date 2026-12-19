@@ -226,17 +226,15 @@ def compose_player_studio_package(
     pid = str(player["player_id"])
     clips = _build_lab_clips(player, include_unrighted_probe=include_unrighted_probe)
 
-    # Fail-closed rights enforcement per epistemic visualization mode
-    if visualization_mode == "ORIGINAL_FOOTAGE":
-        for clip in clips:
-            if not clip["rightsGranted"]:
-                raise PermissionError(f"FOOTAGE_RIGHTS_REQUIRED: {clip['clipId']}")
-            if not clip["derivativeTrailerAllowed"]:
-                raise PermissionError(f"DERIVATIVE_TRAILER_RIGHTS_REQUIRED: {clip['clipId']}")
-    elif visualization_mode == "OBSERVED_RECONSTRUCTION":
-        for clip in clips:
-            if not clip["trackingRightsGranted"]:
-                raise PermissionError(f"TRACKING_RIGHTS_REQUIRED: {clip['clipId']}")
+    # Fail-closed rights enforcement across ALL visualization modes so no unlicensed clip
+    # can ever enter clips or ffmpegEdl.segments.
+    for clip in clips:
+        if not clip["rightsGranted"]:
+            raise PermissionError(f"FOOTAGE_RIGHTS_REQUIRED: {clip['clipId']}")
+        if not clip["derivativeTrailerAllowed"]:
+            raise PermissionError(f"DERIVATIVE_TRAILER_RIGHTS_REQUIRED: {clip['clipId']}")
+        if visualization_mode == "OBSERVED_RECONSTRUCTION" and not clip["trackingRightsGranted"]:
+            raise PermissionError(f"TRACKING_RIGHTS_REQUIRED: {clip['clipId']}")
 
     # Product editorial selection
     if product == "SHOWCASE_REEL":

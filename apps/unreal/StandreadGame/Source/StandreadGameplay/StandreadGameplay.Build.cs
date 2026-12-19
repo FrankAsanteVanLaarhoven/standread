@@ -14,6 +14,9 @@ public class StandreadGameplay : ModuleRules
             "StandreadSimBridge",
             "StandreadUI"
         });
+        PrivateDependencyModuleNames.AddRange(new string[] {
+            "RHI"
+        });
     }
 }
 

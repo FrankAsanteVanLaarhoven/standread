@@ -462,6 +462,13 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
   assert.equal(studioDeniedBody.allowed, false)
   assert.equal(studioDeniedBody.videoOutputUrl, null)
 
+  // Regression guard: unlicensed probe must also fail closed with 403 under TACTICAL_SIMULATION + SHOWCASE_REEL
+  const studioSimDenied = await postStudioCompose(new Request('http://127.0.0.1:3210/api/v1/studio/compose', {
+    method: 'POST',
+    body: JSON.stringify({ playerId: 'sr-sc-cb-1', product: 'SHOWCASE_REEL', visualizationMode: 'TACTICAL_SIMULATION', includeUnrightedProbe: true }),
+  }))
+  assert.equal(studioSimDenied.status, 403)
+
   const studioBad = await postStudioCompose(new Request('http://127.0.0.1:3210/api/v1/studio/compose', {
     method: 'POST',
     body: JSON.stringify({ product: 'INVALID_REEL' }),

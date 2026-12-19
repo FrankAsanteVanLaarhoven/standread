@@ -132,7 +132,7 @@ function TrajectoryChart({ prospect }: { prospect: AcademyProspect }) {
         ))}
       </svg>
       <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] text-slate-400">
-        <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 bg-emerald-400" />Observed Lab History</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 bg-emerald-400" />Synthetic Lab History</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-cyan-400" />Model-Derived p50 Projection</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-4 rounded-sm bg-cyan-400/20 ring-1 ring-cyan-400/40" />Uncertainty Band [p10, p90]</span>
       </div>

@@ -76,9 +76,9 @@ def analyze_academy_cohort(
         slope = _growth_slope(age, coverage)
         # Historical synthetic lab series (T-2, T-1, Current)
         history = [
-            {"seasonLabel": "T-2", "age": max(15, age - 2), "rating": round(max(40.0, ev.rating - slope * 1.9), 2), "seriesClass": "OBSERVED_LAB_HISTORY"},
-            {"seasonLabel": "T-1", "age": max(16, age - 1), "rating": round(max(42.0, ev.rating - slope * 0.95), 2), "seriesClass": "OBSERVED_LAB_HISTORY"},
-            {"seasonLabel": "Current", "age": age, "rating": ev.rating, "seriesClass": "OBSERVED_LAB_HISTORY"},
+            {"seasonLabel": "T-2", "age": max(15, age - 2), "rating": round(max(40.0, ev.rating - slope * 1.9), 2), "seriesClass": "SYNTHETIC_LAB_HISTORY"},
+            {"seasonLabel": "T-1", "age": max(16, age - 1), "rating": round(max(42.0, ev.rating - slope * 0.95), 2), "seriesClass": "SYNTHETIC_LAB_HISTORY"},
+            {"seasonLabel": "Current", "age": age, "rating": ev.rating, "seriesClass": "SYNTHETIC_LAB_HISTORY"},
         ]
 
         # Model-derived forward [p10, p50, p90] uncertainty fan (widens sharply for low-evidence prospects)

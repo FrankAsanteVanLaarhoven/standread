@@ -13,6 +13,7 @@
 #include "SimProtoTypes.h"
 #include "PoseSearch/PoseSearchDatabase.h"
 #include "PoseSearch/PoseSearchSchema.h"
+#include "RHI.h"
 #include <cmath>
 
 #if WITH_AUTOMATION_TESTS
@@ -311,6 +312,227 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(
 bool FStandreadLiveSimHostGameLoopTest::RunTest(const FString& /*Parameters*/)
 {
     ADD_LATENT_AUTOMATION_COMMAND(FStandreadLiveSimHostLatentCommand(this));
+    return true;
+}
+
+class FStandreadVulkanGameFramePacingCommand : public IAutomationLatentCommand
+{
+public:
+    explicit FStandreadVulkanGameFramePacingCommand(FAutomationTestBase* InTest)
+        : Test(InTest)
+        , StartTime(FPlatformTime::Seconds())
+    {}
+
+    virtual bool Update() override
+    {
+        const double Now = FPlatformTime::Seconds();
+        if (Now - StartTime > 45.0)
+        {
+            Test->AddError(FString::Printf(TEXT("VulkanGameFramePacing timed out at phase %d (lastError=%s)"), Phase, *LastBridgeError));
+            return true;
+        }
+
+        UWorld* World = StandreadRuntimeTestHelpers::FindActiveGameWorld();
+        if (!World) return false;
+        AStandreadGameMode* GM = Cast<AStandreadGameMode>(World->GetAuthGameMode());
+        UGameInstance* GI = World->GetGameInstance();
+        UStandreadSimBridgeSubsystem* Bridge = GI ? GI->GetSubsystem<UStandreadSimBridgeSubsystem>() : nullptr;
+        if (!GM || !Bridge) return false;
+        LastBridgeError = Bridge->GetLastError();
+
+        if (Phase == 0)
+        {
+            if (!GM->HasStadiumActor() || !GM->HasBallActor()) return false;
+            if (!Bridge->IsConnected() || Bridge->GetSnapshotCount() < 1) return false;
+            if (Bridge->GetLatestRulesVersion() != TEXT("standread-football-m2.1-v3"))
+            {
+                if (!bSentV3)
+                {
+                    bSentV3 = Bridge->SendSessionMode(TEXT("standread-football-m2.1-v3"));
+                    if (!bSentV3)
+                    {
+                        Test->AddError(TEXT("Failed to send V3 session_mode for Vulkan benchmark"));
+                        return true;
+                    }
+                }
+                return false;
+            }
+            if (Bridge->GetLatestPlayerCount() != 22 || GM->GetSpawnedPlayerCount() != 22) return false;
+
+            StartTick = Bridge->GetLatestTick();
+            StartHash = Bridge->GetLatestAuthorityHash();
+            if (AStandreadBallActor* Ball = GM->GetBallActor())
+            {
+                InitialBallLoc = Ball->GetActorLocation();
+            }
+            Phase = 1;
+            WarmupCount = 0;
+            LastFrameSec = Now;
+            return false;
+        }
+
+        auto SendDynamicCommand = [&](int32 Seq, bool bPass)
+        {
+            const double Angle = (Seq / 140.0) * 1.6;
+            FStandreadInputCommand Cmd;
+            Cmd.ClientSeq = Seq;
+            Cmd.X = FMath::Cos(Angle) * 0.90;
+            Cmd.Z = FMath::Sin(Angle) * 0.35;
+            Cmd.bSprint = true;
+            Cmd.bStepNow = true;
+            if (bPass) Cmd.PassTargetId = TEXT("home-10");
+            Bridge->SendInputCommand(Cmd);
+        };
+
+        if (Phase == 1)
+        {
+            SendDynamicCommand(++ClientSeq, WarmupCount == 10);
+            ++WarmupCount;
+            LastFrameSec = Now;
+            if (WarmupCount >= 20)
+            {
+                Phase = 2;
+                FrameTimesMs.Reserve(120);
+            }
+            return false;
+        }
+
+        if (Phase == 2)
+        {
+            const double DeltaMs = (Now - LastFrameSec) * 1000.0;
+            LastFrameSec = Now;
+            FrameTimesMs.Add(DeltaMs);
+            SendDynamicCommand(++ClientSeq, FrameTimesMs.Num() == 40);
+
+            if (FrameTimesMs.Num() >= 120)
+            {
+                EndTick = Bridge->GetLatestTick();
+                EndHash = Bridge->GetLatestAuthorityHash();
+                if (AStandreadBallActor* Ball = GM->GetBallActor())
+                {
+                    BallDisplacementCm = FVector::Dist(InitialBallLoc, Ball->GetActorLocation());
+                }
+                Bridge->SendSessionMode(TEXT("standread-football-m1.3-v2"));
+                Phase = 3;
+            }
+            return false;
+        }
+
+        // Phase 3: Compute stats and persist honest JSON report
+        TArray<double> Sorted = FrameTimesMs;
+        Sorted.Sort();
+        auto Pct = [&](double P) -> double
+        {
+            if (Sorted.Num() == 0) return 0.0;
+            const double K = (Sorted.Num() - 1) * (P / 100.0);
+            const int32 F = FMath::FloorToInt(K);
+            const int32 C = FMath::Min(F + 1, Sorted.Num() - 1);
+            return (F == C) ? Sorted[F] : (Sorted[F] + (Sorted[C] - Sorted[F]) * (K - F));
+        };
+        double Sum = 0.0;
+        for (double V : Sorted) Sum += V;
+        const double MeanMs = Sum / FMath::Max(1, Sorted.Num());
+        const double P50Ms = Pct(50.0);
+        const double P95Ms = Pct(95.0);
+        const double P99Ms = Pct(99.0);
+        const double MinMs = Sorted.Num() > 0 ? Sorted[0] : 0.0;
+        const double MaxMs = Sorted.Num() > 0 ? Sorted.Last() : 0.0;
+        const double ImpliedFps = MeanMs > 0.0 ? 1000.0 / MeanMs : 0.0;
+        const bool bPassesBudget = (P95Ms <= 16.67);
+
+        FString Top5 = TEXT("[");
+        const int32 TopCount = FMath::Min(5, Sorted.Num());
+        for (int32 i = 0; i < TopCount; ++i)
+        {
+            if (i > 0) Top5 += TEXT(", ");
+            Top5 += FString::Printf(TEXT("%.3f"), Sorted[Sorted.Num() - 1 - i]);
+        }
+        Top5 += TEXT("]");
+
+        const FString RhiName = GDynamicRHI ? FString(GDynamicRHI->GetName()) : TEXT("Unknown");
+        const bool bPassed = !Test->HasAnyErrors() && Sorted.Num() == 120 && EndTick > StartTick;
+
+        const FString RepoRel = FPaths::Combine(FPaths::ProjectDir(), TEXT("../../../docs/standread-next/benchmarks/ue5-rtx4080-game-1080p.json"));
+        const FString OutPath = FPaths::ConvertRelativePathToFull(RepoRel);
+        const FString Body = FString::Printf(
+            TEXT("{\n")
+            TEXT("  \"schemaVersion\": \"1.0\",\n")
+            TEXT("  \"engine\": \"Unreal Engine 5.8.3\",\n")
+            TEXT("  \"mode\": \"-game -RenderOffScreen -ResX=1920 -ResY=1080 Vulkan runtime (no SceneCapture2D readback)\",\n")
+            TEXT("  \"rhi\": \"%s\",\n")
+            TEXT("  \"map\": \"/Game/Maps/L_VerticalSlice_Training\",\n")
+            TEXT("  \"simHostUrl\": \"ws://127.0.0.1:8787/sim\",\n")
+            TEXT("  \"rulesVersion\": \"standread-football-m2.1-v3\",\n")
+            TEXT("  \"playerCount\": 22,\n")
+            TEXT("  \"warmupFrames\": 20,\n")
+            TEXT("  \"measuredFrames\": %d,\n")
+            TEXT("  \"startTick\": %d,\n")
+            TEXT("  \"endTick\": %d,\n")
+            TEXT("  \"startAuthorityHash\": \"%s\",\n")
+            TEXT("  \"endAuthorityHash\": \"%s\",\n")
+            TEXT("  \"ballDisplacementCm\": %.2f,\n")
+            TEXT("  \"timingsMs\": {\n")
+            TEXT("    \"mean\": %.3f,\n")
+            TEXT("    \"p50\": %.3f,\n")
+            TEXT("    \"p95\": %.3f,\n")
+            TEXT("    \"p99\": %.3f,\n")
+            TEXT("    \"min\": %.3f,\n")
+            TEXT("    \"max\": %.3f\n")
+            TEXT("  },\n")
+            TEXT("  \"top5SlowestFramesMs\": %s,\n")
+            TEXT("  \"impliedFpsFromMean\": %.2f,\n")
+            TEXT("  \"passes60FpsBudget\": %s,\n")
+            TEXT("  \"passed\": %s,\n")
+            TEXT("  \"caveat\": \"Measured live AStandreadGameMode + UStandreadSimBridgeSubsystem frame delta in -game -RenderOffScreen 1920x1080 (no SceneCapture2D pixel readback; excludes interactive window swapchain present, Chaos Cloth, and Lumen hardware ray tracing).\"\n")
+            TEXT("}\n"),
+            *RhiName,
+            Sorted.Num(),
+            StartTick,
+            EndTick,
+            *StartHash,
+            *EndHash,
+            BallDisplacementCm,
+            MeanMs, P50Ms, P95Ms, P99Ms, MinMs, MaxMs,
+            *Top5,
+            ImpliedFps,
+            bPassesBudget ? TEXT("true") : TEXT("false"),
+            bPassed ? TEXT("true") : TEXT("false")
+        );
+        const bool bWrote = FFileHelper::SaveStringToFile(Body, *OutPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+        Test->TestTrue(TEXT("Vulkan 1080p benchmark JSON written"), bWrote);
+        Test->TestTrue(TEXT("Benchmark recorded 120 frames with advancing ticks"), Sorted.Num() == 120 && EndTick > StartTick);
+        UE_LOG(LogTemp, Display, TEXT("STANDREAD_GAME_BENCH_DONE: rhi=%s mean_ms=%.3f p50_ms=%.3f p95_ms=%.3f p99_ms=%.3f fps=%.2f pass60=%d"),
+            *RhiName, MeanMs, P50Ms, P95Ms, P99Ms, ImpliedFps, bPassesBudget ? 1 : 0);
+        return true;
+    }
+
+private:
+    FAutomationTestBase* Test = nullptr;
+    double StartTime = 0.0;
+    double LastFrameSec = 0.0;
+    int32 Phase = 0;
+    bool bSentV3 = false;
+    int32 WarmupCount = 0;
+    int32 ClientSeq = 0;
+    int32 StartTick = 0;
+    int32 EndTick = 0;
+    FString StartHash;
+    FString EndHash;
+    FVector InitialBallLoc = FVector::ZeroVector;
+    double BallDisplacementCm = 0.0;
+    FString LastBridgeError;
+    TArray<double> FrameTimesMs;
+};
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FStandreadVulkanGameFramePacingTest,
+    "Standread.Benchmark.VulkanGameFramePacing",
+    EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter
+)
+
+bool FStandreadVulkanGameFramePacingTest::RunTest(const FString& /*Parameters*/)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FStandreadVulkanGameFramePacingCommand(this));
     return true;
 }
 

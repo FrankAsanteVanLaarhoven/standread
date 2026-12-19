@@ -130,12 +130,13 @@ const PRODUCT_BADGE_MAP: Record<string, string> = {
 }
 
 function ReplayPitch({ frame }: { frame: ReplayFrame }) {
-  // Sim pitch dimensions: ~105m x 68m centered at (0, 0), x in [-52.5, 52.5], z in [-34, 34]
+  // Canonical Standread pitch: Sim.z in [-52.5, 52.5] is pitch length, Sim.x in [-34, 34] is pitch width.
+  // Map -Sim.z left->right so home (+z) defends the left goal and attacks toward -z (right goal).
   const w = 680
   const h = 440
   const pad = 28
-  const sx = (x: number) => pad + ((x + 52.5) / 105) * (w - pad * 2)
-  const sz = (z: number) => pad + ((z + 34) / 68) * (h - pad * 2)
+  const sx = (z: number) => pad + ((-z + 52.5) / 105) * (w - pad * 2)
+  const sy = (x: number) => pad + ((x + 34) / 68) * (h - pad * 2)
 
   return (
     <svg
@@ -158,16 +159,17 @@ function ReplayPitch({ frame }: { frame: ReplayFrame }) {
       <rect x={pad} y={pad} width={w - pad * 2} height={h - pad * 2} fill="none" stroke="rgba(226,232,240,0.45)" strokeWidth="1.5" />
       <line x1={w / 2} y1={pad} x2={w / 2} y2={h - pad} stroke="rgba(226,232,240,0.45)" strokeWidth="1.5" />
       <circle cx={w / 2} cy={h / 2} r="54" fill="none" stroke="rgba(226,232,240,0.4)" strokeWidth="1.5" />
-      <rect x={pad} y={sz(-20.16)} width={sx(-36) - pad} height={sz(20.16) - sz(-20.16)} fill="none" stroke="rgba(226,232,240,0.4)" strokeWidth="1.2" />
-      <rect x={sx(36)} y={sz(-20.16)} width={w - pad - sx(36)} height={sz(20.16) - sz(-20.16)} fill="none" stroke="rgba(226,232,240,0.4)" strokeWidth="1.2" />
+      <rect x={pad} y={sy(-20.16)} width={sx(36) - pad} height={sy(20.16) - sy(-20.16)} fill="none" stroke="rgba(226,232,240,0.4)" strokeWidth="1.2" />
+      <rect x={sx(-36)} y={sy(-20.16)} width={w - pad - sx(-36)} height={sy(20.16) - sy(-20.16)} fill="none" stroke="rgba(226,232,240,0.4)" strokeWidth="1.2" />
 
       {/* Players */}
       {frame.players.map((p) => {
-        const cx = sx(p.x)
-        const cy = sz(p.z)
+        const cx = sx(p.z)
+        const cy = sy(p.x)
         const isHome = p.side === 'home'
+        // facingYaw = atan2(-vx, -vz) => -vz = cos(yaw) along screen +X, vx = -sin(yaw) along screen +Y
         const tx = cx + Math.cos(p.yaw) * 11
-        const ty = cy + Math.sin(p.yaw) * 11
+        const ty = cy - Math.sin(p.yaw) * 11
         return (
           <g key={p.id} data-player-side={p.side}>
             <line x1={cx} y1={cy} x2={tx} y2={ty} stroke={isHome ? '#67e8f9' : '#fda4af'} strokeWidth="1.8" />
@@ -185,8 +187,8 @@ function ReplayPitch({ frame }: { frame: ReplayFrame }) {
 
       {/* Ball */}
       <circle
-        cx={sx(frame.ball.x)}
-        cy={sz(frame.ball.z)}
+        cx={sx(frame.ball.z)}
+        cy={sy(frame.ball.x)}
         r={4.2}
         fill="#f8fafc"
         stroke="#0f172a"
@@ -384,6 +386,16 @@ export function StudioReplayDesk() {
             <div className="font-semibold text-rose-100">HTTP 403 — FAIL-CLOSED RIGHTS GATE BLOCKED COMPOSE</div>
             <div className="mt-1">Error: {studio.error} · Reason: {studio.detail}</div>
             <div className="mt-1 text-[10px] text-rose-300">Zero video URLs or EDL segments emitted. Uncheck the probe to restore rights-cleared lab composition.</div>
+          </div>
+        )}
+
+        {composeStatus !== 200 && composeStatus !== 403 && studio && (
+          <div
+            data-testid="studio-compose-error"
+            className="rounded-lg border border-amber-500/50 bg-amber-500/15 p-4 font-mono text-xs text-amber-200"
+          >
+            <div className="font-semibold text-amber-100">HTTP {composeStatus} — STUDIO COMPOSE ERROR</div>
+            <div className="mt-1">Error: {studio.error ?? 'UNKNOWN_ERROR'} · Detail: {studio.detail ?? 'No details provided'}</div>
           </div>
         )}
 

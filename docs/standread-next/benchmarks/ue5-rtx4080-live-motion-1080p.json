@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "capturedAt": "2026-12-19T22:23:51Z",
+  "capturedAt": "2026-12-19T22:38:33Z",
   "engine": "Unreal Engine 5.8.3",
   "rhi": "Vulkan (-RenderOffScreen)",
   "resolution": "1920x1080",
@@ -11,19 +11,19 @@
   "startTick": 0,
   "endTick": 59,
   "startAuthorityHash": "5c3ab0cc",
-  "endAuthorityHash": "210df891",
+  "endAuthorityHash": "f66ea8c9",
   "playerCount": 22,
-  "ballDisplacementMeters": 2.933,
+  "ballDisplacementMeters": 2.951,
   "maxPlayerDisplacementMeters": 3.113,
   "warmupFrames": 5,
   "warmupClipsPrewarmed": true,
-  "clipSwitchCount": 118,
+  "clipSwitchCount": 112,
   "top5SlowestFramesMs": [
-    31.585,
-    26.603,
-    26.258,
-    25.535,
-    24.215
+    26.892,
+    26.661,
+    25.488,
+    22.83,
+    21.615
   ],
   "measuredFrames": 60,
   "gpu": {
@@ -32,13 +32,13 @@
     "vramTotal": "16376 MiB"
   },
   "timingsMs": {
-    "mean": 9.294,
-    "p50": 7.073,
-    "p95": 25.572,
-    "min": 5.884,
-    "max": 31.585
+    "mean": 9.619,
+    "p50": 7.546,
+    "p95": 22.963,
+    "min": 6.032,
+    "max": 26.892
   },
-  "impliedFpsFromMean": 107.6,
+  "impliedFpsFromMean": 103.96,
   "passes60FpsBudget": false,
   "caveat": "Measured with live 22-player SimHost trajectory updates and per-frame UAnimSequence pose evaluation via synchronous SceneCapture2D.capture_scene() + read_render_target_pixel() inside UnrealEditor-Cmd (includes single-pixel readback & editor overhead; excludes swapchain presentation, Chaos Cloth, and Lumen hardware ray tracing)."
 }
