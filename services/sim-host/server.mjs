@@ -205,6 +205,22 @@ export function startSimHost(options = {}) {
       telemetryCount += 1
       return
     }
+    if (msg.type === 'session_mode') {
+      const targetRules = msg.rulesVersion
+      if (typeof targetRules !== 'string' || !SUPPORTED_RULES.has(targetRules)) {
+        send(sock, {
+          type: 'error',
+          proto: 'standread.simproto/1',
+          code: 'BAD_RULES_VERSION',
+          message: `Unsupported rulesVersion: ${String(targetRules)}`,
+        })
+        return
+      }
+      state = createSimulation(makeSetup(targetRules), seed, targetRules)
+      latestInput = { ...NEUTRAL_INPUT }
+      broadcast(buildStateSnapshot(sessionId, state))
+      return
+    }
     if (msg.type === 'ping') {
       send(sock, { type: 'pong', proto: 'standread.simproto/1', t: msg.t ?? Date.now(), tick: state.tick })
       return

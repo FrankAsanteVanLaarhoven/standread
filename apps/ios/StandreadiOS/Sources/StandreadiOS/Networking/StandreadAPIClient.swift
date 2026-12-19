@@ -113,4 +113,20 @@ public actor StandreadAPIClient {
             "questionType": questionType, "fromFormation": fromFormation, "toFormation": toFormation, "venue": venue, "opponentStrength": opponentStrength,
         ])
     }
+
+    public func modelAcquisition(targetPlayerId: String, proposedFeeGbp: Double, weeklyWageGbp: Double, contractYears: Int = 4) async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/director/model", payload: [
+            "targetPlayerId": targetPlayerId, "proposedFeeGbp": proposedFeeGbp, "weeklyWageGbp": weeklyWageGbp, "contractYears": contractYears,
+        ])
+    }
+
+    public func listCommitteeDecisions() async -> String {
+        await getRawStatus("/api/v1/director/decisions")
+    }
+
+    public func evaluateMotionField(provenance: String = "MEASURED_MOCAP", commercialAnimationLicense: Bool = true, athleteConsentRecorded: Bool = true, split: String = "train") async throws -> (Int, Data) {
+        try await postJsonRaw("/api/v1/motionfield/evaluate", payload: [
+            "provenance": provenance, "commercialAnimationLicense": commercialAnimationLicense, "athleteConsentRecorded": athleteConsentRecorded, "split": split,
+        ])
+    }
 }

@@ -77,3 +77,43 @@ def test_trailer_engine_enforces_rights_duration_and_balanced_limitations():
     with pytest.raises(ValueError, match="TRAILER_DURATION_OUT_OF_RANGE"):
         build_trailer_plan(player_id="sr-plr-gk1", position="GK", product="SHOWCASE_REEL", clips=too_short)
 
+
+def test_director_valuation_uncertainty_amortization_and_shadow_squad():
+    from services.scouting.director import model_acquisition_and_shadow_squad
+
+    squad = [
+        {"player_id": f"s-{pos}", "name": f"Player {pos}", "age": 28 if pos == "GK" else 23, "positions": [pos]}
+        for pos in ("GK", "CB", "FB", "DM", "CM", "AM", "WINGER", "STRIKER")
+    ]
+    candidates = [
+        {
+            "player_id": "c-cb-1", "name": "Lab CB", "club": "Lab FC", "position": "CB", "age": 21,
+            "league_code": "BEL-1", "league_strength_factor": 0.94, "minutes_played": 2400, "data_coverage": 0.92,
+            "estimated_value_gbp": 3_800_000,
+            "raw_percentiles": {"defensive_positioning": 86, "aerial_ability": 84, "progressive_passing": 88, "recovery": 82, "tackling": 79},
+            "supporting_clip_ids": ["clip-1"],
+        }
+    ]
+    res = model_acquisition_and_shadow_squad(
+        squad=squad, candidates=candidates, target_player_id="c-cb-1",
+        proposed_fee_gbp=4_000_000, weekly_wage_gbp=25_000, contract_years=4,
+        agent_fee_pct=10.0, transfer_budget_gbp=5_000_000, annual_wage_cap_gbp=1_500_000,
+    )
+    assert len(res["shadowSquad"]) == 8
+    acq = res["acquisitionModel"]
+    band = acq["target"]["valuationBand"]
+    assert band["lowGbp"] < band["midGbp"] < band["highGbp"]
+    assert acq["valuationType"] == "MODEL_DERIVED_ESTIMATE_NOT_OBSERVED_MARKET_FACT"
+    assert acq["annualAmortizationGbp"] == 1_000_000.0
+    assert acq["annualWagesGbp"] == 1_300_000.0
+    assert acq["annualBookCostGbp"] == 2_300_000.0
+    assert acq["withinBudget"] is True
+
+    # Negative control: over budget flags False
+    over = model_acquisition_and_shadow_squad(
+        squad=squad, candidates=candidates, target_player_id="c-cb-1",
+        proposed_fee_gbp=12_000_000, weekly_wage_gbp=60_000, contract_years=4,
+        transfer_budget_gbp=5_000_000, annual_wage_cap_gbp=2_000_000,
+    )
+    assert over["acquisitionModel"]["withinBudget"] is False
+

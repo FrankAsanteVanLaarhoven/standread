@@ -90,4 +90,16 @@ class StandreadApiClient(
         val json = JSONObject().put("questionType", questionType).put("fromFormation", fromFormation).put("toFormation", toFormation).put("venue", venue).put("opponentStrength", opponentStrength)
         return postJson("/api/v1/intelligence/hypothesis", json.toString())
     }
+
+    suspend fun modelAcquisition(targetPlayerId: String, proposedFeeGbp: Double, weeklyWageGbp: Double, contractYears: Int = 4): Pair<Int, String> {
+        val json = JSONObject().put("targetPlayerId", targetPlayerId).put("proposedFeeGbp", proposedFeeGbp).put("weeklyWageGbp", weeklyWageGbp).put("contractYears", contractYears)
+        return postJson("/api/v1/director/model", json.toString())
+    }
+
+    suspend fun listCommitteeDecisions(): String = statusLine("/api/v1/director/decisions")
+
+    suspend fun evaluateMotionField(provenance: String = "MEASURED_MOCAP", commercialAnimationLicense: Boolean = true, athleteConsentRecorded: Boolean = true, split: String = "train"): Pair<Int, String> {
+        val json = JSONObject().put("provenance", provenance).put("commercialAnimationLicense", commercialAnimationLicense).put("athleteConsentRecorded", athleteConsentRecorded).put("split", split)
+        return postJson("/api/v1/motionfield/evaluate", json.toString())
+    }
 }

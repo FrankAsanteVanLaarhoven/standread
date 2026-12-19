@@ -248,6 +248,49 @@ paths:
       responses:
         "200":
           description: Structured observations, assumptions, simulation results, counterarguments, and uncertainty
+  /api/v1/director/model:
+    post:
+      operationId: modelV1DirectorAcquisition
+      summary: Shadow squad succession map, model-derived valuation uncertainty band, and amortization cost model
+      responses:
+        "200":
+          description: Shadow squad (8 roles) and financial acquisition model
+  /api/v1/director/decisions:
+    get:
+      operationId: listV1DirectorDecisions
+      summary: List recruitment committee decisions and audit trail
+      responses:
+        "200":
+          description: Decision queue list
+    post:
+      operationId: createV1DirectorDecision
+      summary: Shortlist a candidate for recruitment committee review
+      responses:
+        "201":
+          description: Decision created
+    patch:
+      operationId: transitionV1DirectorDecision
+      summary: Transition recruitment committee decision status with immutable audit entry
+      responses:
+        "200":
+          description: Decision updated
+    delete:
+      operationId: deleteV1DirectorDecision
+      summary: Delete a synthetic lab decision record by ID
+      responses:
+        "200":
+          description: Decision deleted
+  /api/v1/motionfield/evaluate:
+    post:
+      operationId: evaluateV1MotionFieldMetrics
+      summary: Fail-closed MotionField consent/license/split gate + PyTorch contact and foot-skate metrics
+      responses:
+        "200":
+          description: PyTorch contact p50/p95 and planted-foot skate evaluation
+        "403":
+          description: Missing commercial license or athlete consent
+        "422":
+          description: Synthetic dataset prohibited in ground-truth test split
   /api/v1/medical/restricted:
     get:
       operationId: getV1RestrictedMedical

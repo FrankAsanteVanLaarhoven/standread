@@ -8,6 +8,7 @@
     { "$ref": "#/$defs/inputCommand" },
     { "$ref": "#/$defs/replayLoad" },
     { "$ref": "#/$defs/replayComplete" },
+    { "$ref": "#/$defs/sessionMode" },
     { "$ref": "#/$defs/ping" },
     { "$ref": "#/$defs/pong" },
     { "$ref": "#/$defs/telemetrySample" },
@@ -172,6 +173,16 @@
         "type": { "const": "ping" },
         "proto": { "const": "standread.simproto/1" },
         "t": { "type": "number" }
+      }
+    },
+    "sessionMode": {
+      "type": "object",
+      "required": ["type", "proto", "rulesVersion"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "session_mode" },
+        "proto": { "const": "standread.simproto/1" },
+        "rulesVersion": { "$ref": "#/$defs/rulesVersion" }
       }
     },
     "pong": {

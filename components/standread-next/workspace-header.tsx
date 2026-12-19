@@ -1,12 +1,14 @@
 import Link from 'next/link'
 
-type WorkspaceKey = 'tacticalmind' | 'intelligence' | 'scouting' | 'live' | 'play'
+type WorkspaceKey = 'tacticalmind' | 'intelligence' | 'scouting' | 'director' | 'simulation' | 'live' | 'play'
 
 const NAV_ITEMS: Array<{ key: WorkspaceKey | 'home' | 'app'; href: string; label: string }> = [
   { key: 'home', href: '/', label: 'Home' },
   { key: 'tacticalmind', href: '/tacticalmind', label: 'TacticalMind' },
   { key: 'intelligence', href: '/intelligence', label: 'Intelligence' },
   { key: 'scouting', href: '/scouting', label: 'Scouting' },
+  { key: 'director', href: '/director', label: 'Director' },
+  { key: 'simulation', href: '/simulation', label: 'Simulation' },
   { key: 'live', href: '/live', label: 'Live' },
   { key: 'play', href: '/play', label: 'Play' },
   { key: 'app', href: '/app', label: 'God View' },

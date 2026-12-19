@@ -113,6 +113,19 @@ test('SimHost streams V1 (m11-v1-replay.json), V2, and V3 with exact per-tick FN
     assert.equal(badReplay.type, 'error')
     assert.equal(badReplay.code, 'BAD_REPLAY')
 
+    // Runtime session_mode switching (V3 22-player + negative control)
+    client.send({ type: 'session_mode', proto: 'standread.simproto/1', rulesVersion: M21_RULES })
+    const switched = await client.next()
+    assert.equal(switched.type, 'state_snapshot')
+    assert.equal(switched.rulesVersion, M21_RULES)
+    assert.equal(switched.players.length, 22)
+    assert.equal(switched.tick, 0)
+
+    client.send({ type: 'session_mode', proto: 'standread.simproto/1', rulesVersion: 'standread-bad-v9' })
+    const badMode = await client.next()
+    assert.equal(badMode.type, 'error')
+    assert.equal(badMode.code, 'BAD_RULES_VERSION')
+
     // Health endpoint check
     const health = await fetch(srv.healthUrl).then((r) => r.json())
     assert.equal(health.ok, true)

@@ -14,6 +14,9 @@ import { GET as getSavedScenarios, POST as postSaveScenario, DELETE as deleteSav
 import { POST as postScenario } from '../app/api/v1/tacticalmind/scenario/route.ts'
 import { POST as postForecast } from '../app/api/v1/intelligence/forecast/route.ts'
 import { POST as postHypothesis } from '../app/api/v1/intelligence/hypothesis/route.ts'
+import { POST as postDirectorModel } from '../app/api/v1/director/model/route.ts'
+import { GET as getDirectorDecisions, POST as postDirectorDecision, PATCH as patchDirectorDecision, DELETE as deleteDirectorDecision } from '../app/api/v1/director/decisions/route.ts'
+import { POST as postMotionField } from '../app/api/v1/motionfield/evaluate/route.ts'
 import { GET as getMedical } from '../app/api/v1/medical/restricted/route.ts'
 
 test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto v1 contract', async () => {
@@ -236,5 +239,55 @@ test('v1 API routes enforce fail-closed rights, billing freeze 501, and SimProto
   assert.ok(hypBody.assumptions.length > 0)
   assert.ok(hypBody.counterarguments.length > 0)
   assert.equal(hypBody.simulationResults.visualizationMode, 'TACTICAL_SIMULATION')
+
+  // Sporting Director valuation uncertainty, amortization, shadow squad & committee audit log
+  const dirRes = await postDirectorModel(new Request('http://127.0.0.1:3210/api/v1/director/model', {
+    method: 'POST',
+    body: JSON.stringify({ targetPlayerId: 'sr-sc-cb-1', proposedFeeGbp: 4_000_000, weeklyWageGbp: 25_000, contractYears: 4, transferBudgetGbp: 5_000_000, annualWageCapGbp: 1_500_000 }),
+  }))
+  assert.equal(dirRes.status, 200)
+  const dirBody = await dirRes.json()
+  assert.equal(dirBody.shadowSquad.length, 8)
+  const band = dirBody.acquisitionModel.target.valuationBand
+  assert.ok(band.lowGbp < band.midGbp && band.midGbp < band.highGbp)
+  assert.equal(dirBody.acquisitionModel.valuationType, 'MODEL_DERIVED_ESTIMATE_NOT_OBSERVED_MARKET_FACT')
+  assert.equal(dirBody.acquisitionModel.withinBudget, true)
+
+  const decCreate = await postDirectorDecision(new Request('http://127.0.0.1:3210/api/v1/director/decisions', {
+    method: 'POST',
+    body: JSON.stringify({ playerId: 'sr-sc-cb-1', name: 'K. Mensah-Addo', position: 'CB', proposedFeeGbp: 4_000_000, annualBookCostGbp: 2_300_000 }),
+  }))
+  assert.equal(decCreate.status, 201)
+  const decBody = await decCreate.json()
+  const decPatch = await patchDirectorDecision(new Request('http://127.0.0.1:3210/api/v1/director/decisions', {
+    method: 'PATCH',
+    body: JSON.stringify({ id: decBody.decision.id, status: 'COMMITTEE_APPROVED' }),
+  }))
+  assert.equal(decPatch.status, 200)
+  const decPatchBody = await decPatch.json()
+  assert.equal(decPatchBody.decision.auditTrail.length, 2)
+  assert.equal((await getDirectorDecisions()).status, 200)
+  assert.equal((await deleteDirectorDecision(new Request(`http://127.0.0.1:3210/api/v1/director/decisions?id=${decBody.decision.id}`, { method: 'DELETE' }))).status, 200)
+
+  // MotionField fail-closed governance + PyTorch contact/skate metrics
+  const mfOk = await postMotionField(new Request('http://127.0.0.1:3210/api/v1/motionfield/evaluate', {
+    method: 'POST',
+    body: JSON.stringify({ provenance: 'MEASURED_MOCAP', commercialAnimationLicense: true, athleteConsentRecorded: true, split: 'train', contactNoiseCm: 2.1 }),
+  }))
+  assert.equal(mfOk.status, 200)
+  const mfOkBody = await mfOk.json()
+  assert.equal(mfOkBody.passes5cmGate, true)
+
+  const mfNoConsent = await postMotionField(new Request('http://127.0.0.1:3210/api/v1/motionfield/evaluate', {
+    method: 'POST',
+    body: JSON.stringify({ provenance: 'MEASURED_MOCAP', commercialAnimationLicense: true, athleteConsentRecorded: false, split: 'train' }),
+  }))
+  assert.equal(mfNoConsent.status, 403)
+
+  const mfContam = await postMotionField(new Request('http://127.0.0.1:3210/api/v1/motionfield/evaluate', {
+    method: 'POST',
+    body: JSON.stringify({ provenance: 'SYNTHETIC', commercialAnimationLicense: false, athleteConsentRecorded: false, split: 'test' }),
+  }))
+  assert.equal(mfContam.status, 422)
 })
 
