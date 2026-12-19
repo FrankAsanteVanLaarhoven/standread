@@ -1,0 +1,164 @@
+{
+  "platform": "One Standread Platform",
+  "tagline": "Shared data and authority, platform-specific experiences",
+  "surfaces": {
+    "mobile": "Expo · React Native · iOS & Android",
+    "web": "Existing Next.js · React · Three.js",
+    "contracts": "Shared Standread Domain Contracts (Fixture IDs · Player identity · Simulation replay · Evidence status · Entitlements)",
+    "backend": "Authoritative Standread Backend (FastAPI · PostgreSQL · Licensed data ingestion · Match intelligence · Authentication)"
+  },
+  "assets": [
+    {
+      "id": "architecture-platform-data-flow",
+      "path": "/images/standread/architecture-platform-data-flow.png",
+      "category": "architecture",
+      "pillar": "One Standread Platform",
+      "surfaces": ["web", "mobile", "backend"],
+      "description": "End-to-end Standread data and simulation flow from licensed football data feeds through provider adapters, validation/lineage, canonical resolution, authoritative match-event storage, evidence-grounded AI analysis, and versioned simulation/replay APIs into Native Mobile Match Centre and Web God View / Match Theatre."
+    },
+    {
+      "id": "platform-pillars-overview",
+      "path": "/images/standread/platform-pillars-overview.jpg",
+      "category": "overview",
+      "pillar": "Platform Pillars",
+      "surfaces": ["web", "mobile"],
+      "description": "Visual overview of the four Standread product pillars: Standread Play (realistic football gaming), Standread Live (broadcasts and fan communities), Standread Intelligence (statistics, scouting and evaluation), and Standread Reality (spatial reconstruction and tactical analysis), plus mobile match centre and control room."
+    },
+    {
+      "id": "mobile-livescore-stats-profile",
+      "path": "/images/standread/mobile-livescore-stats-profile.jpg",
+      "category": "mobile-ui",
+      "pillar": "Native Mobile Match Centre",
+      "surfaces": ["mobile"],
+      "description": "Dark-mode mobile match centre reference: Livescore feed with competition filters and xG toggle, Match Stats with momentum bar chart, Player of the Match, and event timeline, and Player Profile with biographical details and season stats table."
+    },
+    {
+      "id": "mobile-match-centre-scouting-play",
+      "path": "/images/standread/mobile-match-centre-scouting-play.jpg",
+      "category": "mobile-ui",
+      "pillar": "Mobile Match Centre, Scouting & Play",
+      "surfaces": ["mobile"],
+      "description": "Mobile experience collage featuring live league table, editorial news feed, followed matches, player scouting index cards (radar and beeswarm plots), and mobile touch football gameplay controls."
+    },
+    {
+      "id": "live-multiview-watch-party",
+      "path": "/images/standread/live-multiview-watch-party.jpg",
+      "category": "live",
+      "pillar": "Standread Live",
+      "surfaces": ["web", "mobile"],
+      "description": "Multiview live broadcast interface paired with synchronized video watch-party participants and live room chat."
+    },
+    {
+      "id": "live-multi-angle-broadcast-player",
+      "path": "/images/standread/live-multi-angle-broadcast-player.jpg",
+      "category": "live",
+      "pillar": "Standread Live",
+      "surfaces": ["web", "mobile"],
+      "description": "Multi-angle live match broadcast player with live scoreboard, synchronized playback controls, and selectable camera feeds (Pitch view, Fan host, Goal camera)."
+    },
+    {
+      "id": "intelligence-player-dna",
+      "path": "/images/standread/intelligence-player-dna.jpg",
+      "category": "intelligence",
+      "pillar": "Standread Intelligence",
+      "surfaces": ["web", "mobile"],
+      "description": "Three-pillar Player DNA framework: Statistical DNA (passing, shooting, defending, xG, xA), Movement DNA (stride, acceleration, turning, posture), and Tactical DNA (positioning, decision tendencies, pressing, off-ball movement)."
+    },
+    {
+      "id": "play-gameplay-subsystems",
+      "path": "/images/standread/play-gameplay-subsystems.jpg",
+      "category": "play",
+      "pillar": "Standread Play",
+      "surfaces": ["web", "mobile"],
+      "description": "Standread Play 3D football gameplay reference: close-up ball-carrying animation, wide broadcast stadium camera, and diving goalkeeper save mechanics."
+    },
+    {
+      "id": "play-metahuman-motion-matching-tactics",
+      "path": "/images/standread/play-metahuman-motion-matching-tactics.jpg",
+      "category": "play",
+      "pillar": "Standread Play & Reality",
+      "surfaces": ["web", "mobile"],
+      "description": "High-fidelity MetaHuman character close-up, motion-matching acrobatic kick trajectory visualization, and tactical broadcast pitch camera with live formation minimap."
+    },
+    {
+      "id": "pipeline-graphics-animation-architecture",
+      "path": "/images/standread/pipeline-graphics-animation-architecture.jpg",
+      "category": "pipeline",
+      "pillar": "Graphics & Animation Pipeline",
+      "surfaces": ["web", "mobile"],
+      "description": "Four-stage Standread graphics and animation pipeline: Blender (asset production), Motion capture (authentic football movement), MetaHuman (high-fidelity characters), and Unreal Engine (real-time experience)."
+    },
+    {
+      "id": "pipeline-blender-character-rig",
+      "path": "/images/standread/pipeline-blender-character-rig.jpg",
+      "category": "pipeline",
+      "pillar": "Graphics & Animation Pipeline",
+      "surfaces": ["web"],
+      "description": "Blender footballer character rig reference showing pose library, facial expression control sliders, skeletal bone hierarchy, and action editor timeline."
+    },
+    {
+      "id": "pipeline-cloth-sim-kit-assets",
+      "path": "/images/standread/pipeline-cloth-sim-kit-assets.jpg",
+      "category": "pipeline",
+      "pillar": "Graphics & Animation Pipeline",
+      "surfaces": ["web"],
+      "description": "Kit and garment production reference: Unreal Engine Chaos Cloth simulation, Blender jersey mesh and branding shader setup, and stadium lighting close-up."
+    },
+    {
+      "id": "pipeline-mocap-skeletal-tracking",
+      "path": "/images/standread/pipeline-mocap-skeletal-tracking.jpg",
+      "category": "pipeline",
+      "pillar": "Graphics & Animation Pipeline",
+      "surfaces": ["web"],
+      "description": "Motion capture studio pitch capture, real-time 3D skeletal pose estimation, and retargeting into the Blender character rig."
+    },
+    {
+      "id": "architecture-tacticalmind-ai",
+      "path": "/images/standread/architecture-tacticalmind-ai.png",
+      "category": "architecture",
+      "pillar": "TacticalMind AI",
+      "surfaces": ["web", "mobile", "backend"],
+      "description": "TacticalMind AI architecture flow: Match context -> Team tactical policy -> Role assignment, Spatial evaluation, and Opponent prediction -> Individual action selection -> Authoritative simulation -> Unreal presentation."
+    },
+    {
+      "id": "mobile-native-ios-android",
+      "path": "/images/standread/mobile-native-ios-android.jpg",
+      "category": "mobile-ui",
+      "pillar": "Fully Native Mobile Application",
+      "surfaces": ["mobile"],
+      "description": "Standread iOS (SwiftUI, AVPlayer, Metal, APNs, StoreKit) and Standread Android (Kotlin, Jetpack Compose, Media3, Vulkan, FCM) scores, live match cards, and head-to-head stats UI."
+    },
+    {
+      "id": "intelligence-pro-football-analytics",
+      "path": "/images/standread/intelligence-pro-football-analytics.jpg",
+      "category": "intelligence",
+      "pillar": "Standread Intelligence",
+      "surfaces": ["web", "mobile"],
+      "description": "Professional football analytics suite featuring per-90 KPI bars, KPI Z-score radar, touch heatmap, passing networks, defensive action heatmaps, xT momentum, progressive passes, and shot map."
+    },
+    {
+      "id": "live-twitch-style-broadcasting",
+      "path": "/images/standread/live-twitch-style-broadcasting.jpg",
+      "category": "live",
+      "pillar": "Standread Live",
+      "surfaces": ["web", "mobile"],
+      "description": "Twitch-style football broadcasting with multiview match feeds, live watch-party video tiles, room chat, and synchronized multi-device desktop/tablet/mobile stat overlays."
+    },
+    {
+      "id": "pipeline-realistic-football-players",
+      "path": "/images/standread/pipeline-realistic-football-players.jpg",
+      "category": "pipeline",
+      "pillar": "Unreal Engine & Blender Production Pipeline",
+      "surfaces": ["web"],
+      "description": "Governed player asset pipeline: clean quad topology character mesh, control-rigged footballer model, and LOD/collision proxy progression."
+    },
+    {
+      "id": "pipeline-stadium-pitch-realism",
+      "path": "/images/standread/pipeline-stadium-pitch-realism.jpg",
+      "category": "pipeline",
+      "pillar": "Stadium & Pitch Realism",
+      "surfaces": ["web"],
+      "description": "Modular environment system covering stadium architecture, pitch materials, grass deformation, weather, floodlights, crowd animation, dressing rooms, tunnels, advertising boards, and broadcast cameras."
+    }
+  ]
+}
